@@ -1,0 +1,283 @@
+{
+  "code": {
+    "git_branch": "feature/league-core",
+    "git_commit": "ca66bed8ceb13715bcf8457c9a57ccd7b98fa34c",
+    "source_file_sha256": {
+      "scripts/evaluate_ppo.py": "4fd2861aff4c964b99d6effb77a79f8168bec8fe9bda8202aa9db982be50f46f",
+      "scripts/run_ppo_gradient_clip_ablation.py": "27580fa9453294b73555ac88d116656c1483e3d28f9454381cdf2597227775f5",
+      "scripts/train_ppo.py": "b6b800819515a671ecee95aa77a616e7381b28718a076bd77fd1b59608270d46",
+      "swb/rl/checkpoint.py": "e8a13f192e1da0be29c3b65ec5683e3c2880fd194aa083413d9019a91a8b8b75",
+      "swb/rl/ppo.py": "e180a381b86e90d9f80449041a3deea06f69122606a00bf1a5f61be66faee37f"
+    }
+  },
+  "conditions": [
+    {
+      "changed_factor": "none",
+      "id": "baseline_g0_5_lr1e_4",
+      "label": "baseline: grad=0.5, lr=1e-4",
+      "learning_rate": 0.0001,
+      "max_grad_norm": 0.5
+    },
+    {
+      "changed_factor": "max_grad_norm",
+      "id": "grad_1_0",
+      "label": "max_grad_norm=1.0",
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1.0
+    },
+    {
+      "changed_factor": "max_grad_norm",
+      "id": "grad_2_0",
+      "label": "max_grad_norm=2.0",
+      "learning_rate": 0.0001,
+      "max_grad_norm": 2.0
+    },
+    {
+      "changed_factor": "learning_rate",
+      "id": "lr_5e_5",
+      "label": "learning_rate=5e-5",
+      "learning_rate": 5e-05,
+      "max_grad_norm": 0.5
+    }
+  ],
+  "decision_policy": {
+    "critic_required": "all second-half mean explained_variance > 0",
+    "material_grad_clip_reduction_pp": 20.0,
+    "note": "98-game strength screens can reject obvious harm but cannot alone promote a new default",
+    "ppo_stability": {
+      "mean_approx_kl_max": 0.03,
+      "mean_clip_fraction_max": 0.15
+    },
+    "safety_required": true,
+    "screening_win_rate_practical_drop_pp": 5.0
+  },
+  "design": {
+    "additional_agent_steps_per_run": 50000,
+    "condition_count": 4,
+    "fixed_across_conditions": [
+      "source checkpoint",
+      "fork seed",
+      "evaluation seed",
+      "shared frozen opponent pool",
+      "observation/action/model contract",
+      "rollout and PPO configuration except declared factor"
+    ],
+    "lineage_seeds": [
+      20260903,
+      20260905,
+      20260907
+    ],
+    "new_training_agent_steps": 600000,
+    "paired": true,
+    "run_count": 12,
+    "selection_reason": "20260903 low-KL/positive screen, 20260905 highest KL spike, 20260907 typical-KL/weaker screen"
+  },
+  "evaluation": {
+    "full_7x7_matchup_matrix": true,
+    "games_per_run": 98,
+    "interpretation": "screening only; not a promotion gate",
+    "max_agent_steps": 512,
+    "opponent": "own frozen G1 source checkpoint",
+    "seed_count": 1
+  },
+  "experiment_id": "gradient_clip_ablation_v1",
+  "immutable": true,
+  "purpose": "determine whether persistent gradient clipping reflects an overly restrictive 0.5 threshold or genuinely aggressive PPO updates",
+  "report_kind": "ppo_gradient_clip_ablation_manifest",
+  "runs": [
+    {
+      "condition_id": "baseline_g0_5_lr1e_4",
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/baseline_g0_5_lr1e_4/seed_20260903/final.pt",
+      "source_agent_steps": 1251592,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260903/final.pt",
+      "source_checkpoint_sha256": "c3b7b689cd9d8ebece200edec37f666488e55dfe4dcaf6f58ca547f67c39a5ae",
+      "target_agent_steps": 1301592
+    },
+    {
+      "condition_id": "baseline_g0_5_lr1e_4",
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/baseline_g0_5_lr1e_4/seed_20260905/final.pt",
+      "source_agent_steps": 1252604,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260905/final.pt",
+      "source_checkpoint_sha256": "b967adbb6dc1234002d089f8d14aec9bbbfd2a6f3b8ccdfe1940fa82e34792bd",
+      "target_agent_steps": 1302604
+    },
+    {
+      "condition_id": "baseline_g0_5_lr1e_4",
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/baseline_g0_5_lr1e_4/seed_20260907/final.pt",
+      "source_agent_steps": 1251450,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260907/final.pt",
+      "source_checkpoint_sha256": "37d81b4984f1fddc1db4ca2a35c861059526bc4306db84449b50ffa4eba687c4",
+      "target_agent_steps": 1301450
+    },
+    {
+      "condition_id": "grad_1_0",
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/grad_1_0/seed_20260903/final.pt",
+      "source_agent_steps": 1251592,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260903/final.pt",
+      "source_checkpoint_sha256": "c3b7b689cd9d8ebece200edec37f666488e55dfe4dcaf6f58ca547f67c39a5ae",
+      "target_agent_steps": 1301592
+    },
+    {
+      "condition_id": "grad_1_0",
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/grad_1_0/seed_20260905/final.pt",
+      "source_agent_steps": 1252604,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260905/final.pt",
+      "source_checkpoint_sha256": "b967adbb6dc1234002d089f8d14aec9bbbfd2a6f3b8ccdfe1940fa82e34792bd",
+      "target_agent_steps": 1302604
+    },
+    {
+      "condition_id": "grad_1_0",
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/grad_1_0/seed_20260907/final.pt",
+      "source_agent_steps": 1251450,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260907/final.pt",
+      "source_checkpoint_sha256": "37d81b4984f1fddc1db4ca2a35c861059526bc4306db84449b50ffa4eba687c4",
+      "target_agent_steps": 1301450
+    },
+    {
+      "condition_id": "grad_2_0",
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/grad_2_0/seed_20260903/final.pt",
+      "source_agent_steps": 1251592,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260903/final.pt",
+      "source_checkpoint_sha256": "c3b7b689cd9d8ebece200edec37f666488e55dfe4dcaf6f58ca547f67c39a5ae",
+      "target_agent_steps": 1301592
+    },
+    {
+      "condition_id": "grad_2_0",
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/grad_2_0/seed_20260905/final.pt",
+      "source_agent_steps": 1252604,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260905/final.pt",
+      "source_checkpoint_sha256": "b967adbb6dc1234002d089f8d14aec9bbbfd2a6f3b8ccdfe1940fa82e34792bd",
+      "target_agent_steps": 1302604
+    },
+    {
+      "condition_id": "grad_2_0",
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/grad_2_0/seed_20260907/final.pt",
+      "source_agent_steps": 1251450,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260907/final.pt",
+      "source_checkpoint_sha256": "37d81b4984f1fddc1db4ca2a35c861059526bc4306db84449b50ffa4eba687c4",
+      "target_agent_steps": 1301450
+    },
+    {
+      "condition_id": "lr_5e_5",
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/lr_5e_5/seed_20260903/final.pt",
+      "source_agent_steps": 1251592,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260903/final.pt",
+      "source_checkpoint_sha256": "c3b7b689cd9d8ebece200edec37f666488e55dfe4dcaf6f58ca547f67c39a5ae",
+      "target_agent_steps": 1301592
+    },
+    {
+      "condition_id": "lr_5e_5",
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/lr_5e_5/seed_20260905/final.pt",
+      "source_agent_steps": 1252604,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260905/final.pt",
+      "source_checkpoint_sha256": "b967adbb6dc1234002d089f8d14aec9bbbfd2a6f3b8ccdfe1940fa82e34792bd",
+      "target_agent_steps": 1302604
+    },
+    {
+      "condition_id": "lr_5e_5",
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "output_checkpoint": "data/checkpoints/ppo_gradient_clip_ablation_v1/lr_5e_5/seed_20260907/final.pt",
+      "source_agent_steps": 1251450,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260907/final.pt",
+      "source_checkpoint_sha256": "37d81b4984f1fddc1db4ca2a35c861059526bc4306db84449b50ffa4eba687c4",
+      "target_agent_steps": 1301450
+    }
+  ],
+  "schema_version": 1,
+  "shared_opponent_manifest": {
+    "path": "data/reports/league_training/diagnostic_probe_v1/shared_opponent_manifest.json",
+    "sha256": "fdfbdfcdd2bd47440acdc0932b6491faaf96f74ed4efa02d18e69b49020fc1e5"
+  },
+  "source_hyperparameters_without_replaced_pool": {
+    "attention_heads": 8,
+    "card_embedding_dim": 128,
+    "central_inference_batch_wait_seconds": 0.003,
+    "clip_ratio": 0.2,
+    "entropy_coefficient": 0.01,
+    "feedforward_dim": 1024,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "hidden_size": 512,
+    "learning_rate": 0.0001,
+    "match_setup": "official",
+    "max_agent_steps_per_episode": 256,
+    "max_game_turns": 200,
+    "max_grad_norm": 0.5,
+    "minibatch_sequences": 8,
+    "model_dim": 256,
+    "observation_version": "v4.1",
+    "opponent_batching_mode": "episode_seed_clustered",
+    "opponent_current_weight": 0.0,
+    "opponent_decks": [],
+    "opponent_external_weight": 1.0,
+    "opponent_fixed_weight": 0.0,
+    "opponent_historical_weight": 0.0,
+    "opponent_max_history": 4,
+    "opponent_model_cache_max_bytes": 536870912,
+    "opponent_model_cache_size": 7,
+    "opponent_random_weight": 0.0,
+    "opponent_snapshot_interval_steps": 250000,
+    "policy_architecture": "entity_action_v1",
+    "profile_central_timing": false,
+    "profile_ipc_timing": false,
+    "profile_learner_timing": false,
+    "rollout_result_timeout_seconds": 120.0,
+    "rollout_steps": 2048,
+    "rollout_worker_torch_threads": 2,
+    "rollout_workers": 7,
+    "sequence_length": 32,
+    "training_class_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "training_deck": null,
+    "transformer_layers": 4,
+    "update_epochs": 2,
+    "value_coefficient": 0.5
+  },
+  "source_population": {
+    "generation": 1,
+    "path": "data/reports/league_training/generations/generation_001/population_manifest.json",
+    "sha256": "2796d9cb9e29dde217114f8f1ce8f71da2083757cd0c672c29936cbff25779ba"
+  }
+}

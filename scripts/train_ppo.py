@@ -98,6 +98,10 @@ def _resume_config_overrides(
             ),
             "opponent_batching_mode": args.opponent_batching_mode,
         })
+    if args.resume_learning_rate is not None:
+        overrides["learning_rate"] = args.resume_learning_rate
+    if args.resume_max_grad_norm is not None:
+        overrides["max_grad_norm"] = args.resume_max_grad_norm
     return overrides
 
 
@@ -254,6 +258,22 @@ def main() -> None:
     )
     parser.add_argument("--resume", type=Path)
     parser.add_argument(
+        "--resume-learning-rate",
+        type=float,
+        help=(
+            "explicitly replace the checkpoint learning rate for a resume "
+            "experiment; omitted preserves the checkpoint value"
+        ),
+    )
+    parser.add_argument(
+        "--resume-max-grad-norm",
+        type=float,
+        help=(
+            "explicitly replace the checkpoint gradient clipping threshold "
+            "for a resume experiment; omitted preserves the checkpoint value"
+        ),
+    )
+    parser.add_argument(
         "--fork-master-seed",
         type=int,
         help=(
@@ -350,6 +370,24 @@ def main() -> None:
         )
     if args.fork_master_seed is not None and args.fork_master_seed < 0:
         parser.error("--fork-master-seed must be non-negative")
+    if (
+        args.resume_learning_rate is not None
+        and args.resume_learning_rate <= 0
+    ):
+        parser.error("--resume-learning-rate must be positive")
+    if (
+        args.resume_max_grad_norm is not None
+        and args.resume_max_grad_norm <= 0
+    ):
+        parser.error("--resume-max-grad-norm must be positive")
+    if (
+        args.resume is None
+        and (
+            args.resume_learning_rate is not None
+            or args.resume_max_grad_norm is not None
+        )
+    ):
+        parser.error("resume PPO overrides require --resume")
     if args.opponent_model_cache_size <= 0:
         parser.error("--opponent-model-cache-size must be positive")
     if args.opponent_model_cache_max_mib <= 0:

@@ -25,6 +25,14 @@ show that a policy became stronger. Strength still needs fixed anchors,
 held-out matchups, confidence intervals, and safety checks. Compare trends
 across multiple updates rather than treating one noisy rollout as a gate.
 
+`grad_clip_fraction` is not a standalone PPO-failure gate. A strict
+`max_grad_norm` can make clipping frequent while the actual policy movement
+remains controlled. Treat frequent clipping as a review signal and diagnose it
+together with sustained `approx_kl`, `clip_fraction`, critic explained
+variance, and fixed-policy strength. The 2026-08-06 paired ablation kept the
+existing `max_grad_norm=0.5` and `learning_rate=1e-4`: relaxing the norm reduced
+clipping but increased KL without a screening-strength gain.
+
 The G2 league run predates these fields. Its saved aggregate reports cannot
 reconstruct minibatch KL, policy clip fraction, or gradient clipping frequency,
 so the public G2 report deliberately marks them unavailable instead of

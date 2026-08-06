@@ -311,6 +311,30 @@ class CheckpointTests(unittest.TestCase):
         if overridden is not None:
             overridden.close()
 
+    def test_explicit_ppo_overrides_update_config_and_optimizer(self) -> None:
+        source = self.make_trainer()
+        resumed = None
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint_path = Path(directory) / "source.pt"
+            save_checkpoint_atomic(checkpoint_path, source)
+            resumed = load_checkpoint(
+                checkpoint_path,
+                self.snapshot,
+                config_overrides={
+                    "learning_rate": 5e-5,
+                    "max_grad_norm": 1.0,
+                },
+            )
+            self.assertEqual(resumed.config.learning_rate, 5e-5)
+            self.assertEqual(resumed.config.max_grad_norm, 1.0)
+            self.assertTrue(all(
+                group["lr"] == 5e-5
+                for group in resumed.optimizer.param_groups
+            ))
+        source.close()
+        if resumed is not None:
+            resumed.close()
+
     def test_checkpoint_fork_preserves_learning_state_and_reseeds_runtime(
         self,
     ) -> None:
@@ -474,10 +498,14 @@ class CheckpointTests(unittest.TestCase):
                 )
             self.assertEqual(direct_metrics.keys(), resumed_metrics.keys())
             for name, expected in direct_metrics.items():
+                # A full CUDA suite can shift the final reduction by roughly
+                # 1.2e-6 even though trajectories and parameters remain
+                # bounded below their stricter contracts above/below.
                 self.assertAlmostEqual(
                     expected,
                     resumed_metrics[name],
-                    delta=1e-6,
+                    delta=2e-6,
+                    msg=name,
                 )
             max_parameter_drift = max(
                 (

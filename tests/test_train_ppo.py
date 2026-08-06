@@ -11,6 +11,7 @@ from scripts.train_ppo import (
     RUNTIME_OVERRIDE_FIELDS,
     _periodic_checkpoint_due,
     _periodic_checkpoint_path,
+    _resume_config_overrides,
     _resume_runtime_config,
     _runtime_override_report,
     _timed_checkpoint_save,
@@ -20,6 +21,18 @@ from swb.rl.policy import ENTITY_ACTION_POLICY_ARCHITECTURE
 
 
 class TrainPPOCommandTests(unittest.TestCase):
+    def test_resume_ppo_overrides_are_explicit(self) -> None:
+        arguments = SimpleNamespace(
+            resume_runtime_overrides=False,
+            resume_opponent_pool_overrides=False,
+            resume_learning_rate=5e-5,
+            resume_max_grad_norm=1.0,
+        )
+        self.assertEqual(
+            _resume_config_overrides(arguments),
+            {"learning_rate": 5e-5, "max_grad_norm": 1.0},
+        )
+
     def test_resume_runtime_override_changes_only_runtime_fields(
         self,
     ) -> None:

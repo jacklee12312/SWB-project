@@ -40,6 +40,11 @@ CHECKPOINT_CONFIG_OVERRIDE_FIELDS = frozenset({
     "opponent_max_history",
     "opponent_snapshot_interval_steps",
     "opponent_batching_mode",
+    # Explicit experimental PPO overrides. These are never applied by a
+    # normal resume; callers must name each changed field so ablations remain
+    # visible in the checkpoint and training report.
+    "learning_rate",
+    "max_grad_norm",
 })
 OPPONENT_POOL_CONFIG_FIELDS = frozenset({
     "opponent_current_weight",
@@ -319,6 +324,9 @@ def load_checkpoint(
 
     trainer.model.load_state_dict(payload["model_state"])
     trainer.optimizer.load_state_dict(payload["optimizer_state"])
+    if "learning_rate" in overrides:
+        for parameter_group in trainer.optimizer.param_groups:
+            parameter_group["lr"] = trainer.config.learning_rate
     trainer.agent_steps = int(trainer_state["agent_steps"])
     trainer.update_count = int(trainer_state["update_count"])
     if fork_master_seed is None:
