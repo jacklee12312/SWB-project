@@ -246,8 +246,15 @@ def prepare_experiment(
     }
     manifest_path = report_root / "manifest.json"
     if _repo_path(manifest_path).exists():
-        if _read_json(manifest_path) != manifest:
+        existing = _read_json(manifest_path)
+        # The contract is normally committed after it is generated, so HEAD
+        # advances once without changing any frozen evaluator source. Preserve
+        # the recorded parent commit while still requiring every source hash,
+        # model hash, job, seed, and statistic to remain byte-identical.
+        manifest["code"]["git_commit"] = existing["code"]["git_commit"]
+        if existing != manifest:
             raise ValueError(f"immutable gauntlet manifest differs: {manifest_path}")
+        return existing
     else:
         _atomic_json(manifest_path, manifest)
     return manifest
