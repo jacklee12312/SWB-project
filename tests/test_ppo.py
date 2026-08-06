@@ -990,12 +990,61 @@ class PPOTrainerTests(unittest.TestCase):
     def test_update_changes_parameters_and_reports_finite_metrics(self) -> None:
         trainer = self.make_trainer()
         records, bootstrap, _ = trainer.collect_rollout()
+        advantages, returns, expected_rollout_diagnostics = trainer._advantages(
+            records, bootstrap
+        )
+        trainable = np.asarray(
+            [record.trainable for record in records], dtype=np.bool_
+        )
+        trainable_values = np.asarray(
+            [record.value for record in records if record.trainable],
+            dtype=np.float32,
+        )
+        raw_advantages = returns[trainable] - trainable_values
+        return_variance = float(np.var(returns[trainable]))
+        expected_explained_variance = (
+            0.0
+            if return_variance <= 1e-12
+            else 1.0
+            - float(np.var(raw_advantages)) / return_variance
+        )
+        self.assertAlmostEqual(
+            expected_rollout_diagnostics["advantage_raw_mean"],
+            float(raw_advantages.mean()),
+            places=7,
+        )
+        self.assertAlmostEqual(
+            expected_rollout_diagnostics["explained_variance"],
+            expected_explained_variance,
+            places=7,
+        )
+        self.assertAlmostEqual(
+            float(advantages[trainable].mean()), 0.0, places=5
+        )
         before = {
             key: value.detach().clone()
             for key, value in trainer.model.state_dict().items()
         }
         metrics = trainer.update(records, bootstrap)
         self.assertTrue(all(math.isfinite(value) for value in metrics.values()))
+        for key, expected in expected_rollout_diagnostics.items():
+            self.assertIn(key, metrics)
+            self.assertAlmostEqual(metrics[key], expected, places=7)
+        for key in (
+            "approx_kl",
+            "clip_fraction",
+            "grad_norm_max",
+            "grad_clip_fraction",
+        ):
+            self.assertIn(key, metrics)
+        self.assertGreaterEqual(metrics["approx_kl"], 0.0)
+        self.assertGreaterEqual(metrics["clip_fraction"], 0.0)
+        self.assertLessEqual(metrics["clip_fraction"], 1.0)
+        self.assertGreaterEqual(metrics["grad_clip_fraction"], 0.0)
+        self.assertLessEqual(metrics["grad_clip_fraction"], 1.0)
+        self.assertGreaterEqual(
+            metrics["grad_norm_max"], metrics["grad_norm"]
+        )
         self.assertTrue(any(
             not torch.equal(before[key], value)
             for key, value in trainer.model.state_dict().items()

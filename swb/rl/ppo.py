@@ -1665,7 +1665,7 @@ class PPOTrainer:
         self,
         records: list[_Record],
         bootstrap: dict[tuple[int, int], float],
-    ) -> tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray, dict[str, float]]:
         advantages = np.zeros(len(records), dtype=np.float32)
         returns = np.zeros(len(records), dtype=np.float32)
         groups: dict[tuple[int, int], list[int]] = {}
@@ -1685,12 +1685,44 @@ class PPOTrainer:
         trainable = np.asarray([record.trainable for record in records], dtype=np.bool_)
         if not bool(trainable.any()):
             raise ValueError("rollout contains no trainable policy transitions")
-        mean = float(advantages[trainable].mean())
-        std = float(advantages[trainable].std())
+        raw_advantages = advantages[trainable].copy()
+        trainable_returns = returns[trainable]
+        value_predictions = np.asarray(
+            [record.value for record in records if record.trainable],
+            dtype=np.float32,
+        )
+        mean = float(raw_advantages.mean())
+        std = float(raw_advantages.std())
+        return_variance = float(np.var(trainable_returns))
+        residual_variance = float(
+            np.var(trainable_returns - value_predictions)
+        )
+        diagnostics = {
+            "advantage_raw_mean": mean,
+            "advantage_raw_std": std,
+            "advantage_raw_min": float(raw_advantages.min()),
+            "advantage_raw_max": float(raw_advantages.max()),
+            "return_mean": float(trainable_returns.mean()),
+            "return_std": float(trainable_returns.std()),
+            "value_mean": float(value_predictions.mean()),
+            "value_std": float(value_predictions.std()),
+            "value_bias": float(
+                (value_predictions - trainable_returns).mean()
+            ),
+            # A constant return target has no variance to explain.  Report a
+            # finite neutral value instead of NaN so long-running JSON logs
+            # remain machine-readable and the zero-variance case is visible
+            # through return_std.
+            "explained_variance": (
+                0.0
+                if return_variance <= 1e-12
+                else 1.0 - residual_variance / return_variance
+            ),
+        }
         advantages[trainable] = (
             advantages[trainable] - mean
         ) / max(std, 1e-8)
-        return advantages, returns
+        return advantages, returns, diagnostics
 
     def _sequence_batches(
         self,
@@ -1873,12 +1905,26 @@ class PPOTrainer:
                 )
         update_started = time.perf_counter()
         advantages_started = time.perf_counter()
-        advantages, returns = self._advantages(records, bootstrap)
+        advantages, returns, rollout_diagnostics = self._advantages(
+            records, bootstrap
+        )
         advantages_seconds = time.perf_counter() - advantages_started
         sequence_started = time.perf_counter()
         chunks = self._sequence_batches(records, advantages, returns)
         sequence_seconds = time.perf_counter() - sequence_started
-        metrics = {"policy_loss": 0.0, "value_loss": 0.0, "entropy": 0.0, "grad_norm": 0.0}
+        metrics = {
+            "policy_loss": 0.0,
+            "value_loss": 0.0,
+            "entropy": 0.0,
+            "grad_norm": 0.0,
+        }
+        policy_diagnostic_sums = {
+            "approx_kl": 0.0,
+            "clip_fraction": 0.0,
+        }
+        policy_diagnostic_tokens = 0
+        clipped_gradient_minibatches = 0
+        maximum_grad_norm = 0.0
         updates = 0
         permutation_seconds = 0.0
         batch_prepare_seconds = 0.0
@@ -2152,7 +2198,12 @@ class PPOTrainer:
                 log_probs = log_probs_all.gather(-1, actions.unsqueeze(-1)).squeeze(-1)
                 probabilities = torch.softmax(masked_logits, dim=-1)
                 entropy = -(probabilities * log_probs_all).sum(dim=-1).mean()
-                ratios = torch.exp(log_probs - batch.old_log_probs[flat_valid])
+                log_ratios = log_probs - batch.old_log_probs[flat_valid]
+                ratios = torch.exp(log_ratios)
+                approx_kl = ((ratios - 1.0) - log_ratios).mean()
+                clip_fraction = (
+                    (ratios - 1.0).abs() > self.config.clip_ratio
+                ).to(dtype=torch.float32).mean()
                 advantage_values = batch.advantages[flat_valid]
                 unclipped = ratios * advantage_values
                 clipped = torch.clamp(
@@ -2274,7 +2325,20 @@ class PPOTrainer:
                 metrics["policy_loss"] += float(policy_loss.item())
                 metrics["value_loss"] += float(value_loss.item())
                 metrics["entropy"] += float(entropy.item())
-                metrics["grad_norm"] += float(grad_norm.item())
+                grad_norm_value = float(grad_norm.item())
+                metrics["grad_norm"] += grad_norm_value
+                effective_tokens = int(advantage_values.numel())
+                policy_diagnostic_sums["approx_kl"] += (
+                    float(approx_kl.item()) * effective_tokens
+                )
+                policy_diagnostic_sums["clip_fraction"] += (
+                    float(clip_fraction.item()) * effective_tokens
+                )
+                policy_diagnostic_tokens += effective_tokens
+                maximum_grad_norm = max(maximum_grad_norm, grad_norm_value)
+                clipped_gradient_minibatches += int(
+                    grad_norm_value > self.config.max_grad_norm
+                )
                 metric_extraction_seconds += (
                     time.perf_counter() - metric_started
                 )
@@ -2282,6 +2346,19 @@ class PPOTrainer:
         self.update_count += 1
         for key in metrics:
             metrics[key] /= max(1, updates)
+        metrics.update(rollout_diagnostics)
+        metrics.update(
+            {
+                key: value / max(1, policy_diagnostic_tokens)
+                for key, value in policy_diagnostic_sums.items()
+            }
+        )
+        metrics.update({
+            "grad_norm_max": maximum_grad_norm,
+            "grad_clip_fraction": (
+                clipped_gradient_minibatches / max(1, updates)
+            ),
+        })
         metrics.update({
             "agent_steps": float(self.agent_steps),
             "completed_episodes": float(self.completed_episodes),

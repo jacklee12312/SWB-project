@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "report_kind": "public_g2_league_summary",
+  "report_date": "2026-08-06",
+  "generation": 2,
+  "status": {
+    "training_completed": true,
+    "evaluation_completed": true,
+    "promoted": false,
+    "queue_state": "stopped_by_gate",
+    "stop_reason": "population_worst_lineage_below_minus_two_pp_gate"
+  },
+  "training": {
+    "source_generation": 1,
+    "target_agent_steps_per_lineage": 1500000,
+    "total_added_agent_steps": 1503098,
+    "total_added_episodes": 19929,
+    "observation_version": "v4.1",
+    "policy_architecture": "entity_action_v1",
+    "reward": "sparse_terminal",
+    "lineages": [
+      {
+        "seed": 20260903,
+        "starting_agent_steps": 1251592,
+        "added_agent_steps": 249339,
+        "final_agent_steps": 1500931,
+        "added_episodes": 3192,
+        "agent_steps_per_second": 116.21811399141347,
+        "checkpoint_sha256": "881ecbb63f83d29754159ed86fdc770e56fecf426cc083402252ceb772bc5501"
+      },
+      {
+        "seed": 20260904,
+        "starting_agent_steps": 1250138,
+        "added_agent_steps": 252111,
+        "final_agent_steps": 1502249,
+        "added_episodes": 3416,
+        "agent_steps_per_second": 118.3180187534144,
+        "checkpoint_sha256": "0807bf24dea885db842127c18593b9140afc1d4b3dac61a7db97be08210ef775"
+      },
+      {
+        "seed": 20260905,
+        "starting_agent_steps": 1252604,
+        "added_agent_steps": 251323,
+        "final_agent_steps": 1503927,
+        "added_episodes": 3402,
+        "agent_steps_per_second": 118.66987321843995,
+        "checkpoint_sha256": "696c8564c44948e8b0ed61ca8cb0acf57c75dc3c3c6fade999120c063328b833"
+      },
+      {
+        "seed": 20260906,
+        "starting_agent_steps": 1251765,
+        "added_agent_steps": 249440,
+        "final_agent_steps": 1501205,
+        "added_episodes": 3311,
+        "agent_steps_per_second": 117.84335373439242,
+        "checkpoint_sha256": "4039f74b98e1783cfa83407f9cdd02cec56ef770324dfd58b2ec1e6090adde83"
+      },
+      {
+        "seed": 20260907,
+        "starting_agent_steps": 1251450,
+        "added_agent_steps": 250238,
+        "final_agent_steps": 1501688,
+        "added_episodes": 3297,
+        "agent_steps_per_second": 116.3802334323966,
+        "checkpoint_sha256": "c983091455b79beb0037fccf4d990382b1d0cb0c325f2c15499383713a946a86"
+      },
+      {
+        "seed": 20260908,
+        "starting_agent_steps": 1251217,
+        "added_agent_steps": 250647,
+        "final_agent_steps": 1501864,
+        "added_episodes": 3311,
+        "agent_steps_per_second": 113.32186260384225,
+        "checkpoint_sha256": "855820623540137ccefa84e856a4adfcffc4b5f55f6cce3c08253c9647891038"
+      }
+    ]
+  },
+  "fixed_generation_000_validation": {
+    "games_per_lineage": 196,
+    "total_games": 1176,
+    "total_wins": 582,
+    "mean_score_rate": 0.49489795918367346,
+    "previous_generation_mean_score_rate": 0.5238095238095238,
+    "generation_gain": -0.028911564625850372,
+    "minimum_score_rate": 0.3979591836734694,
+    "nondegraded_lineages": 5,
+    "lineages": [
+      {"seed": 20260903, "wins": 78, "score_rate": 0.3979591836734694},
+      {"seed": 20260904, "wins": 100, "score_rate": 0.5102040816326531},
+      {"seed": 20260905, "wins": 102, "score_rate": 0.5204081632653061},
+      {"seed": 20260906, "wins": 100, "score_rate": 0.5102040816326531},
+      {"seed": 20260907, "wins": 96, "score_rate": 0.4897959183673469},
+      {"seed": 20260908, "wins": 106, "score_rate": 0.5408163265306123}
+    ]
+  },
+  "active_population_matrix": {
+    "games_per_unique_pair": 196,
+    "unique_pairs": 15,
+    "total_games": 2940,
+    "uniform_exploitability_proxy": 0.04761904761904763,
+    "previous_uniform_exploitability_proxy": 0.0799319727891156,
+    "relative_improvement": 0.40425531914893564,
+    "effective_nash_population_size": 2.934272300469484,
+    "nash_weights": {
+      "20260903": 0.0,
+      "20260904": 0.0,
+      "20260905": 0.3999999999999996,
+      "20260906": 0.0,
+      "20260907": 0.3200000000000005,
+      "20260908": 0.2799999999999999
+    },
+    "per_lineage_iqm_score_rate": {
+      "20260903": 0.4158163265306122,
+      "20260904": 0.49438775510204086,
+      "20260905": 0.5346938775510204,
+      "20260906": 0.5209183673469387,
+      "20260907": 0.5239795918367347,
+      "20260908": 0.4928571428571429
+    }
+  },
+  "generation_002_vs_generation_001_screen": {
+    "games_per_ordered_lineage_pair": 98,
+    "ordered_lineage_pairs": 36,
+    "total_games": 3528,
+    "generation_002_wins": 1734,
+    "generation_002_score_rate": 0.4914965986394558,
+    "wins_by_generation_002_seed": {
+      "20260903": 249,
+      "20260904": 291,
+      "20260905": 299,
+      "20260906": 290,
+      "20260907": 283,
+      "20260908": 322
+    }
+  },
+  "safety": {
+    "completed_lineages": 6,
+    "illegal_actions": 0,
+    "action_mask_mismatches": 0,
+    "truncated": 0,
+    "nan_or_inf": 0
+  },
+  "diagnostic_availability": {
+    "critic_and_ppo_fields_added_after_g2": true,
+    "g2_has_approx_kl": false,
+    "g2_has_clip_fraction": false,
+    "g2_has_explained_variance": false,
+    "g2_has_raw_advantage_statistics": false,
+    "g2_has_grad_clip_fraction": false
+  },
+  "source_reports": [
+    {
+      "name": "active_payoff.json",
+      "sha256": "d2fa2020e8babed4482ac85fbcda73a3f26905935ccbd562041ff0c553a53ded"
+    },
+    {
+      "name": "archive_audit.json",
+      "sha256": "1f48a211694774698af30c4fbb65697162c3d8ce34afb59b46a7d270ae60fcaf"
+    },
+    {
+      "name": "archive_selection.json",
+      "sha256": "4fe8e4921c0e3ea4696c73f5634ba7eb6119e4c1a7ec3600a5467ddd8edc8c36"
+    },
+    {
+      "name": "training_report.json",
+      "sha256": "fb0ede6011508844eeb68bf4afd6d8092a5706a0617d601f92ca07feb8fb7790"
+    },
+    {
+      "name": "validation_report.json",
+      "sha256": "b221ba64c075b5df94d8d340beab7761da6337e5676f0047ad644e18818cb414"
+    }
+  ]
+}

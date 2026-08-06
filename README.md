@@ -448,6 +448,17 @@ rules core:
   therefore do not remove the retained periodic recovery/model-selection
   checkpoints.
 
+The public [G2 league experiment report](docs/experiments/g2_league_20260806.md)
+records the completed six-lineage 1.25M-to-1.50M run, its failed promotion
+gate, fixed-parent validation, active-population matrix, cross-generation
+screen, safety audit, source hashes, and interpretation limits. A compact
+[machine-readable summary](data/reports/league_training/g2_public_summary.json)
+is checked in with it. This corrects the earlier GitHub-visible record, which
+ended at G1 even though the local G2 experiment and evaluation had completed.
+New PPO runs also emit the critic and policy-health fields defined in the
+[PPO diagnostics reference](docs/ppo_diagnostics.md); those fields are not
+retroactively available for G2.
+
 The checked-in reports under `data/reports/` are reproducibility and smoke
 artifacts, not policy-strength claims. The 2026-07-21 embedding/vector CPU
 smoke requested 1,024 agent steps and completed 1,304 steps/16 whole episodes
