@@ -208,6 +208,13 @@ def _training_command(
     target_agent_steps: int,
     lineage_manifest: Path | None,
     replace_opponent_pool: bool,
+    checkpoint_interval_agent_steps: int = 100_000,
+    monitor_system: bool = True,
+    rollout_workers: int = 7,
+    rollout_worker_threads: int = 2,
+    central_inference_batch_wait_ms: float = 3.0,
+    opponent_model_cache_size: int = 7,
+    opponent_model_cache_max_mib: int = 512,
 ) -> list[str]:
     command = [
         sys.executable,
@@ -220,24 +227,25 @@ def _training_command(
         "--device",
         "cuda",
         "--rollout-workers",
-        "7",
+        str(rollout_workers),
         "--rollout-worker-threads",
-        "2",
+        str(rollout_worker_threads),
         "--central-inference-batch-wait-ms",
-        "3.0",
+        str(central_inference_batch_wait_ms),
         "--opponent-model-cache-size",
-        "7",
+        str(opponent_model_cache_size),
         "--opponent-model-cache-max-mib",
-        "512",
+        str(opponent_model_cache_max_mib),
         "--checkpoint",
         str(_repo_path(checkpoint)),
         "--checkpoint-interval-agent-steps",
-        "100000",
+        str(checkpoint_interval_agent_steps),
         "--metrics-output",
         str(_repo_path(metrics)),
-        "--monitor-system",
         "--resume-runtime-overrides",
     ]
+    if monitor_system:
+        command.append("--monitor-system")
     if replace_opponent_pool:
         if lineage_manifest is None:
             raise ValueError("fresh generation training requires lineage manifest")
@@ -595,6 +603,7 @@ def _build_active_payoff(
     active_entries: Sequence[Mapping[str, object]],
     evaluation_directory: Path,
     master_seed: int,
+    games_per_pair: int = ACTIVE_PAIR_GAMES,
 ) -> dict[str, object]:
     by_seed = {int(row["policy_seed"]): row for row in active_entries}
     ids = [str(by_seed[seed]["opponent_id"]) for seed in ACTIVE_SEEDS]
@@ -619,7 +628,7 @@ def _build_active_payoff(
                 learner_entry=left,
                 opponent_entry=right,
                 master_seed=master_seed,
-                games=ACTIVE_PAIR_GAMES,
+                games=games_per_pair,
             )
             score = float(result["score_rate"])
             interval = result["confidence_interval_95"]
@@ -648,9 +657,9 @@ def _build_active_payoff(
         "generation": generation,
         "master_seed": master_seed,
         "active_policy_ids": ids,
-        "games_per_unique_pair": ACTIVE_PAIR_GAMES,
+        "games_per_unique_pair": games_per_pair,
         "unique_pair_count": len(pairs),
-        "total_games": len(pairs) * ACTIVE_PAIR_GAMES,
+        "total_games": len(pairs) * games_per_pair,
         "score_matrix": matrix,
         "confidence_interval_95_matrix": intervals,
         "pairs": pairs,

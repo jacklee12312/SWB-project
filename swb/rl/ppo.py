@@ -2312,15 +2312,6 @@ class PPOTrainer:
                         learner_timing[field] += (
                             first_event.elapsed_time(last_event) / 1000.0
                         )
-                validation_started = time.perf_counter()
-                if not all(
-                    bool(torch.isfinite(parameter).all())
-                    for parameter in self.model.parameters()
-                ):
-                    raise FloatingPointError("non-finite PPO model parameter")
-                parameter_validation_seconds += (
-                    time.perf_counter() - validation_started
-                )
                 metric_started = time.perf_counter()
                 metrics["policy_loss"] += float(policy_loss.item())
                 metrics["value_loss"] += float(value_loss.item())
@@ -2343,6 +2334,20 @@ class PPOTrainer:
                     time.perf_counter() - metric_started
                 )
                 updates += 1
+        # Loss and gradient finiteness are checked before every optimizer
+        # step.  A full scan of every model parameter is the final safety net,
+        # so running it once after the complete PPO update provides the same
+        # fail-before-return guarantee without repeating the scan for every
+        # minibatch.
+        validation_started = time.perf_counter()
+        if not all(
+            bool(torch.isfinite(parameter).all())
+            for parameter in self.model.parameters()
+        ):
+            raise FloatingPointError("non-finite PPO model parameter")
+        parameter_validation_seconds += (
+            time.perf_counter() - validation_started
+        )
         self.update_count += 1
         for key in metrics:
             metrics[key] /= max(1, updates)

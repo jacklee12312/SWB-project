@@ -214,6 +214,26 @@ def main() -> None:
         type=float,
     )
     parser.add_argument(
+        "--opponent-external-manifest",
+        type=Path,
+        help=(
+            "replace the checkpoint-owned opponent pool with this external "
+            "manifest for a side-effect-free League/PFSP profile"
+        ),
+    )
+    parser.add_argument(
+        "--fork-master-seed",
+        type=int,
+        help=(
+            "reset episode, opponent-selection, and policy RNG state while "
+            "profiling a replacement opponent pool"
+        ),
+    )
+    parser.add_argument("--opponent-model-cache-size", type=int, default=7)
+    parser.add_argument(
+        "--opponent-model-cache-max-mib", type=int, default=512
+    )
+    parser.add_argument(
         "--profile-ipc-timing",
         action="store_true",
         help=(
@@ -276,13 +296,25 @@ def main() -> None:
         parser.error(
             "--central-inference-batch-wait-ms must be non-negative"
         )
+    if args.opponent_model_cache_size <= 0:
+        parser.error("--opponent-model-cache-size must be positive")
+    if args.opponent_model_cache_max_mib <= 0:
+        parser.error("--opponent-model-cache-max-mib must be positive")
+    if args.fork_master_seed is not None and args.fork_master_seed < 0:
+        parser.error("--fork-master-seed must be non-negative")
+    if (
+        args.fork_master_seed is not None
+        and args.opponent_external_manifest is None
+    ):
+        parser.error(
+            "--fork-master-seed requires --opponent-external-manifest"
+        )
     if args.device.startswith("cuda") and not torch.cuda.is_available():
         parser.error("CUDA was requested but is unavailable")
 
     snapshot = WorkerAssetsSnapshot.build(CardRepository(args.database))
     checkpoint_stat = args.checkpoint.stat()
     checkpoint_sha256 = _sha256(args.checkpoint)
-    trainer = load_checkpoint(args.checkpoint, snapshot, device=args.device)
     runtime_overrides = {}
     if args.rollout_workers is not None:
         runtime_overrides["rollout_workers"] = args.rollout_workers
@@ -294,14 +326,42 @@ def main() -> None:
         runtime_overrides["central_inference_batch_wait_seconds"] = (
             args.central_inference_batch_wait_ms / 1000.0
         )
+    profiling_overrides = {}
     if args.profile_ipc_timing:
-        runtime_overrides["profile_ipc_timing"] = True
+        profiling_overrides["profile_ipc_timing"] = True
     if args.profile_central_timing:
-        runtime_overrides["profile_central_timing"] = True
+        profiling_overrides["profile_central_timing"] = True
     if args.profile_learner_timing:
-        runtime_overrides["profile_learner_timing"] = True
-    if runtime_overrides:
-        trainer.config = replace(trainer.config, **runtime_overrides)
+        profiling_overrides["profile_learner_timing"] = True
+    replace_opponent_pool = args.opponent_external_manifest is not None
+    if replace_opponent_pool:
+        runtime_overrides.update({
+            "opponent_current_weight": 0.0,
+            "opponent_random_weight": 0.0,
+            "opponent_fixed_weight": 0.0,
+            "opponent_historical_weight": 0.0,
+            "opponent_external_manifest": str(
+                args.opponent_external_manifest.resolve()
+            ),
+            "opponent_external_weight": 1.0,
+            "opponent_model_cache_size": args.opponent_model_cache_size,
+            "opponent_model_cache_max_bytes": (
+                args.opponent_model_cache_max_mib * 1024 * 1024
+            ),
+            "opponent_batching_mode": "episode_seed_clustered",
+            "opponent_max_history": 4,
+            "opponent_snapshot_interval_steps": 250_000,
+        })
+    trainer = load_checkpoint(
+        args.checkpoint,
+        snapshot,
+        device=args.device,
+        config_overrides=runtime_overrides or None,
+        replace_opponent_pool=replace_opponent_pool,
+        fork_master_seed=args.fork_master_seed,
+    )
+    if profiling_overrides:
+        trainer.config = replace(trainer.config, **profiling_overrides)
     atexit.register(trainer.close)
     starting_agent_steps = trainer.agent_steps
     starting_episodes = trainer.completed_episodes
@@ -392,6 +452,21 @@ def main() -> None:
             ),
             "profile_learner_timing": (
                 trainer.config.profile_learner_timing
+            ),
+            "opponent_pool_replaced": replace_opponent_pool,
+            "opponent_external_manifest": (
+                None
+                if args.opponent_external_manifest is None
+                else str(args.opponent_external_manifest.resolve())
+            ),
+            "opponent_model_cache_size": (
+                trainer.config.opponent_model_cache_size
+            ),
+            "opponent_model_cache_max_bytes": (
+                trainer.config.opponent_model_cache_max_bytes
+            ),
+            "opponent_batching_mode": (
+                trainer.config.opponent_batching_mode
             ),
         },
         "ipc_timing_methodology": {

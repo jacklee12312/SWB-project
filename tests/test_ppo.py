@@ -1050,6 +1050,38 @@ class PPOTrainerTests(unittest.TestCase):
             for key, value in trainer.model.state_dict().items()
         ))
 
+    def test_update_rejects_non_finite_parameters_before_return(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=778,
+            config=PPOConfig(
+                rollout_steps=8,
+                sequence_length=4,
+                minibatch_sequences=8,
+                update_epochs=1,
+                hidden_size=32,
+                max_agent_steps_per_episode=8,
+            ),
+        )
+        try:
+            records, bootstrap, _ = trainer.collect_rollout()
+            original_step = trainer.optimizer.step
+
+            def corrupting_step(*args, **kwargs):
+                result = original_step(*args, **kwargs)
+                with torch.no_grad():
+                    next(trainer.model.parameters()).flatten()[0] = float("inf")
+                return result
+
+            trainer.optimizer.step = corrupting_step
+            with self.assertRaisesRegex(
+                FloatingPointError,
+                "non-finite PPO model parameter",
+            ):
+                trainer.update(records, bootstrap)
+        finally:
+            trainer.close()
+
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is unavailable")
     def test_cuda_collection_and_update_keep_randomness_on_device(self) -> None:
         trainer = PPOTrainer(
