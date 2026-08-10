@@ -54,7 +54,13 @@ def main() -> None:
     )
     parser.add_argument(
         "--opponent",
-        choices=("current", "random_legal", "fixed", "historical"),
+        choices=(
+            "current",
+            "random_legal",
+            "fixed",
+            "heuristic_v1",
+            "historical",
+        ),
         default="random_legal",
     )
     parser.add_argument("--opponent-checkpoint", type=Path)

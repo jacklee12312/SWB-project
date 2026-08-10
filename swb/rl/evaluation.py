@@ -21,6 +21,10 @@ from swb.rl.action_guard import FusionCancelActionGuard
 from swb.rl.checkpoint import load_checkpoint
 from swb.rl.class_schedule import ALL_CLASS_IDS, normalize_class_ids
 from swb.rl.fixed_decks import get_fixed_training_deck
+from swb.rl.heuristic_policy import (
+    HEURISTIC_POLICY_VERSION,
+    select_heuristic_action,
+)
 from swb.rl.policy import MaskedPolicyNetwork
 from swb.rl.ppo import ObservationFlattener, PPOTrainer
 from swb.rl.runtime import WorkerAssetsSnapshot
@@ -53,6 +57,7 @@ class EvaluationConfig:
             "historical",
             "random_legal",
             "fixed",
+            "heuristic_v1",
         }:
             raise ValueError(f"unsupported opponent kind {self.opponent_kind!r}")
         if self.opponent_kind == "historical" and not self.opponent_checkpoint:
@@ -123,6 +128,18 @@ class _FirstLegalPolicy(_Policy):
             env, player_id, action_mask
         )
         action = int(np.flatnonzero(policy_mask)[0])
+        self.fusion_cancel_guard.record_selected_action(
+            env, player_id, action
+        )
+        return action
+
+
+class _HeuristicPolicy(_Policy):
+    def action(self, env, player_id, action_mask) -> int:
+        policy_mask = self.fusion_cancel_guard.policy_mask(
+            env, player_id, action_mask
+        )
+        action = select_heuristic_action(env, policy_mask)
         self.fusion_cancel_guard.record_selected_action(
             env, player_id, action
         )
@@ -259,6 +276,8 @@ def _opponent_policy(
         return _RandomLegalPolicy(seed)
     if config.opponent_kind == "fixed":
         return _FirstLegalPolicy()
+    if config.opponent_kind == "heuristic_v1":
+        return _HeuristicPolicy()
     if config.opponent_kind == "current":
         return _RecurrentPolicy(
             trainer.model,
@@ -764,6 +783,10 @@ def evaluate(
     if opponent_checkpoint_sha256 is not None:
         configuration["opponent_checkpoint_sha256"] = (
             opponent_checkpoint_sha256
+        )
+    if config.opponent_kind == "heuristic_v1":
+        configuration["heuristic_policy_version"] = (
+            HEURISTIC_POLICY_VERSION
         )
     report = {
         "schema_version": 2,

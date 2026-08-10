@@ -17,6 +17,7 @@ from swb.rl.fixed_decks import (
     OFFICIAL_QR_EVOLVE_HAVEN,
     get_fixed_training_deck,
 )
+from swb.rl.heuristic_policy import HEURISTIC_POLICY_VERSION
 from swb.rl.ppo import PPOConfig, PPOTrainer
 from swb.rl.policy import ENTITY_ACTION_POLICY_ARCHITECTURE
 from swb.rl.runtime import WorkerAssetsSnapshot
@@ -73,6 +74,26 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(first["coverage"]["card_ids"])
         self.assertTrue(first["coverage"]["classes"])
         self.assertTrue(first["coverage"]["mechanisms"])
+
+    def test_heuristic_anchor_is_available_and_versioned(self) -> None:
+        report = evaluate(
+            self.make_trainer(),
+            self.snapshot,
+            EvaluationConfig(
+                master_seed=57,
+                seed_count=1,
+                max_agent_steps=8,
+                opponent_kind="heuristic_v1",
+                class_ids=(1,),
+            ),
+        )
+
+        self.assertEqual(
+            report["configuration"]["heuristic_policy_version"],
+            HEURISTIC_POLICY_VERSION,
+        )
+        self.assertEqual(report["metrics"]["illegal_actions"], 0)
+        self.assertEqual(report["metrics"]["action_mask_mismatches"], 0)
 
     def test_full_matchup_matrix_reports_every_ordered_cell(self) -> None:
         trainer = self.make_trainer()

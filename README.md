@@ -417,6 +417,12 @@ rules core:
   confidence interval, relative Elo, duration, done split, illegal/mask
   consistency, invariant checking, deck/checkpoint/version hashes, and visited
   cards/classes/mechanisms/resources without mutating training state.
+- Fixed evaluation also exposes `heuristic_v1`, a deterministic, card-ID-
+  independent rules anchor. It keeps a low-cost opening hand, prioritizes
+  lethal attacks and favorable trades, spends evolution for immediate combat
+  value, and conservatively banks early Extra PP. Its version is recorded in
+  every report so results remain comparable as stronger heuristic revisions
+  are added; it is not part of the PPO/PFSP training pool by default.
 - `SWBAECEnv` and the one-learner `SWBGymEnv` wrappers pass the official
   PettingZoo API test and Gymnasium environment checker, respectively.
 - Training-facing AEC/Gym adapters, single- and multi-process PPO rollout,
@@ -490,6 +496,7 @@ python -m scripts.evaluate_deck_matchups data/checkpoints/ppo_haven_specialist_8
 python -m scripts.evaluate_ppo data/checkpoints/ppo_evolve_haven_smoke.pt --training-deck official_qr_evolve_haven_20260727 --seed-count 250 --master-seed 20260801
 python -m scripts.train_ppo --rollout-workers 6 --central-inference-batch-wait-ms 1 --total-agent-steps 10000 --opponent-current-weight 1 --opponent-random-weight 0 --opponent-fixed-weight 0 --opponent-historical-weight 0
 python -m scripts.evaluate_ppo data/checkpoints/ppo_smoke.pt
+python -m scripts.evaluate_ppo data/checkpoints/ppo_smoke.pt --opponent heuristic_v1 --seed-count 98 --max-agent-steps 512
 python -m scripts.train_ppo --classes 1 2 3 4 5 6 7 --rollout-workers 7 --rollout-worker-threads 2 --central-inference-batch-wait-ms 0.5 --total-agent-steps 1000000 --opponent-current-weight 1 --opponent-random-weight 0 --opponent-fixed-weight 0 --opponent-historical-weight 0.25 --opponent-snapshot-interval-steps 100000 --checkpoint-interval-agent-steps 100000 --monitor-system --checkpoint data/checkpoints/ppo_7x7/final.pt
 python -m scripts.train_ppo --resume data/checkpoints/ppo_7x7/final.pt --resume-runtime-overrides --rollout-workers 7 --rollout-worker-threads 2 --central-inference-batch-wait-ms 0.5 --total-agent-steps 3000000 --checkpoint data/checkpoints/ppo_7x7/final_3m.pt --checkpoint-interval-agent-steps 100000 --monitor-system --metrics-output data/reports/ppo_7x7_3m.json --device cuda
 python -m scripts.evaluate_ppo data/checkpoints/ppo_7x7/final.pt --classes 1 2 3 4 5 6 7 --full-matchup-matrix --opponent historical --opponent-checkpoint data/checkpoints/ppo_7x7/baseline.pt

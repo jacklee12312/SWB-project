@@ -8,6 +8,10 @@ from swb.rl.fixed_decks import (
     FixedTrainingDeck,
     get_fixed_training_deck,
 )
+from swb.rl.heuristic_policy import (
+    HEURISTIC_POLICY_VERSION,
+    select_heuristic_action,
+)
 from swb.rl.runtime import WorkerAssets, WorkerAssetsSnapshot
 
 __all__ = [
@@ -15,7 +19,9 @@ __all__ = [
     "FixedTrainingDeck",
     "OFFICIAL_QR_EVOLVE_HAVEN",
     "get_fixed_training_deck",
+    "HEURISTIC_POLICY_VERSION",
     "select_baseline_action",
+    "select_heuristic_action",
     "TrainableCardCatalog",
     "WorkerAssets",
     "WorkerAssetsSnapshot",
