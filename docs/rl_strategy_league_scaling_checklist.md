@@ -496,10 +496,6 @@ manifest，100k periodic checkpoint 也会按真实 steps 自动选择最新文�
 
 ## 3.8 运行首个共同进化 Generation 0 → 1
 
-自动化状态（2026-08-05）：3.4、3.6、3.7 启动前门均已通过；正式 runner 已配置
-从 G0 串行执行六条 250k 续训、15 pair payoff、六条 G0 parent validation、综合
-population 报告与原子发布。以下运行项只有后台队列实际产出并过门后才能勾选。
-
 - [ ] 只有 3.4 选出 sampler、3.6 六模型 payoff 完整且 3.7 runner 通过后才启动。
 - [ ] 六条 lineage 分别从约 1M 增加 250k agent steps，目标成为六个约 1.25M
   Generation 1 checkpoint；总新增训练量约 1.5M agent steps。
@@ -516,9 +512,9 @@ population 报告与原子发布。以下运行项只有后台队列实际产出
 
 产物：
 
-- `data/reports/league_training/generations/generation_001/population_manifest.json`
-- `data/reports/league_training/generations/generation_001/active_payoff.json`
-- `data/reports/league_training/generations/generation_001/training_report.json`
+- `data/reports/league_training/generation_001_manifest.json`
+- `data/reports/league_training/generation_001_active_payoff_matrix.json`
+- `data/reports/league_training/generation_001_training_report.json`
 
 决策门 3.8：
 
@@ -530,15 +526,6 @@ population 报告与原子发布。以下运行项只有后台队列实际产出
 - 本节只证明第一次动态刷新可用；不得以其中单个最强 lineage 宣称 PFSP 胜出。
 
 ## 3.9 以 250k generation 将六模型有门禁地扩展到最多 3M
-
-自动化状态（2026-08-05）：G0=约 1M 到 G8=约 3M 的八代谱系、100k periodic
-checkpoint、250k barrier、每代安全/退化/平台门和 500k archive 审计已由
-`scripts/run_ppo_league_generations.py` 实现。审计固定先跑 98 局，只有历史曾
-`>=70%` 且筛查 `<=45%` 才补到 196 局，确认 `<40%` 后在下一 barrier 提高该
-checkpoint 的 archive 优先级。每代报告自动保留六条 lineage，并计算 median、
-IQM、paired bootstrap CI、performance profile、population worst-case、Nash/
-uniform mixture、职业最差格和 payoff-profile diversity。以下运行项不会因后台
-队列“已启动”而提前勾选；只按实际完成 generation 更新。
 
 - [ ] 按固定谱系推进：G0=1.0M、G1=1.25M、G2=1.5M、G3=1.75M、G4=2.0M、
   G5=2.25M、G6=2.5M、G7=2.75M、G8=3.0M；实际 checkpoint 步数以文件记录
@@ -575,10 +562,10 @@ uniform mixture、职业最差格和 payoff-profile diversity。以下运行项�
 
 产物：
 
-- `data/reports/league_training/generations/generation_00N/population_manifest.json`
-- `data/reports/league_training/generations/generation_00N/active_payoff.json`
-- `data/reports/league_training/generations/generation_00N/training_report.json`
-- `data/reports/league_training/generations/generation_00N/archive_audit.json`（每 500k）
+- `data/reports/league_training/generations/generation_00N_manifest.json`
+- `data/reports/league_training/generations/generation_00N_active_payoff.json`
+- `data/reports/league_training/generations/generation_00N_training_report.json`
+- `data/reports/league_training/evolving_league_learning_curves.json`
 
 ## 3.10 六模型 League 最终验收与后续路线边界
 

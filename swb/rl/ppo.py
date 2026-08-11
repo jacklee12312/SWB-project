@@ -493,6 +493,7 @@ class PPOTrainer:
         self._opponent_cache_load_seconds = 0.0
         self._opponent_model_switches = 0
         self._last_opponent_cache_key: str | None = None
+        self._compiled_central_inference_enabled = False
         self.last_collect_timing: dict[str, float] = {}
         self.last_update_timing: dict[str, float] = {}
         self._batched_v41_learner = True
@@ -747,6 +748,8 @@ class PPOTrainer:
             self._opponent_cache_misses += 1
             started = time.perf_counter()
             model = self._load_frozen_model(entry)
+            if self._compiled_central_inference_enabled:
+                model.enable_compiled_central_inference()
             self._opponent_cache_load_seconds += time.perf_counter() - started
             model_bytes = self._model_resident_bytes(model)
             if model_bytes > self.config.opponent_model_cache_max_bytes:
@@ -769,6 +772,19 @@ class PPOTrainer:
             self._opponent_cache_hits += 1
             self._opponent_model_cache.move_to_end(cache_key)
         return model
+
+    @property
+    def compiled_central_inference_enabled(self) -> bool:
+        return self._compiled_central_inference_enabled
+
+    def enable_compiled_central_inference(self) -> None:
+        """Compile only the trusted, no-grad central rollout forward path."""
+        if self.device.type != "cuda":
+            raise ValueError("compiled central inference requires CUDA")
+        self.model.enable_compiled_central_inference()
+        for model in self._opponent_model_cache.values():
+            model.enable_compiled_central_inference()
+        self._compiled_central_inference_enabled = True
 
     # Backward-compatible internal name for own historical snapshots.
     def _historical_model(self, entry: OpponentEntry) -> MaskedPolicyNetwork:
@@ -1658,6 +1674,9 @@ class PPOTrainer:
         if self._policy_vector_rollout is not None:
             self._policy_vector_rollout.close()
             self._policy_vector_rollout = None
+        self.model.disable_compiled_central_inference()
+        for model in self._opponent_model_cache.values():
+            model.disable_compiled_central_inference()
         self._opponent_model_cache.clear()
         self._opponent_model_cache_bytes.clear()
 

@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import math
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from scripts.report_ppo_league_baseline import ROOT
 from scripts.report_ppo_league_evolving import ACTIVE_SEEDS
+from scripts.report_ppo_league_evolving import _validate_evaluation
 from scripts.report_ppo_league_scale_5m import (
     ACTIVE_MASS,
     CONTRACT_OUTPUT,
@@ -23,7 +28,10 @@ from scripts.report_ppo_league_scale_5m import (
 from scripts.report_ppo_league_scale_5m_performance import (
     OUTPUT as PERFORMANCE_OUTPUT,
 )
-from scripts.run_ppo_league_generations import _training_command
+from scripts.run_ppo_league_generations import (
+    _training_command,
+    _validate_training_report,
+)
 from scripts.run_ppo_league_scale_5m import verify_frozen_artifacts
 from swb.rl.opponents import load_external_opponent_manifest
 
@@ -49,27 +57,34 @@ class PPOLeagueScale5MTests(unittest.TestCase):
         for path, expected in _artifacts().items():
             self.assertEqual((ROOT / path).read_bytes(), expected)
 
-    def test_schedule_scales_all_six_lineages_to_five_million(self) -> None:
+    def test_schedule_scales_all_six_lineages_to_seven_million(self) -> None:
         transitions = self.schedule["transitions"]
         self.assertEqual(
             [row["target_nominal_millions"] for row in transitions],
-            [2.5, 3.5, 4.5, 5.0],
+            [2.5, 3.5, 4.5, 5.5, 6.5, 7.0],
         )
         self.assertEqual(
             [row["pfsp_refresh_after"] for row in transitions],
-            [True, True, True, False],
+            [True, True, True, True, True, False],
         )
         self.assertEqual(
             [row["payoff_master_seed"] for row in transitions],
-            [20261005, 20261006, 20261007, None],
+            [
+                20261005,
+                20261006,
+                20261007,
+                20261008,
+                20261009,
+                None,
+            ],
         )
         self.assertEqual(
             self.schedule["budget"]["nominal_additional_agent_steps"],
-            21_000_000,
+            33_000_000,
         )
         self.assertEqual(
             self.schedule["budget"]["pfsp_refresh_games"],
-            3 * 15 * PFSP_PAIR_GAMES,
+            5 * 15 * PFSP_PAIR_GAMES,
         )
         self.assertEqual(len(transitions[-1]["lineages"]), 6)
         self.assertEqual(transitions[-1]["target_generation"], FINAL_GENERATION)
@@ -182,6 +197,101 @@ class PPOLeagueScale5MTests(unittest.TestCase):
             if key != "system_resource_monitor_during_scale"
         })
         self.assertTrue(self.performance["passed"])
+
+    def test_scale_training_records_truncation_without_stopping(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "manifest.json"
+            checkpoint = root / "checkpoint.pt"
+            manifest.write_text("{}", encoding="utf-8")
+            checkpoint.touch()
+            manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            payload = {
+                "completed_agent_steps": 2_500_001,
+                "checkpoint": str(checkpoint),
+                "league_diagnostics": {
+                    "completed_without_exception": True,
+                    "truncated_episodes": 1,
+                    "illegal_action_errors": 0,
+                    "action_mask_mismatch_errors": 0,
+                    "external_opponent_manifest": {
+                        "file_sha256": manifest_sha256,
+                    },
+                },
+                "final_metrics": {"policy_loss": 0.1},
+            }
+            with (
+                patch(
+                    "scripts.run_ppo_league_generations._read_json",
+                    return_value=payload,
+                ),
+                patch(
+                    "scripts.run_ppo_league_generations."
+                    "_checkpoint_agent_steps",
+                    return_value=2_500_001,
+                ),
+            ):
+                with self.assertRaisesRegex(
+                    ValueError, "truncated_episodes"
+                ):
+                    _validate_training_report(
+                        root / "report.json",
+                        target_agent_steps=2_500_000,
+                        manifest_path=manifest,
+                    )
+                accepted = _validate_training_report(
+                    root / "report.json",
+                    target_agent_steps=2_500_000,
+                    manifest_path=manifest,
+                    require_zero_truncations=False,
+                )
+            self.assertIs(accepted, payload)
+
+    def test_scale_evaluation_records_truncation_without_stopping(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "evaluation.json"
+            payload = {
+                "configuration": {
+                    "master_seed": 99,
+                    "seed_count": 1,
+                    "full_matchup_matrix": True,
+                    "match_setup": "official",
+                    "opponent_checkpoint_sha256": "opponent",
+                },
+                "metrics": {
+                    "truncated": 1,
+                    "terminated": 97,
+                    "illegal_actions": 0,
+                    "action_mask_mismatches": 0,
+                    "win_rate": 0.5,
+                    "confidence_interval_95": [0.4, 0.6],
+                    "side_win_rates": {},
+                    "average_turn": 10.0,
+                    "average_agent_steps": 80.0,
+                },
+                "games": [{"score": 0.5} for _ in range(98)],
+                "checkpoint": {"sha256": "learner"},
+            }
+            report.write_text(json.dumps(payload), encoding="utf-8")
+            kwargs = {
+                "learner_entry": {"checkpoint_sha256": "learner"},
+                "opponent_entry": {"checkpoint_sha256": "opponent"},
+                "master_seed": 99,
+                "games": 98,
+            }
+            with patch(
+                "scripts.report_ppo_league_evolving._source",
+                return_value={"path": "evaluation.json"},
+            ):
+                with self.assertRaisesRegex(ValueError, "truncated"):
+                    _validate_evaluation(report, **kwargs)
+                accepted, _ = _validate_evaluation(
+                    report,
+                    **kwargs,
+                    require_zero_truncations=False,
+                )
+            self.assertEqual(accepted["truncated"], 1)
+            self.assertEqual(accepted["terminated"], 97)
 
 
 if __name__ == "__main__":

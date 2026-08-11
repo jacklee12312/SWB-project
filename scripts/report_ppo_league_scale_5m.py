@@ -46,7 +46,7 @@ EVALUATION_PROTOCOL = Path(
 )
 
 SOURCE_GENERATION = 2
-FINAL_GENERATION = 6
+FINAL_GENERATION = 8
 ACTIVE_MASS = 0.70
 RECENT_MASS = 0.20
 ROOT_MASS = 0.10
@@ -61,18 +61,24 @@ PAYOFF_MASTER_SEEDS = {
     3: 20261005,
     4: 20261006,
     5: 20261007,
+    6: 20261008,
+    7: 20261009,
 }
 NOMINAL_TARGETS = {
     3: 2.5,
     4: 3.5,
     5: 4.5,
-    6: 5.0,
+    6: 5.5,
+    7: 6.5,
+    8: 7.0,
 }
 ROOT_STEP_OFFSETS = {
     3: 1_500_000,
     4: 2_500_000,
     5: 3_500_000,
-    6: 4_000_000,
+    6: 4_500_000,
+    7: 5_500_000,
+    8: 6_000_000,
 }
 
 
@@ -361,10 +367,10 @@ def build_contract() -> dict[str, object]:
     active = _entries_by_seed(population, "active_latest")
     return {
         "schema_version": 1,
-        "report_kind": "ppo_league_scale_only_5m_contract",
+        "report_kind": "ppo_league_scale_only_7m_contract",
         "immutable": True,
         "purpose": (
-            "scale all six safe G2 lineages to nominal 5M before judging "
+            "scale all six safe G2 lineages to nominal 7M before judging "
             "policy quality"
         ),
         "source_generation": SOURCE_GENERATION,
@@ -391,8 +397,10 @@ def build_contract() -> dict[str, object]:
             "checkpoint_interval_agent_steps": (
                 CHECKPOINT_INTERVAL_AGENT_STEPS
             ),
-            "pfsp_refresh_at_nominal_millions": [2.5, 3.5, 4.5],
-            "final_stop_nominal_millions": 5.0,
+            "pfsp_refresh_at_nominal_millions": [
+                2.5, 3.5, 4.5, 5.5, 6.5
+            ],
+            "final_stop_nominal_millions": 7.0,
         },
         "opponent_distribution": {
             "active_latest_fraction": ACTIVE_MASS,
@@ -420,13 +428,14 @@ def build_contract() -> dict[str, object]:
             "archive_forgetting_audit",
             "intermediate_frozen_gauntlet",
             "system_resource_monitor",
+            "zero_truncation_stop_gate",
         ],
         "retained_technical_safety": [
             "checkpoint_hash_and_resume_validation",
             "finite_training_metrics",
             "zero_illegal_actions",
             "zero_action_mask_mismatches",
-            "zero_abnormal_truncations",
+            "truncation_metrics_recorded_without_stopping",
             "all_six_lineage_barrier",
         ],
         "frozen_training_semantics": {
@@ -501,19 +510,19 @@ def build_schedule() -> dict[str, object]:
     )
     return {
         "schema_version": 1,
-        "report_kind": "ppo_league_scale_only_5m_schedule",
+        "report_kind": "ppo_league_scale_only_7m_schedule",
         "immutable": True,
         "source_generation": SOURCE_GENERATION,
         "final_generation": FINAL_GENERATION,
         "transitions": transitions,
         "budget": {
             "lineages": 6,
-            "nominal_additional_agent_steps": 21_000_000,
+            "nominal_additional_agent_steps": 33_000_000,
             "exact_additional_agent_steps_from_current_checkpoints": (
                 exact_additional
             ),
-            "pfsp_refreshes": 3,
-            "pfsp_refresh_games": 3 * 15 * PFSP_PAIR_GAMES,
+            "pfsp_refreshes": 5,
+            "pfsp_refresh_games": 5 * 15 * PFSP_PAIR_GAMES,
             "quality_validation_games": 0,
             "archive_audit_games": 0,
         },
@@ -555,7 +564,7 @@ def write_artifacts() -> None:
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Freeze the six-lineage 1.5M-to-5M scale-only contract."
+        description="Freeze the six-lineage 1.5M-to-7M scale-only contract."
     )
     parser.add_argument("--write", action="store_true")
     return parser.parse_args(argv)

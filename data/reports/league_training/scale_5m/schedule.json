@@ -1,20 +1,20 @@
 {
   "budget": {
     "archive_audit_games": 0,
-    "exact_additional_agent_steps_from_current_checkpoints": 20992340,
+    "exact_additional_agent_steps_from_current_checkpoints": 32992340,
     "lineages": 6,
-    "nominal_additional_agent_steps": 21000000,
-    "pfsp_refresh_games": 4410,
-    "pfsp_refreshes": 3,
+    "nominal_additional_agent_steps": 33000000,
+    "pfsp_refresh_games": 7350,
+    "pfsp_refreshes": 5,
     "quality_validation_games": 0
   },
-  "final_generation": 6,
+  "final_generation": 8,
   "immutable": true,
-  "report_kind": "ppo_league_scale_only_5m_schedule",
+  "report_kind": "ppo_league_scale_only_7m_schedule",
   "schema_version": 1,
   "source_generation": 2,
   "sources": {
-    "contract_payload_sha256": "fb9ad5308a27743fe72732394dad37555455ccf5b9f9c6c51620bfe68a4b129e",
+    "contract_payload_sha256": "c32daa7d17a1c116a8d9ae9d5cdfe6ed38a8c9c5c56c86a2ebd257e891243904",
     "source_population_payload_sha256": "7f3c52b349800110b6ae5b0f8ed1a5598103c173825d8982f3e8668017faa24f"
   },
   "transitions": [
@@ -143,40 +143,120 @@
         {
           "lineage_id": "lineage_20260903",
           "policy_seed": 20260903,
-          "target_agent_steps": 5000032
+          "target_agent_steps": 5500032
         },
         {
           "lineage_id": "lineage_20260904",
           "policy_seed": 20260904,
-          "target_agent_steps": 5000125
+          "target_agent_steps": 5500125
         },
         {
           "lineage_id": "lineage_20260905",
           "policy_seed": 20260905,
-          "target_agent_steps": 5002054
+          "target_agent_steps": 5502054
         },
         {
           "lineage_id": "lineage_20260906",
           "policy_seed": 20260906,
-          "target_agent_steps": 5000182
+          "target_agent_steps": 5500182
         },
         {
           "lineage_id": "lineage_20260907",
           "policy_seed": 20260907,
-          "target_agent_steps": 5000675
+          "target_agent_steps": 5500675
         },
         {
           "lineage_id": "lineage_20260908",
           "policy_seed": 20260908,
-          "target_agent_steps": 5001136
+          "target_agent_steps": 5501136
+        }
+      ],
+      "payoff_master_seed": 20261008,
+      "pfsp_refresh_after": true,
+      "source_generation": 5,
+      "source_nominal_millions": 4.5,
+      "target_generation": 6,
+      "target_nominal_millions": 5.5
+    },
+    {
+      "lineages": [
+        {
+          "lineage_id": "lineage_20260903",
+          "policy_seed": 20260903,
+          "target_agent_steps": 6500032
+        },
+        {
+          "lineage_id": "lineage_20260904",
+          "policy_seed": 20260904,
+          "target_agent_steps": 6500125
+        },
+        {
+          "lineage_id": "lineage_20260905",
+          "policy_seed": 20260905,
+          "target_agent_steps": 6502054
+        },
+        {
+          "lineage_id": "lineage_20260906",
+          "policy_seed": 20260906,
+          "target_agent_steps": 6500182
+        },
+        {
+          "lineage_id": "lineage_20260907",
+          "policy_seed": 20260907,
+          "target_agent_steps": 6500675
+        },
+        {
+          "lineage_id": "lineage_20260908",
+          "policy_seed": 20260908,
+          "target_agent_steps": 6501136
+        }
+      ],
+      "payoff_master_seed": 20261009,
+      "pfsp_refresh_after": true,
+      "source_generation": 6,
+      "source_nominal_millions": 5.5,
+      "target_generation": 7,
+      "target_nominal_millions": 6.5
+    },
+    {
+      "lineages": [
+        {
+          "lineage_id": "lineage_20260903",
+          "policy_seed": 20260903,
+          "target_agent_steps": 7000032
+        },
+        {
+          "lineage_id": "lineage_20260904",
+          "policy_seed": 20260904,
+          "target_agent_steps": 7000125
+        },
+        {
+          "lineage_id": "lineage_20260905",
+          "policy_seed": 20260905,
+          "target_agent_steps": 7002054
+        },
+        {
+          "lineage_id": "lineage_20260906",
+          "policy_seed": 20260906,
+          "target_agent_steps": 7000182
+        },
+        {
+          "lineage_id": "lineage_20260907",
+          "policy_seed": 20260907,
+          "target_agent_steps": 7000675
+        },
+        {
+          "lineage_id": "lineage_20260908",
+          "policy_seed": 20260908,
+          "target_agent_steps": 7001136
         }
       ],
       "payoff_master_seed": null,
       "pfsp_refresh_after": false,
-      "source_generation": 5,
-      "source_nominal_millions": 4.5,
-      "target_generation": 6,
-      "target_nominal_millions": 5.0
+      "source_generation": 7,
+      "source_nominal_millions": 6.5,
+      "target_generation": 8,
+      "target_nominal_millions": 7.0
     }
   ]
 }

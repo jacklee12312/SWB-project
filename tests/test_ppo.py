@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -909,6 +910,88 @@ class PPOTrainerTests(unittest.TestCase):
             )
         finally:
             trainer.close()
+
+    def test_compiled_central_inference_is_runtime_only_and_keeps_validation(
+        self,
+    ) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=1782,
+            config=PPOConfig(
+                rollout_steps=4,
+                rollout_workers=1,
+                sequence_length=2,
+                minibatch_sequences=1,
+                update_epochs=1,
+                hidden_size=32,
+                card_embedding_dim=16,
+                policy_architecture=ENTITY_ACTION_POLICY_ARCHITECTURE,
+                observation_version="v4.1",
+                model_dim=32,
+                transformer_layers=1,
+                attention_heads=4,
+                feedforward_dim=64,
+                max_agent_steps_per_episode=4,
+                training_class_ids=(6,),
+                training_deck=OFFICIAL_QR_EVOLVE_HAVEN,
+            ),
+        )
+        try:
+            assert trainer.env is not None and trainer.info is not None
+            observation = trainer.env.observation(
+                perspective=trainer.env.decision_player,
+                action_mask=trainer.info["action_mask"],
+            )
+            vector = torch.from_numpy(
+                trainer.flattener.encode(observation)
+            ).unsqueeze(0)
+            card_indices = torch.from_numpy(
+                trainer.flattener.encode_cards(observation)
+            ).unsqueeze(0)
+            hidden = trainer.model.initial_state(
+                1, device=torch.device("cpu")
+            )
+            trainer.model.eval()
+            trainer.device = torch.device("cuda")
+            with (
+                patch(
+                    "swb.rl.policy._COMPILED_V41_CENTRAL_FORWARD",
+                    None,
+                ),
+                patch.object(
+                    torch,
+                    "compile",
+                    side_effect=lambda function, **_kwargs: function,
+                ) as compile_mock,
+            ):
+                trainer.enable_compiled_central_inference()
+                trainer.enable_compiled_central_inference()
+                self.assertTrue(
+                    trainer.compiled_central_inference_enabled
+                )
+                compile_mock.assert_called_once()
+                with torch.no_grad():
+                    expected = trainer.model.forward_step(
+                        vector, hidden, card_indices
+                    )
+                    actual = (
+                        trainer.model.central_inference_forward_step(
+                            vector, hidden, card_indices
+                        )
+                    )
+                for first, second in zip(expected, actual):
+                    torch.testing.assert_close(first, second)
+            invalid = card_indices.clone()
+            invalid[0, 0] = -1
+            with self.assertRaisesRegex(
+                ValueError, "outside the policy vocabulary"
+            ):
+                trainer.model.forward_step(vector, hidden, invalid)
+        finally:
+            trainer.close()
+        self.assertNotIn(
+            "_compiled_central_forward_step", trainer.model.__dict__
+        )
 
     def test_batched_v41_learner_update_drift_is_bounded(
         self,

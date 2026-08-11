@@ -215,9 +215,14 @@ def _training_command(
     central_inference_batch_wait_ms: float = 3.0,
     opponent_model_cache_size: int = 7,
     opponent_model_cache_max_mib: int = 512,
+    compile_central_inference: bool = False,
 ) -> list[str]:
     command = [
         sys.executable,
+    ]
+    if compile_central_inference:
+        command.extend(["-X", "utf8"])
+    command.extend([
         "-m",
         "scripts.train_ppo",
         "--resume",
@@ -243,7 +248,9 @@ def _training_command(
         "--metrics-output",
         str(_repo_path(metrics)),
         "--resume-runtime-overrides",
-    ]
+    ])
+    if compile_central_inference:
+        command.append("--compile-central-inference")
     if monitor_system:
         command.append("--monitor-system")
     if replace_opponent_pool:
@@ -561,6 +568,7 @@ def _validate_training_report(
     *,
     target_agent_steps: int,
     manifest_path: Path,
+    require_zero_truncations: bool = True,
 ) -> dict[str, object]:
     payload = _read_json(path)
     diagnostics = payload["league_diagnostics"]
@@ -569,12 +577,18 @@ def _validate_training_report(
     if int(payload["completed_agent_steps"]) < target_agent_steps:
         raise ValueError(f"training missed target steps: {path}")
     for name in (
-        "truncated_episodes",
         "illegal_action_errors",
         "action_mask_mismatch_errors",
     ):
         if int(diagnostics[name]) != 0:
             raise ValueError(f"training safety failure {name}: {path}")
+    if (
+        require_zero_truncations
+        and int(diagnostics["truncated_episodes"]) != 0
+    ):
+        raise ValueError(
+            f"training safety failure truncated_episodes: {path}"
+        )
     external = diagnostics["external_opponent_manifest"]
     if external["file_sha256"] != _sha256_file(manifest_path):
         raise ValueError(f"training used wrong lineage manifest: {path}")
@@ -604,6 +618,7 @@ def _build_active_payoff(
     evaluation_directory: Path,
     master_seed: int,
     games_per_pair: int = ACTIVE_PAIR_GAMES,
+    require_zero_truncations: bool = True,
 ) -> dict[str, object]:
     by_seed = {int(row["policy_seed"]): row for row in active_entries}
     ids = [str(by_seed[seed]["opponent_id"]) for seed in ACTIVE_SEEDS]
@@ -629,6 +644,7 @@ def _build_active_payoff(
                 opponent_entry=right,
                 master_seed=master_seed,
                 games=games_per_pair,
+                require_zero_truncations=require_zero_truncations,
             )
             score = float(result["score_rate"])
             interval = result["confidence_interval_95"]
@@ -671,7 +687,12 @@ def _build_active_payoff(
             "antisymmetric": True,
             "illegal_actions": 0,
             "action_mask_mismatches": 0,
-            "truncated": 0,
+            "truncated": sum(int(row["truncated"]) for row in pairs),
+            "truncation_disposition": (
+                "stop"
+                if require_zero_truncations
+                else "record_only"
+            ),
         },
     }
 

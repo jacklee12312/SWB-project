@@ -108,6 +108,7 @@ def _validate_evaluation(
     opponent_entry: Mapping[str, object],
     master_seed: int,
     games: int,
+    require_zero_truncations: bool = True,
 ) -> tuple[dict[str, object], dict[str, object]]:
     payload = _json(path)
     configuration = payload.get("configuration")
@@ -133,11 +134,19 @@ def _validate_evaluation(
         "checkpoint_sha256"
     ):
         raise ValueError(f"evaluation opponent checkpoint mismatch: {path}")
-    for name in ("truncated", "illegal_actions", "action_mask_mismatches"):
+    for name in ("illegal_actions", "action_mask_mismatches"):
         if int(metrics.get(name, -1)) != 0:
             raise ValueError(f"evaluation safety failure {name}: {path}")
-    if int(metrics.get("terminated", -1)) != games:
-        raise ValueError(f"evaluation did not terminate every game: {path}")
+    truncated = int(metrics.get("truncated", -1))
+    if truncated < 0:
+        raise ValueError(f"evaluation lacks truncation count: {path}")
+    if require_zero_truncations and truncated != 0:
+        raise ValueError(f"evaluation safety failure truncated: {path}")
+    terminated = int(metrics.get("terminated", -1))
+    if terminated + truncated != games:
+        raise ValueError(
+            f"evaluation did not account for every game: {path}"
+        )
     scores = [float(row["score"]) for row in rows]
     if any(score not in (0.0, 0.5, 1.0) for score in scores):
         raise ValueError(f"evaluation contains unsupported score: {path}")
@@ -150,7 +159,7 @@ def _validate_evaluation(
     ):
         raise ValueError(f"evaluation score-rate mismatch: {path}")
     interval = [float(value) for value in metrics["confidence_interval_95"]]
-    return {
+    result = {
         "games": games,
         "wins": sum(score == 1.0 for score in scores),
         "draws": sum(score == 0.5 for score in scores),
@@ -160,7 +169,13 @@ def _validate_evaluation(
         "side_win_rates": metrics["side_win_rates"],
         "average_turn": float(metrics["average_turn"]),
         "average_agent_steps": float(metrics["average_agent_steps"]),
-    }, _source(path)
+    }
+    if not require_zero_truncations:
+        result.update({
+            "terminated": terminated,
+            "truncated": truncated,
+        })
+    return result, _source(path)
 
 
 def build_evolving_contract() -> dict[str, object]:

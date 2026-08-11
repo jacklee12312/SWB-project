@@ -258,6 +258,14 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--compile-central-inference",
+        action="store_true",
+        help=(
+            "use torch.compile/Inductor only for trusted no-grad central "
+            "rollout inference; checkpoint and PPO learner remain eager"
+        ),
+    )
+    parser.add_argument(
         "--monitor-system",
         action="store_true",
         help=(
@@ -311,6 +319,11 @@ def main() -> None:
         )
     if args.device.startswith("cuda") and not torch.cuda.is_available():
         parser.error("CUDA was requested but is unavailable")
+    if args.compile_central_inference and args.profile_central_timing:
+        parser.error(
+            "--compile-central-inference cannot be combined with "
+            "--profile-central-timing hooks"
+        )
 
     snapshot = WorkerAssetsSnapshot.build(CardRepository(args.database))
     checkpoint_stat = args.checkpoint.stat()
@@ -362,6 +375,8 @@ def main() -> None:
     )
     if profiling_overrides:
         trainer.config = replace(trainer.config, **profiling_overrides)
+    if args.compile_central_inference:
+        trainer.enable_compiled_central_inference()
     atexit.register(trainer.close)
     starting_agent_steps = trainer.agent_steps
     starting_episodes = trainer.completed_episodes
@@ -452,6 +467,9 @@ def main() -> None:
             ),
             "profile_learner_timing": (
                 trainer.config.profile_learner_timing
+            ),
+            "compiled_central_inference": (
+                trainer.compiled_central_inference_enabled
             ),
             "opponent_pool_replaced": replace_opponent_pool,
             "opponent_external_manifest": (

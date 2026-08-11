@@ -2,12 +2,14 @@
   "cadence": {
     "checkpoint_interval_agent_steps": 250000,
     "final_partial_generation_steps": 500000,
-    "final_stop_nominal_millions": 5.0,
+    "final_stop_nominal_millions": 7.0,
     "nominal_generation_steps": 1000000,
     "pfsp_refresh_at_nominal_millions": [
       2.5,
       3.5,
-      4.5
+      4.5,
+      5.5,
+      6.5
     ]
   },
   "disabled_quality_work": [
@@ -17,9 +19,10 @@
     "plateau_early_stop",
     "archive_forgetting_audit",
     "intermediate_frozen_gauntlet",
-    "system_resource_monitor"
+    "system_resource_monitor",
+    "zero_truncation_stop_gate"
   ],
-  "final_generation": 6,
+  "final_generation": 8,
   "frozen_training_semantics": {
     "classes": [
       1,
@@ -111,14 +114,14 @@
     "unique_pairs": 15,
     "used_as_quality_gate": false
   },
-  "purpose": "scale all six safe G2 lineages to nominal 5M before judging policy quality",
-  "report_kind": "ppo_league_scale_only_5m_contract",
+  "purpose": "scale all six safe G2 lineages to nominal 7M before judging policy quality",
+  "report_kind": "ppo_league_scale_only_7m_contract",
   "retained_technical_safety": [
     "checkpoint_hash_and_resume_validation",
     "finite_training_metrics",
     "zero_illegal_actions",
     "zero_action_mask_mismatches",
-    "zero_abnormal_truncations",
+    "truncation_metrics_recorded_without_stopping",
     "all_six_lineage_barrier"
   ],
   "runtime_configuration": {

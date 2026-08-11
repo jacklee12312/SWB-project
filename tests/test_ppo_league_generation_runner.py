@@ -56,6 +56,19 @@ class PPOLeagueGenerationRunnerTests(unittest.TestCase):
         self.assertNotIn("--resume-opponent-pool-overrides", resumed)
         self.assertNotIn("--opponent-external-manifest", resumed)
 
+    def test_compiled_training_command_forces_utf8_runtime(self) -> None:
+        command = _training_command(
+            resume=Path("parent.pt"),
+            checkpoint=Path("child.pt"),
+            metrics=Path("metrics.json"),
+            target_agent_steps=2_000_000,
+            lineage_manifest=Path("manifest.json"),
+            replace_opponent_pool=True,
+            compile_central_inference=True,
+        )
+        self.assertEqual(command[1:3], ["-X", "utf8"])
+        self.assertIn("--compile-central-inference", command)
+
     def test_lineage_order_does_not_change_source_manifest(self) -> None:
         for seed in ACTIVE_SEEDS:
             forward = _lineage_manifest_path(

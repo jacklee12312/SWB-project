@@ -4,6 +4,7 @@ import argparse
 import atexit
 import copy
 import json
+import sys
 import time
 from collections import Counter
 from dataclasses import asdict, replace
@@ -175,6 +176,14 @@ def main() -> None:
         "--central-inference-batch-wait-ms",
         type=float,
         default=0.5,
+    )
+    parser.add_argument(
+        "--compile-central-inference",
+        action="store_true",
+        help=(
+            "use torch.compile/Inductor only for trusted no-grad central "
+            "rollout inference; PPO learner and checkpoints remain eager"
+        ),
     )
     parser.add_argument("--max-episode-steps", type=int, default=256)
     parser.add_argument("--sequence-length", type=int, default=32)
@@ -349,6 +358,15 @@ def main() -> None:
         parser.error("rollout-worker-threads must be positive")
     if args.central_inference_batch_wait_ms < 0:
         parser.error("central-inference-batch-wait-ms must be non-negative")
+    if (
+        args.compile_central_inference
+        and sys.platform == "win32"
+        and not sys.flags.utf8_mode
+    ):
+        parser.error(
+            "--compile-central-inference on Windows requires Python UTF-8 "
+            "mode; launch with 'python -X utf8' or PYTHONUTF8=1"
+        )
     if args.checkpoint_interval_agent_steps < 0:
         parser.error(
             "checkpoint-interval-agent-steps must be non-negative"
@@ -533,6 +551,13 @@ def main() -> None:
             f"target {args.total_agent_steps} must exceed checkpoint progress "
             f"{trainer.agent_steps}"
         )
+    if args.compile_central_inference:
+        trainer.enable_compiled_central_inference()
+        print(json.dumps({
+            "compiled_central_inference": True,
+            "compile_state": "lazy_warmup_pending",
+            "checkpoint_portability": "eager_state_only",
+        }, sort_keys=True), flush=True)
     atexit.register(trainer.close)
     starting_matchup_statistics = copy.deepcopy(
         trainer.matchup_statistics
@@ -684,6 +709,9 @@ def main() -> None:
         ),
         "torch_version": torch.__version__,
         "device": str(trainer.device),
+        "compiled_central_inference": (
+            trainer.compiled_central_inference_enabled
+        ),
         "policy_architecture": trainer.model.architecture,
         "model_parameters": sum(
             parameter.numel() for parameter in trainer.model.parameters()

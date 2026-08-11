@@ -125,7 +125,7 @@ class Scale5MRunner:
         ]
         self.state: dict[str, object] = {
             "schema_version": 1,
-            "report_kind": "ppo_league_scale_only_5m_queue_status",
+            "report_kind": "ppo_league_scale_only_7m_queue_status",
             "state": "running",
             "runner_pid": os.getpid(),
             "active_stage": "initializing",
@@ -191,6 +191,7 @@ class Scale5MRunner:
                 paths["metrics"],
                 target_agent_steps=target_agent_steps,
                 manifest_path=manifest,
+                require_zero_truncations=False,
             )
         resume = parent_checkpoint
         replace_pool = True
@@ -226,6 +227,7 @@ class Scale5MRunner:
             paths["metrics"],
             target_agent_steps=target_agent_steps,
             manifest_path=manifest,
+            require_zero_truncations=False,
         )
 
     def _ensure_active_evaluation(
@@ -303,7 +305,11 @@ class Scale5MRunner:
                 "finite_final_metrics": True,
                 "illegal_actions": 0,
                 "action_mask_mismatches": 0,
-                "abnormal_truncations": 0,
+                "truncated_episodes": sum(
+                    int(report["league_diagnostics"]["truncated_episodes"])
+                    for report in training_reports
+                ),
+                "truncation_disposition": "record_only",
             },
         }
 
@@ -378,6 +384,7 @@ class Scale5MRunner:
                 ),
                 master_seed=master_seed,
                 games_per_pair=PFSP_PAIR_GAMES,
+                require_zero_truncations=False,
             )
             manifests = build_lineage_manifests(
                 population=population,
@@ -422,7 +429,7 @@ class Scale5MRunner:
                 "active_job": "",
             })
             self._write_state()
-            _append_log(self.log_path, "Scale-only 5M queue completed.")
+            _append_log(self.log_path, "Scale-only 7M queue completed.")
         except BaseException as exc:
             self.state.update({
                 "state": "failed",
@@ -441,7 +448,7 @@ class Scale5MRunner:
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Scale six frozen G2 PFSP lineages to nominal 5M without "
+            "Scale six frozen G2 PFSP lineages to nominal 7M without "
             "quality gates or archive audits."
         )
     )

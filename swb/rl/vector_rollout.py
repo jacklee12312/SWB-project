@@ -1186,10 +1186,12 @@ class PolicyVectorRollout:
                     distribution_start.record()
                 distribution_started = time.perf_counter()
             else:
-                logits, values, next_hidden = model.forward_step(
-                    observations,
-                    hidden,
-                    card_indices,
+                logits, values, next_hidden = (
+                    model.central_inference_forward_step(
+                        observations,
+                        hidden,
+                        card_indices,
+                    )
                 )
             masked_logits = model.masked_logits(logits, action_masks)
             probabilities = torch.softmax(masked_logits, dim=-1)
