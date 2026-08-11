@@ -188,6 +188,7 @@ def build_lineage_manifests(
     population: Mapping[str, object],
     active_payoff: Mapping[str, object],
     generation: int,
+    scale_contract_output: Path = CONTRACT_OUTPUT,
 ) -> dict[int, dict[str, object]]:
     entries = list(population["entries"])  # type: ignore[arg-type]
     active = {
@@ -273,7 +274,7 @@ def build_lineage_manifests(
             "sources": {
                 "population_payload_sha256": stable_json_sha256(population),
                 "active_payoff_payload_sha256": stable_json_sha256(active_payoff),
-                "scale_contract": _relative(CONTRACT_OUTPUT),
+                "scale_contract": _relative(scale_contract_output),
             },
             "three_tier_sampling": {
                 "active_latest_mass": ACTIVE_MASS,

@@ -6,7 +6,7 @@ import sys
 import time
 import traceback
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 
 from scripts.report_ppo_league_baseline import ROOT
 from scripts.report_ppo_league_evolving import ACTIVE_SEEDS, _source
@@ -107,14 +107,34 @@ class Scale5MRunner:
         checkpoint_root: Path,
         lineage_order: Sequence[int],
         max_target_generation: int,
+        contract_output: Path = CONTRACT_OUTPUT,
+        schedule_output: Path = SCHEDULE_OUTPUT,
+        source_generation: int = SOURCE_GENERATION,
+        source_population_output: Path = SOURCE_POPULATION_OUTPUT,
+        source_lineage_manifest_directory: Path = (
+            SOURCE_LINEAGE_MANIFEST_DIRECTORY
+        ),
+        artifact_verifier: Callable[[], None] = verify_frozen_artifacts,
+        queue_report_kind: str = "ppo_league_scale_only_7m_queue_status",
+        completion_message: str = "Scale-only 7M queue completed.",
+        compile_central_inference: bool = False,
     ) -> None:
-        verify_frozen_artifacts()
+        artifact_verifier()
         self.report_root = report_root
         self.checkpoint_root = checkpoint_root
         self.lineage_order = tuple(lineage_order)
         self.max_target_generation = max_target_generation
-        self.schedule = _read_json(SCHEDULE_OUTPUT)
-        self.contract = _read_json(CONTRACT_OUTPUT)
+        self.contract_output = contract_output
+        self.schedule_output = schedule_output
+        self.source_generation = source_generation
+        self.source_population_output = source_population_output
+        self.source_lineage_manifest_directory = (
+            source_lineage_manifest_directory
+        )
+        self.completion_message = completion_message
+        self.compile_central_inference = compile_central_inference
+        self.schedule = _read_json(self.schedule_output)
+        self.contract = _read_json(self.contract_output)
         self.state_path = report_root / "scale_queue_status.json"
         self.log_path = report_root / "scale_queue.log"
         pending = [
@@ -125,12 +145,12 @@ class Scale5MRunner:
         ]
         self.state: dict[str, object] = {
             "schema_version": 1,
-            "report_kind": "ppo_league_scale_only_7m_queue_status",
+            "report_kind": queue_report_kind,
             "state": "running",
             "runner_pid": os.getpid(),
             "active_stage": "initializing",
             "active_job": "",
-            "source_generation": SOURCE_GENERATION,
+            "source_generation": self.source_generation,
             "max_target_generation": max_target_generation,
             "completed_generations": [],
             "pending_training_jobs": pending,
@@ -140,6 +160,22 @@ class Scale5MRunner:
             "error": "",
         }
         self._write_state()
+
+    def _population_path(self, generation: int) -> Path:
+        if generation == self.source_generation:
+            return self.source_population_output
+        return _generation_directory(self.report_root, generation) / (
+            "population_manifest.json"
+        )
+
+    def _lineage_manifest_path(self, generation: int, seed: int) -> Path:
+        if generation == self.source_generation:
+            return self.source_lineage_manifest_directory / f"seed_{seed}.json"
+        return (
+            _generation_directory(self.report_root, generation)
+            / "lineage_manifests"
+            / f"seed_{seed}.json"
+        )
 
     def _write_state(self) -> None:
         self.state["updated_at_epoch_seconds"] = time.time()
@@ -182,9 +218,7 @@ class Scale5MRunner:
         target_agent_steps: int,
     ) -> dict[str, object]:
         paths = self._training_paths(target_generation, seed)
-        manifest = _lineage_manifest_path(
-            self.report_root, source_generation, seed
-        )
+        manifest = self._lineage_manifest_path(source_generation, seed)
         metrics = _repo_path(paths["metrics"])
         if metrics.is_file():
             return _validate_training_report(
@@ -217,6 +251,7 @@ class Scale5MRunner:
             ),
             opponent_model_cache_size=OPPONENT_MODEL_CACHE_SIZE,
             opponent_model_cache_max_mib=OPPONENT_MODEL_CACHE_MAX_MIB,
+            compile_central_inference=self.compile_central_inference,
         )
         started = time.perf_counter()
         _run_command(command, paths["stdout"], paths["stderr"])
@@ -316,9 +351,7 @@ class Scale5MRunner:
     def _run_transition(self, transition: Mapping[str, object]) -> None:
         source_generation = int(transition["source_generation"])
         target_generation = int(transition["target_generation"])
-        source_population_path = _population_path(
-            self.report_root, source_generation
-        )
+        source_population_path = self._population_path(source_generation)
         source_population = _read_json(source_population_path)
         source_active = _active_by_seed(source_population)
         reports = []
@@ -390,6 +423,7 @@ class Scale5MRunner:
                 population=population,
                 active_payoff=active_payoff,
                 generation=target_generation,
+                scale_contract_output=self.contract_output,
             )
             _atomic_json(generation_directory / "active_payoff.json", active_payoff)
             for seed, manifest in manifests.items():
@@ -429,7 +463,7 @@ class Scale5MRunner:
                 "active_job": "",
             })
             self._write_state()
-            _append_log(self.log_path, "Scale-only 7M queue completed.")
+            _append_log(self.log_path, self.completion_message)
         except BaseException as exc:
             self.state.update({
                 "state": "failed",
