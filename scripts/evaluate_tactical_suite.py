@@ -25,10 +25,13 @@ def _markdown(report: Mapping[str, Any]) -> str:
     ]
     for result in report["results"]:
         target = result["target"]
+        checkpoint_path = Path(result["checkpoint"]["path"])
+        checkpoint_parts = checkpoint_path.with_suffix("").parts
+        checkpoint_label = "/".join(checkpoint_parts[-4:])
         lines.append(
             "| {checkpoint} | {case_id} | {choice} | {probability:.6%} | "
             "{margin:+.4f} | {status} |".format(
-                checkpoint=Path(result["checkpoint"]["path"]).parent.name,
+                checkpoint=checkpoint_label,
                 case_id=result["case_id"],
                 choice=target["selected_action"]["label"],
                 probability=target["comparison_preferred_probability"],

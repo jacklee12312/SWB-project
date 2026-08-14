@@ -106,6 +106,11 @@ def _validate_selector(selector: object, label: str) -> Mapping[str, Any]:
         card_id = item["source_card_id"]
         if not isinstance(card_id, int) or isinstance(card_id, bool) or card_id <= 0:
             raise TacticalCaseError(f"{label}.source_card_id must be a positive integer")
+        source_zone = item.get("source_zone", "board")
+        if source_zone not in ("board", "hand"):
+            raise TacticalCaseError(
+                f"{label}.source_zone must be 'board' or 'hand'"
+            )
         occurrence = item.get("source_occurrence", 0)
         if (
             not isinstance(occurrence, int)
@@ -207,26 +212,43 @@ def _board_projection(simulator: MatchSimulator, player_index: int) -> list[dict
     ]
 
 
+def _hand_projection(simulator: MatchSimulator, player_index: int) -> list[dict[str, Any]]:
+    player = simulator._require_env().core.players[player_index]
+    return [
+        {
+            "entity_id": card.entity_id,
+            "card_id": card.definition.card_id,
+            "name": card.definition.name,
+            "hand_index": hand_index,
+        }
+        for hand_index, card in enumerate(player.hand)
+    ]
+
+
 def resolve_action_selector(
     selector: Mapping[str, Any],
     *,
     legal_actions: Sequence[Mapping[str, Any]],
     own_board: Sequence[Mapping[str, Any]],
+    own_hand: Sequence[Mapping[str, Any]] = (),
 ) -> Mapping[str, Any]:
     """Resolve a semantic selector to exactly one current legal action."""
 
     _validate_selector(selector, "selector")
     source_entity_id: int | None = None
     if "source_card_id" in selector:
+        source_zone = str(selector.get("source_zone", "board"))
+        source_cards = own_hand if source_zone == "hand" else own_board
         matching_sources = [
             entity
-            for entity in own_board
+            for entity in source_cards
             if int(entity["card_id"]) == int(selector["source_card_id"])
         ]
         occurrence = int(selector.get("source_occurrence", 0))
         if occurrence >= len(matching_sources):
             raise TacticalCaseError(
-                "selector source is absent from the evaluated player's board: "
+                "selector source is absent from the evaluated player's "
+                f"{source_zone}: "
                 f"card {selector['source_card_id']} occurrence {occurrence}"
             )
         source_entity_id = int(matching_sources[occurrence]["entity_id"])
@@ -259,12 +281,14 @@ def _selector_result(
     *,
     legal_actions: Sequence[Mapping[str, Any]],
     own_board: Sequence[Mapping[str, Any]],
+    own_hand: Sequence[Mapping[str, Any]],
     policy_decision: PolicyDecision,
 ) -> dict[str, Any]:
     action = resolve_action_selector(
         selector,
         legal_actions=legal_actions,
         own_board=own_board,
+        own_hand=own_hand,
     )
     action_id = int(action["id"])
     return {
@@ -365,6 +389,7 @@ def evaluate_tactical_case(
             )
         legal_actions = simulator._legal_actions()
         own_board = _board_projection(simulator, evaluated_player)
+        own_hand = _hand_projection(simulator, evaluated_player)
         target_decision = simulator.policy.decision(env, evaluated_player)
         replay_seconds = time.perf_counter() - replay_started
 
@@ -373,6 +398,7 @@ def evaluate_tactical_case(
                 selector,
                 legal_actions=legal_actions,
                 own_board=own_board,
+                own_hand=own_hand,
                 policy_decision=target_decision,
             )
             for selector in decision_spec["preferred"]
@@ -382,6 +408,7 @@ def evaluate_tactical_case(
                 selector,
                 legal_actions=legal_actions,
                 own_board=own_board,
+                own_hand=own_hand,
                 policy_decision=target_decision,
             )
             for selector in decision_spec["disfavored"]

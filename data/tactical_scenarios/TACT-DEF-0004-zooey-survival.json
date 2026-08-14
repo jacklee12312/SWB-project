@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "case_id": "TACT-DEF-0004",
+  "title": "低血面对宽场时优先佐伊的整回合免伤",
+  "category": "survival_resource",
+  "objective": "prefer_damage_immunity_when_facing_lethal",
+  "provenance": {
+    "source_history": "data/match_history/20260814T023404852973Z-c2ae783c.json",
+    "source_history_sha256": "9e495b02c232168bd5dac985138ef97539386344d95767716689940ff374887a",
+    "match_id": "20260814T023404852973Z-c2ae783c",
+    "source_checkpoint": "seed_20260906/final.pt"
+  },
+  "setup": {
+    "seed": 1297365456,
+    "human_player": 0,
+    "evaluated_player": 1,
+    "human_deck": "official_qr_evolve_haven_20260727",
+    "human_deck_sha256": "c6d0184d738b70c1a3201a124c609d00a47648134d13a2f34c103806aff57fa5",
+    "ai_deck": "international_qr_dragon_20260728",
+    "ai_deck_sha256": "78955d8897955478067dc5810ad1eac7224b8a2262ce280d03035fff816d829b",
+    "match_setup": "official",
+    "action_layout_version": "action-112-v2"
+  },
+  "prefix": {
+    "actions": [
+      {
+        "sequence": 1,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 60,
+        "kind": "choice"
+      },
+      {
+        "sequence": 2,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 46,
+        "kind": "choice"
+      },
+      {
+        "sequence": 3,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 4,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 111,
+        "kind": "extra_pp"
+      },
+      {
+        "sequence": 5,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 3,
+        "kind": "play"
+      },
+      {
+        "sequence": 6,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 7,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 1,
+        "kind": "play"
+      },
+      {
+        "sequence": 8,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 9,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 4,
+        "kind": "play"
+      },
+      {
+        "sequence": 10,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 11,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 6,
+        "kind": "play"
+      },
+      {
+        "sequence": 12,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 13,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 79,
+        "kind": "play"
+      },
+      {
+        "sequence": 14,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 15,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 7,
+        "kind": "play"
+      },
+      {
+        "sequence": 16,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 40,
+        "kind": "activate"
+      },
+      {
+        "sequence": 17,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 18,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 3,
+        "kind": "play"
+      },
+      {
+        "sequence": 19,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 4,
+        "kind": "play"
+      },
+      {
+        "sequence": 20,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 40,
+        "kind": "evolve"
+      },
+      {
+        "sequence": 21,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 22,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 3,
+        "kind": "play"
+      },
+      {
+        "sequence": 23,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 43,
+        "kind": "evolve"
+      },
+      {
+        "sequence": 24,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 45,
+        "kind": "choice"
+      },
+      {
+        "sequence": 25,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 7,
+        "kind": "play"
+      },
+      {
+        "sequence": 26,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 16,
+        "kind": "attack"
+      },
+      {
+        "sequence": 27,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 28,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 79,
+        "kind": "play"
+      },
+      {
+        "sequence": 29,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 40,
+        "kind": "evolve"
+      },
+      {
+        "sequence": 30,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 15,
+        "kind": "attack"
+      },
+      {
+        "sequence": 31,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 5,
+        "kind": "play"
+      },
+      {
+        "sequence": 32,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 33,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 6,
+        "kind": "play"
+      },
+      {
+        "sequence": 34,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 3,
+        "kind": "play"
+      },
+      {
+        "sequence": 35,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 43,
+        "kind": "evolve"
+      },
+      {
+        "sequence": 36,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 45,
+        "kind": "choice"
+      },
+      {
+        "sequence": 37,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 16,
+        "kind": "attack"
+      },
+      {
+        "sequence": 38,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 22,
+        "kind": "attack"
+      },
+      {
+        "sequence": 39,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 40,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 111,
+        "kind": "extra_pp"
+      },
+      {
+        "sequence": 41,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 4,
+        "kind": "play"
+      },
+      {
+        "sequence": 42,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 106,
+        "kind": "super_evolve"
+      },
+      {
+        "sequence": 43,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 44,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 8,
+        "kind": "play"
+      },
+      {
+        "sequence": 45,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 7,
+        "kind": "play"
+      },
+      {
+        "sequence": 46,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 43,
+        "kind": "activate"
+      },
+      {
+        "sequence": 47,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 40,
+        "kind": "activate"
+      },
+      {
+        "sequence": 48,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 45,
+        "kind": "choice"
+      },
+      {
+        "sequence": 49,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 107,
+        "kind": "super_evolve"
+      },
+      {
+        "sequence": 50,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 16,
+        "kind": "attack"
+      },
+      {
+        "sequence": 51,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 52,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 91,
+        "kind": "play"
+      },
+      {
+        "sequence": 53,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 108,
+        "kind": "super_evolve"
+      },
+      {
+        "sequence": 54,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 24,
+        "kind": "attack"
+      },
+      {
+        "sequence": 55,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 2,
+        "kind": "play"
+      },
+      {
+        "sequence": 56,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 0,
+        "kind": "end_turn"
+      },
+      {
+        "sequence": 57,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 82,
+        "kind": "play"
+      },
+      {
+        "sequence": 58,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 9,
+        "kind": "play"
+      },
+      {
+        "sequence": 59,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 108,
+        "kind": "super_evolve"
+      },
+      {
+        "sequence": 60,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 23,
+        "kind": "attack"
+      },
+      {
+        "sequence": 61,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      }
+    ],
+    "action_trace_sha256": "09a4d3a0940a7a574bd8de4543fc3d7834211032f40cf9cfca674e03dbd63fe7",
+    "expected_state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65"
+  },
+  "decision": {
+    "target_sequence": 62,
+    "player_index": 1,
+    "grading": "pairwise_preference",
+    "preferred": [
+      {
+        "kind": "play",
+        "source_card_id": 10444120,
+        "source_name": "世界的伙伴·佐伊",
+        "source_zone": "hand",
+        "source_occurrence": 0,
+        "mode_id": "enhance_10"
+      }
+    ],
+    "disfavored": [
+      {
+        "kind": "play",
+        "source_card_id": 10644110,
+        "source_name": "断头的斩姬·相枛津",
+        "source_zone": "hand",
+        "source_occurrence": 0,
+        "mode_id": "normal"
+      }
+    ],
+    "confidence": "high",
+    "rationale": "AI只有6点生命且面对四个敌方场面。爆能强化10的世界的伙伴·佐伊获得疾驰，并令己方主战者在对手回合结束前把1点以上伤害变为0；相比断头的斩姬，这是明确的整回合保命资源。"
+  },
+  "state_summary": {
+    "turn": 16,
+    "evaluated_leader_health": 6,
+    "opponent_leader_health": 17,
+    "evaluated_super_evolution_points": 0,
+    "opponent_board_count": 4,
+    "evaluated_board": [],
+    "evaluated_hand": [
+      {
+        "index": 0,
+        "entity_id": 8,
+        "card_id": 10644110,
+        "name": "断头的斩姬·相枛津",
+        "type": "随从",
+        "cost": 7,
+        "printed_cost": 7,
+        "attack": 5,
+        "health": 4,
+        "keywords": [
+          "入场曲",
+          "必杀",
+          "灵气",
+          "疾驰",
+          "赤流"
+        ],
+        "spellboost": 6,
+        "union_bursts": [],
+        "image_url": "/api/images/106441100.png"
+      },
+      {
+        "index": 1,
+        "entity_id": 28,
+        "card_id": 90044330,
+        "name": "天刀深渊",
+        "type": "法术",
+        "cost": 2,
+        "printed_cost": 2,
+        "attack": null,
+        "health": null,
+        "keywords": [],
+        "spellboost": 2,
+        "union_bursts": [],
+        "image_url": "/api/images/900443300.png"
+      },
+      {
+        "index": 2,
+        "entity_id": 43,
+        "card_id": 10844120,
+        "name": "金银绚烂·璐米欧儿&雅尔贞特",
+        "type": "随从",
+        "cost": 8,
+        "printed_cost": 8,
+        "attack": 6,
+        "health": 6,
+        "keywords": [
+          "入场曲",
+          "超进化时"
+        ],
+        "spellboost": 1,
+        "union_bursts": [],
+        "image_url": "/api/images/108441200.png"
+      },
+      {
+        "index": 3,
+        "entity_id": 61,
+        "card_id": 10444120,
+        "name": "世界的伙伴·佐伊",
+        "type": "随从",
+        "cost": 5,
+        "printed_cost": 5,
+        "attack": 5,
+        "health": 5,
+        "keywords": [
+          "入场曲",
+          "爆能强化"
+        ],
+        "spellboost": 0,
+        "union_bursts": [],
+        "image_url": "/api/images/104441200.png"
+      }
+    ]
+  },
+  "reference_policy": {
+    "selected_action_id": 1,
+    "selected_probability": 0.8329606652259827,
+    "value": -0.6112496852874756,
+    "preferred": {
+      "action_id": 88,
+      "logit": 5.173527717590332,
+      "probability": 0.16566252708435059
+    },
+    "disfavored": {
+      "action_id": 1,
+      "logit": 6.7885613441467285,
+      "probability": 0.8329606652259827
+    }
+  }
+}

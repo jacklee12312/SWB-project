@@ -28,6 +28,18 @@ SOURCE_HISTORY = (
     / "match_history"
     / "20260802T081708672593Z-0ca7034d.json"
 )
+LATEST_SOURCE_HISTORY = (
+    ROOT
+    / "data"
+    / "match_history"
+    / "20260814T023404852973Z-c2ae783c.json"
+)
+EXPECTED_CASE_IDS = {
+    "TACT-SE-0001",
+    "TACT-EP-0002",
+    "TACT-AOE-0003",
+    "TACT-DEF-0004",
+}
 
 
 class TacticalSuiteTests(unittest.TestCase):
@@ -73,6 +85,43 @@ class TacticalSuiteTests(unittest.TestCase):
                 ],
                 own_board=[],
             )
+
+    def test_semantic_selector_uses_hand_identity(self) -> None:
+        legal_actions = [
+            {
+                "id": 1,
+                "kind": "play",
+                "source_entity_id": 501,
+                "mode_id": "normal",
+                "label": "other",
+            },
+            {
+                "id": 88,
+                "kind": "play",
+                "source_entity_id": 502,
+                "mode_id": "enhance_10",
+                "label": "preferred",
+            },
+        ]
+        own_hand = [
+            {"entity_id": 501, "card_id": 10644110, "name": "相枛津"},
+            {"entity_id": 502, "card_id": 10444120, "name": "佐伊"},
+        ]
+
+        resolved = resolve_action_selector(
+            {
+                "kind": "play",
+                "source_card_id": 10444120,
+                "source_zone": "hand",
+                "source_occurrence": 0,
+                "mode_id": "enhance_10",
+            },
+            legal_actions=legal_actions,
+            own_board=[],
+            own_hand=own_hand,
+        )
+
+        self.assertEqual(resolved["id"], 88)
 
     def test_prefix_hash_detects_action_mutation(self) -> None:
         case = {
@@ -126,6 +175,12 @@ class TacticalSuiteTests(unittest.TestCase):
         self.assertEqual(case["decision"]["target_sequence"], 73)
         self.assertEqual(len(case["prefix"]["actions"]), 72)
 
+    def test_all_checked_in_cases_are_self_validating(self) -> None:
+        case_paths = sorted((ROOT / "data" / "tactical_scenarios").glob("*.json"))
+        cases = [load_tactical_case(path) for path in case_paths]
+
+        self.assertEqual({case["case_id"] for case in cases}, EXPECTED_CASE_IDS)
+
     @unittest.skipUnless(
         SOURCE_HISTORY.is_file(),
         "source match history is unavailable",
@@ -154,7 +209,38 @@ class TacticalSuiteTests(unittest.TestCase):
             10404110,
         )
         self.assertNotIn("source_entity_id", case["decision"]["preferred"][0])
+        self.assertEqual(case["decision"]["preferred"][0]["source_zone"], "board")
         self.assertEqual(case["reference_policy"]["selected_action_id"], 107)
+
+    @unittest.skipUnless(
+        LATEST_SOURCE_HISTORY.is_file(),
+        "latest source match history is unavailable",
+    )
+    def test_extractor_uses_semantic_hand_selectors(self) -> None:
+        history = json.loads(LATEST_SOURCE_HISTORY.read_text(encoding="utf-8"))
+        case = extract_case(
+            history,
+            history_path=LATEST_SOURCE_HISTORY,
+            target_sequence=62,
+            case_id="TACT-DEF-0004",
+            title="prefer survival",
+            category="survival_resource",
+            objective="prefer_damage_immunity_when_facing_lethal",
+            preferred_action_id=88,
+            disfavored_action_id=1,
+            rationale="test",
+        )
+
+        self.assertEqual(
+            case["decision"]["preferred"][0]["source_card_id"],
+            10444120,
+        )
+        self.assertEqual(
+            case["decision"]["disfavored"][0]["source_card_id"],
+            10644110,
+        )
+        self.assertEqual(case["decision"]["preferred"][0]["source_zone"], "hand")
+        self.assertNotIn("source_entity_id", case["decision"]["preferred"][0])
 
     def test_load_rejects_non_object_json(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

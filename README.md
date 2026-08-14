@@ -97,14 +97,18 @@ Policy-quality mistakes found in completed simulator matches can be preserved
 under `data/tactical_scenarios/`. Each case stores the exact fixed decks, match
 seed, deterministic action prefix, expected decision-state hash, and semantic
 preferred/disfavored actions. The semantic labels identify cards and action
-kinds instead of depending on transient entity IDs. Recurrent checkpoints are
+kinds from either the board or hand instead of depending on transient entity
+IDs. Recurrent checkpoints are
 teacher-forced through every earlier decision made by the evaluated player, so
 the hidden state at the target is reconstructed before scoring.
 
-The first case, `TACT-SE-0001`, captures the turn-19 Haven decision where the
+The checked-in suite contains four cases. `TACT-SE-0001` captures the turn-19 Haven decision where the
 opposing board is empty and the policy strongly prefers super-evolving a newly
-played follower over the Storm follower that can attack immediately. Run the
-checked-in case against one or more checkpoints with:
+played follower over the Storm follower that can attack immediately. Three
+additional cases extracted from a 20M Dragon match cover an empty-board Extra
+PP waste, a self-destructive area spell, and declining Enhance 10 Zooey while
+facing lethal pressure. Run the checked-in cases against one or more
+checkpoints with:
 
 ```powershell
 python -m scripts.evaluate_tactical_suite `
