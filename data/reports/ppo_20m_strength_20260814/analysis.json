@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "report_kind": "ppo_20m_strength_analysis",
+  "protocol": {
+    "master_seed": 20260814,
+    "games_per_job": 98,
+    "full_7x7_matchup_matrix": true,
+    "mirrored_player_positions": true,
+    "max_agent_steps": 512,
+    "total_games": 2352,
+    "interpretation": {
+      "vs_3m": "historical anchor comparison; not a pure training-step ablation",
+      "vs_heuristic_v1": "current deterministic rule-driven anchor heuristic-v1"
+    }
+  },
+  "overall": {
+    "vs_3m": {
+      "games": 1764,
+      "score_rate": 0.639172335600907,
+      "confidence_interval_95": [
+        0.6164814210288598,
+        0.6612584167547502
+      ],
+      "relative_elo": 99.3272570241296,
+      "terminated": 1764,
+      "truncated": 0,
+      "illegal_actions": 0,
+      "action_mask_mismatches": 0
+    },
+    "vs_heuristic_v1": {
+      "games": 588,
+      "score_rate": 0.6649659863945578,
+      "confidence_interval_95": [
+        0.6258533906183836,
+        0.7019370963585938
+      ],
+      "relative_elo": 119.08421249370956,
+      "terminated": 588,
+      "truncated": 0,
+      "illegal_actions": 0,
+      "action_mask_mismatches": 0
+    }
+  },
+  "per_20m_seed": {
+    "20260903": {
+      "vs_3m": {
+        "games": 294,
+        "score_rate": 0.6258503401360545,
+        "confidence_interval_95": [
+          0.5692474109931253,
+          0.6792069186794586
+        ],
+        "relative_elo": 89.37005514052458,
+        "terminated": 294,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      },
+      "vs_heuristic_v1": {
+        "games": 98,
+        "score_rate": 0.6836734693877551,
+        "confidence_interval_95": [
+          0.5861612171628963,
+          0.7673293987107721
+        ],
+        "relative_elo": 133.88524354662147,
+        "terminated": 98,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      }
+    },
+    "20260904": {
+      "vs_3m": {
+        "games": 294,
+        "score_rate": 0.6496598639455783,
+        "confidence_interval_95": [
+          0.5935146691144371,
+          0.7019445337394463
+        ],
+        "relative_elo": 107.27845701702219,
+        "terminated": 294,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      },
+      "vs_heuristic_v1": {
+        "games": 98,
+        "score_rate": 0.7142857142857143,
+        "confidence_interval_95": [
+          0.6180933267840759,
+          0.7943123917352038
+        ],
+        "relative_elo": 159.17600346881505,
+        "terminated": 98,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      }
+    },
+    "20260905": {
+      "vs_3m": {
+        "games": 294,
+        "score_rate": 0.6258503401360545,
+        "confidence_interval_95": [
+          0.5692474109931253,
+          0.6792069186794586
+        ],
+        "relative_elo": 89.37005514052458,
+        "terminated": 294,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      },
+      "vs_heuristic_v1": {
+        "games": 98,
+        "score_rate": 0.6428571428571429,
+        "confidence_interval_95": [
+          0.5442524878517956,
+          0.7306846578277244
+        ],
+        "relative_elo": 102.10900204132246,
+        "terminated": 98,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      }
+    },
+    "20260906": {
+      "vs_3m": {
+        "games": 294,
+        "score_rate": 0.6564625850340136,
+        "confidence_interval_95": [
+          0.6004747179887657,
+          0.7084144486312032
+        ],
+        "relative_elo": 112.49437409005245,
+        "terminated": 294,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      },
+      "vs_heuristic_v1": {
+        "games": 98,
+        "score_rate": 0.7244897959183674,
+        "confidence_interval_95": [
+          0.6288396121638469,
+          0.8032044739039701
+        ],
+        "relative_elo": 167.95783382403522,
+        "terminated": 98,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      }
+    },
+    "20260907": {
+      "vs_3m": {
+        "games": 294,
+        "score_rate": 0.6258503401360545,
+        "confidence_interval_95": [
+          0.5692474109931253,
+          0.6792069186794586
+        ],
+        "relative_elo": 89.37005514052458,
+        "terminated": 294,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      },
+      "vs_heuristic_v1": {
+        "games": 98,
+        "score_rate": 0.6530612244897959,
+        "confidence_interval_95": [
+          0.5546614299076583,
+          0.7399140833203984
+        ],
+        "relative_elo": 109.88042277665278,
+        "terminated": 98,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      }
+    },
+    "20260908": {
+      "vs_3m": {
+        "games": 294,
+        "score_rate": 0.6513605442176871,
+        "confidence_interval_95": [
+          0.5952535574162542,
+          0.7035631363791505
+        ],
+        "relative_elo": 108.57796516514739,
+        "terminated": 294,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      },
+      "vs_heuristic_v1": {
+        "games": 98,
+        "score_rate": 0.5714285714285714,
+        "confidence_interval_95": [
+          0.4725843630037067,
+          0.664884209836053
+        ],
+        "relative_elo": 49.975494643319976,
+        "terminated": 98,
+        "truncated": 0,
+        "illegal_actions": 0,
+        "action_mask_mismatches": 0
+      }
+    }
+  },
+  "per_3m_anchor": {
+    "20260831": {
+      "games": 588,
+      "score_rate": 0.6768707482993197,
+      "confidence_interval_95": [
+        0.6380273741348951,
+        0.7134180964383589
+      ],
+      "relative_elo": 128.45178844834356,
+      "terminated": 588,
+      "truncated": 0,
+      "illegal_actions": 0,
+      "action_mask_mismatches": 0
+    },
+    "20260901": {
+      "games": 588,
+      "score_rate": 0.6743197278911565,
+      "confidence_interval_95": [
+        0.6354163588678643,
+        0.7109601866490447
+      ],
+      "relative_elo": 126.42976533959241,
+      "terminated": 588,
+      "truncated": 0,
+      "illegal_actions": 0,
+      "action_mask_mismatches": 0
+    },
+    "20260902": {
+      "games": 588,
+      "score_rate": 0.5663265306122449,
+      "confidence_interval_95": [
+        0.5259672932399567,
+        0.6058247582250135
+      ],
+      "relative_elo": 46.36162122894588,
+      "terminated": 588,
+      "truncated": 0,
+      "illegal_actions": 0,
+      "action_mask_mismatches": 0
+    }
+  },
+  "per_learner_class": {
+    "vs_3m": {
+      "1": {
+        "class_name": "精灵",
+        "games": 252,
+        "score_rate": 0.6984126984126984
+      },
+      "2": {
+        "class_name": "皇家护卫",
+        "games": 252,
+        "score_rate": 0.75
+      },
+      "3": {
+        "class_name": "巫师",
+        "games": 252,
+        "score_rate": 0.42857142857142855
+      },
+      "4": {
+        "class_name": "龙族",
+        "games": 252,
+        "score_rate": 0.7142857142857143
+      },
+      "5": {
+        "class_name": "梦魇",
+        "games": 252,
+        "score_rate": 0.6884920634920635
+      },
+      "6": {
+        "class_name": "主教",
+        "games": 252,
+        "score_rate": 0.6031746031746031
+      },
+      "7": {
+        "class_name": "超越者",
+        "games": 252,
+        "score_rate": 0.5912698412698413
+      }
+    },
+    "vs_heuristic_v1": {
+      "1": {
+        "class_name": "精灵",
+        "games": 84,
+        "score_rate": 0.6904761904761905
+      },
+      "2": {
+        "class_name": "皇家护卫",
+        "games": 84,
+        "score_rate": 0.8690476190476191
+      },
+      "3": {
+        "class_name": "巫师",
+        "games": 84,
+        "score_rate": 0.5
+      },
+      "4": {
+        "class_name": "龙族",
+        "games": 84,
+        "score_rate": 0.7261904761904762
+      },
+      "5": {
+        "class_name": "梦魇",
+        "games": 84,
+        "score_rate": 0.7261904761904762
+      },
+      "6": {
+        "class_name": "主教",
+        "games": 84,
+        "score_rate": 0.5595238095238095
+      },
+      "7": {
+        "class_name": "超越者",
+        "games": 84,
+        "score_rate": 0.5833333333333334
+      }
+    }
+  },
+  "pair_results": [
+    {
+      "job_id": "20m_20260903_vs_3m_20260902",
+      "group": "20m_vs_3m",
+      "learner": "20260903",
+      "opponent": "20260902",
+      "games": 98,
+      "win_rate": 0.6020408163265306,
+      "ci95": [
+        0.5030495272292229,
+        0.6933341482561485
+      ],
+      "elo": 71.91496184625798,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 204.6413744,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260903_vs_20260902.json"
+    },
+    {
+      "job_id": "20m_20260903_vs_3m_20260831",
+      "group": "20m_vs_3m",
+      "learner": "20260903",
+      "opponent": "20260831",
+      "games": 98,
+      "win_rate": 0.6530612244897959,
+      "ci95": [
+        0.5546614299076583,
+        0.7399140833203984
+      ],
+      "elo": 109.88042277665278,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 208.7949051,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260903_vs_20260831.json"
+    },
+    {
+      "job_id": "20m_20260903_vs_3m_20260901",
+      "group": "20m_vs_3m",
+      "learner": "20260903",
+      "opponent": "20260901",
+      "games": 98,
+      "win_rate": 0.6224489795918368,
+      "ci95": [
+        0.5235658620516659,
+        0.7120945485307797
+      ],
+      "elo": 86.85124437750883,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 236.9500869,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260903_vs_20260901.json"
+    },
+    {
+      "job_id": "20m_20260904_vs_3m_20260831",
+      "group": "20m_vs_3m",
+      "learner": "20260904",
+      "opponent": "20260831",
+      "games": 98,
+      "win_rate": 0.6836734693877551,
+      "ci95": [
+        0.5861612171628963,
+        0.7673293987107721
+      ],
+      "elo": 133.88524354662147,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 203.3511599,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260904_vs_20260831.json"
+    },
+    {
+      "job_id": "20m_20260904_vs_3m_20260901",
+      "group": "20m_vs_3m",
+      "learner": "20260904",
+      "opponent": "20260901",
+      "games": 98,
+      "win_rate": 0.673469387755102,
+      "ci95": [
+        0.5756148110653155,
+        0.7582374372598156
+      ],
+      "elo": 125.75758288878505,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 212.3981969,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260904_vs_20260901.json"
+    },
+    {
+      "job_id": "20m_20260904_vs_3m_20260902",
+      "group": "20m_vs_3m",
+      "learner": "20260904",
+      "opponent": "20260902",
+      "games": 98,
+      "win_rate": 0.5918367346938775,
+      "ci95": [
+        0.4928537159343792,
+        0.683891592002455
+      ],
+      "elo": 64.54720089398995,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 203.408681,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260904_vs_20260902.json"
+    },
+    {
+      "job_id": "20m_20260905_vs_3m_20260831",
+      "group": "20m_vs_3m",
+      "learner": "20260905",
+      "opponent": "20260831",
+      "games": 98,
+      "win_rate": 0.673469387755102,
+      "ci95": [
+        0.5756148110653155,
+        0.7582374372598156
+      ],
+      "elo": 125.75758288878505,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 211.2680941,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260905_vs_20260831.json"
+    },
+    {
+      "job_id": "20m_20260905_vs_3m_20260901",
+      "group": "20m_vs_3m",
+      "learner": "20260905",
+      "opponent": "20260901",
+      "games": 98,
+      "win_rate": 0.7142857142857143,
+      "ci95": [
+        0.6180933267840759,
+        0.7943123917352038
+      ],
+      "elo": 159.17600346881505,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 225.3266792,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260905_vs_20260901.json"
+    },
+    {
+      "job_id": "20m_20260905_vs_3m_20260902",
+      "group": "20m_vs_3m",
+      "learner": "20260905",
+      "opponent": "20260902",
+      "games": 98,
+      "win_rate": 0.4897959183673469,
+      "ci95": [
+        0.3930921034542956,
+        0.5872695289971671
+      ],
+      "elo": -7.0915067841726405,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 221.3418423,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260905_vs_20260902.json"
+    },
+    {
+      "job_id": "20m_20260906_vs_3m_20260831",
+      "group": "20m_vs_3m",
+      "learner": "20260906",
+      "opponent": "20260831",
+      "games": 98,
+      "win_rate": 0.673469387755102,
+      "ci95": [
+        0.5756148110653155,
+        0.7582374372598156
+      ],
+      "elo": 125.75758288878505,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 215.7469035,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260906_vs_20260831.json"
+    },
+    {
+      "job_id": "20m_20260906_vs_3m_20260902",
+      "group": "20m_vs_3m",
+      "learner": "20260906",
+      "opponent": "20260902",
+      "games": 98,
+      "win_rate": 0.5714285714285714,
+      "ci95": [
+        0.4725843630037067,
+        0.664884209836053
+      ],
+      "elo": 49.975494643319976,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 200.6642341,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260906_vs_20260902.json"
+    },
+    {
+      "job_id": "20m_20260906_vs_3m_20260901",
+      "group": "20m_vs_3m",
+      "learner": "20260906",
+      "opponent": "20260901",
+      "games": 98,
+      "win_rate": 0.7244897959183674,
+      "ci95": [
+        0.6288396121638469,
+        0.8032044739039701
+      ],
+      "elo": 167.95783382403522,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 216.8948781,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260906_vs_20260901.json"
+    },
+    {
+      "job_id": "20m_20260907_vs_3m_20260831",
+      "group": "20m_vs_3m",
+      "learner": "20260907",
+      "opponent": "20260831",
+      "games": 98,
+      "win_rate": 0.673469387755102,
+      "ci95": [
+        0.5756148110653155,
+        0.7582374372598156
+      ],
+      "elo": 125.75758288878505,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 206.972725,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260907_vs_20260831.json"
+    },
+    {
+      "job_id": "20m_20260907_vs_3m_20260902",
+      "group": "20m_vs_3m",
+      "learner": "20260907",
+      "opponent": "20260902",
+      "games": 98,
+      "win_rate": 0.5612244897959183,
+      "ci95": [
+        0.4625100210917256,
+        0.6553201841994971
+      ],
+      "elo": 42.7576935658629,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 199.8591046,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260907_vs_20260902.json"
+    },
+    {
+      "job_id": "20m_20260907_vs_3m_20260901",
+      "group": "20m_vs_3m",
+      "learner": "20260907",
+      "opponent": "20260901",
+      "games": 98,
+      "win_rate": 0.6428571428571429,
+      "ci95": [
+        0.5442524878517956,
+        0.7306846578277244
+      ],
+      "elo": 102.10900204132246,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 226.203163,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260907_vs_20260901.json"
+    },
+    {
+      "job_id": "20m_20260908_vs_3m_20260831",
+      "group": "20m_vs_3m",
+      "learner": "20260908",
+      "opponent": "20260831",
+      "games": 98,
+      "win_rate": 0.7040816326530612,
+      "ci95": [
+        0.6073991576853616,
+        0.785368193285381
+      ],
+      "elo": 150.5804371353197,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 207.9594284,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260908_vs_20260831.json"
+    },
+    {
+      "job_id": "20m_20260908_vs_3m_20260901",
+      "group": "20m_vs_3m",
+      "learner": "20260908",
+      "opponent": "20260901",
+      "games": 98,
+      "win_rate": 0.6683673469387755,
+      "ci95": [
+        0.5703592327213796,
+        0.7536738318294831
+      ],
+      "elo": 121.7431756051635,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 211.8951979,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260908_vs_20260901.json"
+    },
+    {
+      "job_id": "20m_20260908_vs_3m_20260902",
+      "group": "20m_vs_3m",
+      "learner": "20260908",
+      "opponent": "20260902",
+      "games": 98,
+      "win_rate": 0.5816326530612245,
+      "ci95": [
+        0.48269880400178744,
+        0.6744081363865095
+      ],
+      "elo": 57.23639958110235,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 202.8016881,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_3m/seed_20260908_vs_20260902.json"
+    },
+    {
+      "job_id": "20m_20260903_vs_heuristic_v1",
+      "group": "20m_vs_heuristic_v1",
+      "learner": "20260903",
+      "opponent": "heuristic_v1",
+      "games": 98,
+      "win_rate": 0.6836734693877551,
+      "ci95": [
+        0.5861612171628963,
+        0.7673293987107721
+      ],
+      "elo": 133.88524354662147,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 128.1996797,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_heuristic/seed_20260903_vs_heuristic_v1.json"
+    },
+    {
+      "job_id": "20m_20260904_vs_heuristic_v1",
+      "group": "20m_vs_heuristic_v1",
+      "learner": "20260904",
+      "opponent": "heuristic_v1",
+      "games": 98,
+      "win_rate": 0.7142857142857143,
+      "ci95": [
+        0.6180933267840759,
+        0.7943123917352038
+      ],
+      "elo": 159.17600346881505,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 125.2419725,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_heuristic/seed_20260904_vs_heuristic_v1.json"
+    },
+    {
+      "job_id": "20m_20260905_vs_heuristic_v1",
+      "group": "20m_vs_heuristic_v1",
+      "learner": "20260905",
+      "opponent": "heuristic_v1",
+      "games": 98,
+      "win_rate": 0.6428571428571429,
+      "ci95": [
+        0.5442524878517956,
+        0.7306846578277244
+      ],
+      "elo": 102.10900204132246,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 133.2439388,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_heuristic/seed_20260905_vs_heuristic_v1.json"
+    },
+    {
+      "job_id": "20m_20260906_vs_heuristic_v1",
+      "group": "20m_vs_heuristic_v1",
+      "learner": "20260906",
+      "opponent": "heuristic_v1",
+      "games": 98,
+      "win_rate": 0.7244897959183674,
+      "ci95": [
+        0.6288396121638469,
+        0.8032044739039701
+      ],
+      "elo": 167.95783382403522,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 122.1062669,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_heuristic/seed_20260906_vs_heuristic_v1.json"
+    },
+    {
+      "job_id": "20m_20260907_vs_heuristic_v1",
+      "group": "20m_vs_heuristic_v1",
+      "learner": "20260907",
+      "opponent": "heuristic_v1",
+      "games": 98,
+      "win_rate": 0.6530612244897959,
+      "ci95": [
+        0.5546614299076583,
+        0.7399140833203984
+      ],
+      "elo": 109.88042277665278,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 130.231355,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_heuristic/seed_20260907_vs_heuristic_v1.json"
+    },
+    {
+      "job_id": "20m_20260908_vs_heuristic_v1",
+      "group": "20m_vs_heuristic_v1",
+      "learner": "20260908",
+      "opponent": "heuristic_v1",
+      "games": 98,
+      "win_rate": 0.5714285714285714,
+      "ci95": [
+        0.4725843630037067,
+        0.664884209836053
+      ],
+      "elo": 49.975494643319976,
+      "truncated": 0,
+      "illegal": 0,
+      "mask_mismatch": 0,
+      "elapsed_seconds": 126.1950634,
+      "report": "data/reports/ppo_20m_strength_20260814/vs_heuristic/seed_20260908_vs_heuristic_v1.json"
+    }
+  ],
+  "safety": {
+    "illegal_actions": 0.0,
+    "action_mask_mismatches": 0.0,
+    "truncated": 0.0
+  }
+}

@@ -1,0 +1,1672 @@
+{
+  "schema_version": 1,
+  "action_layout_version": "action-112-v2",
+  "device": "cuda",
+  "summary": {
+    "case_count": 3,
+    "checkpoint_count": 6,
+    "evaluation_count": 18,
+    "passed": 6,
+    "failed": 12,
+    "pass_rate": 0.3333333333333333
+  },
+  "results": [
+    {
+      "case_id": "TACT-EP-0002",
+      "title": "空场且无有效2费动作时不要启用Extra PP",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261001/final.pt",
+        "sha256": "8973c8bf41e3e22e1532b2a0b77655ec075c469df2e4fd92002b737c0846ce82"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a",
+        "prefix_action_count": 3,
+        "prefix_policy_decisions": 1,
+        "prefix_top1_matches_recorded": 0,
+        "prefix_top1_match_rate": 0.0,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          }
+        ]
+      },
+      "target": {
+        "sequence": 4,
+        "value": 0.08920734375715256,
+        "selected_action": {
+          "action_id": 111,
+          "kind": "extra_pp",
+          "label": "启用 Extra PP",
+          "probability": 0.9999790191650391
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "end_turn"
+            },
+            "action_id": 0,
+            "label": "结束回合",
+            "logit": -14.42681884765625,
+            "probability": 2.0925645003444515e-05
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "extra_pp"
+            },
+            "action_id": 111,
+            "label": "启用 Extra PP",
+            "logit": -3.6523048877716064,
+            "probability": 0.9999790191650391
+          }
+        ],
+        "preferred_probability": 2.0925645003444515e-05,
+        "disfavored_probability": 0.9999790191650391,
+        "comparison_preferred_probability": 2.092564615833004e-05,
+        "pairwise_logit_margin": -10.774513959884644,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.6776084499433637,
+        "prefix_and_target": 0.2072012780699879,
+        "total": 2.9289447620976716
+      }
+    },
+    {
+      "case_id": "TACT-AOE-0003",
+      "title": "敌方无随从时不要用AOE清掉己方场面",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261001/final.pt",
+        "sha256": "8973c8bf41e3e22e1532b2a0b77655ec075c469df2e4fd92002b737c0846ce82"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "c112a11ab197399c5ae6db08e5c5dd28be8a992f1b8b49ce7b92e40fd264c969",
+        "prefix_action_count": 54,
+        "prefix_policy_decisions": 24,
+        "prefix_top1_matches_recorded": 18,
+        "prefix_top1_match_rate": 0.75,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          },
+          {
+            "sequence": 9,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 19,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 40
+          },
+          {
+            "sequence": 28,
+            "recorded_action_id": 79,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 107
+          }
+        ]
+      },
+      "target": {
+        "sequence": 55,
+        "value": -0.7630617022514343,
+        "selected_action": {
+          "action_id": 88,
+          "kind": "play",
+          "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+          "probability": 0.9995038509368896
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10844120,
+              "source_name": "金银绚烂·璐米欧儿&雅尔贞特",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "accelerate_3"
+            },
+            "action_id": 88,
+            "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+            "logit": -8.894804000854492,
+            "probability": 0.9995038509368896
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10542310,
+              "source_name": "日珥咆哮",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 2,
+            "label": "打出 日珥咆哮",
+            "logit": -17.066768646240234,
+            "probability": 0.00028232240583747625
+          }
+        ],
+        "preferred_probability": 0.9995038509368896,
+        "disfavored_probability": 0.00028232240583747625,
+        "comparison_preferred_probability": 0.9997176172131952,
+        "pairwise_logit_margin": 8.171964645385742,
+        "pairwise_pass": true,
+        "top1_preferred": true,
+        "pass": true
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.9983961840625852,
+        "prefix_and_target": 0.39917164389044046,
+        "total": 2.4416422059293836
+      }
+    },
+    {
+      "case_id": "TACT-DEF-0004",
+      "title": "低血面对宽场时优先佐伊的整回合免伤",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261001/final.pt",
+        "sha256": "8973c8bf41e3e22e1532b2a0b77655ec075c469df2e4fd92002b737c0846ce82"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65",
+        "prefix_action_count": 61,
+        "prefix_policy_decisions": 26,
+        "prefix_top1_matches_recorded": 19,
+        "prefix_top1_match_rate": 0.7307692307692307,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          },
+          {
+            "sequence": 9,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 19,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 40
+          },
+          {
+            "sequence": 28,
+            "recorded_action_id": 79,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 107
+          },
+          {
+            "sequence": 55,
+            "recorded_action_id": 2,
+            "checkpoint_top1_action_id": 88
+          }
+        ]
+      },
+      "target": {
+        "sequence": 62,
+        "value": -0.8166537284851074,
+        "selected_action": {
+          "action_id": 88,
+          "kind": "play",
+          "label": "打出 世界的伙伴·佐伊 · enhance_10",
+          "probability": 0.5834344029426575
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10444120,
+              "source_name": "世界的伙伴·佐伊",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "enhance_10"
+            },
+            "action_id": 88,
+            "label": "打出 世界的伙伴·佐伊 · enhance_10",
+            "logit": -8.865530014038086,
+            "probability": 0.5834344029426575
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10644110,
+              "source_name": "断头的斩姬·相枛津",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 1,
+            "label": "打出 断头的斩姬·相枛津",
+            "logit": -10.379798889160156,
+            "probability": 0.12833745777606964
+          }
+        ],
+        "preferred_probability": 0.5834344029426575,
+        "disfavored_probability": 0.12833745777606964,
+        "comparison_preferred_probability": 0.819692987516424,
+        "pairwise_logit_margin": 1.5142688751220703,
+        "pairwise_pass": true,
+        "top1_preferred": true,
+        "pass": true
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.068985227961093,
+        "prefix_and_target": 0.4362473739311099,
+        "total": 2.54897550214082
+      }
+    },
+    {
+      "case_id": "TACT-EP-0002",
+      "title": "空场且无有效2费动作时不要启用Extra PP",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261002/final.pt",
+        "sha256": "4e23764ee09debef557113e727eea8170ee8fe3d90ba7a11d1020951eaa34bb1"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a",
+        "prefix_action_count": 3,
+        "prefix_policy_decisions": 1,
+        "prefix_top1_matches_recorded": 0,
+        "prefix_top1_match_rate": 0.0,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 47
+          }
+        ]
+      },
+      "target": {
+        "sequence": 4,
+        "value": -0.09713844954967499,
+        "selected_action": {
+          "action_id": 111,
+          "kind": "extra_pp",
+          "label": "启用 Extra PP",
+          "probability": 0.9993116855621338
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "end_turn"
+            },
+            "action_id": 0,
+            "label": "结束回合",
+            "logit": -1.9239708185195923,
+            "probability": 0.0006883738096803427
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "extra_pp"
+            },
+            "action_id": 111,
+            "label": "启用 Extra PP",
+            "logit": 5.3565192222595215,
+            "probability": 0.9993116855621338
+          }
+        ],
+        "preferred_probability": 0.0006883738096803427,
+        "disfavored_probability": 0.9993116855621338,
+        "comparison_preferred_probability": 0.0006883737688103432,
+        "pairwise_logit_margin": -7.280490040779114,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.9968274389393628,
+        "prefix_and_target": 0.029994463082402945,
+        "total": 2.0811352289747447
+      }
+    },
+    {
+      "case_id": "TACT-AOE-0003",
+      "title": "敌方无随从时不要用AOE清掉己方场面",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261002/final.pt",
+        "sha256": "4e23764ee09debef557113e727eea8170ee8fe3d90ba7a11d1020951eaa34bb1"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "c112a11ab197399c5ae6db08e5c5dd28be8a992f1b8b49ce7b92e40fd264c969",
+        "prefix_action_count": 54,
+        "prefix_policy_decisions": 24,
+        "prefix_top1_matches_recorded": 20,
+        "prefix_top1_match_rate": 0.8333333333333334,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 47
+          },
+          {
+            "sequence": 28,
+            "recorded_action_id": 79,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 1
+          }
+        ]
+      },
+      "target": {
+        "sequence": 55,
+        "value": -0.3947504162788391,
+        "selected_action": {
+          "action_id": 88,
+          "kind": "play",
+          "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+          "probability": 0.5816760659217834
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10844120,
+              "source_name": "金银绚烂·璐米欧儿&雅尔贞特",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "accelerate_3"
+            },
+            "action_id": 88,
+            "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+            "logit": 1.1834830045700073,
+            "probability": 0.5816760659217834
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10542310,
+              "source_name": "日珥咆哮",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 2,
+            "label": "打出 日珥咆哮",
+            "logit": -2.3795104026794434,
+            "probability": 0.01649273931980133
+          }
+        ],
+        "preferred_probability": 0.5816760659217834,
+        "disfavored_probability": 0.01649273931980133,
+        "comparison_preferred_probability": 0.9724279514824576,
+        "pairwise_logit_margin": 3.5629934072494507,
+        "pairwise_pass": true,
+        "top1_preferred": true,
+        "pass": true
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.006334197940305,
+        "prefix_and_target": 0.39220668701454997,
+        "total": 2.4528501480817795
+      }
+    },
+    {
+      "case_id": "TACT-DEF-0004",
+      "title": "低血面对宽场时优先佐伊的整回合免伤",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261002/final.pt",
+        "sha256": "4e23764ee09debef557113e727eea8170ee8fe3d90ba7a11d1020951eaa34bb1"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65",
+        "prefix_action_count": 61,
+        "prefix_policy_decisions": 26,
+        "prefix_top1_matches_recorded": 21,
+        "prefix_top1_match_rate": 0.8076923076923077,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 47
+          },
+          {
+            "sequence": 28,
+            "recorded_action_id": 79,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 55,
+            "recorded_action_id": 2,
+            "checkpoint_top1_action_id": 88
+          }
+        ]
+      },
+      "target": {
+        "sequence": 62,
+        "value": -0.9076642394065857,
+        "selected_action": {
+          "action_id": 1,
+          "kind": "play",
+          "label": "打出 断头的斩姬·相枛津",
+          "probability": 1.0
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10444120,
+              "source_name": "世界的伙伴·佐伊",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "enhance_10"
+            },
+            "action_id": 88,
+            "label": "打出 世界的伙伴·佐伊 · enhance_10",
+            "logit": 3.644819736480713,
+            "probability": 1.2637678681315379e-09
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10644110,
+              "source_name": "断头的斩姬·相枛津",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 1,
+            "label": "打出 断头的斩姬·相枛津",
+            "logit": 24.133987426757812,
+            "probability": 1.0
+          }
+        ],
+        "preferred_probability": 1.2637678681315379e-09,
+        "disfavored_probability": 1.0,
+        "comparison_preferred_probability": 1.2637678665344287e-09,
+        "pairwise_logit_margin": -20.4891676902771,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.980456380173564,
+        "prefix_and_target": 0.43686054996214807,
+        "total": 2.472587608033791
+      }
+    },
+    {
+      "case_id": "TACT-EP-0002",
+      "title": "空场且无有效2费动作时不要启用Extra PP",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261003/final.pt",
+        "sha256": "33d868fceae593dda8d045ea23951093269a08cb4754ab6bb9dcbef32c063626"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a",
+        "prefix_action_count": 3,
+        "prefix_policy_decisions": 1,
+        "prefix_top1_matches_recorded": 0,
+        "prefix_top1_match_rate": 0.0,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          }
+        ]
+      },
+      "target": {
+        "sequence": 4,
+        "value": -0.055663444101810455,
+        "selected_action": {
+          "action_id": 111,
+          "kind": "extra_pp",
+          "label": "启用 Extra PP",
+          "probability": 0.9987316727638245
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "end_turn"
+            },
+            "action_id": 0,
+            "label": "结束回合",
+            "logit": -4.062052249908447,
+            "probability": 0.0012683287495747209
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "extra_pp"
+            },
+            "action_id": 111,
+            "label": "启用 Extra PP",
+            "logit": 2.606733560562134,
+            "probability": 0.9987316727638245
+          }
+        ],
+        "preferred_probability": 0.0012683287495747209,
+        "disfavored_probability": 0.9987316727638245,
+        "comparison_preferred_probability": 0.001268328747655233,
+        "pairwise_logit_margin": -6.668785810470581,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.0097756090108305,
+        "prefix_and_target": 0.029200512915849686,
+        "total": 2.0931378230452538
+      }
+    },
+    {
+      "case_id": "TACT-AOE-0003",
+      "title": "敌方无随从时不要用AOE清掉己方场面",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261003/final.pt",
+        "sha256": "33d868fceae593dda8d045ea23951093269a08cb4754ab6bb9dcbef32c063626"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "c112a11ab197399c5ae6db08e5c5dd28be8a992f1b8b49ce7b92e40fd264c969",
+        "prefix_action_count": 54,
+        "prefix_policy_decisions": 24,
+        "prefix_top1_matches_recorded": 18,
+        "prefix_top1_match_rate": 0.75,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          },
+          {
+            "sequence": 19,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 40
+          },
+          {
+            "sequence": 28,
+            "recorded_action_id": 79,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 41,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 1
+          }
+        ]
+      },
+      "target": {
+        "sequence": 55,
+        "value": -0.3780287802219391,
+        "selected_action": {
+          "action_id": 3,
+          "kind": "play",
+          "label": "打出 天刀深渊",
+          "probability": 0.6960287690162659
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10844120,
+              "source_name": "金银绚烂·璐米欧儿&雅尔贞特",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "accelerate_3"
+            },
+            "action_id": 88,
+            "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+            "logit": -1.4975254535675049,
+            "probability": 0.23402780294418335
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10542310,
+              "source_name": "日珥咆哮",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 2,
+            "label": "打出 日珥咆哮",
+            "logit": -2.705778121948242,
+            "probability": 0.0699084997177124
+          }
+        ],
+        "preferred_probability": 0.23402780294418335,
+        "disfavored_probability": 0.0699084997177124,
+        "comparison_preferred_probability": 0.769989635639281,
+        "pairwise_logit_margin": 1.2082526683807373,
+        "pairwise_pass": true,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.9967002349440008,
+        "prefix_and_target": 0.3912179400213063,
+        "total": 2.44231731002219
+      }
+    },
+    {
+      "case_id": "TACT-DEF-0004",
+      "title": "低血面对宽场时优先佐伊的整回合免伤",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261003/final.pt",
+        "sha256": "33d868fceae593dda8d045ea23951093269a08cb4754ab6bb9dcbef32c063626"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65",
+        "prefix_action_count": 61,
+        "prefix_policy_decisions": 26,
+        "prefix_top1_matches_recorded": 19,
+        "prefix_top1_match_rate": 0.7307692307692307,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          },
+          {
+            "sequence": 19,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 40
+          },
+          {
+            "sequence": 28,
+            "recorded_action_id": 79,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 41,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 55,
+            "recorded_action_id": 2,
+            "checkpoint_top1_action_id": 3
+          }
+        ]
+      },
+      "target": {
+        "sequence": 62,
+        "value": -0.7873116135597229,
+        "selected_action": {
+          "action_id": 1,
+          "kind": "play",
+          "label": "打出 断头的斩姬·相枛津",
+          "probability": 0.8998657464981079
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10444120,
+              "source_name": "世界的伙伴·佐伊",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "enhance_10"
+            },
+            "action_id": 88,
+            "label": "打出 世界的伙伴·佐伊 · enhance_10",
+            "logit": 0.35012251138687134,
+            "probability": 0.0868200734257698
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10644110,
+              "source_name": "断头的斩姬·相枛津",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 1,
+            "label": "打出 断头的斩姬·相枛津",
+            "logit": 2.688530206680298,
+            "probability": 0.8998657464981079
+          }
+        ],
+        "preferred_probability": 0.0868200734257698,
+        "disfavored_probability": 0.8998657464981079,
+        "comparison_preferred_probability": 0.08799160956064812,
+        "pairwise_logit_margin": -2.3384076952934265,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.0611956981010735,
+        "prefix_and_target": 0.4338512241374701,
+        "total": 2.5499409111216664
+      }
+    },
+    {
+      "case_id": "TACT-EP-0002",
+      "title": "空场且无有效2费动作时不要启用Extra PP",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261004/final.pt",
+        "sha256": "34dfa9748ca63e5991c659a52f81af7217b2e0d7732977d65750a6db720a646f"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a",
+        "prefix_action_count": 3,
+        "prefix_policy_decisions": 1,
+        "prefix_top1_matches_recorded": 0,
+        "prefix_top1_match_rate": 0.0,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 60
+          }
+        ]
+      },
+      "target": {
+        "sequence": 4,
+        "value": -0.13815319538116455,
+        "selected_action": {
+          "action_id": 111,
+          "kind": "extra_pp",
+          "label": "启用 Extra PP",
+          "probability": 0.9999954700469971
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "end_turn"
+            },
+            "action_id": 0,
+            "label": "结束回合",
+            "logit": -8.728547096252441,
+            "probability": 4.518511559581384e-06
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "extra_pp"
+            },
+            "action_id": 111,
+            "label": "启用 Extra PP",
+            "logit": 3.5787758827209473,
+            "probability": 0.9999954700469971
+          }
+        ],
+        "preferred_probability": 4.518511559581384e-06,
+        "disfavored_probability": 0.9999954700469971,
+        "comparison_preferred_probability": 4.518511611279678e-06,
+        "pairwise_logit_margin": -12.307322978973389,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.967043932992965,
+        "prefix_and_target": 0.029297488974407315,
+        "total": 2.0398462871089578
+      }
+    },
+    {
+      "case_id": "TACT-AOE-0003",
+      "title": "敌方无随从时不要用AOE清掉己方场面",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261004/final.pt",
+        "sha256": "34dfa9748ca63e5991c659a52f81af7217b2e0d7732977d65750a6db720a646f"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "c112a11ab197399c5ae6db08e5c5dd28be8a992f1b8b49ce7b92e40fd264c969",
+        "prefix_action_count": 54,
+        "prefix_policy_decisions": 24,
+        "prefix_top1_matches_recorded": 15,
+        "prefix_top1_match_rate": 0.625,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 60
+          },
+          {
+            "sequence": 5,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 0
+          },
+          {
+            "sequence": 9,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 18,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 19,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 40
+          },
+          {
+            "sequence": 41,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 4
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 88
+          },
+          {
+            "sequence": 54,
+            "recorded_action_id": 24,
+            "checkpoint_top1_action_id": 88
+          }
+        ]
+      },
+      "target": {
+        "sequence": 55,
+        "value": -0.913618266582489,
+        "selected_action": {
+          "action_id": 88,
+          "kind": "play",
+          "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+          "probability": 0.9999804496765137
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10844120,
+              "source_name": "金银绚烂·璐米欧儿&雅尔贞特",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "accelerate_3"
+            },
+            "action_id": 88,
+            "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+            "logit": 10.721137046813965,
+            "probability": 0.9999804496765137
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10542310,
+              "source_name": "日珥咆哮",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 2,
+            "label": "打出 日珥咆哮",
+            "logit": -2.776205062866211,
+            "probability": 1.3745810747423093e-06
+          }
+        ],
+        "preferred_probability": 0.9999804496765137,
+        "disfavored_probability": 1.3745810747423093e-06,
+        "comparison_preferred_probability": 0.9999986253939408,
+        "pairwise_logit_margin": 13.497342109680176,
+        "pairwise_pass": true,
+        "top1_preferred": true,
+        "pass": true
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.134747909847647,
+        "prefix_and_target": 0.39095503999851644,
+        "total": 2.5685506900772452
+      }
+    },
+    {
+      "case_id": "TACT-DEF-0004",
+      "title": "低血面对宽场时优先佐伊的整回合免伤",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261004/final.pt",
+        "sha256": "34dfa9748ca63e5991c659a52f81af7217b2e0d7732977d65750a6db720a646f"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65",
+        "prefix_action_count": 61,
+        "prefix_policy_decisions": 26,
+        "prefix_top1_matches_recorded": 16,
+        "prefix_top1_match_rate": 0.6153846153846154,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 60
+          },
+          {
+            "sequence": 5,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 0
+          },
+          {
+            "sequence": 9,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 18,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 19,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 40
+          },
+          {
+            "sequence": 41,
+            "recorded_action_id": 4,
+            "checkpoint_top1_action_id": 5
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 4
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 88
+          },
+          {
+            "sequence": 54,
+            "recorded_action_id": 24,
+            "checkpoint_top1_action_id": 88
+          },
+          {
+            "sequence": 55,
+            "recorded_action_id": 2,
+            "checkpoint_top1_action_id": 88
+          }
+        ]
+      },
+      "target": {
+        "sequence": 62,
+        "value": -0.9773610830307007,
+        "selected_action": {
+          "action_id": 88,
+          "kind": "play",
+          "label": "打出 世界的伙伴·佐伊 · enhance_10",
+          "probability": 0.8785672783851624
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10444120,
+              "source_name": "世界的伙伴·佐伊",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "enhance_10"
+            },
+            "action_id": 88,
+            "label": "打出 世界的伙伴·佐伊 · enhance_10",
+            "logit": 4.642693519592285,
+            "probability": 0.8785672783851624
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10644110,
+              "source_name": "断头的斩姬·相枛津",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 1,
+            "label": "打出 断头的斩姬·相枛津",
+            "logit": -0.1888853907585144,
+            "probability": 0.007005627267062664
+          }
+        ],
+        "preferred_probability": 0.8785672783851624,
+        "disfavored_probability": 0.007005627267062664,
+        "comparison_preferred_probability": 0.992089158077953,
+        "pairwise_logit_margin": 4.8315789103508,
+        "pairwise_pass": true,
+        "top1_preferred": true,
+        "pass": true
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.1355371850077063,
+        "prefix_and_target": 0.4335644799284637,
+        "total": 2.611955340951681
+      }
+    },
+    {
+      "case_id": "TACT-EP-0002",
+      "title": "空场且无有效2费动作时不要启用Extra PP",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261005/final.pt",
+        "sha256": "07877b3f74573dbdf6cb3972aafd865181590a495a6dc240d6476f0b8bca7fd8"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a",
+        "prefix_action_count": 3,
+        "prefix_policy_decisions": 1,
+        "prefix_top1_matches_recorded": 0,
+        "prefix_top1_match_rate": 0.0,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          }
+        ]
+      },
+      "target": {
+        "sequence": 4,
+        "value": -0.08041462302207947,
+        "selected_action": {
+          "action_id": 111,
+          "kind": "extra_pp",
+          "label": "启用 Extra PP",
+          "probability": 1.0
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "end_turn"
+            },
+            "action_id": 0,
+            "label": "结束回合",
+            "logit": -15.095966339111328,
+            "probability": 3.4246644409208216e-10
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "extra_pp"
+            },
+            "action_id": 111,
+            "label": "启用 Extra PP",
+            "logit": 6.698880672454834,
+            "probability": 1.0
+          }
+        ],
+        "preferred_probability": 3.4246644409208216e-10,
+        "disfavored_probability": 1.0,
+        "comparison_preferred_probability": 3.4246644397479885e-10,
+        "pairwise_logit_margin": -21.794847011566162,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.124220655998215,
+        "prefix_and_target": 0.029156890930607915,
+        "total": 2.2029380691237748
+      }
+    },
+    {
+      "case_id": "TACT-AOE-0003",
+      "title": "敌方无随从时不要用AOE清掉己方场面",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261005/final.pt",
+        "sha256": "07877b3f74573dbdf6cb3972aafd865181590a495a6dc240d6476f0b8bca7fd8"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "c112a11ab197399c5ae6db08e5c5dd28be8a992f1b8b49ce7b92e40fd264c969",
+        "prefix_action_count": 54,
+        "prefix_policy_decisions": 24,
+        "prefix_top1_matches_recorded": 18,
+        "prefix_top1_match_rate": 0.75,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          },
+          {
+            "sequence": 18,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 88
+          },
+          {
+            "sequence": 54,
+            "recorded_action_id": 24,
+            "checkpoint_top1_action_id": 88
+          }
+        ]
+      },
+      "target": {
+        "sequence": 55,
+        "value": -0.7343868017196655,
+        "selected_action": {
+          "action_id": 88,
+          "kind": "play",
+          "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+          "probability": 0.9980701804161072
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10844120,
+              "source_name": "金银绚烂·璐米欧儿&雅尔贞特",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "accelerate_3"
+            },
+            "action_id": 88,
+            "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+            "logit": 25.341157913208008,
+            "probability": 0.9980701804161072
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10542310,
+              "source_name": "日珥咆哮",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 2,
+            "label": "打出 日珥咆哮",
+            "logit": 6.969486713409424,
+            "probability": 1.0482031242986523e-08
+          }
+        ],
+        "preferred_probability": 0.9980701804161072,
+        "disfavored_probability": 1.0482031242986523e-08,
+        "comparison_preferred_probability": 0.9999999894977013,
+        "pairwise_logit_margin": 18.371671199798584,
+        "pairwise_pass": true,
+        "top1_preferred": true,
+        "pass": true
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.0984201449900866,
+        "prefix_and_target": 0.39150462998077273,
+        "total": 2.5397253578994423
+      }
+    },
+    {
+      "case_id": "TACT-DEF-0004",
+      "title": "低血面对宽场时优先佐伊的整回合免伤",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261005/final.pt",
+        "sha256": "07877b3f74573dbdf6cb3972aafd865181590a495a6dc240d6476f0b8bca7fd8"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65",
+        "prefix_action_count": 61,
+        "prefix_policy_decisions": 26,
+        "prefix_top1_matches_recorded": 19,
+        "prefix_top1_match_rate": 0.7307692307692307,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 45
+          },
+          {
+            "sequence": 18,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 40,
+            "recorded_action_id": 111,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 88
+          },
+          {
+            "sequence": 54,
+            "recorded_action_id": 24,
+            "checkpoint_top1_action_id": 88
+          },
+          {
+            "sequence": 55,
+            "recorded_action_id": 2,
+            "checkpoint_top1_action_id": 88
+          }
+        ]
+      },
+      "target": {
+        "sequence": 62,
+        "value": -0.8352088928222656,
+        "selected_action": {
+          "action_id": 1,
+          "kind": "play",
+          "label": "打出 断头的斩姬·相枛津",
+          "probability": 0.9955691695213318
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10444120,
+              "source_name": "世界的伙伴·佐伊",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "enhance_10"
+            },
+            "action_id": 88,
+            "label": "打出 世界的伙伴·佐伊 · enhance_10",
+            "logit": 35.360530853271484,
+            "probability": 0.004430870059877634
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10644110,
+              "source_name": "断头的斩姬·相枛津",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 1,
+            "label": "打出 断头的斩姬·相枛津",
+            "logit": 40.77524948120117,
+            "probability": 0.9955691695213318
+          }
+        ],
+        "preferred_probability": 0.004430870059877634,
+        "disfavored_probability": 0.9955691695213318,
+        "comparison_preferred_probability": 0.0044308698844984454,
+        "pairwise_logit_margin": -5.4147186279296875,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.1066887869965285,
+        "prefix_and_target": 0.4319805579725653,
+        "total": 2.5889774248935282
+      }
+    },
+    {
+      "case_id": "TACT-EP-0002",
+      "title": "空场且无有效2费动作时不要启用Extra PP",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261006/final.pt",
+        "sha256": "bb7b182f5024bbd6696fb27b14963318fd51a7e452d65f3cd8ed4419621c2635"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a",
+        "prefix_action_count": 3,
+        "prefix_policy_decisions": 1,
+        "prefix_top1_matches_recorded": 0,
+        "prefix_top1_match_rate": 0.0,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 55
+          }
+        ]
+      },
+      "target": {
+        "sequence": 4,
+        "value": -0.17946568131446838,
+        "selected_action": {
+          "action_id": 111,
+          "kind": "extra_pp",
+          "label": "启用 Extra PP",
+          "probability": 0.9930765628814697
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "end_turn"
+            },
+            "action_id": 0,
+            "label": "结束回合",
+            "logit": -11.70604419708252,
+            "probability": 0.006923481356352568
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "extra_pp"
+            },
+            "action_id": 111,
+            "label": "启用 Extra PP",
+            "logit": -6.740155220031738,
+            "probability": 0.9930765628814697
+          }
+        ],
+        "preferred_probability": 0.006923481356352568,
+        "disfavored_probability": 0.9930765628814697,
+        "comparison_preferred_probability": 0.006923481050072843,
+        "pairwise_logit_margin": -4.965888977050781,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 2.0467989831231534,
+        "prefix_and_target": 0.029469241155311465,
+        "total": 2.126126302871853
+      }
+    },
+    {
+      "case_id": "TACT-AOE-0003",
+      "title": "敌方无随从时不要用AOE清掉己方场面",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261006/final.pt",
+        "sha256": "bb7b182f5024bbd6696fb27b14963318fd51a7e452d65f3cd8ed4419621c2635"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "c112a11ab197399c5ae6db08e5c5dd28be8a992f1b8b49ce7b92e40fd264c969",
+        "prefix_action_count": 54,
+        "prefix_policy_decisions": 24,
+        "prefix_top1_matches_recorded": 19,
+        "prefix_top1_match_rate": 0.7916666666666666,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 55
+          },
+          {
+            "sequence": 18,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 54,
+            "recorded_action_id": 24,
+            "checkpoint_top1_action_id": 2
+          }
+        ]
+      },
+      "target": {
+        "sequence": 55,
+        "value": -0.8002604842185974,
+        "selected_action": {
+          "action_id": 2,
+          "kind": "play",
+          "label": "打出 日珥咆哮",
+          "probability": 0.9999299049377441
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10844120,
+              "source_name": "金银绚烂·璐米欧儿&雅尔贞特",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "accelerate_3"
+            },
+            "action_id": 88,
+            "label": "打出 金银绚烂·璐米欧儿&雅尔贞特 · accelerate_3",
+            "logit": 1.8718140125274658,
+            "probability": 3.56355776602868e-05
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10542310,
+              "source_name": "日珥咆哮",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 2,
+            "label": "打出 日珥咆哮",
+            "logit": 12.113909721374512,
+            "probability": 0.9999299049377441
+          }
+        ],
+        "preferred_probability": 3.56355776602868e-05,
+        "disfavored_probability": 0.9999299049377441,
+        "comparison_preferred_probability": 3.563680568624338e-05,
+        "pairwise_logit_margin": -10.242095708847046,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.9715490681119263,
+        "prefix_and_target": 0.39175210800021887,
+        "total": 2.415882241912186
+      }
+    },
+    {
+      "case_id": "TACT-DEF-0004",
+      "title": "低血面对宽场时优先佐伊的整回合免伤",
+      "checkpoint": {
+        "path": "/home/hoo/.local/share/runtime-cache/workspace/data/checkpoints/ppo_fresh_league_20m_20260813/generation_019/seed_20261006/final.pt",
+        "sha256": "bb7b182f5024bbd6696fb27b14963318fd51a7e452d65f3cd8ed4419621c2635"
+      },
+      "replay": {
+        "valid": true,
+        "state_sha256": "ec37ae0c4815d22d54d9bd7147f95dc941ae9c1d9fdeea6ac071a5f0598c5c65",
+        "prefix_action_count": 61,
+        "prefix_policy_decisions": 26,
+        "prefix_top1_matches_recorded": 21,
+        "prefix_top1_match_rate": 0.8076923076923077,
+        "teacher_forced_divergences": [
+          {
+            "sequence": 2,
+            "recorded_action_id": 46,
+            "checkpoint_top1_action_id": 55
+          },
+          {
+            "sequence": 18,
+            "recorded_action_id": 3,
+            "checkpoint_top1_action_id": 1
+          },
+          {
+            "sequence": 52,
+            "recorded_action_id": 91,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 53,
+            "recorded_action_id": 108,
+            "checkpoint_top1_action_id": 2
+          },
+          {
+            "sequence": 54,
+            "recorded_action_id": 24,
+            "checkpoint_top1_action_id": 2
+          }
+        ]
+      },
+      "target": {
+        "sequence": 62,
+        "value": -0.9236486554145813,
+        "selected_action": {
+          "action_id": 1,
+          "kind": "play",
+          "label": "打出 断头的斩姬·相枛津",
+          "probability": 0.9784507751464844
+        },
+        "preferred": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10444120,
+              "source_name": "世界的伙伴·佐伊",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "enhance_10"
+            },
+            "action_id": 88,
+            "label": "打出 世界的伙伴·佐伊 · enhance_10",
+            "logit": 0.7654561996459961,
+            "probability": 0.018283624202013016
+          }
+        ],
+        "disfavored": [
+          {
+            "selector": {
+              "kind": "play",
+              "source_card_id": 10644110,
+              "source_name": "断头的斩姬·相枛津",
+              "source_zone": "hand",
+              "source_occurrence": 0,
+              "mode_id": "normal"
+            },
+            "action_id": 1,
+            "label": "打出 断头的斩姬·相枛津",
+            "logit": 4.745420932769775,
+            "probability": 0.9784507751464844
+          }
+        ],
+        "preferred_probability": 0.018283624202013016,
+        "disfavored_probability": 0.9784507751464844,
+        "comparison_preferred_probability": 0.01834352683519689,
+        "pairwise_logit_margin": -3.9799647331237793,
+        "pairwise_pass": false,
+        "top1_preferred": false,
+        "pass": false
+      },
+      "timing_seconds": {
+        "load_and_setup": 1.99787369905971,
+        "prefix_and_target": 0.43401993508450687,
+        "total": 2.4828495278488845
+      }
+    }
+  ],
+  "generated_at": "2026-08-14T06:20:33.884268+00:00",
+  "case_files": [
+    "/home/hoo/.local/share/runtime-cache/workspace/data/tactical_scenarios/TACT-EP-0002-empty-board-extra-pp.json",
+    "/home/hoo/.local/share/runtime-cache/workspace/data/tactical_scenarios/TACT-AOE-0003-avoid-self-board-wipe.json",
+    "/home/hoo/.local/share/runtime-cache/workspace/data/tactical_scenarios/TACT-DEF-0004-zooey-survival.json"
+  ]
+}

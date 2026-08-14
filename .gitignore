@@ -54,6 +54,13 @@ data/reports/league_training/scale_5m/final_7m_strength/vs_heuristic/
 data/reports/league_training/scale_5m/final_7m_strength/launcher.log
 data/reports/league_training/scale_5m/final_7m_strength/runner.pid
 
+# Per-match evaluation payloads are reproducible but too noisy for source
+# control. Keep compact manifests, summaries, analyses, and plots beside them.
+data/reports/ppo_*_strength_*/vs_*/
+data/reports/ppo_*_vs_*_*/raw/
+data/reports/tactical_suite/*_raw.json
+data/reports/tactical_suite/*_raw.md
+
 # Local database/query scratch files
 data/swb.db
 data/swb.sqlite3
