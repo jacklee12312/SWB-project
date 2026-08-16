@@ -9,6 +9,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
+from swb.integration.vision import VisionSnapshotStore
 from swb.simulator import MatchSimulator
 from swb.simulator.server import build_server
 
@@ -88,6 +89,12 @@ def main() -> None:
         type=Path,
         default=PROJECT_ROOT / "data" / "match_history",
     )
+    parser.add_argument(
+        "--vision-state",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "vision_bridge" / "latest.json",
+        help="atomically persist the latest validated SWB Vision snapshot",
+    )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--frontend-port", type=int, default=3000)
@@ -109,7 +116,16 @@ def main() -> None:
         checkpoint_directory=args.checkpoint_directory,
         device=args.device,
     )
-    server = build_server(simulator, host=args.host, port=args.port)
+    vision_store = VisionSnapshotStore(
+        simulator.assets.catalog.resolve,
+        latest_path=args.vision_state,
+    )
+    server = build_server(
+        simulator,
+        host=args.host,
+        port=args.port,
+        vision_store=vision_store,
+    )
     frontend = None
     try:
         if not args.no_frontend:

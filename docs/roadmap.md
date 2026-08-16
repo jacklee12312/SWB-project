@@ -1,6 +1,6 @@
 # SWB Engine Roadmap
 
-Last refreshed: 2026-07-29.
+Last refreshed: 2026-08-15.
 
 This document describes the current executable baseline, the active work
 sequence, and known remaining risks. It is not an append-only development
@@ -160,6 +160,20 @@ Relevant design documents:
 - Leader panels display deck/hand/graveyard counts, Faith/emblems, and class
   resources; hand cards display Union Burst/Super Skybound Art progress when
   defined.
+
+### SWB Vision Boundary
+
+- The local simulator service accepts `swb-vision-card-snapshot` v1 over a
+  loopback-only HTTP endpoint and atomically persists the latest validated
+  payload.
+- Cross-frame-committed card IDs are resolved through the runtime Catalog;
+  provisional, unknown, and Catalog-missing observations are never promoted.
+- Vision ingestion is isolated from deterministic `GameState`. A machine-
+  readable capability gate blocks policy use until scene, side, zone, runtime
+  stats, resources, and real-client legal actions are available.
+- The next coherent slice is calibrated self/opponent and hand/board zone
+  assignment. Full Observation reconstruction and policy advice remain later
+  slices rather than inferred defaults.
 
 ## Active Work Sequence
 

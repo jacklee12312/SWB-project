@@ -81,6 +81,20 @@ history. Use `--checkpoint` to choose the initial model,
 local GPU inference, and `--frontend-port` / `--port` when the default ports are
 occupied.
 
+### SWB Vision bridge
+
+The simulator service now accepts versioned card-level snapshots from the
+separate `E:\SWB vision` runtime at `POST /api/vision/snapshot`. Inspect the
+latest validated snapshot, local Catalog mapping, and policy readiness gate at
+`GET /api/vision/state`; the latest record is atomically persisted under the
+ignored `data/vision_bridge/latest.json`.
+
+This first boundary accepts only cross-frame-confirmed card identities. It does
+not mutate deterministic engine state and cannot invoke PPO yet: side, zone,
+runtime stats, resources, scene stability, and real-client legal actions remain
+explicit blockers. See [Vision integration v1](docs/vision_integration.md) for
+the contract and launch commands.
+
 All-class checkpoints whose training configuration has no fixed
 `training_deck` are also playable. They show no specialist marker, use the
 human and AI deck selections from the toolbar, and fall back deterministically
