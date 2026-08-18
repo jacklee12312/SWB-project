@@ -40,6 +40,15 @@ CHECKPOINT_CONFIG_OVERRIDE_FIELDS = frozenset({
     "opponent_max_history",
     "opponent_snapshot_interval_steps",
     "opponent_batching_mode",
+    "opponent_search_probability",
+    "opponent_search_determinizations",
+    "opponent_search_simulations",
+    "opponent_search_max_depth",
+    "opponent_search_c_puct",
+    "opponent_search_root_uniform_prior_mix",
+    "opponent_search_leaf_batch_size",
+    "opponent_search_tree_workers",
+    "opponent_search_reuse_determinized_environment",
     # Explicit experimental PPO overrides. These are never applied by a
     # normal resume; callers must name each changed field so ablations remain
     # visible in the checkpoint and training report.
@@ -110,6 +119,7 @@ def build_checkpoint(trainer: PPOTrainer) -> dict[str, object]:
             "opponent_pool": trainer.opponent_pool.state_dict(),
             "opponent_scheduler": trainer.opponent_scheduler.state_dict(),
             "opponent_cache_metrics": trainer.opponent_cache_metrics(),
+            "opponent_search_metrics": dict(trainer.opponent_search_metrics),
             "resume_config_overrides": getattr(
                 trainer, "resume_config_overrides", {}
             ),
@@ -506,6 +516,13 @@ def load_checkpoint(
         cache_metrics.get("model_switches", 0)
     )
     trainer._last_opponent_cache_key = cache_metrics.get("last_key")
+    trainer.opponent_search_metrics.update({
+        str(key): float(value)
+        for key, value in trainer_state.get(
+            "opponent_search_metrics", {}
+        ).items()
+        if key in trainer.opponent_search_metrics
+    })
 
     if restore_rng_state and fork_master_seed is None:
         rng = payload["rng"]

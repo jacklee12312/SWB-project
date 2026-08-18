@@ -40,6 +40,12 @@ from swb.rl.policy import (
 )
 from swb.rl.runtime import WorkerAssetsSnapshot
 from swb.rl.seeding import episode_seeds
+from swb.search.determinization import KnownDeckDeterminizationError
+from swb.search.mcts import MCTSConfig, run_known_deck_mcts
+from swb.search.ppo_evaluator import (
+    PPOPolicyValueEvaluator,
+    RecurrentEvaluatorState,
+)
 
 
 @dataclass(frozen=True)
@@ -76,6 +82,15 @@ class PPOConfig:
     opponent_batching_mode: str = "sequential"
     opponent_max_history: int = 8
     opponent_snapshot_interval_steps: int = 50_000
+    opponent_search_probability: float = 0.0
+    opponent_search_determinizations: int = 1
+    opponent_search_simulations: int = 16
+    opponent_search_max_depth: int = 8
+    opponent_search_c_puct: float = 1.5
+    opponent_search_root_uniform_prior_mix: float = 0.25
+    opponent_search_leaf_batch_size: int = 1
+    opponent_search_tree_workers: int = 1
+    opponent_search_reuse_determinized_environment: bool = False
     rollout_workers: int = 1
     rollout_result_timeout_seconds: float = 120.0
     rollout_worker_torch_threads: int = 2
@@ -110,6 +125,11 @@ class PPOConfig:
             self.opponent_model_cache_max_bytes,
             self.opponent_max_history,
             self.opponent_snapshot_interval_steps,
+            self.opponent_search_determinizations,
+            self.opponent_search_simulations,
+            self.opponent_search_max_depth,
+            self.opponent_search_leaf_batch_size,
+            self.opponent_search_tree_workers,
             self.rollout_workers,
             self.rollout_worker_torch_threads,
         )
@@ -146,6 +166,37 @@ class PPOConfig:
         if self.central_inference_batch_wait_seconds < 0:
             raise ValueError(
                 "central_inference_batch_wait_seconds must be non-negative"
+            )
+        if (
+            not math.isfinite(self.opponent_search_probability)
+            or not 0.0 <= self.opponent_search_probability <= 1.0
+        ):
+            raise ValueError("opponent_search_probability must be between 0 and 1")
+        if (
+            not math.isfinite(self.opponent_search_c_puct)
+            or self.opponent_search_c_puct <= 0
+        ):
+            raise ValueError("opponent_search_c_puct must be positive and finite")
+        if (
+            not math.isfinite(self.opponent_search_root_uniform_prior_mix)
+            or not 0.0
+            <= self.opponent_search_root_uniform_prior_mix
+            <= 1.0
+        ):
+            raise ValueError(
+                "opponent_search_root_uniform_prior_mix must be between 0 and 1"
+            )
+        if not isinstance(
+            self.opponent_search_reuse_determinized_environment,
+            bool,
+        ):
+            raise ValueError(
+                "opponent_search_reuse_determinized_environment must be a bool"
+            )
+        if self.opponent_search_probability > 0 and self.rollout_workers != 1:
+            raise ValueError(
+                "opponent search v1 requires rollout_workers=1; vector-worker "
+                "batched leaf evaluation is not implemented yet"
             )
         if self.match_setup not in MATCH_SETUP_VALUES:
             raise ValueError("match_setup must be 'legacy' or 'official'")
@@ -494,6 +545,15 @@ class PPOTrainer:
         self._opponent_model_switches = 0
         self._last_opponent_cache_key: str | None = None
         self._compiled_central_inference_enabled = False
+        self.opponent_search_metrics: dict[str, float] = {
+            "eligible_decisions": 0.0,
+            "attempted_decisions": 0.0,
+            "completed_decisions": 0.0,
+            "fallback_decisions": 0.0,
+            "changed_actions": 0.0,
+            "search_seconds": 0.0,
+            "simulations": 0.0,
+        }
         self.last_collect_timing: dict[str, float] = {}
         self.last_update_timing: dict[str, float] = {}
         self._batched_v41_learner = True
@@ -910,6 +970,66 @@ class PPOTrainer:
             }
             self._prepare_opponent()
 
+    def _search_opponent_action(
+        self,
+        *,
+        player_id: int,
+        hidden_before: torch.Tensor,
+        policy_mask: torch.Tensor,
+    ) -> int:
+        assert self.env is not None
+        assert self.opponent_model is not None
+        assert self.current_episode_id is not None
+        hidden_by_player = [
+            self.opponent_model.initial_state(1, device=self.device)
+            for _ in (0, 1)
+        ]
+        hidden_by_player[player_id] = hidden_before.detach()
+        evaluator = PPOPolicyValueEvaluator(
+            model=self.opponent_model,
+            flattener=self.flattener,
+            device=self.device,
+        )
+        search_index = int(self.opponent_search_metrics["attempted_decisions"])
+        search_seed = (
+            self.master_seed * 1_000_003
+            + self.current_episode_id * 97_409
+            + self.current_episode_agent_steps * 7_919
+            + search_index
+        ) % (2**31 - 1)
+        result = run_known_deck_mcts(
+            self.env,
+            root_player=player_id,
+            evaluator=evaluator,
+            evaluator_state=RecurrentEvaluatorState(
+                hidden_by_player=(hidden_by_player[0], hidden_by_player[1])
+            ),
+            config=MCTSConfig(
+                determinizations=self.config.opponent_search_determinizations,
+                simulations_per_determinization=(
+                    self.config.opponent_search_simulations
+                ),
+                max_depth=self.config.opponent_search_max_depth,
+                c_puct=self.config.opponent_search_c_puct,
+                root_uniform_prior_mix=(
+                    self.config.opponent_search_root_uniform_prior_mix
+                ),
+                seed=search_seed,
+                leaf_batch_size=self.config.opponent_search_leaf_batch_size,
+                tree_workers=self.config.opponent_search_tree_workers,
+                reuse_determinized_environment=(
+                    self.config.opponent_search_reuse_determinized_environment
+                ),
+            ),
+            root_action_mask=(
+                policy_mask.squeeze(0).detach().cpu().numpy().astype(np.bool_)
+            ),
+        )
+        self.opponent_search_metrics["simulations"] += float(
+            result.total_simulations
+        )
+        return result.selected_action
+
     def _policy_action(
         self,
         player_id: int,
@@ -969,13 +1089,43 @@ class PPOTrainer:
             )
             masked = self.opponent_model.masked_logits(logits, mask)
             probabilities = torch.softmax(masked, dim=-1)
-            action_tensor = torch.multinomial(
-                probabilities, 1, generator=self.torch_generator
-            )
-            log_prob = torch.log_softmax(masked, dim=-1).gather(-1, action_tensor)
         self.opponent_hidden = next_hidden.detach()
+        self.opponent_search_metrics["eligible_decisions"] += 1.0
+        run_search = (
+            self.config.opponent_search_probability > 0
+            and self.opponent_rng.random()
+            < self.config.opponent_search_probability
+        )
+        action: int | None = None
+        if run_search:
+            self.opponent_search_metrics["attempted_decisions"] += 1.0
+            search_started = time.perf_counter()
+            try:
+                action = self._search_opponent_action(
+                    player_id=player_id,
+                    hidden_before=hidden_before,
+                    policy_mask=mask,
+                )
+            except KnownDeckDeterminizationError:
+                self.opponent_search_metrics["fallback_decisions"] += 1.0
+            else:
+                self.opponent_search_metrics["completed_decisions"] += 1.0
+                policy_argmax = int(torch.argmax(masked, dim=-1).item())
+                if action != policy_argmax:
+                    self.opponent_search_metrics["changed_actions"] += 1.0
+            finally:
+                self.opponent_search_metrics["search_seconds"] += (
+                    time.perf_counter() - search_started
+                )
+        if action is None:
+            action = int(
+                torch.multinomial(
+                    probabilities, 1, generator=self.torch_generator
+                ).item()
+            )
+        log_prob = torch.log_softmax(masked, dim=-1)[0, action]
         return (
-            int(action_tensor.item()),
+            action,
             float(log_prob.item()),
             float(value.item()),
             hidden_before,
@@ -1110,6 +1260,7 @@ class PPOTrainer:
         extra_pp_suppressed_actions_before = (
             self.fusion_cancel_guard.extra_pp_suppressed_actions
         )
+        opponent_search_before = dict(self.opponent_search_metrics)
         starting_episodes = self.completed_episodes
         records: list[_Record] = []
         bootstrap: dict[tuple[int, int], float] = {}
@@ -1223,6 +1374,12 @@ class PPOTrainer:
                 self.fusion_cancel_guard.extra_pp_suppressed_actions
                 - extra_pp_suppressed_actions_before
             ),
+            **{
+                f"opponent_search_{key}": float(
+                    value - opponent_search_before.get(key, 0.0)
+                )
+                for key, value in self.opponent_search_metrics.items()
+            },
         }
         return records, bootstrap, boundaries
 

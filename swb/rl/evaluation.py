@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import math
 import random
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -30,6 +31,12 @@ from swb.rl.ppo import ObservationFlattener, PPOTrainer
 from swb.rl.runtime import WorkerAssetsSnapshot
 from swb.rl.seeding import derive_seed
 from swb.rl.versioning import ExperimentVersions, stable_json_sha256
+from swb.search.determinization import KnownDeckDeterminizationError
+from swb.search.mcts import MCTSConfig, run_known_deck_mcts
+from swb.search.ppo_evaluator import (
+    PPOPolicyValueEvaluator,
+    RecurrentEvaluatorState,
+)
 
 
 @dataclass(frozen=True)
@@ -43,6 +50,14 @@ class EvaluationConfig:
     match_setup: str = MATCH_SETUP_OFFICIAL
     training_deck: str | None = None
     full_matchup_matrix: bool = False
+    opponent_search_determinizations: int = 1
+    opponent_search_simulations: int = 16
+    opponent_search_max_depth: int = 8
+    opponent_search_c_puct: float = 1.5
+    opponent_search_root_uniform_prior_mix: float = 1.0
+    opponent_search_leaf_batch_size: int = 4
+    opponent_search_tree_workers: int = 1
+    opponent_search_reuse_determinized_environment: bool = True
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -58,6 +73,7 @@ class EvaluationConfig:
             "random_legal",
             "fixed",
             "heuristic_v1",
+            "mcts_current",
         }:
             raise ValueError(f"unsupported opponent kind {self.opponent_kind!r}")
         if self.opponent_kind == "historical" and not self.opponent_checkpoint:
@@ -75,6 +91,43 @@ class EvaluationConfig:
                 raise ValueError(
                     "full_matchup_matrix cannot use one fixed training deck"
                 )
+        for name, value, minimum in (
+            (
+                "opponent_search_determinizations",
+                self.opponent_search_determinizations,
+                1,
+            ),
+            (
+                "opponent_search_simulations",
+                self.opponent_search_simulations,
+                2,
+            ),
+            ("opponent_search_max_depth", self.opponent_search_max_depth, 1),
+            (
+                "opponent_search_leaf_batch_size",
+                self.opponent_search_leaf_batch_size,
+                1,
+            ),
+            (
+                "opponent_search_tree_workers",
+                self.opponent_search_tree_workers,
+                1,
+            ),
+        ):
+            if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+                raise ValueError(f"{name} must be an integer >= {minimum}")
+        if (
+            not math.isfinite(self.opponent_search_c_puct)
+            or self.opponent_search_c_puct <= 0
+        ):
+            raise ValueError("opponent_search_c_puct must be positive and finite")
+        if (
+            not math.isfinite(self.opponent_search_root_uniform_prior_mix)
+            or not 0.0 <= self.opponent_search_root_uniform_prior_mix <= 1.0
+        ):
+            raise ValueError(
+                "opponent_search_root_uniform_prior_mix must be between zero and one"
+            )
 
 
 def _evaluation_class_matchups(
@@ -200,6 +253,130 @@ class _RecurrentPolicy(_Policy):
         return action
 
 
+class _MCTSRecurrentPolicy(_RecurrentPolicy):
+    """Use one frozen recurrent checkpoint to guide every MCTS decision."""
+
+    def __init__(
+        self,
+        model: MaskedPolicyNetwork,
+        flattener: ObservationFlattener,
+        device: torch.device,
+        observation_version: str,
+        *,
+        search_config: MCTSConfig,
+    ) -> None:
+        super().__init__(model, flattener, device, observation_version)
+        self.search_config = search_config
+        self.decision_index = 0
+        self.search_metrics: dict[str, float] = {}
+
+    def reset(self) -> None:
+        super().reset()
+        self.decision_index = 0
+        self.search_metrics = {
+            "eligible_decisions": 0.0,
+            "completed_decisions": 0.0,
+            "fallback_decisions": 0.0,
+            "changed_actions": 0.0,
+            "simulations": 0.0,
+            "search_seconds": 0.0,
+        }
+
+    def action(self, env, player_id, action_mask) -> int:
+        policy_mask = self.fusion_cancel_guard.policy_mask(
+            env, player_id, action_mask
+        )
+        observation = _policy_observation(
+            env,
+            observation_version=self.observation_version,
+            perspective=player_id,
+            action_mask=policy_mask,
+        )
+        vector = torch.from_numpy(self.flattener.encode(observation)).to(
+            self.device
+        ).unsqueeze(0)
+        card_indices = torch.from_numpy(
+            self.flattener.encode_cards(observation)
+        ).to(self.device).unsqueeze(0)
+        mask = torch.from_numpy(policy_mask).to(self.device).unsqueeze(0)
+        hidden_before = self.hidden[player_id]
+        with torch.no_grad():
+            logits, _, hidden = self.model.forward_step(
+                vector, hidden_before, card_indices
+            )
+            masked = self.model.masked_logits(logits, mask)
+        self.hidden[player_id] = hidden.detach()
+        raw_action = int(masked.argmax(dim=-1).item())
+
+        self.search_metrics["eligible_decisions"] += 1.0
+        started = time.perf_counter()
+        action: int | None = None
+        try:
+            search_hidden = [
+                self.model.initial_state(1, device=self.device)
+                for _ in (0, 1)
+            ]
+            search_hidden[player_id] = hidden_before.detach()
+            evaluator = PPOPolicyValueEvaluator(
+                model=self.model,
+                flattener=self.flattener,
+                device=self.device,
+            )
+            result = run_known_deck_mcts(
+                env,
+                root_player=player_id,
+                evaluator=evaluator,
+                evaluator_state=RecurrentEvaluatorState(
+                    hidden_by_player=(search_hidden[0], search_hidden[1])
+                ),
+                config=MCTSConfig(
+                    determinizations=self.search_config.determinizations,
+                    simulations_per_determinization=(
+                        self.search_config.simulations_per_determinization
+                    ),
+                    max_depth=self.search_config.max_depth,
+                    c_puct=self.search_config.c_puct,
+                    root_uniform_prior_mix=(
+                        self.search_config.root_uniform_prior_mix
+                    ),
+                    seed=derive_seed(
+                        self.search_config.seed,
+                        "evaluation_mcts_decision",
+                        self.decision_index,
+                    ),
+                    verify_public_invariance=(
+                        self.search_config.verify_public_invariance
+                    ),
+                    leaf_batch_size=self.search_config.leaf_batch_size,
+                    tree_workers=self.search_config.tree_workers,
+                    reuse_determinized_environment=(
+                        self.search_config.reuse_determinized_environment
+                    ),
+                ),
+                root_action_mask=policy_mask,
+            )
+            action = result.selected_action
+            self.search_metrics["completed_decisions"] += 1.0
+            self.search_metrics["simulations"] += float(
+                result.total_simulations
+            )
+            if action != raw_action:
+                self.search_metrics["changed_actions"] += 1.0
+        except KnownDeckDeterminizationError:
+            self.search_metrics["fallback_decisions"] += 1.0
+        finally:
+            self.search_metrics["search_seconds"] += (
+                time.perf_counter() - started
+            )
+            self.decision_index += 1
+
+        selected = raw_action if action is None else action
+        self.fusion_cancel_guard.record_selected_action(
+            env, player_id, selected
+        )
+        return selected
+
+
 def _policy_observation(
     env: ShadowverseEnv,
     *,
@@ -284,6 +461,30 @@ def _opponent_policy(
             trainer.flattener,
             trainer.device,
             trainer.config.observation_version,
+        )
+    if config.opponent_kind == "mcts_current":
+        return _MCTSRecurrentPolicy(
+            trainer.model,
+            trainer.flattener,
+            trainer.device,
+            trainer.config.observation_version,
+            search_config=MCTSConfig(
+                determinizations=config.opponent_search_determinizations,
+                simulations_per_determinization=(
+                    config.opponent_search_simulations
+                ),
+                max_depth=config.opponent_search_max_depth,
+                c_puct=config.opponent_search_c_puct,
+                root_uniform_prior_mix=(
+                    config.opponent_search_root_uniform_prior_mix
+                ),
+                seed=seed,
+                leaf_batch_size=config.opponent_search_leaf_batch_size,
+                tree_workers=config.opponent_search_tree_workers,
+                reuse_determinized_environment=(
+                    config.opponent_search_reuse_determinized_environment
+                ),
+            ),
         )
     historical = historical_trainer
     if historical is None:
@@ -680,6 +881,9 @@ def evaluate(
                             learner_policy.fusion_cancel_guard.extra_pp_suppressed_actions
                             + opponent.fusion_cancel_guard.extra_pp_suppressed_actions
                         ),
+                        "opponent_search": dict(
+                            getattr(opponent, "search_metrics", {})
+                        ),
                     })
     finally:
         random.setstate(python_rng)
@@ -780,6 +984,25 @@ def evaluate(
             "fusion-cancel-retry-v1+empty-extra-pp-v1"
         ),
     }
+    if config.opponent_kind == "mcts_current":
+        configuration["opponent_search"] = {
+            "scope": "every opponent decision with supported hidden state",
+            "determinizations": config.opponent_search_determinizations,
+            "simulations_per_determinization": (
+                config.opponent_search_simulations
+            ),
+            "max_depth": config.opponent_search_max_depth,
+            "c_puct": config.opponent_search_c_puct,
+            "root_uniform_prior_mix": (
+                config.opponent_search_root_uniform_prior_mix
+            ),
+            "leaf_batch_size": config.opponent_search_leaf_batch_size,
+            "tree_workers": config.opponent_search_tree_workers,
+            "reuse_determinized_environment": (
+                config.opponent_search_reuse_determinized_environment
+            ),
+            "unsupported_hidden_state_policy": "fallback_to_raw_argmax",
+        }
     if opponent_checkpoint_sha256 is not None:
         configuration["opponent_checkpoint_sha256"] = (
             opponent_checkpoint_sha256
@@ -837,6 +1060,22 @@ def evaluate(
         "decks": deck_manifests,
         "games": results,
     }
+    if config.opponent_kind == "mcts_current":
+        search_metric_names = (
+            "eligible_decisions",
+            "completed_decisions",
+            "fallback_decisions",
+            "changed_actions",
+            "simulations",
+            "search_seconds",
+        )
+        report["metrics"]["opponent_search"] = {
+            name: sum(
+                float(game.get("opponent_search", {}).get(name, 0.0))
+                for game in results
+            )
+            for name in search_metric_names
+        }
     report["evaluation_suite_sha256"] = stable_json_sha256({
         "configuration": configuration,
         "versions": versions,

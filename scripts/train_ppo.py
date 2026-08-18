@@ -39,6 +39,15 @@ RUNTIME_OVERRIDE_FIELDS = (
     "central_inference_batch_wait_seconds",
     "opponent_model_cache_size",
     "opponent_model_cache_max_bytes",
+    "opponent_search_probability",
+    "opponent_search_determinizations",
+    "opponent_search_simulations",
+    "opponent_search_max_depth",
+    "opponent_search_c_puct",
+    "opponent_search_root_uniform_prior_mix",
+    "opponent_search_leaf_batch_size",
+    "opponent_search_tree_workers",
+    "opponent_search_reuse_determinized_environment",
 )
 
 
@@ -98,6 +107,26 @@ def _resume_config_overrides(
                 args.opponent_snapshot_interval_steps
             ),
             "opponent_batching_mode": args.opponent_batching_mode,
+        })
+    if getattr(args, "resume_opponent_search_overrides", False):
+        overrides.update({
+            "opponent_search_probability": args.opponent_search_probability,
+            "opponent_search_determinizations": (
+                args.opponent_search_determinizations
+            ),
+            "opponent_search_simulations": args.opponent_search_simulations,
+            "opponent_search_max_depth": args.opponent_search_max_depth,
+            "opponent_search_c_puct": args.opponent_search_c_puct,
+            "opponent_search_root_uniform_prior_mix": (
+                args.opponent_search_root_uniform_prior_mix
+            ),
+            "opponent_search_leaf_batch_size": (
+                args.opponent_search_leaf_batch_size
+            ),
+            "opponent_search_tree_workers": args.opponent_search_tree_workers,
+            "opponent_search_reuse_determinized_environment": (
+                args.opponent_search_reuse_determinized_environment
+            ),
         })
     if args.resume_learning_rate is not None:
         overrides["learning_rate"] = args.resume_learning_rate
@@ -260,6 +289,35 @@ def main() -> None:
     parser.add_argument(
         "--opponent-snapshot-interval-steps", type=int, default=2_500
     )
+    parser.add_argument("--opponent-search-probability", type=float, default=0.0)
+    parser.add_argument(
+        "--opponent-search-determinizations", type=int, default=1
+    )
+    parser.add_argument("--opponent-search-simulations", type=int, default=16)
+    parser.add_argument("--opponent-search-max-depth", type=int, default=8)
+    parser.add_argument("--opponent-search-c-puct", type=float, default=1.5)
+    parser.add_argument(
+        "--opponent-search-root-uniform-prior-mix",
+        type=float,
+        default=0.25,
+    )
+    parser.add_argument(
+        "--opponent-search-leaf-batch-size",
+        type=int,
+        default=1,
+        help="MCTS leaves evaluated together in one policy GPU forward pass",
+    )
+    parser.add_argument(
+        "--opponent-search-tree-workers",
+        type=int,
+        default=1,
+        help="CPU threads advancing independent determinization trees",
+    )
+    parser.add_argument(
+        "--opponent-search-reuse-determinized-environment",
+        action="store_true",
+        help="reuse sampled hidden worlds as the first MCTS workspace",
+    )
     parser.add_argument(
         "--checkpoint",
         type=Path,
@@ -310,6 +368,14 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--resume-opponent-search-overrides",
+        action="store_true",
+        help=(
+            "when resuming, explicitly enable or replace the guarded frozen-"
+            "opponent MCTS experiment settings supplied on this command line"
+        ),
+    )
+    parser.add_argument(
         "--checkpoint-interval-agent-steps",
         type=int,
         default=0,
@@ -349,6 +415,11 @@ def main() -> None:
         args.transformer_layers,
         args.attention_heads,
         args.feedforward_dim,
+        args.opponent_search_determinizations,
+        args.opponent_search_simulations,
+        args.opponent_search_max_depth,
+        args.opponent_search_leaf_batch_size,
+        args.opponent_search_tree_workers,
     )
     if any(value <= 0 for value in positive_dimensions):
         parser.error("training step counts and model dimensions must be positive")
@@ -377,6 +448,8 @@ def main() -> None:
         parser.error("--resume-runtime-overrides requires --resume")
     if args.resume_opponent_pool_overrides and args.resume is None:
         parser.error("--resume-opponent-pool-overrides requires --resume")
+    if args.resume_opponent_search_overrides and args.resume is None:
+        parser.error("--resume-opponent-search-overrides requires --resume")
     if args.fork_master_seed is not None and args.resume is None:
         parser.error("--fork-master-seed requires --resume")
     if (
@@ -410,6 +483,16 @@ def main() -> None:
         parser.error("--opponent-model-cache-size must be positive")
     if args.opponent_model_cache_max_mib <= 0:
         parser.error("--opponent-model-cache-max-mib must be positive")
+    if not 0.0 <= args.opponent_search_probability <= 1.0:
+        parser.error("--opponent-search-probability must be between zero and one")
+    if args.opponent_search_c_puct <= 0:
+        parser.error("--opponent-search-c-puct must be positive")
+    if not 0.0 <= args.opponent_search_root_uniform_prior_mix <= 1.0:
+        parser.error(
+            "--opponent-search-root-uniform-prior-mix must be between zero and one"
+        )
+    if args.opponent_search_probability > 0 and args.rollout_workers != 1:
+        parser.error("opponent search v1 requires --rollout-workers 1")
     if (
         args.opponent_external_weight > 0
         and args.opponent_external_manifest is None
@@ -528,6 +611,25 @@ def main() -> None:
                 opponent_max_history=args.opponent_max_history,
                 opponent_snapshot_interval_steps=(
                     args.opponent_snapshot_interval_steps
+                ),
+                opponent_search_probability=args.opponent_search_probability,
+                opponent_search_determinizations=(
+                    args.opponent_search_determinizations
+                ),
+                opponent_search_simulations=args.opponent_search_simulations,
+                opponent_search_max_depth=args.opponent_search_max_depth,
+                opponent_search_c_puct=args.opponent_search_c_puct,
+                opponent_search_root_uniform_prior_mix=(
+                    args.opponent_search_root_uniform_prior_mix
+                ),
+                opponent_search_leaf_batch_size=(
+                    args.opponent_search_leaf_batch_size
+                ),
+                opponent_search_tree_workers=(
+                    args.opponent_search_tree_workers
+                ),
+                opponent_search_reuse_determinized_environment=(
+                    args.opponent_search_reuse_determinized_environment
                 ),
                 rollout_workers=args.rollout_workers,
                 rollout_worker_torch_threads=args.rollout_worker_threads,

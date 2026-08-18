@@ -60,10 +60,26 @@ def main() -> None:
             "fixed",
             "heuristic_v1",
             "historical",
+            "mcts_current",
         ),
         default="random_legal",
     )
     parser.add_argument("--opponent-checkpoint", type=Path)
+    parser.add_argument("--opponent-search-determinizations", type=int, default=1)
+    parser.add_argument("--opponent-search-simulations", type=int, default=16)
+    parser.add_argument("--opponent-search-max-depth", type=int, default=8)
+    parser.add_argument("--opponent-search-c-puct", type=float, default=1.5)
+    parser.add_argument(
+        "--opponent-search-root-uniform-prior-mix",
+        type=float,
+        default=1.0,
+    )
+    parser.add_argument("--opponent-search-leaf-batch-size", type=int, default=4)
+    parser.add_argument("--opponent-search-tree-workers", type=int, default=1)
+    parser.add_argument(
+        "--opponent-search-no-reuse-determinized-environment",
+        action="store_true",
+    )
     parser.add_argument(
         "--output",
         type=Path,
@@ -114,6 +130,22 @@ def main() -> None:
             match_setup=args.match_setup,
             training_deck=args.training_deck,
             full_matchup_matrix=args.full_matchup_matrix,
+            opponent_search_determinizations=(
+                args.opponent_search_determinizations
+            ),
+            opponent_search_simulations=args.opponent_search_simulations,
+            opponent_search_max_depth=args.opponent_search_max_depth,
+            opponent_search_c_puct=args.opponent_search_c_puct,
+            opponent_search_root_uniform_prior_mix=(
+                args.opponent_search_root_uniform_prior_mix
+            ),
+            opponent_search_leaf_batch_size=(
+                args.opponent_search_leaf_batch_size
+            ),
+            opponent_search_tree_workers=args.opponent_search_tree_workers,
+            opponent_search_reuse_determinized_environment=(
+                not args.opponent_search_no_reuse_determinized_environment
+            ),
         ),
     )
     report["checkpoint"] = {

@@ -1,0 +1,382 @@
+from __future__ import annotations
+
+import copy
+import unittest
+from dataclasses import dataclass
+
+import torch
+
+from swb.db.repository import CardDefinition
+from swb.engine.environment import ShadowverseEnv
+from swb.engine.origin import CardOrigin
+from swb.rl.ppo import ObservationFlattener, RecurrentMaskedActorCritic
+from swb.search.determinization import (
+    KnownDeckDeterminizationError,
+    determinize_known_decks,
+)
+from swb.search.mcts import (
+    MCTSConfig,
+    PolicyValueEvaluation,
+    PolicyValueRequest,
+    run_known_deck_mcts,
+    run_mcts,
+)
+from swb.search.ppo_evaluator import PPOPolicyValueEvaluator
+
+
+def card(card_id: int) -> CardDefinition:
+    return CardDefinition(
+        card_id=card_id,
+        card_set_id=10000,
+        class_id=1,
+        class_name="精灵",
+        name=f"card-{card_id}",
+        cost=1,
+        card_type="随从",
+        attack=1,
+        life=1,
+        keywords=frozenset(),
+        support_level="basic",
+        is_collectible=True,
+    )
+
+
+def environment() -> ShadowverseEnv:
+    deck_a = [card(1000 + index) for index in range(40)]
+    deck_b = [card(2000 + index) for index in range(40)]
+    env = ShadowverseEnv(
+        deck_a,
+        deck_b,
+        class_a=1,
+        class_b=1,
+        seed=17,
+        starting_player=0,
+        enable_mulligan=False,
+        observation_version="v3",
+        card_vocabulary=tuple(
+            [card.card_id for card in deck_a]
+            + [card.card_id for card in deck_b]
+        ),
+        validate_invariants=True,
+    )
+    env.reset(seed=17)
+    return env
+
+
+def hidden_ids(env: ShadowverseEnv) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    opponent = env._core.players[1]
+    return (
+        tuple(card.definition.card_id for card in opponent.hand),
+        tuple(
+            raw.definition.card_id
+            if hasattr(raw, "definition")
+            else raw.card_id
+            for raw in opponent.deck
+        ),
+    )
+
+
+class KnownDeckDeterminizationTests(unittest.TestCase):
+    def test_same_information_set_ignores_true_hidden_partition_and_order(self) -> None:
+        first = environment()
+        second = first.clone()
+        second_opponent = second._core.players[1]
+        hand_card = second_opponent.hand[0]
+        deck_card = second_opponent.deck[0]
+        second_opponent.hand[0] = second._core._make_hand_card(
+            deck_card,
+            hand_card.entity_id,
+        )
+        second_opponent.deck[0] = hand_card.definition
+        second_opponent.deck.reverse()
+        second.invalidate_cache(reason="test hidden partition mutation")
+
+        before_first = first._core.deterministic_fingerprint()
+        before_second = second._core.deterministic_fingerprint()
+        sampled_first, audit_first = determinize_known_decks(
+            first,
+            perspective=0,
+            seed=991,
+        )
+        sampled_second, audit_second = determinize_known_decks(
+            second,
+            perspective=0,
+            seed=991,
+        )
+
+        self.assertEqual(hidden_ids(sampled_first), hidden_ids(sampled_second))
+        self.assertEqual(
+            tuple(card.card_id for card in sampled_first._core.players[0].deck),
+            tuple(card.card_id for card in sampled_second._core.players[0].deck),
+        )
+        self.assertTrue(audit_first.public_observation_unchanged)
+        self.assertTrue(audit_second.root_action_mask_unchanged)
+        self.assertEqual(first._core.deterministic_fingerprint(), before_first)
+        self.assertEqual(second._core.deterministic_fingerprint(), before_second)
+
+    def test_different_seeds_sample_different_hidden_worlds(self) -> None:
+        env = environment()
+        first, first_audit = determinize_known_decks(env, perspective=0, seed=1)
+        second, second_audit = determinize_known_decks(env, perspective=0, seed=2)
+
+        self.assertNotEqual(hidden_ids(first), hidden_ids(second))
+        self.assertEqual(first.action_mask(), env.action_mask())
+        self.assertTrue(first_audit.public_observation_unchanged)
+        self.assertTrue(second_audit.public_observation_unchanged)
+
+    def test_private_generated_card_is_an_explicit_v1_blocker(self) -> None:
+        env = environment()
+        env._core.players[1].hand[0].origin = CardOrigin.GENERATED
+        env.invalidate_cache(reason="test generated hidden card")
+
+        with self.assertRaisesRegex(
+            KnownDeckDeterminizationError,
+            "non_deck_origin",
+        ):
+            determinize_known_decks(env, perspective=0, seed=3)
+
+    def test_known_deck_search_keeps_live_environment_unchanged(self) -> None:
+        env = environment()
+        original = env._core.deterministic_fingerprint()
+
+        result = run_known_deck_mcts(
+            env,
+            root_player=0,
+            evaluator=_UniformEvaluator(),
+            config=MCTSConfig(
+                determinizations=2,
+                simulations_per_determinization=4,
+                max_depth=4,
+                seed=42,
+            ),
+        )
+
+        self.assertEqual(result.total_simulations, 8)
+        self.assertEqual(len(result.audits), 2)
+        self.assertIn(
+            result.selected_action,
+            [row.action for row in result.actions],
+        )
+        self.assertEqual(env._core.deterministic_fingerprint(), original)
+
+    def test_root_policy_guard_can_narrow_environment_legal_actions(self) -> None:
+        env = environment()
+        allowed = next(index for index, value in enumerate(env.action_mask()) if value)
+        policy_mask = [False] * env.ACTION_SIZE
+        policy_mask[allowed] = True
+
+        result = run_known_deck_mcts(
+            env,
+            root_player=0,
+            evaluator=_UniformEvaluator(),
+            root_action_mask=policy_mask,
+            config=MCTSConfig(
+                determinizations=1,
+                simulations_per_determinization=2,
+                max_depth=2,
+                seed=43,
+            ),
+        )
+
+        self.assertEqual(result.selected_action, allowed)
+        self.assertEqual([row.action for row in result.actions], [allowed])
+
+
+@dataclass
+class _ToySnapshot:
+    player: int
+    winner: int | None
+    terminated: bool
+
+
+class _ToyEnvironment:
+    """Two root actions: action 1 wins and action 0 loses."""
+
+    ACTION_SIZE = 2
+
+    def __init__(self) -> None:
+        self.decision_player = 0
+        self.winner: int | None = None
+        self.terminated = False
+        self.truncated = False
+
+    def clone(self):
+        return copy.deepcopy(self)
+
+    def snapshot(self) -> _ToySnapshot:
+        return _ToySnapshot(
+            player=self.decision_player,
+            winner=self.winner,
+            terminated=self.terminated,
+        )
+
+    def restore(self, snapshot: _ToySnapshot) -> None:
+        self.decision_player = snapshot.player
+        self.winner = snapshot.winner
+        self.terminated = snapshot.terminated
+        self.truncated = False
+
+    def action_mask(self) -> list[bool]:
+        return [not self.terminated, not self.terminated]
+
+    def step(self, action: int) -> None:
+        if action not in (0, 1) or self.terminated:
+            raise ValueError("illegal toy action")
+        self.winner = 1 if action == 0 else 0
+        self.terminated = True
+
+
+class _UniformEvaluator:
+    def initial_state(self):
+        return None
+
+    def evaluate(self, env, player, state) -> PolicyValueEvaluation:
+        legal = [index for index, allowed in enumerate(env.action_mask()) if allowed]
+        return PolicyValueEvaluation(
+            priors={action: 1.0 / len(legal) for action in legal},
+            value=0.0,
+            next_state=state,
+        )
+
+
+class _BatchUniformEvaluator(_UniformEvaluator):
+    def __init__(self) -> None:
+        self.batch_sizes: list[int] = []
+
+    def evaluate_batch(self, requests):
+        self.batch_sizes.append(len(requests))
+        return tuple(
+            self.evaluate(request.env, request.player, request.state)
+            for request in requests
+        )
+
+
+class MCTSTests(unittest.TestCase):
+    def test_optimized_known_deck_search_batches_and_preserves_live_state(self) -> None:
+        env = environment()
+        original = env._core.deterministic_fingerprint()
+        evaluator = _BatchUniformEvaluator()
+
+        result = run_known_deck_mcts(
+            env,
+            root_player=0,
+            evaluator=evaluator,
+            config=MCTSConfig(
+                determinizations=2,
+                simulations_per_determinization=8,
+                max_depth=4,
+                seed=44,
+                leaf_batch_size=4,
+                tree_workers=2,
+                reuse_determinized_environment=True,
+            ),
+        )
+
+        self.assertEqual(result.total_simulations, 16)
+        self.assertTrue(result.batched_evaluator_used)
+        self.assertGreater(result.maximum_evaluator_batch_size, 1)
+        self.assertEqual(result.workspace_clones, 6)
+        self.assertIn(8, evaluator.batch_sizes)
+        self.assertEqual(env._core.deterministic_fingerprint(), original)
+
+    def test_leaf_batch_one_matches_serial_tree_statistics(self) -> None:
+        env = environment()
+        common = dict(
+            determinizations=2,
+            simulations_per_determinization=6,
+            max_depth=4,
+            seed=45,
+        )
+        serial = run_known_deck_mcts(
+            env,
+            root_player=0,
+            evaluator=_UniformEvaluator(),
+            config=MCTSConfig(**common),
+        )
+        optimized = run_known_deck_mcts(
+            env,
+            root_player=0,
+            evaluator=_BatchUniformEvaluator(),
+            config=MCTSConfig(
+                **common,
+                leaf_batch_size=1,
+                tree_workers=2,
+                reuse_determinized_environment=True,
+            ),
+        )
+
+        self.assertEqual(serial.selected_action, optimized.selected_action)
+        self.assertEqual(serial.actions, optimized.actions)
+
+    def test_ppo_leaf_batch_matches_single_leaf_evaluation(self) -> None:
+        torch.manual_seed(46)
+        env = environment()
+        observation = env.observation()
+        flattener = ObservationFlattener.from_observation(observation)
+        model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        model.eval()
+        evaluator = PPOPolicyValueEvaluator(
+            model=model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        state = evaluator.initial_state()
+        legacy = evaluator._evaluate_legacy(env, 0, state)
+        first = evaluator.evaluate(env, 0, state)
+        batched = evaluator.evaluate_batch(
+            (
+                PolicyValueRequest(env=env, player=0, state=state),
+                PolicyValueRequest(env=env, player=0, state=state),
+            )
+        )
+
+        self.assertAlmostEqual(legacy.value, first.value, places=6)
+        self.assertAlmostEqual(legacy.value, batched[0].value, places=6)
+        self.assertEqual(set(legacy.priors), set(batched[0].priors))
+        for action, prior in legacy.priors.items():
+            self.assertAlmostEqual(prior, batched[0].priors[action], places=6)
+            self.assertAlmostEqual(
+                batched[0].priors[action],
+                batched[1].priors[action],
+                places=7,
+            )
+
+    def test_tree_search_discovers_immediate_terminal_win(self) -> None:
+        stats = run_mcts(
+            _ToyEnvironment(),
+            root_player=0,
+            evaluator=_UniformEvaluator(),
+            evaluator_state=None,
+            simulations=32,
+            max_depth=4,
+            c_puct=1.5,
+        )
+
+        self.assertGreater(stats[1].visits, stats[0].visits)
+        self.assertGreater(stats[1].value_sum, 0)
+        self.assertLess(stats[0].value_sum, 0)
+
+    def test_tree_root_can_be_restricted_without_changing_child_legality(self) -> None:
+        stats = run_mcts(
+            _ToyEnvironment(),
+            root_player=0,
+            evaluator=_UniformEvaluator(),
+            evaluator_state=None,
+            simulations=4,
+            max_depth=4,
+            c_puct=1.5,
+            root_legal_actions=(0,),
+        )
+
+        self.assertEqual(set(stats), {0})
+
+
+if __name__ == "__main__":
+    unittest.main()

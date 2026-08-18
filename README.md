@@ -586,6 +586,26 @@ database snapshot has 735/735 exact collectible rules; 734 enter newly sampled
 training decks, while one ruling-uncertain card is explicitly excluded by the
 auditable Catalog policy above.
 
+The first offline [known-deck MCTS slice](docs/known_deck_mcts.md) is now
+available for tactical experiments. It samples opponent hand allocation and
+both unknown deck orders without changing the searching player's public
+Observation or legal actions, then aggregates independent PUCT trees. The
+initial slice explicitly rejects private generated/fused cards and deck-content
+mutations, while resetting unobservable per-copy progress and buffs to printed
+state with audit counts. It is a leakage-guarded search baseline, not yet a
+production imperfect-information search policy or a replacement for PPO.
+The same slice now includes a leakage-safe opponent-hand dataset/training
+pipeline: sanitized v4.1 public history is paired with hidden-hand labels,
+held-out games are compared with an exact uniform known-deck baseline, and an
+admitted predictor can weight MCTS determinizations. A running sparse training
+experiment applies search only to frozen opponents so PPO learner actions stay
+on-policy. Search now also has an opt-in optimized execution path: lightweight
+engine snapshots, sampled-world workspace reuse, independent CPU trees, and
+batched GPU leaf evaluation. A local same-budget tactical benchmark improved
+from about 0.70 to 0.20-0.21 seconds at 1x16 simulations and from about 3.17 to
+0.66-0.68 seconds at 4x16; existing training remains on the legacy defaults
+until each experiment explicitly opts in.
+
 ## Implemented Engine Surface
 
 The deterministic rules core supports:

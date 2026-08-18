@@ -76,6 +76,15 @@ class TrainPPOCommandTests(unittest.TestCase):
                 "central_inference_batch_wait_seconds",
                 "opponent_model_cache_size",
                 "opponent_model_cache_max_bytes",
+                "opponent_search_probability",
+                "opponent_search_determinizations",
+                "opponent_search_simulations",
+                "opponent_search_max_depth",
+                "opponent_search_c_puct",
+                "opponent_search_root_uniform_prior_mix",
+                "opponent_search_leaf_batch_size",
+                "opponent_search_tree_workers",
+                "opponent_search_reuse_determinized_environment",
             },
         )
 

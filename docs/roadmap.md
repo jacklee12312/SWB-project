@@ -175,6 +175,32 @@ Relevant design documents:
   assignment. Full Observation reconstruction and policy advice remain later
   slices rather than inferred defaults.
 
+### Known-deck search boundary
+
+- An offline PUCT/MCTS core can branch the deterministic environment and use a
+  recurrent PPO policy/value evaluator on CPU or CUDA.
+- Exact-deck determinization canonicalizes hidden cards before sampling, so
+  results cannot depend on the live opponent hand/deck partition or true deck
+  order; root public Observation and legal actions are checked after every
+  sample.
+- V1 deliberately blocks generated/fused private cards and deck-content
+  mutations; unobservable per-copy progress is reset to printed state and
+  audited.
+- A v1 hand-belief pipeline now uses only sanitized v4.1 public history, the
+  partition-invariant known-deck remainder, and public hand count as inputs.
+  True hidden hands are training labels only. Validation is split by game and
+  must beat uniform hypergeometric sampling on both Brier score and log loss
+  before its weights are admitted to MCTS.
+- Independent determinization trees can now be CPU-threaded, their leaves can
+  share one batched GPU policy/value forward pass, and sampled worlds can be
+  reused as search workspaces. The engine snapshot payload was reduced by
+  excluding reconstructible bound callbacks; local same-budget tactical search
+  improved by roughly 3.4x at 1x16 and 4.7x at 4x16.
+- The next correctness slice is a public belief ledger for generated/fused and
+  deck-mutated states. Server-side execution settings remain gated on a clean
+  local result and a separate server A/B rather than assumed from workstation
+  thread scaling.
+
 ## Active Work Sequence
 
 The authoritative execution plan is:

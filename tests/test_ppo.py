@@ -24,7 +24,7 @@ from swb.rl.policy import (
     LEGACY_POLICY_ARCHITECTURE,
     EntityActionRecurrentActorCritic,
 )
-from swb.rl.opponents import OpponentEpisodeScheduler, OpponentPool
+from swb.rl.opponents import OpponentEntry, OpponentEpisodeScheduler, OpponentPool
 from swb.rl.fixed_decks import (
     OFFICIAL_QR_EVOLVE_HAVEN,
     get_fixed_training_deck,
@@ -71,6 +71,17 @@ class MaskedPolicyTests(unittest.TestCase):
                 model_dim=30,
                 attention_heads=8,
             )
+        with self.assertRaisesRegex(ValueError, "requires rollout_workers=1"):
+            PPOConfig(
+                rollout_workers=2,
+                opponent_search_probability=0.1,
+            )
+        with self.assertRaisesRegex(ValueError, "between 0 and 1"):
+            PPOConfig(opponent_search_probability=1.1)
+        with self.assertRaisesRegex(ValueError, "positive"):
+            PPOConfig(opponent_search_leaf_batch_size=0)
+        with self.assertRaisesRegex(ValueError, "must be a bool"):
+            PPOConfig(opponent_search_reuse_determinized_environment=1)
 
     def test_multiprocess_rollout_rejects_unsupported_opponent_mixing(self) -> None:
         with self.assertRaisesRegex(ValueError, "zero random/fixed"):
@@ -312,6 +323,70 @@ class PPOTrainerTests(unittest.TestCase):
             self.assertIn(player_id, (0, 1))
             self.assertIn(episode_id, boundaries)
             self.assertTrue(math.isfinite(value))
+
+    def test_frozen_opponent_search_changes_only_nontrainable_action(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=778,
+            config=PPOConfig(
+                rollout_steps=4,
+                hidden_size=16,
+                max_agent_steps_per_episode=8,
+                opponent_search_probability=1.0,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=2,
+            ),
+        )
+        try:
+            assert trainer.env is not None and trainer.info is not None
+            player = trainer.env.decision_player
+            trainer.learner_player = 1 - player
+            trainer.current_opponent = OpponentEntry(
+                opponent_id="test-history",
+                kind="historical",
+                weight=1.0,
+                checkpoint_path="unused-by-test.pt",
+            )
+            trainer.opponent_model = trainer.model
+            trainer.opponent_hidden = trainer.model.initial_state(
+                1, device=trainer.device
+            )
+            mask_np = np.asarray(trainer.info["action_mask"], dtype=np.bool_)
+            observation = trainer.env.observation(
+                perspective=player,
+                action_mask=mask_np,
+            )
+            vector = torch.from_numpy(
+                trainer.flattener.encode(observation)
+            ).unsqueeze(0)
+            card_indices = torch.from_numpy(
+                trainer.flattener.encode_cards(observation)
+            ).unsqueeze(0)
+            mask = torch.from_numpy(mask_np).unsqueeze(0)
+            selected = int(np.flatnonzero(mask_np)[0])
+
+            with patch.object(
+                trainer,
+                "_search_opponent_action",
+                return_value=selected,
+            ) as search:
+                action, log_prob, value, _, trainable = trainer._policy_action(
+                    player,
+                    vector,
+                    card_indices,
+                    mask,
+                )
+
+            self.assertEqual(action, selected)
+            self.assertFalse(trainable)
+            self.assertTrue(math.isfinite(log_prob))
+            self.assertTrue(math.isfinite(value))
+            search.assert_called_once()
+            self.assertEqual(
+                trainer.opponent_search_metrics["completed_decisions"], 1.0
+            )
+        finally:
+            trainer.close()
 
     def test_episode_schedule_changes_training_classes_deterministically(self) -> None:
         trainer = PPOTrainer(

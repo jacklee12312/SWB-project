@@ -95,6 +95,37 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(report["metrics"]["illegal_actions"], 0)
         self.assertEqual(report["metrics"]["action_mask_mismatches"], 0)
 
+    def test_mcts_current_searches_same_checkpoint_without_illegal_actions(self) -> None:
+        report = evaluate(
+            self.make_trainer(),
+            self.snapshot,
+            EvaluationConfig(
+                master_seed=58,
+                seed_count=1,
+                max_agent_steps=4,
+                opponent_kind="mcts_current",
+                class_ids=(1,),
+                opponent_search_determinizations=1,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_leaf_batch_size=1,
+                opponent_search_reuse_determinized_environment=True,
+            ),
+        )
+
+        search = report["metrics"]["opponent_search"]
+        self.assertGreater(search["eligible_decisions"], 0)
+        self.assertEqual(
+            search["eligible_decisions"],
+            search["completed_decisions"] + search["fallback_decisions"],
+        )
+        self.assertEqual(report["metrics"]["illegal_actions"], 0)
+        self.assertEqual(report["metrics"]["action_mask_mismatches"], 0)
+        self.assertEqual(
+            report["configuration"]["opponent_search"]["simulations_per_determinization"],
+            2,
+        )
+
     def test_full_matchup_matrix_reports_every_ordered_cell(self) -> None:
         trainer = self.make_trainer()
         report = evaluate(

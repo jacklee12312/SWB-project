@@ -1,0 +1,373 @@
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+
+SEEDS = (20261001, 20261002, 20261003, 20261004, 20261005, 20261006)
+SOURCE_GENERATION = 24
+ADDITIONAL_STEPS = 10_000_000
+CHECKPOINT_INTERVAL = 1_000_000
+SEARCH_PROBABILITY = 0.02
+SEARCH_DETERMINIZATIONS = 1
+SEARCH_SIMULATIONS = 16
+SEARCH_MAX_DEPTH = 8
+SEARCH_C_PUCT = 1.5
+SEARCH_ROOT_UNIFORM_MIX = 1.0
+JOBS_PER_GPU = 3
+CUDA_COMPAT_LIBRARY_PATH = (
+    "/home/hoo/opt/nvidia/hpc_sdk/Linux_x86_64/24.5/"
+    "cuda/12.4/compat:/opt/cuda-12.4.1/lib64"
+)
+NVML_550_LIBRARY = "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.54.15"
+
+
+def _load_base(runtime_root: Path) -> Any:
+    path = (
+        runtime_root
+        / "experiments/pfsp-cross-branch-10m-20260815/base_runner_snapshot.py"
+    )
+    spec = importlib.util.spec_from_file_location("swb_mcts_experiment_base", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot import server experiment base: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _atomic_json(path: Path, payload: dict[str, object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    os.replace(temporary, path)
+
+
+def _source_by_seed(workspace: Path) -> dict[int, dict[str, object]]:
+    path = (
+        workspace
+        / "data/reports/league_training/pfsp_cross_branch_10m_20260815/"
+        "source_population.json"
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    rows = {
+        int(row["policy_seed"]): dict(row)
+        for row in payload["B_30M"]
+    }
+    if set(rows) != set(SEEDS):
+        raise RuntimeError("B-30M source population does not contain all six seeds")
+    return rows
+
+
+def _manifest(workspace: Path, seed: int) -> Path:
+    return (
+        workspace
+        / "data/reports/league_training/pfsp_cross_branch_10m_20260815/"
+        "control_B60_long40/source_30m/lineage_manifests"
+        / f"seed_{seed}.json"
+    )
+
+
+def _command(
+    *,
+    python: Path,
+    resume: Path,
+    checkpoint: Path,
+    metrics: Path,
+    target_steps: int,
+    manifest: Path | None,
+) -> list[str]:
+    command = [
+        str(python),
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.train_ppo",
+        "--resume",
+        str(resume),
+        "--total-agent-steps",
+        str(target_steps),
+        "--device",
+        "cuda",
+        "--rollout-workers",
+        "1",
+        "--rollout-worker-threads",
+        "1",
+        "--central-inference-batch-wait-ms",
+        "0",
+        "--opponent-model-cache-size",
+        "19",
+        "--opponent-model-cache-max-mib",
+        "1536",
+        "--checkpoint",
+        str(checkpoint),
+        "--checkpoint-interval-agent-steps",
+        str(CHECKPOINT_INTERVAL),
+        "--metrics-output",
+        str(metrics),
+        "--resume-runtime-overrides",
+        "--resume-opponent-search-overrides",
+        "--opponent-search-probability",
+        str(SEARCH_PROBABILITY),
+        "--opponent-search-determinizations",
+        str(SEARCH_DETERMINIZATIONS),
+        "--opponent-search-simulations",
+        str(SEARCH_SIMULATIONS),
+        "--opponent-search-max-depth",
+        str(SEARCH_MAX_DEPTH),
+        "--opponent-search-c-puct",
+        str(SEARCH_C_PUCT),
+        "--opponent-search-root-uniform-prior-mix",
+        str(SEARCH_ROOT_UNIFORM_MIX),
+    ]
+    if manifest is not None:
+        command.extend([
+            "--resume-opponent-pool-overrides",
+            "--opponent-current-weight",
+            "0",
+            "--opponent-random-weight",
+            "0",
+            "--opponent-fixed-weight",
+            "0",
+            "--opponent-historical-weight",
+            "0",
+            "--opponent-external-manifest",
+            str(manifest),
+            "--opponent-external-weight",
+            "1",
+            "--opponent-batching-mode",
+            "episode_seed_clustered",
+            "--opponent-max-history",
+            "4",
+            "--opponent-snapshot-interval-steps",
+            "250000",
+        ])
+    return command
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Continue the six server B-30M lineages for 10M steps while a "
+            "sparse leakage-guarded MCTS controls frozen-opponent decisions"
+        )
+    )
+    parser.add_argument(
+        "--runtime-root",
+        type=Path,
+        default=Path("/home/hoo/.local/share/runtime-cache"),
+    )
+    parser.add_argument(
+        "--smoke-steps",
+        type=int,
+        help="run only seed 20261001 for this many additional steps",
+    )
+    parser.add_argument(
+        "--use-mps",
+        action="store_true",
+        help="use the pre-existing server MPS helper when its driver stack works",
+    )
+    args = parser.parse_args()
+    if args.smoke_steps is not None and args.smoke_steps <= 0:
+        parser.error("--smoke-steps must be positive")
+
+    runtime_root = args.runtime_root.resolve()
+    workspace = runtime_root / "workspace"
+    base = _load_base(runtime_root)
+    base.MPS_ROOT = runtime_root / "mps/mcts10"
+    base.MPS_PERCENTAGE = 33
+    source = _source_by_seed(workspace)
+    slug = "search_sparse_2pct_1x16_d8_uniform_root"
+    report_root = (
+        workspace
+        / "data/reports/league_training/ppo_mcts_opponent_10m_20260816"
+        / slug
+    )
+    checkpoint_root = (
+        workspace
+        / "data/checkpoints/ppo_mcts_opponent_10m_20260816"
+        / slug
+    )
+    status_path = report_root / "status.json"
+    contract_path = report_root / "experiment_contract.json"
+    log_path = report_root / "queue.log"
+    selected_seeds = (SEEDS[0],) if args.smoke_steps is not None else SEEDS
+    additional_steps = (
+        int(args.smoke_steps)
+        if args.smoke_steps is not None
+        else ADDITIONAL_STEPS
+    )
+    contract = {
+        "schema_version": 1,
+        "report_kind": "ppo_sparse_mcts_opponent_10m_contract",
+        "source_generation": SOURCE_GENERATION,
+        "source": "B-30M generation_024",
+        "existing_control": "control_B60_long40 final_40m",
+        "additional_steps_per_lineage": additional_steps,
+        "seeds": list(selected_seeds),
+        "ppo_semantics": (
+            "MCTS controls only frozen non-trainable opponent decisions; "
+            "learner actions and PPO old log-probabilities remain on-policy"
+        ),
+        "search": {
+            "probability_per_eligible_frozen_opponent_decision": (
+                SEARCH_PROBABILITY
+            ),
+            "determinizations": SEARCH_DETERMINIZATIONS,
+            "simulations": SEARCH_SIMULATIONS,
+            "max_depth": SEARCH_MAX_DEPTH,
+            "c_puct": SEARCH_C_PUCT,
+            "root_uniform_prior_mix": SEARCH_ROOT_UNIFORM_MIX,
+            "unsupported_hidden_state_policy": "fallback_to_raw_frozen_policy",
+        },
+        "runtime": {
+            "jobs_per_gpu": JOBS_PER_GPU,
+            "rollout_workers": 1,
+            "mps_active_thread_percentage": 33,
+        },
+        "stopping": "technical failures only; no quality gate",
+    }
+    _atomic_json(contract_path, contract)
+    status: dict[str, object] = {
+        "schema_version": 1,
+        "state": "starting",
+        "started_at_epoch_seconds": time.time(),
+        "selected_seeds": list(selected_seeds),
+        "additional_steps": additional_steps,
+        "active_jobs": [],
+        "completed_jobs": [],
+    }
+    _atomic_json(status_path, status)
+    report_root.mkdir(parents=True, exist_ok=True)
+
+    def log(message: str) -> None:
+        with log_path.open("a", encoding="utf-8") as handle:
+            handle.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S%z')} {message}\n")
+
+    def job_environment(gpu: int) -> dict[str, str]:
+        if args.use_mps:
+            return base.mps_environment(gpu)
+        environment = dict(os.environ)
+        environment.update({
+            "CUDA_VISIBLE_DEVICES": str(gpu),
+            "LD_LIBRARY_PATH": CUDA_COMPAT_LIBRARY_PATH,
+            "LD_PRELOAD": NVML_550_LIBRARY,
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "PYTHONPATH": str(workspace),
+            "PYTHONUNBUFFERED": "1",
+        })
+        for key in (
+            "CUDA_MPS_PIPE_DIRECTORY",
+            "CUDA_MPS_LOG_DIRECTORY",
+            "CUDA_MPS_ACTIVE_THREAD_PERCENTAGE",
+        ):
+            environment.pop(key, None)
+        return environment
+
+    jobs: list[dict[str, object]] = []
+    for index, seed in enumerate(selected_seeds):
+        row = source[seed]
+        parent = workspace / str(row["checkpoint_path"])
+        target_steps = int(row["training_steps"]) + additional_steps
+        suffix = "smoke" if args.smoke_steps is not None else "final_40m"
+        checkpoint = checkpoint_root / suffix / f"seed_{seed}/final.pt"
+        metrics = report_root / "training" / f"seed_{seed}.json"
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
+        metrics.parent.mkdir(parents=True, exist_ok=True)
+        jobs.append({
+            "seed": seed,
+            "gpu": index // JOBS_PER_GPU,
+            "parent": parent,
+            "target_steps": target_steps,
+            "checkpoint": checkpoint,
+            "metrics": metrics,
+            "manifest": _manifest(workspace, seed),
+        })
+
+    processes: list[dict[str, object]] = []
+    try:
+        if args.use_mps:
+            os.environ["LD_LIBRARY_PATH"] = CUDA_COMPAT_LIBRARY_PATH
+            os.environ["LD_PRELOAD"] = NVML_550_LIBRARY
+            base.start_mps()
+        for job in jobs:
+            stdout = Path(job["metrics"]).with_suffix(".log").open(
+                "a", encoding="utf-8"
+            )
+            stderr = Path(job["metrics"]).with_suffix(".stderr.log").open(
+                "a", encoding="utf-8"
+            )
+            process = subprocess.Popen(
+                _command(
+                    python=runtime_root / "envs/swb-py311/bin/python",
+                    resume=Path(job["parent"]),
+                    checkpoint=Path(job["checkpoint"]),
+                    metrics=Path(job["metrics"]),
+                    target_steps=int(job["target_steps"]),
+                    manifest=Path(job["manifest"]),
+                ),
+                cwd=workspace,
+                env=job_environment(int(job["gpu"])),
+                stdout=stdout,
+                stderr=stderr,
+            )
+            job.update(process=process, stdout=stdout, stderr=stderr)
+            processes.append(job)
+            log(
+                f"started seed={job['seed']} pid={process.pid} gpu={job['gpu']} "
+                f"target_steps={job['target_steps']}"
+            )
+            status["active_jobs"] = [int(row["seed"]) for row in processes]
+            status["state"] = "running"
+            _atomic_json(status_path, status)
+            time.sleep(2)
+
+        while processes:
+            time.sleep(5)
+            for job in list(processes):
+                process = job["process"]
+                return_code = process.poll()
+                if return_code is None:
+                    continue
+                job["stdout"].close()
+                job["stderr"].close()
+                processes.remove(job)
+                if return_code != 0:
+                    raise RuntimeError(
+                        f"seed {job['seed']} failed with exit code {return_code}"
+                    )
+                log(f"completed seed={job['seed']}")
+                status["completed_jobs"].append(int(job["seed"]))
+                status["active_jobs"] = [int(row["seed"]) for row in processes]
+                _atomic_json(status_path, status)
+        status["state"] = "completed"
+        status["completed_at_epoch_seconds"] = time.time()
+        _atomic_json(status_path, status)
+    except BaseException as exc:
+        status["state"] = "failed"
+        status["error"] = f"{type(exc).__name__}: {exc}"
+        _atomic_json(status_path, status)
+        for job in processes:
+            process = job["process"]
+            if process.poll() is None:
+                process.terminate()
+        raise
+    finally:
+        if args.use_mps:
+            base.stop_mps()
+
+
+if __name__ == "__main__":
+    main()

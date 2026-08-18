@@ -78,6 +78,21 @@ class SnapshotCloneTests(unittest.TestCase):
             branch.apply(EndTurn(1))
         self.assertEqual(engine.deterministic_fingerprint(), original)
 
+    def test_snapshot_omits_reconstructible_bound_callbacks(self) -> None:
+        engine = self.make_engine()
+        snapshot = engine.snapshot()
+        branch = engine.clone()
+
+        self.assertLess(len(snapshot.payload), 100_000)
+        self.assertIs(
+            branch.__dict__["_execute_trigger_rules"].__self__,
+            branch,
+        )
+        self.assertIs(
+            branch.__dict__["_is_ability_covered"].__self__,
+            branch,
+        )
+
     def test_pending_choice_effect_stack_and_rng_resume_identically(self) -> None:
         rulebook = RuleBook.from_directory("data/rules")
         spell = card(

@@ -1053,7 +1053,7 @@ class GameEngine:
             "rulebook",
             "card_resolver",
             "ability_handlers",
-            "runtime_coverage",
+            "runtime_coverage", "_execute_trigger_rules", "_is_ability_covered",
         }
         mutable = {
             name: value
