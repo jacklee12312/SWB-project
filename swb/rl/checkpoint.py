@@ -48,7 +48,9 @@ CHECKPOINT_CONFIG_OVERRIDE_FIELDS = frozenset({
     "opponent_search_root_uniform_prior_mix",
     "opponent_search_leaf_batch_size",
     "opponent_search_tree_workers",
+    "opponent_search_process_workers",
     "opponent_search_reuse_determinized_environment",
+    "opponent_search_batch_wait_seconds",
     # Explicit experimental PPO overrides. These are never applied by a
     # normal resume; callers must name each changed field so ablations remain
     # visible in the checkpoint and training report.

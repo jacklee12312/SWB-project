@@ -42,6 +42,9 @@ from swb.rl.runtime import WorkerAssetsSnapshot
 from swb.rl.seeding import episode_seeds
 from swb.search.determinization import KnownDeckDeterminizationError
 from swb.search.mcts import MCTSConfig, run_known_deck_mcts
+from swb.search.multiprocess_mcts import (
+    PersistentPPOKnownDeckMCTSExecutor,
+)
 from swb.search.ppo_evaluator import (
     PPOPolicyValueEvaluator,
     RecurrentEvaluatorState,
@@ -90,7 +93,9 @@ class PPOConfig:
     opponent_search_root_uniform_prior_mix: float = 0.25
     opponent_search_leaf_batch_size: int = 1
     opponent_search_tree_workers: int = 1
+    opponent_search_process_workers: int = 0
     opponent_search_reuse_determinized_environment: bool = False
+    opponent_search_batch_wait_seconds: float = 0.002
     rollout_workers: int = 1
     rollout_result_timeout_seconds: float = 120.0
     rollout_worker_torch_threads: int = 2
@@ -135,6 +140,26 @@ class PPOConfig:
         )
         if any(value <= 0 for value in integer_fields):
             raise ValueError("PPO integer hyperparameters must be positive")
+        if self.opponent_search_simulations < 2:
+            raise ValueError(
+                "opponent_search_simulations must be at least 2"
+            )
+        if (
+            isinstance(self.opponent_search_process_workers, bool)
+            or not isinstance(self.opponent_search_process_workers, int)
+            or self.opponent_search_process_workers < 0
+        ):
+            raise ValueError(
+                "opponent_search_process_workers must be an integer >= 0"
+            )
+        if (
+            self.opponent_search_process_workers > 0
+            and self.opponent_search_tree_workers != 1
+        ):
+            raise ValueError(
+                "opponent_search_tree_workers must be 1 when process workers "
+                "are enabled"
+            )
         if self.policy_architecture not in POLICY_ARCHITECTURES:
             raise ValueError(
                 f"unsupported policy architecture {self.policy_architecture!r}"
@@ -193,10 +218,18 @@ class PPOConfig:
             raise ValueError(
                 "opponent_search_reuse_determinized_environment must be a bool"
             )
-        if self.opponent_search_probability > 0 and self.rollout_workers != 1:
+        if (
+            self.opponent_search_probability > 0
+            and self.rollout_workers > 1
+            and self.opponent_search_process_workers <= 0
+        ):
             raise ValueError(
-                "opponent search v1 requires rollout_workers=1; vector-worker "
-                "batched leaf evaluation is not implemented yet"
+                "vector-worker opponent search requires "
+                "opponent_search_process_workers > 0"
+            )
+        if self.opponent_search_batch_wait_seconds < 0:
+            raise ValueError(
+                "opponent_search_batch_wait_seconds must be non-negative"
             )
         if self.match_setup not in MATCH_SETUP_VALUES:
             raise ValueError("match_setup must be 'legacy' or 'official'")
@@ -545,6 +578,9 @@ class PPOTrainer:
         self._opponent_model_switches = 0
         self._last_opponent_cache_key: str | None = None
         self._compiled_central_inference_enabled = False
+        self._opponent_search_executor: (
+            PersistentPPOKnownDeckMCTSExecutor | None
+        ) = None
         self.opponent_search_metrics: dict[str, float] = {
             "eligible_decisions": 0.0,
             "attempted_decisions": 0.0,
@@ -553,6 +589,10 @@ class PPOTrainer:
             "changed_actions": 0.0,
             "search_seconds": 0.0,
             "simulations": 0.0,
+            "evaluator_batches": 0.0,
+            "evaluated_leaves": 0.0,
+            "maximum_evaluator_batch_size": 0.0,
+            "ipc_round_trips": 0.0,
         }
         self.last_collect_timing: dict[str, float] = {}
         self.last_update_timing: dict[str, float] = {}
@@ -997,38 +1037,81 @@ class PPOTrainer:
             + self.current_episode_agent_steps * 7_919
             + search_index
         ) % (2**31 - 1)
-        result = run_known_deck_mcts(
-            self.env,
-            root_player=player_id,
-            evaluator=evaluator,
-            evaluator_state=RecurrentEvaluatorState(
-                hidden_by_player=(hidden_by_player[0], hidden_by_player[1])
+        evaluator_state = RecurrentEvaluatorState(
+            hidden_by_player=(hidden_by_player[0], hidden_by_player[1])
+        )
+        search_config = MCTSConfig(
+            determinizations=self.config.opponent_search_determinizations,
+            simulations_per_determinization=(
+                self.config.opponent_search_simulations
             ),
-            config=MCTSConfig(
-                determinizations=self.config.opponent_search_determinizations,
-                simulations_per_determinization=(
-                    self.config.opponent_search_simulations
-                ),
-                max_depth=self.config.opponent_search_max_depth,
-                c_puct=self.config.opponent_search_c_puct,
-                root_uniform_prior_mix=(
-                    self.config.opponent_search_root_uniform_prior_mix
-                ),
-                seed=search_seed,
-                leaf_batch_size=self.config.opponent_search_leaf_batch_size,
-                tree_workers=self.config.opponent_search_tree_workers,
-                reuse_determinized_environment=(
-                    self.config.opponent_search_reuse_determinized_environment
-                ),
+            max_depth=self.config.opponent_search_max_depth,
+            c_puct=self.config.opponent_search_c_puct,
+            root_uniform_prior_mix=(
+                self.config.opponent_search_root_uniform_prior_mix
             ),
-            root_action_mask=(
-                policy_mask.squeeze(0).detach().cpu().numpy().astype(np.bool_)
+            seed=search_seed,
+            leaf_batch_size=self.config.opponent_search_leaf_batch_size,
+            tree_workers=self.config.opponent_search_tree_workers,
+            reuse_determinized_environment=(
+                self.config.opponent_search_reuse_determinized_environment
             ),
         )
+        root_action_mask = (
+            policy_mask.squeeze(0).detach().cpu().numpy().astype(np.bool_)
+        )
+        if self.config.opponent_search_process_workers > 0:
+            if self._opponent_search_executor is None:
+                self._opponent_search_executor = (
+                    PersistentPPOKnownDeckMCTSExecutor(
+                        self.env,
+                        evaluator,
+                        process_workers=(
+                            self.config.opponent_search_process_workers
+                        ),
+                    )
+                )
+            else:
+                self._opponent_search_executor.set_evaluator(evaluator)
+                self._opponent_search_executor.reconfigure(self.env)
+            result = self._opponent_search_executor.search(
+                self.env,
+                root_player=player_id,
+                evaluator_state=evaluator_state,
+                config=search_config,
+                root_action_mask=root_action_mask,
+            )
+        else:
+            result = run_known_deck_mcts(
+                self.env,
+                root_player=player_id,
+                evaluator=evaluator,
+                evaluator_state=evaluator_state,
+                config=search_config,
+                root_action_mask=root_action_mask,
+            )
         self.opponent_search_metrics["simulations"] += float(
             result.total_simulations
         )
+        self.opponent_search_metrics["evaluator_batches"] += float(
+            result.evaluator_batches
+        )
+        self.opponent_search_metrics["evaluated_leaves"] += float(
+            result.evaluated_leaves
+        )
+        self.opponent_search_metrics["maximum_evaluator_batch_size"] = max(
+            self.opponent_search_metrics["maximum_evaluator_batch_size"],
+            float(result.maximum_evaluator_batch_size),
+        )
+        self.opponent_search_metrics["ipc_round_trips"] += float(
+            result.ipc_round_trips
+        )
         return result.selected_action
+
+    def _close_opponent_search_executor(self) -> None:
+        if self._opponent_search_executor is not None:
+            self._opponent_search_executor.close()
+            self._opponent_search_executor = None
 
     def _policy_action(
         self,
@@ -1440,6 +1523,37 @@ class PPOTrainer:
                         self.config.profile_central_timing
                     ),
                     observation_version=self.config.observation_version,
+                    opponent_search_probability=(
+                        self.config.opponent_search_probability
+                    ),
+                    opponent_search_determinizations=(
+                        self.config.opponent_search_determinizations
+                    ),
+                    opponent_search_simulations=(
+                        self.config.opponent_search_simulations
+                    ),
+                    opponent_search_max_depth=(
+                        self.config.opponent_search_max_depth
+                    ),
+                    opponent_search_c_puct=(
+                        self.config.opponent_search_c_puct
+                    ),
+                    opponent_search_root_uniform_prior_mix=(
+                        self.config.opponent_search_root_uniform_prior_mix
+                    ),
+                    opponent_search_leaf_batch_size=(
+                        self.config.opponent_search_leaf_batch_size
+                    ),
+                    opponent_search_process_workers=(
+                        self.config.opponent_search_process_workers
+                    ),
+                    opponent_search_batch_wait_seconds=(
+                        self.config.opponent_search_batch_wait_seconds
+                    ),
+                    opponent_search_reuse_determinized_environment=(
+                        self.config
+                        .opponent_search_reuse_determinized_environment
+                    ),
                 ),
             )
         records: list[_Record] = []
@@ -1488,6 +1602,7 @@ class PPOTrainer:
                 episode_ids,
                 episode_opponents=episode_opponents,
                 historical_models=historical_models,
+                flattener=self.flattener,
             )
             collect_calls += 1
             for key, value in self._policy_vector_rollout.last_timing.items():
@@ -1495,6 +1610,8 @@ class PPOTrainer:
                     "central_max_batch_size",
                     "worker_torch_threads",
                     "worker_long_episode_threshold_steps",
+                    "opponent_search_service_maximum_roots_per_batch",
+                    "opponent_search_service_maximum_evaluator_batch_size",
                 }:
                     aggregate_timing[key] = max(
                         aggregate_timing.get(key, 0.0),
@@ -1824,10 +1941,44 @@ class PPOTrainer:
             "records": float(len(records)),
             "episodes": float(len(boundaries)),
         })
+        additive_search_metrics = {
+            "eligible_decisions": "opponent_search_eligible_decisions",
+            "attempted_decisions": "opponent_search_attempted_decisions",
+            "completed_decisions": "opponent_search_completed_decisions",
+            "fallback_decisions": "opponent_search_fallback_decisions",
+            "changed_actions": "opponent_search_changed_actions",
+            "search_seconds": "opponent_search_service_search_seconds",
+            "simulations": "opponent_search_service_simulations",
+            "evaluator_batches": (
+                "opponent_search_service_evaluator_batches"
+            ),
+            "evaluated_leaves": (
+                "opponent_search_service_evaluated_leaves"
+            ),
+            "ipc_round_trips": (
+                "opponent_search_service_ipc_round_trips"
+            ),
+        }
+        for metric, timing_key in additive_search_metrics.items():
+            self.opponent_search_metrics[metric] += float(
+                aggregate_timing.get(timing_key, 0.0)
+            )
+        self.opponent_search_metrics[
+            "maximum_evaluator_batch_size"
+        ] = max(
+            self.opponent_search_metrics[
+                "maximum_evaluator_batch_size"
+            ],
+            float(aggregate_timing.get(
+                "opponent_search_service_maximum_evaluator_batch_size",
+                0.0,
+            )),
+        )
         self.last_collect_timing = aggregate_timing
         return records, bootstrap, boundaries
 
     def close(self) -> None:
+        self._close_opponent_search_executor()
         if self._policy_vector_rollout is not None:
             self._policy_vector_rollout.close()
             self._policy_vector_rollout = None

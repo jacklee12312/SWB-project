@@ -123,6 +123,9 @@ class MCTSResult:
     maximum_evaluator_batch_size: int = 0
     workspace_clones: int = 0
     batched_evaluator_used: bool = False
+    process_workers: int = 0
+    persistent_processes_used: bool = False
+    ipc_round_trips: int = 0
     audits: tuple[KnownDeckDeterminizationAudit, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
@@ -153,6 +156,11 @@ class MCTSResult:
                 ),
                 "workspace_clones": self.workspace_clones,
                 "batched_evaluator_used": self.batched_evaluator_used,
+                "process_workers": self.process_workers,
+                "persistent_processes_used": (
+                    self.persistent_processes_used
+                ),
+                "ipc_round_trips": self.ipc_round_trips,
             },
             "actions": [asdict(action) for action in self.actions],
             "determinization_audits": [asdict(audit) for audit in self.audits],
@@ -737,6 +745,92 @@ def _run_batched_worlds(
     )
 
 
+def _aggregate_known_deck_result(
+    world_results: Sequence[Mapping[int, _WorldActionStats]],
+    *,
+    root_actions: Sequence[int],
+    root_player: int,
+    config: MCTSConfig,
+    elapsed_seconds: float,
+    metrics: _BatchedSearchMetrics,
+    audits: Sequence[KnownDeckDeterminizationAudit],
+    process_workers: int = 0,
+    persistent_processes_used: bool = False,
+    ipc_round_trips: int = 0,
+) -> MCTSResult:
+    aggregate = {
+        action: {"visits": 0, "value_sum": 0.0, "prior_sum": 0.0}
+        for action in root_actions
+    }
+    for world_stats in world_results:
+        if set(world_stats) != set(root_actions):
+            raise RuntimeError("sampled world changed the root action set")
+        for action, stats in world_stats.items():
+            row = aggregate[action]
+            row["visits"] += stats.visits
+            row["value_sum"] += stats.value_sum
+            row["prior_sum"] += stats.prior
+
+    total_root_visits = sum(int(row["visits"]) for row in aggregate.values())
+    actions = tuple(
+        MCTSActionStats(
+            action=action,
+            visits=int(aggregate[action]["visits"]),
+            probability=(
+                0.0
+                if total_root_visits == 0
+                else float(aggregate[action]["visits"]) / total_root_visits
+            ),
+            mean_value=(
+                0.0
+                if aggregate[action]["visits"] == 0
+                else float(aggregate[action]["value_sum"])
+                / float(aggregate[action]["visits"])
+            ),
+            mean_prior=(
+                float(aggregate[action]["prior_sum"])
+                / config.determinizations
+            ),
+        )
+        for action in sorted(root_actions)
+    )
+    selected = max(
+        actions,
+        key=lambda row: (row.visits, row.mean_value, row.mean_prior, -row.action),
+    )
+    return MCTSResult(
+        selected_action=selected.action,
+        root_player=root_player,
+        actions=actions,
+        determinizations=config.determinizations,
+        simulations_per_determinization=(
+            config.simulations_per_determinization
+        ),
+        total_simulations=(
+            config.determinizations * config.simulations_per_determinization
+        ),
+        max_depth=config.max_depth,
+        c_puct=config.c_puct,
+        root_uniform_prior_mix=config.root_uniform_prior_mix,
+        seed=config.seed,
+        elapsed_seconds=elapsed_seconds,
+        leaf_batch_size=config.leaf_batch_size,
+        tree_workers=config.tree_workers,
+        reuse_determinized_environment=(
+            config.reuse_determinized_environment
+        ),
+        evaluator_batches=metrics.evaluator_batches,
+        evaluated_leaves=metrics.evaluated_leaves,
+        maximum_evaluator_batch_size=metrics.maximum_evaluator_batch_size,
+        workspace_clones=metrics.workspace_clones,
+        batched_evaluator_used=metrics.batched_evaluator_used,
+        process_workers=process_workers,
+        persistent_processes_used=persistent_processes_used,
+        ipc_round_trips=ipc_round_trips,
+        audits=tuple(audits),
+    )
+
+
 def run_known_deck_mcts(
     env: ShadowverseEnv,
     *,
@@ -769,10 +863,6 @@ def run_known_deck_mcts(
         raise ValueError("root has no legal actions")
 
     started = time.perf_counter()
-    aggregate = {
-        action: {"visits": 0, "value_sum": 0.0, "prior_sum": 0.0}
-        for action in root_actions
-    }
     audits: list[KnownDeckDeterminizationAudit] = []
     worlds: list[ShadowverseEnv] = []
     for index in range(resolved.determinizations):
@@ -825,68 +915,12 @@ def run_known_deck_mcts(
         ]
         search_metrics.workspace_clones = len(worlds)
 
-    for world_stats in world_results:
-        if set(world_stats) != set(root_actions):
-            raise RuntimeError("sampled world changed the root action set")
-        for action, stats in world_stats.items():
-            row = aggregate[action]
-            row["visits"] += stats.visits
-            row["value_sum"] += stats.value_sum
-            row["prior_sum"] += stats.prior
-
-    total_root_visits = sum(int(row["visits"]) for row in aggregate.values())
-    actions = tuple(
-        MCTSActionStats(
-            action=action,
-            visits=int(aggregate[action]["visits"]),
-            probability=(
-                0.0
-                if total_root_visits == 0
-                else float(aggregate[action]["visits"]) / total_root_visits
-            ),
-            mean_value=(
-                0.0
-                if aggregate[action]["visits"] == 0
-                else float(aggregate[action]["value_sum"])
-                / float(aggregate[action]["visits"])
-            ),
-            mean_prior=(
-                float(aggregate[action]["prior_sum"])
-                / resolved.determinizations
-            ),
-        )
-        for action in sorted(root_actions)
-    )
-    selected = max(
-        actions,
-        key=lambda row: (row.visits, row.mean_value, row.mean_prior, -row.action),
-    )
-    return MCTSResult(
-        selected_action=selected.action,
+    return _aggregate_known_deck_result(
+        world_results,
+        root_actions=root_actions,
         root_player=root_player,
-        actions=actions,
-        determinizations=resolved.determinizations,
-        simulations_per_determinization=resolved.simulations_per_determinization,
-        total_simulations=(
-            resolved.determinizations
-            * resolved.simulations_per_determinization
-        ),
-        max_depth=resolved.max_depth,
-        c_puct=resolved.c_puct,
-        root_uniform_prior_mix=resolved.root_uniform_prior_mix,
-        seed=resolved.seed,
+        config=resolved,
         elapsed_seconds=time.perf_counter() - started,
-        leaf_batch_size=resolved.leaf_batch_size,
-        tree_workers=resolved.tree_workers,
-        reuse_determinized_environment=(
-            resolved.reuse_determinized_environment
-        ),
-        evaluator_batches=search_metrics.evaluator_batches,
-        evaluated_leaves=search_metrics.evaluated_leaves,
-        maximum_evaluator_batch_size=(
-            search_metrics.maximum_evaluator_batch_size
-        ),
-        workspace_clones=search_metrics.workspace_clones,
-        batched_evaluator_used=search_metrics.batched_evaluator_used,
-        audits=tuple(audits),
+        metrics=search_metrics,
+        audits=audits,
     )

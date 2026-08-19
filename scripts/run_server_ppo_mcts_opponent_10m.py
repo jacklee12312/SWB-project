@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -27,6 +28,18 @@ CUDA_COMPAT_LIBRARY_PATH = (
     "cuda/12.4/compat:/opt/cuda-12.4.1/lib64"
 )
 NVML_550_LIBRARY = "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.54.15"
+RUNTIME_SOURCE_FILES = (
+    "scripts/run_server_ppo_mcts_opponent_10m.py",
+    "scripts/train_ppo.py",
+    "swb/rl/checkpoint.py",
+    "swb/rl/ppo.py",
+    "swb/rl/vector_rollout.py",
+    "swb/search/determinization.py",
+    "swb/search/global_mcts.py",
+    "swb/search/mcts.py",
+    "swb/search/multiprocess_mcts.py",
+    "swb/search/ppo_evaluator.py",
+)
 
 
 def _load_base(runtime_root: Path) -> Any:
@@ -50,6 +63,14 @@ def _atomic_json(path: Path, payload: dict[str, object]) -> None:
         encoding="utf-8",
     )
     os.replace(temporary, path)
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _source_by_seed(workspace: Path) -> dict[int, dict[str, object]]:
@@ -85,6 +106,16 @@ def _command(
     metrics: Path,
     target_steps: int,
     manifest: Path | None,
+    search_probability: float,
+    search_determinizations: int,
+    search_simulations: int,
+    search_max_depth: int,
+    search_root_uniform_mix: float,
+    search_leaf_batch_size: int,
+    search_process_workers: int,
+    rollout_workers: int,
+    central_inference_batch_wait_ms: float,
+    search_batch_wait_ms: float,
 ) -> list[str]:
     command = [
         str(python),
@@ -99,11 +130,11 @@ def _command(
         "--device",
         "cuda",
         "--rollout-workers",
-        "1",
+        str(rollout_workers),
         "--rollout-worker-threads",
         "1",
         "--central-inference-batch-wait-ms",
-        "0",
+        str(central_inference_batch_wait_ms),
         "--opponent-model-cache-size",
         "19",
         "--opponent-model-cache-max-mib",
@@ -117,17 +148,26 @@ def _command(
         "--resume-runtime-overrides",
         "--resume-opponent-search-overrides",
         "--opponent-search-probability",
-        str(SEARCH_PROBABILITY),
+        str(search_probability),
         "--opponent-search-determinizations",
-        str(SEARCH_DETERMINIZATIONS),
+        str(search_determinizations),
         "--opponent-search-simulations",
-        str(SEARCH_SIMULATIONS),
+        str(search_simulations),
         "--opponent-search-max-depth",
-        str(SEARCH_MAX_DEPTH),
+        str(search_max_depth),
         "--opponent-search-c-puct",
         str(SEARCH_C_PUCT),
         "--opponent-search-root-uniform-prior-mix",
-        str(SEARCH_ROOT_UNIFORM_MIX),
+        str(search_root_uniform_mix),
+        "--opponent-search-leaf-batch-size",
+        str(search_leaf_batch_size),
+        "--opponent-search-tree-workers",
+        "1",
+        "--opponent-search-process-workers",
+        str(search_process_workers),
+        "--opponent-search-batch-wait-ms",
+        str(search_batch_wait_ms),
+        "--opponent-search-reuse-determinized-environment",
     ]
     if manifest is not None:
         command.extend([
@@ -172,13 +212,79 @@ def main() -> None:
         help="run only seed 20261001 for this many additional steps",
     )
     parser.add_argument(
+        "--additional-steps",
+        type=int,
+        help="override the additional steps for all six seeds",
+    )
+    parser.add_argument(
         "--use-mps",
         action="store_true",
         help="use the pre-existing server MPS helper when its driver stack works",
     )
+    parser.add_argument(
+        "--experiment-name",
+        default="ppo_mcts_opponent_10m_20260816",
+    )
+    parser.add_argument(
+        "--slug",
+        default="search_sparse_2pct_1x16_d8_uniform_root",
+    )
+    parser.add_argument("--search-probability", type=float, default=SEARCH_PROBABILITY)
+    parser.add_argument(
+        "--search-determinizations",
+        type=int,
+        default=SEARCH_DETERMINIZATIONS,
+    )
+    parser.add_argument(
+        "--search-simulations",
+        type=int,
+        default=SEARCH_SIMULATIONS,
+    )
+    parser.add_argument("--search-max-depth", type=int, default=SEARCH_MAX_DEPTH)
+    parser.add_argument(
+        "--search-root-uniform-mix",
+        type=float,
+        default=SEARCH_ROOT_UNIFORM_MIX,
+    )
+    parser.add_argument("--search-leaf-batch-size", type=int, default=4)
+    parser.add_argument("--search-process-workers", type=int, default=0)
+    parser.add_argument("--rollout-workers", type=int, default=1)
+    parser.add_argument(
+        "--central-inference-batch-wait-ms",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--search-batch-wait-ms",
+        type=float,
+        default=2.0,
+    )
+    parser.add_argument("--jobs-per-gpu", type=int, default=JOBS_PER_GPU)
     args = parser.parse_args()
+    if args.smoke_steps is not None and args.additional_steps is not None:
+        parser.error("--smoke-steps and --additional-steps are mutually exclusive")
     if args.smoke_steps is not None and args.smoke_steps <= 0:
         parser.error("--smoke-steps must be positive")
+    if args.additional_steps is not None and args.additional_steps <= 0:
+        parser.error("--additional-steps must be positive")
+    if not 0.0 <= args.search_probability <= 1.0:
+        parser.error("--search-probability must be between 0 and 1")
+    for name in (
+        "search_determinizations",
+        "search_simulations",
+        "search_max_depth",
+        "search_leaf_batch_size",
+        "jobs_per_gpu",
+        "rollout_workers",
+    ):
+        if getattr(args, name) <= 0:
+            parser.error(f"--{name.replace('_', '-')} must be positive")
+    if args.search_process_workers < 0:
+        parser.error("--search-process-workers cannot be negative")
+    if args.central_inference_batch_wait_ms < 0:
+        parser.error("--central-inference-batch-wait-ms cannot be negative")
+    if args.search_batch_wait_ms < 0:
+        parser.error("--search-batch-wait-ms cannot be negative")
 
     runtime_root = args.runtime_root.resolve()
     workspace = runtime_root / "workspace"
@@ -186,15 +292,17 @@ def main() -> None:
     base.MPS_ROOT = runtime_root / "mps/mcts10"
     base.MPS_PERCENTAGE = 33
     source = _source_by_seed(workspace)
-    slug = "search_sparse_2pct_1x16_d8_uniform_root"
+    slug = args.slug
     report_root = (
         workspace
-        / "data/reports/league_training/ppo_mcts_opponent_10m_20260816"
+        / "data/reports/league_training"
+        / args.experiment_name
         / slug
     )
     checkpoint_root = (
         workspace
-        / "data/checkpoints/ppo_mcts_opponent_10m_20260816"
+        / "data/checkpoints"
+        / args.experiment_name
         / slug
     )
     status_path = report_root / "status.json"
@@ -204,13 +312,25 @@ def main() -> None:
     additional_steps = (
         int(args.smoke_steps)
         if args.smoke_steps is not None
-        else ADDITIONAL_STEPS
+        else (
+            int(args.additional_steps)
+            if args.additional_steps is not None
+            else ADDITIONAL_STEPS
+        )
     )
     contract = {
         "schema_version": 1,
         "report_kind": "ppo_sparse_mcts_opponent_10m_contract",
         "source_generation": SOURCE_GENERATION,
         "source": "B-30M generation_024",
+        "source_lineages": {
+            str(seed): {
+                "checkpoint_path": str(source[seed]["checkpoint_path"]),
+                "checkpoint_sha256": str(source[seed]["checkpoint_sha256"]),
+                "starting_training_steps": int(source[seed]["training_steps"]),
+            }
+            for seed in selected_seeds
+        },
         "existing_control": "control_B60_long40 final_40m",
         "additional_steps_per_lineage": additional_steps,
         "seeds": list(selected_seeds),
@@ -220,19 +340,31 @@ def main() -> None:
         ),
         "search": {
             "probability_per_eligible_frozen_opponent_decision": (
-                SEARCH_PROBABILITY
+                args.search_probability
             ),
-            "determinizations": SEARCH_DETERMINIZATIONS,
-            "simulations": SEARCH_SIMULATIONS,
-            "max_depth": SEARCH_MAX_DEPTH,
+            "determinizations": args.search_determinizations,
+            "simulations": args.search_simulations,
+            "max_depth": args.search_max_depth,
             "c_puct": SEARCH_C_PUCT,
-            "root_uniform_prior_mix": SEARCH_ROOT_UNIFORM_MIX,
+            "root_uniform_prior_mix": args.search_root_uniform_mix,
+            "leaf_batch_size": args.search_leaf_batch_size,
+            "tree_workers": 1,
+            "process_workers": args.search_process_workers,
+            "batch_wait_ms": args.search_batch_wait_ms,
+            "process_lifetime": "whole_training_run_with_hot_reconfiguration",
             "unsupported_hidden_state_policy": "fallback_to_raw_frozen_policy",
         },
         "runtime": {
-            "jobs_per_gpu": JOBS_PER_GPU,
-            "rollout_workers": 1,
+            "jobs_per_gpu": args.jobs_per_gpu,
+            "rollout_workers": args.rollout_workers,
+            "central_inference_batch_wait_ms": (
+                args.central_inference_batch_wait_ms
+            ),
             "mps_active_thread_percentage": 33,
+            "source_sha256": {
+                relative: _sha256(workspace / relative)
+                for relative in RUNTIME_SOURCE_FILES
+            },
         },
         "stopping": "technical failures only; no quality gate",
     }
@@ -288,7 +420,7 @@ def main() -> None:
         metrics.parent.mkdir(parents=True, exist_ok=True)
         jobs.append({
             "seed": seed,
-            "gpu": index // JOBS_PER_GPU,
+            "gpu": index // args.jobs_per_gpu,
             "parent": parent,
             "target_steps": target_steps,
             "checkpoint": checkpoint,
@@ -317,6 +449,18 @@ def main() -> None:
                     metrics=Path(job["metrics"]),
                     target_steps=int(job["target_steps"]),
                     manifest=Path(job["manifest"]),
+                    search_probability=args.search_probability,
+                    search_determinizations=args.search_determinizations,
+                    search_simulations=args.search_simulations,
+                    search_max_depth=args.search_max_depth,
+                    search_root_uniform_mix=args.search_root_uniform_mix,
+                    search_leaf_batch_size=args.search_leaf_batch_size,
+                    search_process_workers=args.search_process_workers,
+                    rollout_workers=args.rollout_workers,
+                    central_inference_batch_wait_ms=(
+                        args.central_inference_batch_wait_ms
+                    ),
+                    search_batch_wait_ms=args.search_batch_wait_ms,
                 ),
                 cwd=workspace,
                 env=job_environment(int(job["gpu"])),

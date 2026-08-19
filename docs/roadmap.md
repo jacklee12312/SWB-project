@@ -1,6 +1,6 @@
 # SWB Engine Roadmap
 
-Last refreshed: 2026-08-15.
+Last refreshed: 2026-08-19.
 
 This document describes the current executable baseline, the active work
 sequence, and known remaining risks. It is not an append-only development
@@ -196,10 +196,33 @@ Relevant design documents:
   reused as search workspaces. The engine snapshot payload was reduced by
   excluding reconstructible bound callbacks; local same-budget tactical search
   improved by roughly 3.4x at 1x16 and 4.7x at 4x16.
+- Server evidence now shows the remaining Python engine work is GIL-bound:
+  requested tree threads exist, but each search process consumes only about one
+  CPU core. Deterministic matchup sharding can therefore run formal MCTS
+  evaluation in separate processes and merge disjoint fixtures. A short local
+  CPU parity benchmark preserved all 18 game outcomes and improved wall time
+  from 28.89 to 19.42 seconds with four processes; a clean server worker-count
+  A/B remains required before setting a default.
+- A persistent per-decision PPO-MCTS process pipeline is now implemented for
+  evaluation. CPU workers retain engine workspaces across decisions and send
+  compact encoded leaves to one central model process for batched inference.
+  A local 4x64, ten-search parity benchmark was bit-for-bit identical at the
+  reported root statistics, improved steady-state search time from 31.71 to
+  9.73 seconds (3.26x), and remained 1.97x faster after including one-time
+  Windows worker startup.
+- Vector rollout can now use one asynchronous global MCTS service. Ordinary
+  games keep advancing while searched frozen-opponent decisions wait; roots
+  sharing one frozen model advance together even when their deck contracts
+  differ, and leaves are merged into the same GPU call. A server six-root
+  D4/S64 check raised the leaf batch from 16 to 96 and reduced isolated search
+  time by 1.26x. One-lineage throughput improved by 24%, but six-lineage
+  aggregate throughput regressed because each trainer still owns a separate
+  service and CPU pool. The path remains opt-in; the next gate is a per-GPU
+  service shared across lineage trainers.
 - The next correctness slice is a public belief ledger for generated/fused and
-  deck-mutated states. Server-side execution settings remain gated on a clean
-  local result and a separate server A/B rather than assumed from workstation
-  thread scaling.
+  deck-mutated states. The next performance gate is a cross-trainer per-GPU
+  MCTS service with one CPU pool and frozen-model cache. Workstation settings
+  are not assumed to transfer unchanged.
 
 ## Active Work Sequence
 

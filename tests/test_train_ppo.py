@@ -84,7 +84,9 @@ class TrainPPOCommandTests(unittest.TestCase):
                 "opponent_search_root_uniform_prior_mix",
                 "opponent_search_leaf_batch_size",
                 "opponent_search_tree_workers",
+                "opponent_search_process_workers",
                 "opponent_search_reuse_determinized_environment",
+                "opponent_search_batch_wait_seconds",
             },
         )
 

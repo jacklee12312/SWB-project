@@ -21,7 +21,15 @@ from swb.search.mcts import (
     run_known_deck_mcts,
     run_mcts,
 )
-from swb.search.ppo_evaluator import PPOPolicyValueEvaluator
+from swb.search.multiprocess_mcts import (
+    PPOKnownDeckMCTSRequest,
+    PersistentPPOKnownDeckMCTSExecutor,
+)
+from swb.search.ppo_evaluator import (
+    PPOLeafBatchCodec,
+    PPOPolicyValueEvaluator,
+    recurrent_state_to_numpy,
+)
 
 
 def card(card_id: int) -> CardDefinition:
@@ -347,6 +355,312 @@ class MCTSTests(unittest.TestCase):
                 batched[1].priors[action],
                 places=7,
             )
+
+    def test_encoded_leaf_batch_matches_direct_ppo_evaluation(self) -> None:
+        torch.manual_seed(47)
+        env = environment()
+        observation = env.observation()
+        flattener = ObservationFlattener.from_observation(observation)
+        model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        model.eval()
+        evaluator = PPOPolicyValueEvaluator(
+            model=model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        state = evaluator.initial_state()
+        direct = evaluator.evaluate(env, 0, state)
+        request = PolicyValueRequest(
+            env=env,
+            player=0,
+            state=recurrent_state_to_numpy(state),
+        )
+        codec = PPOLeafBatchCodec(flattener)
+        encoded = codec.encode((request,))
+        decoded = codec.decode(
+            (request,),
+            evaluator.evaluate_encoded(encoded),
+        )[0]
+
+        self.assertAlmostEqual(direct.value, decoded.value, places=6)
+        self.assertEqual(set(direct.priors), set(decoded.priors))
+        for action, prior in direct.priors.items():
+            self.assertAlmostEqual(prior, decoded.priors[action], places=7)
+
+    def test_persistent_process_trees_match_local_batched_search(self) -> None:
+        torch.manual_seed(48)
+        env = environment()
+        observation = env.observation()
+        flattener = ObservationFlattener.from_observation(observation)
+        model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        model.eval()
+        evaluator = PPOPolicyValueEvaluator(
+            model=model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        config = MCTSConfig(
+            determinizations=2,
+            simulations_per_determinization=6,
+            max_depth=4,
+            seed=49,
+            leaf_batch_size=2,
+            tree_workers=1,
+            reuse_determinized_environment=True,
+        )
+        state = evaluator.initial_state()
+        local = run_known_deck_mcts(
+            env,
+            root_player=0,
+            evaluator=evaluator,
+            evaluator_state=state,
+            config=config,
+        )
+
+        executor = PersistentPPOKnownDeckMCTSExecutor(
+            env,
+            evaluator,
+            process_workers=2,
+        )
+        try:
+            self.assertEqual(len(executor.worker_pids), 2)
+            first = executor.search(
+                env,
+                root_player=0,
+                evaluator_state=state,
+                config=config,
+            )
+            second = executor.search(
+                env,
+                root_player=0,
+                evaluator_state=state,
+                config=config,
+            )
+        finally:
+            executor.close()
+
+        self.assertEqual(first.selected_action, local.selected_action)
+        self.assertEqual(first.actions, local.actions)
+        self.assertEqual(second.actions, first.actions)
+        self.assertTrue(first.persistent_processes_used)
+        self.assertEqual(first.process_workers, 2)
+        self.assertGreaterEqual(first.maximum_evaluator_batch_size, 2)
+        self.assertGreater(first.workspace_clones, 0)
+        self.assertEqual(second.workspace_clones, 0)
+        self.assertEqual(executor.worker_pids, ())
+
+    def test_persistent_processes_can_reconfigure_between_episodes(self) -> None:
+        torch.manual_seed(50)
+        first_env = environment()
+        second_env = ShadowverseEnv(
+            list(reversed(first_env._core.deck_lists[0])),
+            list(reversed(first_env._core.deck_lists[1])),
+            class_a=1,
+            class_b=1,
+            seed=18,
+            starting_player=0,
+            enable_mulligan=False,
+            observation_version="v3",
+            card_vocabulary=first_env.card_vocabulary,
+            validate_invariants=True,
+        )
+        second_env.reset(seed=18)
+        observation = first_env.observation()
+        flattener = ObservationFlattener.from_observation(observation)
+        first_model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=first_env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(first_env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        second_model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=second_env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(second_env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        first_evaluator = PPOPolicyValueEvaluator(
+            model=first_model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        second_evaluator = PPOPolicyValueEvaluator(
+            model=second_model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        config = MCTSConfig(
+            determinizations=1,
+            simulations_per_determinization=2,
+            max_depth=2,
+            seed=51,
+            leaf_batch_size=1,
+            tree_workers=1,
+        )
+        executor = PersistentPPOKnownDeckMCTSExecutor(
+            first_env,
+            first_evaluator,
+            process_workers=1,
+        )
+        try:
+            worker_pids = executor.worker_pids
+            executor.search(
+                first_env,
+                root_player=0,
+                evaluator_state=first_evaluator.initial_state(),
+                config=config,
+            )
+            executor.set_evaluator(second_evaluator)
+            executor.reconfigure(second_env)
+            result = executor.search(
+                second_env,
+                root_player=0,
+                evaluator_state=second_evaluator.initial_state(),
+                config=config,
+            )
+            self.assertEqual(executor.worker_pids, worker_pids)
+            self.assertTrue(result.persistent_processes_used)
+            self.assertTrue(executor.compatible_with(second_env))
+        finally:
+            executor.close()
+
+    def test_process_executor_batches_leaves_across_roots(self) -> None:
+        torch.manual_seed(52)
+        env = environment()
+        flattener = ObservationFlattener.from_observation(env.observation())
+        model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        model.eval()
+        evaluator = PPOPolicyValueEvaluator(
+            model=model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        config = MCTSConfig(
+            determinizations=2,
+            simulations_per_determinization=2,
+            max_depth=2,
+            seed=53,
+            leaf_batch_size=1,
+            tree_workers=1,
+        )
+        executor = PersistentPPOKnownDeckMCTSExecutor(
+            env,
+            evaluator,
+            process_workers=2,
+        )
+        try:
+            results = executor.search_many((
+                PPOKnownDeckMCTSRequest(
+                    env=env,
+                    root_player=0,
+                    evaluator_state=evaluator.initial_state(),
+                    config=config,
+                ),
+                PPOKnownDeckMCTSRequest(
+                    env=env.clone(),
+                    root_player=0,
+                    evaluator_state=evaluator.initial_state(),
+                    config=config,
+                ),
+            ))
+        finally:
+            executor.close()
+
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0].actions, results[1].actions)
+        self.assertGreaterEqual(results[0].maximum_evaluator_batch_size, 4)
+
+    def test_process_executor_batches_roots_with_different_decks(self) -> None:
+        torch.manual_seed(54)
+        first_env = environment()
+        second_env = ShadowverseEnv(
+            list(reversed(first_env._core.deck_lists[0])),
+            list(reversed(first_env._core.deck_lists[1])),
+            class_a=1,
+            class_b=1,
+            seed=55,
+            starting_player=0,
+            enable_mulligan=False,
+            observation_version="v3",
+            card_vocabulary=first_env.card_vocabulary,
+            validate_invariants=True,
+        )
+        second_env.reset(seed=55)
+        flattener = ObservationFlattener.from_observation(
+            first_env.observation()
+        )
+        model = RecurrentMaskedActorCritic(
+            flattener.size,
+            action_size=first_env.ACTION_SIZE,
+            hidden_size=16,
+            card_vocabulary_size=len(first_env.card_vocabulary),
+            card_slot_count=flattener.card_slots,
+            card_embedding_dim=4,
+        )
+        model.eval()
+        evaluator = PPOPolicyValueEvaluator(
+            model=model,
+            flattener=flattener,
+            device=torch.device("cpu"),
+        )
+        config = MCTSConfig(
+            determinizations=2,
+            simulations_per_determinization=2,
+            max_depth=2,
+            seed=56,
+            leaf_batch_size=1,
+            tree_workers=1,
+        )
+        executor = PersistentPPOKnownDeckMCTSExecutor(
+            first_env,
+            evaluator,
+            process_workers=2,
+        )
+        try:
+            results = executor.search_many((
+                PPOKnownDeckMCTSRequest(
+                    env=first_env,
+                    root_player=0,
+                    evaluator_state=evaluator.initial_state(),
+                    config=config,
+                ),
+                PPOKnownDeckMCTSRequest(
+                    env=second_env,
+                    root_player=0,
+                    evaluator_state=evaluator.initial_state(),
+                    config=config,
+                ),
+            ))
+        finally:
+            executor.close()
+
+        self.assertEqual(len(results), 2)
+        self.assertGreaterEqual(results[0].maximum_evaluator_batch_size, 4)
 
     def test_tree_search_discovers_immediate_terminal_win(self) -> None:
         stats = run_mcts(

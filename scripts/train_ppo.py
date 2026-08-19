@@ -47,7 +47,9 @@ RUNTIME_OVERRIDE_FIELDS = (
     "opponent_search_root_uniform_prior_mix",
     "opponent_search_leaf_batch_size",
     "opponent_search_tree_workers",
+    "opponent_search_process_workers",
     "opponent_search_reuse_determinized_environment",
+    "opponent_search_batch_wait_seconds",
 )
 
 
@@ -124,8 +126,14 @@ def _resume_config_overrides(
                 args.opponent_search_leaf_batch_size
             ),
             "opponent_search_tree_workers": args.opponent_search_tree_workers,
+            "opponent_search_process_workers": (
+                args.opponent_search_process_workers
+            ),
             "opponent_search_reuse_determinized_environment": (
                 args.opponent_search_reuse_determinized_environment
+            ),
+            "opponent_search_batch_wait_seconds": (
+                args.opponent_search_batch_wait_ms / 1000.0
             ),
         })
     if args.resume_learning_rate is not None:
@@ -314,9 +322,27 @@ def main() -> None:
         help="CPU threads advancing independent determinization trees",
     )
     parser.add_argument(
+        "--opponent-search-process-workers",
+        type=int,
+        default=0,
+        help=(
+            "persistent CPU tree processes feeding one central PPO model; "
+            "use only with tree workers set to one"
+        ),
+    )
+    parser.add_argument(
         "--opponent-search-reuse-determinized-environment",
         action="store_true",
         help="reuse sampled hidden worlds as the first MCTS workspace",
+    )
+    parser.add_argument(
+        "--opponent-search-batch-wait-ms",
+        type=float,
+        default=2.0,
+        help=(
+            "briefly coalesce compatible roots before the shared CPU-tree/"
+            "GPU-leaf MCTS service starts a batch"
+        ),
     )
     parser.add_argument(
         "--checkpoint",
@@ -423,6 +449,8 @@ def main() -> None:
     )
     if any(value <= 0 for value in positive_dimensions):
         parser.error("training step counts and model dimensions must be positive")
+    if args.opponent_search_simulations < 2:
+        parser.error("--opponent-search-simulations must be at least 2")
     if args.rollout_workers <= 0:
         parser.error("rollout-workers must be positive")
     if args.rollout_worker_threads <= 0:
@@ -491,8 +519,17 @@ def main() -> None:
         parser.error(
             "--opponent-search-root-uniform-prior-mix must be between zero and one"
         )
-    if args.opponent_search_probability > 0 and args.rollout_workers != 1:
-        parser.error("opponent search v1 requires --rollout-workers 1")
+    if args.opponent_search_batch_wait_ms < 0:
+        parser.error("--opponent-search-batch-wait-ms must be non-negative")
+    if (
+        args.opponent_search_probability > 0
+        and args.rollout_workers > 1
+        and args.opponent_search_process_workers <= 0
+    ):
+        parser.error(
+            "vector opponent search requires "
+            "--opponent-search-process-workers > 0"
+        )
     if (
         args.opponent_external_weight > 0
         and args.opponent_external_manifest is None
@@ -628,8 +665,14 @@ def main() -> None:
                 opponent_search_tree_workers=(
                     args.opponent_search_tree_workers
                 ),
+                opponent_search_process_workers=(
+                    args.opponent_search_process_workers
+                ),
                 opponent_search_reuse_determinized_environment=(
                     args.opponent_search_reuse_determinized_environment
+                ),
+                opponent_search_batch_wait_seconds=(
+                    args.opponent_search_batch_wait_ms / 1000.0
                 ),
                 rollout_workers=args.rollout_workers,
                 rollout_worker_torch_threads=args.rollout_worker_threads,

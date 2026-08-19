@@ -33,6 +33,9 @@ from swb.rl.seeding import derive_seed
 from swb.rl.versioning import ExperimentVersions, stable_json_sha256
 from swb.search.determinization import KnownDeckDeterminizationError
 from swb.search.mcts import MCTSConfig, run_known_deck_mcts
+from swb.search.multiprocess_mcts import (
+    PersistentPPOKnownDeckMCTSExecutor,
+)
 from swb.search.ppo_evaluator import (
     PPOPolicyValueEvaluator,
     RecurrentEvaluatorState,
@@ -50,6 +53,8 @@ class EvaluationConfig:
     match_setup: str = MATCH_SETUP_OFFICIAL
     training_deck: str | None = None
     full_matchup_matrix: bool = False
+    matchup_shard_index: int = 0
+    matchup_shard_count: int = 1
     opponent_search_determinizations: int = 1
     opponent_search_simulations: int = 16
     opponent_search_max_depth: int = 8
@@ -57,6 +62,7 @@ class EvaluationConfig:
     opponent_search_root_uniform_prior_mix: float = 1.0
     opponent_search_leaf_batch_size: int = 4
     opponent_search_tree_workers: int = 1
+    opponent_search_process_workers: int = 0
     opponent_search_reuse_determinized_environment: bool = True
 
     def __post_init__(self) -> None:
@@ -67,6 +73,29 @@ class EvaluationConfig:
         )
         if self.seed_count <= 0 or self.max_agent_steps <= 0:
             raise ValueError("seed_count and max_agent_steps must be positive")
+        if (
+            isinstance(self.matchup_shard_count, bool)
+            or not isinstance(self.matchup_shard_count, int)
+            or self.matchup_shard_count <= 0
+        ):
+            raise ValueError("matchup_shard_count must be a positive integer")
+        if (
+            isinstance(self.matchup_shard_index, bool)
+            or not isinstance(self.matchup_shard_index, int)
+            or not 0 <= self.matchup_shard_index < self.matchup_shard_count
+        ):
+            raise ValueError(
+                "matchup_shard_index must be in [0, matchup_shard_count)"
+            )
+        matchup_count = (
+            len(self.class_ids) ** 2
+            if self.full_matchup_matrix
+            else len(self.class_ids)
+        )
+        if self.matchup_shard_count > matchup_count:
+            raise ValueError(
+                "matchup_shard_count cannot exceed the matchup count"
+            )
         if self.opponent_kind not in {
             "current",
             "historical",
@@ -117,6 +146,22 @@ class EvaluationConfig:
             if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
                 raise ValueError(f"{name} must be an integer >= {minimum}")
         if (
+            isinstance(self.opponent_search_process_workers, bool)
+            or not isinstance(self.opponent_search_process_workers, int)
+            or self.opponent_search_process_workers < 0
+        ):
+            raise ValueError(
+                "opponent_search_process_workers must be an integer >= 0"
+            )
+        if (
+            self.opponent_search_process_workers > 0
+            and self.opponent_search_tree_workers != 1
+        ):
+            raise ValueError(
+                "opponent_search_tree_workers must be 1 when process workers "
+                "are enabled"
+            )
+        if (
             not math.isfinite(self.opponent_search_c_puct)
             or self.opponent_search_c_puct <= 0
         ):
@@ -142,6 +187,14 @@ def _evaluation_class_matchups(
     return tuple((class_id, class_id) for class_id in config.class_ids)
 
 
+def _selected_evaluation_class_matchups(
+    config: EvaluationConfig,
+) -> tuple[tuple[int, int], ...]:
+    return _evaluation_class_matchups(config)[
+        config.matchup_shard_index :: config.matchup_shard_count
+    ]
+
+
 class _Policy:
     def __init__(self) -> None:
         self.fusion_cancel_guard = FusionCancelActionGuard()
@@ -156,6 +209,9 @@ class _Policy:
         action_mask: np.ndarray,
     ) -> int:
         raise NotImplementedError
+
+    def close(self) -> None:
+        pass
 
 
 class _RandomLegalPolicy(_Policy):
@@ -264,13 +320,17 @@ class _MCTSRecurrentPolicy(_RecurrentPolicy):
         observation_version: str,
         *,
         search_config: MCTSConfig,
+        process_workers: int = 0,
     ) -> None:
         super().__init__(model, flattener, device, observation_version)
         self.search_config = search_config
+        self.process_workers = process_workers
+        self.process_executor: PersistentPPOKnownDeckMCTSExecutor | None = None
         self.decision_index = 0
         self.search_metrics: dict[str, float] = {}
 
     def reset(self) -> None:
+        self.close()
         super().reset()
         self.decision_index = 0
         self.search_metrics = {
@@ -280,7 +340,16 @@ class _MCTSRecurrentPolicy(_RecurrentPolicy):
             "changed_actions": 0.0,
             "simulations": 0.0,
             "search_seconds": 0.0,
+            "evaluator_batches": 0.0,
+            "evaluated_leaves": 0.0,
+            "maximum_evaluator_batch_size": 0.0,
+            "ipc_round_trips": 0.0,
         }
+
+    def close(self) -> None:
+        if self.process_executor is not None:
+            self.process_executor.close()
+            self.process_executor = None
 
     def action(self, env, player_id, action_mask) -> int:
         policy_mask = self.fusion_cancel_guard.policy_mask(
@@ -322,43 +391,75 @@ class _MCTSRecurrentPolicy(_RecurrentPolicy):
                 flattener=self.flattener,
                 device=self.device,
             )
-            result = run_known_deck_mcts(
-                env,
-                root_player=player_id,
-                evaluator=evaluator,
-                evaluator_state=RecurrentEvaluatorState(
-                    hidden_by_player=(search_hidden[0], search_hidden[1])
-                ),
-                config=MCTSConfig(
-                    determinizations=self.search_config.determinizations,
-                    simulations_per_determinization=(
-                        self.search_config.simulations_per_determinization
-                    ),
-                    max_depth=self.search_config.max_depth,
-                    c_puct=self.search_config.c_puct,
-                    root_uniform_prior_mix=(
-                        self.search_config.root_uniform_prior_mix
-                    ),
-                    seed=derive_seed(
-                        self.search_config.seed,
-                        "evaluation_mcts_decision",
-                        self.decision_index,
-                    ),
-                    verify_public_invariance=(
-                        self.search_config.verify_public_invariance
-                    ),
-                    leaf_batch_size=self.search_config.leaf_batch_size,
-                    tree_workers=self.search_config.tree_workers,
-                    reuse_determinized_environment=(
-                        self.search_config.reuse_determinized_environment
-                    ),
-                ),
-                root_action_mask=policy_mask,
+            evaluator_state = RecurrentEvaluatorState(
+                hidden_by_player=(search_hidden[0], search_hidden[1])
             )
+            decision_config = MCTSConfig(
+                determinizations=self.search_config.determinizations,
+                simulations_per_determinization=(
+                    self.search_config.simulations_per_determinization
+                ),
+                max_depth=self.search_config.max_depth,
+                c_puct=self.search_config.c_puct,
+                root_uniform_prior_mix=(
+                    self.search_config.root_uniform_prior_mix
+                ),
+                seed=derive_seed(
+                    self.search_config.seed,
+                    "evaluation_mcts_decision",
+                    self.decision_index,
+                ),
+                verify_public_invariance=(
+                    self.search_config.verify_public_invariance
+                ),
+                leaf_batch_size=self.search_config.leaf_batch_size,
+                tree_workers=self.search_config.tree_workers,
+                reuse_determinized_environment=(
+                    self.search_config.reuse_determinized_environment
+                ),
+            )
+            if self.process_workers > 0:
+                if self.process_executor is None:
+                    self.process_executor = (
+                        PersistentPPOKnownDeckMCTSExecutor(
+                            env,
+                            evaluator,
+                            process_workers=self.process_workers,
+                        )
+                    )
+                result = self.process_executor.search(
+                    env,
+                    root_player=player_id,
+                    evaluator_state=evaluator_state,
+                    config=decision_config,
+                    root_action_mask=policy_mask,
+                )
+            else:
+                result = run_known_deck_mcts(
+                    env,
+                    root_player=player_id,
+                    evaluator=evaluator,
+                    evaluator_state=evaluator_state,
+                    config=decision_config,
+                    root_action_mask=policy_mask,
+                )
             action = result.selected_action
             self.search_metrics["completed_decisions"] += 1.0
             self.search_metrics["simulations"] += float(
                 result.total_simulations
+            )
+            self.search_metrics["evaluator_batches"] += float(
+                result.evaluator_batches
+            )
+            self.search_metrics["evaluated_leaves"] += float(
+                result.evaluated_leaves
+            )
+            self.search_metrics["maximum_evaluator_batch_size"] = max(
+                self.search_metrics["maximum_evaluator_batch_size"],
+                float(result.maximum_evaluator_batch_size),
+            )
+            self.search_metrics["ipc_round_trips"] += float(
+                result.ipc_round_trips
             )
             if action != raw_action:
                 self.search_metrics["changed_actions"] += 1.0
@@ -485,6 +586,7 @@ def _opponent_policy(
                     config.opponent_search_reuse_determinized_environment
                 ),
             ),
+            process_workers=config.opponent_search_process_workers,
         )
     historical = historical_trainer
     if historical is None:
@@ -651,7 +753,10 @@ def evaluate(
         if config.training_deck is None
         else get_fixed_training_deck(config.training_deck)
     )
+    all_matchups = _evaluation_class_matchups(config)
+    selected_matchups = _selected_evaluation_class_matchups(config)
     historical_trainer = None
+    active_opponent: _Policy | None = None
     opponent_checkpoint_sha256 = None
     if config.opponent_kind == "historical":
         opponent_checkpoint_sha256 = hashlib.sha256(
@@ -666,9 +771,7 @@ def evaluate(
                 restore_rng_state=False,
             )
             historical_trainer.model.eval()
-        for class_id, opponent_class_id in _evaluation_class_matchups(
-            config
-        ):
+        for class_id, opponent_class_id in selected_matchups:
             for deck_index in range(config.seed_count):
                 deck_seed = (
                     derive_seed(
@@ -776,6 +879,7 @@ def evaluate(
                         derive_seed(engine_seed, "opponent_policy"),
                         historical_trainer,
                     )
+                    active_opponent = opponent
                     learner_policy.reset()
                     opponent.reset()
                     steps = 0
@@ -885,7 +989,11 @@ def evaluate(
                             getattr(opponent, "search_metrics", {})
                         ),
                     })
+                    opponent.close()
+                    active_opponent = None
     finally:
+        if active_opponent is not None:
+            active_opponent.close()
         random.setstate(python_rng)
         np.random.set_state(numpy_rng)
         torch.set_rng_state(torch_rng)
@@ -905,9 +1013,7 @@ def evaluate(
     class_metrics = {}
     matchup_metrics = {}
     class_coverage = {}
-    for learner_class_id, opponent_class_id in _evaluation_class_matchups(
-        config
-    ):
+    for learner_class_id, opponent_class_id in selected_matchups:
         matchup_results = [
             result
             for result in results
@@ -925,7 +1031,8 @@ def evaluate(
             "opponent_class_name": CLASS_NAMES[opponent_class_id],
             **_aggregate_metrics(matchup_results),
         }
-    for class_id in config.class_ids:
+    selected_class_ids = tuple(sorted({item[0] for item in selected_matchups}))
+    for class_id in selected_class_ids:
         class_results = [
             result for result in results if result["class_id"] == class_id
         ]
@@ -967,7 +1074,7 @@ def evaluate(
         "class_names": [CLASS_NAMES[class_id] for class_id in config.class_ids],
         "mirrored_games": len(results),
         "full_matchup_matrix": config.full_matchup_matrix,
-        "matchup_count": len(_evaluation_class_matchups(config)),
+        "matchup_count": len(selected_matchups),
         "opponent_kind": config.opponent_kind,
         "opponent_checkpoint": config.opponent_checkpoint,
         "max_agent_steps": config.max_agent_steps,
@@ -984,6 +1091,12 @@ def evaluate(
             "fusion-cancel-retry-v1+empty-extra-pp-v1"
         ),
     }
+    if config.matchup_shard_count > 1:
+        configuration.update(
+            matchup_count_total=len(all_matchups),
+            matchup_shard_index=config.matchup_shard_index,
+            matchup_shard_count=config.matchup_shard_count,
+        )
     if config.opponent_kind == "mcts_current":
         configuration["opponent_search"] = {
             "scope": "every opponent decision with supported hidden state",
@@ -998,6 +1111,7 @@ def evaluate(
             ),
             "leaf_batch_size": config.opponent_search_leaf_batch_size,
             "tree_workers": config.opponent_search_tree_workers,
+            "process_workers": config.opponent_search_process_workers,
             "reuse_determinized_environment": (
                 config.opponent_search_reuse_determinized_environment
             ),
@@ -1068,6 +1182,9 @@ def evaluate(
             "changed_actions",
             "simulations",
             "search_seconds",
+            "evaluator_batches",
+            "evaluated_leaves",
+            "ipc_round_trips",
         )
         report["metrics"]["opponent_search"] = {
             name: sum(
@@ -1076,6 +1193,17 @@ def evaluate(
             )
             for name in search_metric_names
         }
+        report["metrics"]["opponent_search"][
+            "maximum_evaluator_batch_size"
+        ] = max(
+            (
+                float(game.get("opponent_search", {}).get(
+                    "maximum_evaluator_batch_size", 0.0
+                ))
+                for game in results
+            ),
+            default=0.0,
+        )
     report["evaluation_suite_sha256"] = stable_json_sha256({
         "configuration": configuration,
         "versions": versions,

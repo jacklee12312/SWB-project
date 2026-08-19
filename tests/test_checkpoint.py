@@ -323,10 +323,15 @@ class CheckpointTests(unittest.TestCase):
                 config_overrides={
                     "learning_rate": 5e-5,
                     "max_grad_norm": 1.0,
+                    "opponent_search_batch_wait_seconds": 0.004,
                 },
             )
             self.assertEqual(resumed.config.learning_rate, 5e-5)
             self.assertEqual(resumed.config.max_grad_norm, 1.0)
+            self.assertEqual(
+                resumed.config.opponent_search_batch_wait_seconds,
+                0.004,
+            )
             self.assertTrue(all(
                 group["lr"] == 5e-5
                 for group in resumed.optimizer.param_groups

@@ -53,6 +53,18 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--matchup-shard-index",
+        type=int,
+        default=0,
+        help="zero-based shard of the deterministic matchup sequence",
+    )
+    parser.add_argument(
+        "--matchup-shard-count",
+        type=int,
+        default=1,
+        help="split deterministic matchups across this many processes",
+    )
+    parser.add_argument(
         "--opponent",
         choices=(
             "current",
@@ -76,6 +88,15 @@ def main() -> None:
     )
     parser.add_argument("--opponent-search-leaf-batch-size", type=int, default=4)
     parser.add_argument("--opponent-search-tree-workers", type=int, default=1)
+    parser.add_argument(
+        "--opponent-search-process-workers",
+        type=int,
+        default=0,
+        help=(
+            "persistent CPU tree processes feeding one central PPO leaf batch; "
+            "keep tree workers at one"
+        ),
+    )
     parser.add_argument(
         "--opponent-search-no-reuse-determinized-environment",
         action="store_true",
@@ -130,6 +151,8 @@ def main() -> None:
             match_setup=args.match_setup,
             training_deck=args.training_deck,
             full_matchup_matrix=args.full_matchup_matrix,
+            matchup_shard_index=args.matchup_shard_index,
+            matchup_shard_count=args.matchup_shard_count,
             opponent_search_determinizations=(
                 args.opponent_search_determinizations
             ),
@@ -143,6 +166,9 @@ def main() -> None:
                 args.opponent_search_leaf_batch_size
             ),
             opponent_search_tree_workers=args.opponent_search_tree_workers,
+            opponent_search_process_workers=(
+                args.opponent_search_process_workers
+            ),
             opponent_search_reuse_determinized_environment=(
                 not args.opponent_search_no_reuse_determinized_environment
             ),
