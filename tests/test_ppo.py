@@ -84,6 +84,17 @@ class MaskedPolicyTests(unittest.TestCase):
         self.assertEqual(vector_search.rollout_workers, 2)
         with self.assertRaisesRegex(ValueError, "between 0 and 1"):
             PPOConfig(opponent_search_probability=1.1)
+        with self.assertRaisesRegex(ValueError, "between 0 and 1"):
+            PPOConfig(learner_search_probability=1.1)
+        with self.assertRaisesRegex(ValueError, "temperature"):
+            PPOConfig(learner_search_temperature=0.0)
+        with self.assertRaisesRegex(ValueError, "coefficient"):
+            PPOConfig(learner_search_policy_coefficient=-0.1)
+        with self.assertRaisesRegex(ValueError, "requires.*process_workers"):
+            PPOConfig(
+                rollout_workers=2,
+                learner_search_probability=0.25,
+            )
         with self.assertRaisesRegex(ValueError, "positive"):
             PPOConfig(opponent_search_leaf_batch_size=0)
         with self.assertRaisesRegex(ValueError, "integer >= 0"):
@@ -383,15 +394,18 @@ class PPOTrainerTests(unittest.TestCase):
                 "_search_opponent_action",
                 return_value=selected,
             ) as search:
-                action, log_prob, value, _, trainable = trainer._policy_action(
-                    player,
-                    vector,
-                    card_indices,
-                    mask,
-                )
+                (
+                    action,
+                    log_prob,
+                    value,
+                    _,
+                    trainable,
+                    mcts_policy,
+                ) = trainer._policy_action(player, vector, card_indices, mask)
 
             self.assertEqual(action, selected)
             self.assertFalse(trainable)
+            self.assertIsNone(mcts_policy)
             self.assertTrue(math.isfinite(log_prob))
             self.assertTrue(math.isfinite(value))
             search.assert_called_once()
@@ -634,6 +648,13 @@ class PPOTrainerTests(unittest.TestCase):
                 minibatch_sequences=1,
                 update_epochs=1,
                 hidden_size=16,
+                card_embedding_dim=8,
+                policy_architecture=ENTITY_ACTION_POLICY_ARCHITECTURE,
+                observation_version="v4.1",
+                model_dim=32,
+                transformer_layers=1,
+                attention_heads=4,
+                feedforward_dim=64,
                 max_agent_steps_per_episode=4,
                 training_class_ids=(6,),
                 training_deck=OFFICIAL_QR_EVOLVE_HAVEN,
@@ -689,6 +710,98 @@ class PPOTrainerTests(unittest.TestCase):
             )
             self.assertGreater(
                 trainer.opponent_search_metrics["evaluated_leaves"], 0.0
+            )
+        finally:
+            trainer.close()
+
+    def test_vector_learner_search_trains_on_visit_policy_not_ppo_ratio(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=786,
+            config=PPOConfig(
+                rollout_steps=4,
+                rollout_workers=2,
+                sequence_length=2,
+                minibatch_sequences=1,
+                update_epochs=1,
+                hidden_size=16,
+                card_embedding_dim=8,
+                policy_architecture=ENTITY_ACTION_POLICY_ARCHITECTURE,
+                observation_version="v4.1",
+                model_dim=32,
+                transformer_layers=1,
+                attention_heads=4,
+                feedforward_dim=64,
+                max_agent_steps_per_episode=4,
+                training_class_ids=(6,),
+                training_deck=OFFICIAL_QR_EVOLVE_HAVEN,
+                learner_search_probability=1.0,
+                learner_search_temperature=1.0,
+                learner_search_policy_coefficient=1.0,
+                opponent_search_determinizations=1,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_leaf_batch_size=1,
+                opponent_search_process_workers=2,
+                opponent_search_batch_wait_seconds=0.5,
+            ),
+        )
+        try:
+            records, bootstrap, _ = trainer.collect_rollout()
+            trainable = [record for record in records if record.trainable]
+            self.assertTrue(trainable)
+            self.assertTrue(all(
+                record.mcts_policy is not None for record in trainable
+            ))
+            for record in trainable:
+                assert record.mcts_policy is not None
+                self.assertAlmostEqual(float(record.mcts_policy.sum()), 1.0)
+                self.assertFalse(bool(
+                    (record.mcts_policy[~record.action_mask] > 0).any()
+                ))
+            metrics = trainer.update(records, bootstrap)
+            self.assertEqual(metrics["mcts_target_fraction"], 1.0)
+            self.assertGreater(metrics["mcts_target_tokens"], 0.0)
+            self.assertEqual(metrics["ppo_policy_tokens"], 0.0)
+            self.assertTrue(math.isfinite(metrics["mcts_policy_loss"]))
+            self.assertTrue(math.isfinite(metrics["mcts_policy_kl"]))
+            self.assertEqual(
+                trainer.last_collect_timing[
+                    "learner_search_completed_decisions"
+                ],
+                trainer.last_collect_timing[
+                    "learner_search_attempted_decisions"
+                ],
+            )
+            timing = trainer.last_collect_timing
+            self.assertGreater(
+                timing["worker_search_template_decisions"],
+                0.0,
+            )
+            self.assertGreater(
+                timing["worker_search_state_snapshot_decisions"],
+                0.0,
+            )
+            self.assertEqual(
+                timing["worker_search_template_decisions"]
+                + timing["worker_search_state_snapshot_decisions"],
+                timing["learner_search_completed_decisions"],
+            )
+            template_bytes_per_decision = (
+                timing["worker_search_template_bytes"]
+                / timing["worker_search_template_decisions"]
+            )
+            snapshot_bytes_per_decision = (
+                timing["worker_search_state_snapshot_bytes"]
+                / timing["worker_search_state_snapshot_decisions"]
+            )
+            self.assertLess(
+                snapshot_bytes_per_decision,
+                template_bytes_per_decision,
+            )
+            self.assertGreaterEqual(
+                timing["central_search_state_snapshot_restore_seconds"],
+                0.0,
             )
         finally:
             trainer.close()

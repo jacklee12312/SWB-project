@@ -87,6 +87,9 @@ class TrainPPOCommandTests(unittest.TestCase):
                 "opponent_search_process_workers",
                 "opponent_search_reuse_determinized_environment",
                 "opponent_search_batch_wait_seconds",
+                "learner_search_probability",
+                "learner_search_temperature",
+                "learner_search_policy_coefficient",
             },
         )
 

@@ -211,14 +211,35 @@ Relevant design documents:
   9.73 seconds (3.26x), and remained 1.97x faster after including one-time
   Windows worker startup.
 - Vector rollout can now use one asynchronous global MCTS service. Ordinary
-  games keep advancing while searched frozen-opponent decisions wait; roots
-  sharing one frozen model advance together even when their deck contracts
-  differ, and leaves are merged into the same GPU call. A server six-root
+  games keep advancing while searched decisions wait; roots sharing one model
+  advance together even when their deck contracts differ, and leaves are
+  merged into the same GPU call. Search can target a frozen opponent or the
+  current learner. Learner search returns a soft root-visit target, excludes
+  that transition from the PPO ratio loss, retains its critic target, and adds
+  a configurable policy-distillation loss. A server six-root
   D4/S64 check raised the leaf batch from 16 to 96 and reduced isolated search
   time by 1.26x. One-lineage throughput improved by 24%, but six-lineage
   aggregate throughput regressed because each trainer still owns a separate
   service and CPU pool. The path remains opt-in; the next gate is a per-GPU
-  service shared across lineage trainers.
+  service shared across lineage trainers. Learner-search throughput must be
+  measured separately because a 25% shallow-search gate creates much denser
+  request traffic than the historical 2% opponent experiment. That gate has
+  now been measured: six D4/S8 lineages summed to 34.27 steps/s (30.68
+  end-to-end), only 9.10% of eligible learner decisions produced targets after
+  determinization fallback, and worker-message waiting consumed 87.44% of
+  collection time. A worker-side eligibility preflight plus recoverable
+  executor handling subsequently raised the identical configuration to 183.60
+  steps/s (164.55 end-to-end), eliminated executor resets, lowered worker
+  waiting to 30.36%, and raised target coverage to 15.36%. The practical scale
+  gate now passes. A subsequent host scan selected six rollout plus two search
+  workers with a 20 ms root-coalescing window. Caching one immutable template
+  per episode and sending only later dynamic snapshots raised the same
+  six-lineage D4/S8 configuration from 199.02 to 221.72 summed steps/s and cut
+  repeated worker-to-central search payload bytes by 80.26%, with identical
+  search attempts/completions and zero executor resets. Cross-trainer service
+  ownership is deferred until a fresh profile justifies centralizing six
+  distinct learner models; cached parent-to-tree-worker templates and broader
+  determinization coverage are the next lower-risk levers.
 - The next correctness slice is a public belief ledger for generated/fused and
   deck-mutated states. The next performance gate is a cross-trainer per-GPU
   MCTS service with one CPU pool and frozen-model cache. Workstation settings
@@ -446,8 +467,12 @@ contracts.
 
 - Snapshot/restore/clone is correct and deterministic, but its payload and clone
   cost have not been optimized for high-branching tactical search.
-- Full MCTS, hidden-information search, and a production tactical search layer
-  are not implemented.
+- Known-deck information-set PUCT is implemented, but generated/fused hidden
+  cards, deck mutations, redundant parent-to-tree-worker template transfers,
+  and a production tactical search layer remain incomplete. Structural
+  preflight prevents expected blockers from serializing snapshots or
+  restarting the persistent CPU pool; episode-scoped compact snapshots now
+  remove repeated static worker-to-central payloads.
 
 ## Deferred Work After The Two Active Stages
 

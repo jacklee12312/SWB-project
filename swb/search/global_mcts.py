@@ -8,6 +8,7 @@ from concurrent.futures import Future
 from dataclasses import dataclass
 from typing import Any
 
+from swb.search.determinization import KnownDeckDeterminizationError
 from swb.search.multiprocess_mcts import (
     PPOKnownDeckMCTSRequest,
     PersistentPPOKnownDeckMCTSExecutor,
@@ -59,6 +60,8 @@ class GlobalPPOKnownDeckMCTSService:
             "submitted_decisions": 0.0,
             "completed_decisions": 0.0,
             "failed_decisions": 0.0,
+            "recoverable_rejections": 0.0,
+            "executor_resets": 0.0,
             "service_batches": 0.0,
             "roots_in_batches": 0.0,
             "maximum_roots_per_batch": 0.0,
@@ -156,11 +159,24 @@ class GlobalPPOKnownDeckMCTSService:
                 except BaseException as exc:
                     with self._metrics_lock:
                         self._metrics["failed_decisions"] += float(len(batch))
+                        if isinstance(exc, KnownDeckDeterminizationError):
+                            self._metrics["recoverable_rejections"] += float(
+                                len(batch)
+                            )
                     for item in batch:
                         item.future.set_exception(exc)
-                    if executor is not None:
+                    # Determinization rejects a root before any command is
+                    # sent to the persistent tree workers. The executor is
+                    # still healthy and restarting it here turns an expected
+                    # policy fallback into seconds of process churn.
+                    if (
+                        executor is not None
+                        and not isinstance(exc, KnownDeckDeterminizationError)
+                    ):
                         executor.close()
                         executor = None
+                        with self._metrics_lock:
+                            self._metrics["executor_resets"] += 1.0
                     continue
 
                 elapsed = time.perf_counter() - started

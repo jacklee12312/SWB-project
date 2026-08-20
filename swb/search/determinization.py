@@ -18,6 +18,15 @@ class KnownDeckDeterminizationError(ValueError):
 
 
 @dataclass(frozen=True)
+class KnownDeckDeterminizationPreflight:
+    """Cheap, non-mutating eligibility check run before snapshot transfer."""
+
+    eligible: bool
+    reason: str | None = None
+    message: str | None = None
+
+
+@dataclass(frozen=True)
 class KnownDeckDeterminizationAudit:
     """Non-private facts proving how one search world was constructed."""
 
@@ -68,6 +77,74 @@ def _validate_hidden_hand_card(card: HandCard, *, index: int) -> bool:
         or card.granted_last_words
         or card.effect_destroy_immunity
     )
+
+
+def known_deck_determinization_preflight(
+    env: ShadowverseEnv,
+    *,
+    perspective: int,
+) -> KnownDeckDeterminizationPreflight:
+    """Reject V1-ineligible private states without cloning or serializing.
+
+    This deliberately checks only deterministic structural blockers. Public
+    observation and root-mask invariance are still verified on each sampled
+    world by :func:`determinize_known_decks`.
+    """
+
+    if perspective not in (0, 1):
+        raise ValueError("perspective must be player 0 or 1")
+
+    def blocked(reason: str, message: str) -> KnownDeckDeterminizationPreflight:
+        return KnownDeckDeterminizationPreflight(
+            eligible=False,
+            reason=reason,
+            message=message,
+        )
+
+    if env.terminated or env.truncated:
+        return blocked("finished_game", "cannot search a finished game")
+    if env.decision_player != perspective:
+        return blocked(
+            "wrong_decision_player",
+            "known-deck search must start at the perspective player's decision",
+        )
+
+    blocked_deck_events = {
+        "card_added_to_deck",
+        "card_returned_to_deck",
+        "deck_card_transformed",
+        "deck_replaced",
+    }
+    for event in env._core.event_history:
+        event_type = event.type.value
+        if event_type in blocked_deck_events:
+            return blocked(
+                "deck_content_mutation",
+                "known-deck determinization v1 does not yet reconstruct "
+                f"deck-content mutation event {event_type}",
+            )
+
+    opponent_state = env._core.players[1 - perspective]
+    if opponent_state.fusion_materials:
+        return blocked(
+            "opponent_fusion_materials",
+            "known-deck determinization v1 does not yet reconstruct "
+            "opponent fusion materials",
+        )
+    for index, card in enumerate(opponent_state.hand):
+        if card.origin is not CardOrigin.DECK or card.source_origin is not None:
+            return blocked(
+                "opponent_hidden_non_deck_origin",
+                "opponent hidden hand slot "
+                f"{index} has unsupported private runtime state: non_deck_origin",
+            )
+        if card.fused_material_ids or card.fusion_used_turn is not None:
+            return blocked(
+                "opponent_hidden_fusion",
+                "opponent hidden hand slot "
+                f"{index} has unsupported private runtime state: fusion",
+            )
+    return KnownDeckDeterminizationPreflight(eligible=True)
 
 
 def _card_sort_key(card: CardDefinition) -> tuple[int, str, int, str]:
@@ -146,12 +223,13 @@ def determinize_known_decks(
         raise ValueError("perspective must be player 0 or 1")
     if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
         raise ValueError("seed must be a non-negative integer")
-    if env.terminated or env.truncated:
-        raise KnownDeckDeterminizationError("cannot search a finished game")
-    if env.decision_player != perspective:
-        raise KnownDeckDeterminizationError(
-            "known-deck search must start at the perspective player's decision"
-        )
+    preflight = known_deck_determinization_preflight(
+        env,
+        perspective=perspective,
+    )
+    if not preflight.eligible:
+        assert preflight.message is not None
+        raise KnownDeckDeterminizationError(preflight.message)
 
     root_mask = env.action_mask()
     root_observation = (
@@ -165,24 +243,6 @@ def determinize_known_decks(
 
     own_state = branch._core.players[perspective]
     opponent_state = branch._core.players[opponent]
-    blocked_deck_events = {
-        "card_added_to_deck",
-        "card_returned_to_deck",
-        "deck_card_transformed",
-        "deck_replaced",
-    }
-    for event in branch._core.event_history:
-        if event.type.value in blocked_deck_events:
-            raise KnownDeckDeterminizationError(
-                "known-deck determinization v1 does not yet reconstruct "
-                f"deck-content mutation event {event.type.value}"
-            )
-    if opponent_state.fusion_materials:
-        raise KnownDeckDeterminizationError(
-            "known-deck determinization v1 does not yet reconstruct "
-            "opponent fusion materials"
-        )
-
     own_deck_rows = [
         _plain_deck_definition(card, label="own deck") for card in own_state.deck
     ]

@@ -50,6 +50,9 @@ RUNTIME_OVERRIDE_FIELDS = (
     "opponent_search_process_workers",
     "opponent_search_reuse_determinized_environment",
     "opponent_search_batch_wait_seconds",
+    "learner_search_probability",
+    "learner_search_temperature",
+    "learner_search_policy_coefficient",
 )
 
 
@@ -134,6 +137,11 @@ def _resume_config_overrides(
             ),
             "opponent_search_batch_wait_seconds": (
                 args.opponent_search_batch_wait_ms / 1000.0
+            ),
+            "learner_search_probability": args.learner_search_probability,
+            "learner_search_temperature": args.learner_search_temperature,
+            "learner_search_policy_coefficient": (
+                args.learner_search_policy_coefficient
             ),
         })
     if args.resume_learning_rate is not None:
@@ -299,6 +307,27 @@ def main() -> None:
     )
     parser.add_argument("--opponent-search-probability", type=float, default=0.0)
     parser.add_argument(
+        "--learner-search-probability",
+        type=float,
+        default=0.0,
+        help=(
+            "fraction of trainable decisions replaced by PUCT visit-policy "
+            "actions and stored as policy-distillation targets"
+        ),
+    )
+    parser.add_argument(
+        "--learner-search-temperature",
+        type=float,
+        default=1.0,
+        help="temperature applied to MCTS root visit counts",
+    )
+    parser.add_argument(
+        "--learner-search-policy-coefficient",
+        type=float,
+        default=1.0,
+        help="weight of the MCTS visit-policy cross-entropy loss",
+    )
+    parser.add_argument(
         "--opponent-search-determinizations", type=int, default=1
     )
     parser.add_argument("--opponent-search-simulations", type=int, default=16)
@@ -397,8 +426,8 @@ def main() -> None:
         "--resume-opponent-search-overrides",
         action="store_true",
         help=(
-            "when resuming, explicitly enable or replace the guarded frozen-"
-            "opponent MCTS experiment settings supplied on this command line"
+            "when resuming, explicitly replace frozen-opponent and learner "
+            "PUCT experiment settings supplied on this command line"
         ),
     )
     parser.add_argument(
@@ -513,6 +542,14 @@ def main() -> None:
         parser.error("--opponent-model-cache-max-mib must be positive")
     if not 0.0 <= args.opponent_search_probability <= 1.0:
         parser.error("--opponent-search-probability must be between zero and one")
+    if not 0.0 <= args.learner_search_probability <= 1.0:
+        parser.error("--learner-search-probability must be between zero and one")
+    if args.learner_search_temperature <= 0:
+        parser.error("--learner-search-temperature must be positive")
+    if args.learner_search_policy_coefficient < 0:
+        parser.error(
+            "--learner-search-policy-coefficient must be non-negative"
+        )
     if args.opponent_search_c_puct <= 0:
         parser.error("--opponent-search-c-puct must be positive")
     if not 0.0 <= args.opponent_search_root_uniform_prior_mix <= 1.0:
@@ -522,12 +559,15 @@ def main() -> None:
     if args.opponent_search_batch_wait_ms < 0:
         parser.error("--opponent-search-batch-wait-ms must be non-negative")
     if (
-        args.opponent_search_probability > 0
+        (
+            args.opponent_search_probability > 0
+            or args.learner_search_probability > 0
+        )
         and args.rollout_workers > 1
         and args.opponent_search_process_workers <= 0
     ):
         parser.error(
-            "vector opponent search requires "
+            "vector MCTS requires "
             "--opponent-search-process-workers > 0"
         )
     if (
@@ -673,6 +713,11 @@ def main() -> None:
                 ),
                 opponent_search_batch_wait_seconds=(
                     args.opponent_search_batch_wait_ms / 1000.0
+                ),
+                learner_search_probability=args.learner_search_probability,
+                learner_search_temperature=args.learner_search_temperature,
+                learner_search_policy_coefficient=(
+                    args.learner_search_policy_coefficient
                 ),
                 rollout_workers=args.rollout_workers,
                 rollout_worker_torch_threads=args.rollout_worker_threads,

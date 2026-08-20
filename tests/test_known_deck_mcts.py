@@ -3,6 +3,8 @@ from __future__ import annotations
 import copy
 import unittest
 from dataclasses import dataclass
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import torch
 
@@ -13,9 +15,13 @@ from swb.rl.ppo import ObservationFlattener, RecurrentMaskedActorCritic
 from swb.search.determinization import (
     KnownDeckDeterminizationError,
     determinize_known_decks,
+    known_deck_determinization_preflight,
 )
+from swb.search.global_mcts import GlobalPPOKnownDeckMCTSService
 from swb.search.mcts import (
+    MCTSActionStats,
     MCTSConfig,
+    MCTSResult,
     PolicyValueEvaluation,
     PolicyValueRequest,
     run_known_deck_mcts,
@@ -84,7 +90,58 @@ def hidden_ids(env: ShadowverseEnv) -> tuple[tuple[int, ...], tuple[int, ...]]:
     )
 
 
+class MCTSVisitPolicyTests(unittest.TestCase):
+    def test_visit_policy_is_soft_normalized_and_temperature_controlled(self) -> None:
+        result = MCTSResult(
+            selected_action=7,
+            root_player=0,
+            actions=(
+                MCTSActionStats(3, 1, 0.25, 0.1, 0.4),
+                MCTSActionStats(7, 3, 0.75, 0.2, 0.6),
+            ),
+            determinizations=1,
+            simulations_per_determinization=4,
+            total_simulations=4,
+            max_depth=2,
+            c_puct=1.5,
+            root_uniform_prior_mix=0.0,
+            seed=1,
+            elapsed_seconds=0.1,
+        )
+
+        self.assertEqual(result.visit_policy(), {3: 0.25, 7: 0.75})
+        sharpened = result.visit_policy(temperature=0.5)
+        self.assertAlmostEqual(sharpened[3], 0.1)
+        self.assertAlmostEqual(sharpened[7], 0.9)
+        with self.assertRaisesRegex(ValueError, "temperature"):
+            result.visit_policy(temperature=0.0)
+
+
 class KnownDeckDeterminizationTests(unittest.TestCase):
+    def test_preflight_matches_static_v1_eligibility_without_mutation(self) -> None:
+        env = environment()
+        fingerprint = env._core.deterministic_fingerprint()
+
+        eligible = known_deck_determinization_preflight(
+            env,
+            perspective=0,
+        )
+        self.assertTrue(eligible.eligible)
+        self.assertIsNone(eligible.reason)
+        self.assertEqual(env._core.deterministic_fingerprint(), fingerprint)
+
+        env._core.players[1].hand[0].origin = CardOrigin.GENERATED
+        blocked = known_deck_determinization_preflight(
+            env,
+            perspective=0,
+        )
+        self.assertFalse(blocked.eligible)
+        self.assertEqual(
+            blocked.reason,
+            "opponent_hidden_non_deck_origin",
+        )
+        self.assertIn("non_deck_origin", blocked.message or "")
+
     def test_same_information_set_ignores_true_hidden_partition_and_order(self) -> None:
         first = environment()
         second = first.clone()
@@ -257,6 +314,70 @@ class _BatchUniformEvaluator(_UniformEvaluator):
             self.evaluate(request.env, request.player, request.state)
             for request in requests
         )
+
+
+class GlobalMCTSServiceTests(unittest.TestCase):
+    def test_determinization_rejection_keeps_process_executor_hot(self) -> None:
+        class FakeExecutor:
+            instances = 0
+            closes = 0
+
+            def __init__(self, template, evaluator, **kwargs) -> None:
+                del template, evaluator, kwargs
+                type(self).instances += 1
+                self.calls = 0
+
+            def set_evaluator(self, evaluator) -> None:
+                del evaluator
+
+            def search_many(self, requests):
+                self.calls += 1
+                if self.calls == 1:
+                    raise KnownDeckDeterminizationError("expected blocker")
+                return tuple(
+                    SimpleNamespace(
+                        total_simulations=2,
+                        evaluator_batches=1,
+                        evaluated_leaves=2,
+                        maximum_evaluator_batch_size=2,
+                        ipc_round_trips=1,
+                    )
+                    for _ in requests
+                )
+
+            def close(self) -> None:
+                type(self).closes += 1
+
+        evaluator = SimpleNamespace(model=object())
+        request = SimpleNamespace(env=object())
+        with patch(
+            "swb.search.global_mcts.PersistentPPOKnownDeckMCTSExecutor",
+            FakeExecutor,
+        ):
+            service = GlobalPPOKnownDeckMCTSService(
+                process_workers=1,
+                batch_wait_seconds=0.0,
+            )
+            try:
+                rejected = service.submit(request, evaluator)
+                with self.assertRaisesRegex(
+                    KnownDeckDeterminizationError,
+                    "expected blocker",
+                ):
+                    rejected.result(timeout=2.0)
+                accepted = service.submit(request, evaluator)
+                self.assertEqual(
+                    accepted.result(timeout=2.0).total_simulations,
+                    2,
+                )
+                metrics = service.metrics
+                self.assertEqual(metrics["recoverable_rejections"], 1.0)
+                self.assertEqual(metrics["executor_resets"], 0.0)
+            finally:
+                service.close()
+
+        self.assertEqual(FakeExecutor.instances, 1)
+        self.assertEqual(FakeExecutor.closes, 1)
 
 
 class MCTSTests(unittest.TestCase):

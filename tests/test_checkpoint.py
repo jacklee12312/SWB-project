@@ -324,6 +324,9 @@ class CheckpointTests(unittest.TestCase):
                     "learning_rate": 5e-5,
                     "max_grad_norm": 1.0,
                     "opponent_search_batch_wait_seconds": 0.004,
+                    "learner_search_probability": 0.25,
+                    "learner_search_temperature": 0.75,
+                    "learner_search_policy_coefficient": 0.5,
                 },
             )
             self.assertEqual(resumed.config.learning_rate, 5e-5)
@@ -331,6 +334,11 @@ class CheckpointTests(unittest.TestCase):
             self.assertEqual(
                 resumed.config.opponent_search_batch_wait_seconds,
                 0.004,
+            )
+            self.assertEqual(resumed.config.learner_search_probability, 0.25)
+            self.assertEqual(resumed.config.learner_search_temperature, 0.75)
+            self.assertEqual(
+                resumed.config.learner_search_policy_coefficient, 0.5
             )
             self.assertTrue(all(
                 group["lr"] == 5e-5

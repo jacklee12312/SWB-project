@@ -128,6 +128,44 @@ class MCTSResult:
     ipc_round_trips: int = 0
     audits: tuple[KnownDeckDeterminizationAudit, ...] = ()
 
+    def visit_policy(self, *, temperature: float = 1.0) -> dict[int, float]:
+        """Return a normalized root policy derived from visit counts.
+
+        MCTS is an improvement operator, not an oracle.  Training therefore
+        consumes the complete root visit distribution instead of treating the
+        selected action as a one-hot label.  The log-space implementation
+        keeps low-temperature targets numerically stable.
+        """
+
+        if not math.isfinite(temperature) or temperature <= 0:
+            raise ValueError("MCTS visit-policy temperature must be positive")
+        positive = [row for row in self.actions if row.visits > 0]
+        if positive:
+            scaled_logs = {
+                row.action: math.log(float(row.visits)) / temperature
+                for row in positive
+            }
+            maximum = max(scaled_logs.values())
+            weights = {
+                action: math.exp(value - maximum)
+                for action, value in scaled_logs.items()
+            }
+        else:
+            weights = {
+                row.action: max(0.0, float(row.mean_prior))
+                for row in self.actions
+            }
+        total = sum(weights.values())
+        if not math.isfinite(total) or total <= 0:
+            if not self.actions:
+                raise ValueError("MCTS result has no root actions")
+            uniform = 1.0 / len(self.actions)
+            return {row.action: uniform for row in self.actions}
+        return {
+            row.action: float(weights.get(row.action, 0.0)) / total
+            for row in self.actions
+        }
+
     def as_dict(self) -> dict[str, Any]:
         return {
             "selected_action": self.selected_action,

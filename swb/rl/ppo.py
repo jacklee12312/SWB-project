@@ -41,7 +41,7 @@ from swb.rl.policy import (
 from swb.rl.runtime import WorkerAssetsSnapshot
 from swb.rl.seeding import episode_seeds
 from swb.search.determinization import KnownDeckDeterminizationError
-from swb.search.mcts import MCTSConfig, run_known_deck_mcts
+from swb.search.mcts import MCTSConfig, MCTSResult, run_known_deck_mcts
 from swb.search.multiprocess_mcts import (
     PersistentPPOKnownDeckMCTSExecutor,
 )
@@ -96,6 +96,9 @@ class PPOConfig:
     opponent_search_process_workers: int = 0
     opponent_search_reuse_determinized_environment: bool = False
     opponent_search_batch_wait_seconds: float = 0.002
+    learner_search_probability: float = 0.0
+    learner_search_temperature: float = 1.0
+    learner_search_policy_coefficient: float = 1.0
     rollout_workers: int = 1
     rollout_result_timeout_seconds: float = 120.0
     rollout_worker_torch_threads: int = 2
@@ -198,6 +201,23 @@ class PPOConfig:
         ):
             raise ValueError("opponent_search_probability must be between 0 and 1")
         if (
+            not math.isfinite(self.learner_search_probability)
+            or not 0.0 <= self.learner_search_probability <= 1.0
+        ):
+            raise ValueError("learner_search_probability must be between 0 and 1")
+        if (
+            not math.isfinite(self.learner_search_temperature)
+            or self.learner_search_temperature <= 0
+        ):
+            raise ValueError("learner_search_temperature must be positive and finite")
+        if (
+            not math.isfinite(self.learner_search_policy_coefficient)
+            or self.learner_search_policy_coefficient < 0
+        ):
+            raise ValueError(
+                "learner_search_policy_coefficient must be non-negative and finite"
+            )
+        if (
             not math.isfinite(self.opponent_search_c_puct)
             or self.opponent_search_c_puct <= 0
         ):
@@ -219,12 +239,15 @@ class PPOConfig:
                 "opponent_search_reuse_determinized_environment must be a bool"
             )
         if (
-            self.opponent_search_probability > 0
+            (
+                self.opponent_search_probability > 0
+                or self.learner_search_probability > 0
+            )
             and self.rollout_workers > 1
             and self.opponent_search_process_workers <= 0
         ):
             raise ValueError(
-                "vector-worker opponent search requires "
+                "vector-worker MCTS requires "
                 "opponent_search_process_workers > 0"
             )
         if self.opponent_search_batch_wait_seconds < 0:
@@ -461,6 +484,7 @@ class _Record:
     hidden_before: np.ndarray
     trainable: bool = True
     opponent_id: str = "current"
+    mcts_policy: np.ndarray | None = None
 
 
 @dataclass
@@ -473,6 +497,8 @@ class _SequenceBatch:
     advantages: torch.Tensor
     returns: torch.Tensor
     valid: torch.Tensor
+    mcts_policies: torch.Tensor
+    mcts_valid: torch.Tensor
     initial_hidden: torch.Tensor
 
 
@@ -582,6 +608,19 @@ class PPOTrainer:
             PersistentPPOKnownDeckMCTSExecutor | None
         ) = None
         self.opponent_search_metrics: dict[str, float] = {
+            "eligible_decisions": 0.0,
+            "attempted_decisions": 0.0,
+            "completed_decisions": 0.0,
+            "fallback_decisions": 0.0,
+            "changed_actions": 0.0,
+            "search_seconds": 0.0,
+            "simulations": 0.0,
+            "evaluator_batches": 0.0,
+            "evaluated_leaves": 0.0,
+            "maximum_evaluator_batch_size": 0.0,
+            "ipc_round_trips": 0.0,
+        }
+        self.learner_search_metrics: dict[str, float] = {
             "eligible_decisions": 0.0,
             "attempted_decisions": 0.0,
             "completed_decisions": 0.0,
@@ -1010,27 +1049,28 @@ class PPOTrainer:
             }
             self._prepare_opponent()
 
-    def _search_opponent_action(
+    def _search_policy_result(
         self,
         *,
+        model: MaskedPolicyNetwork,
         player_id: int,
         hidden_before: torch.Tensor,
         policy_mask: torch.Tensor,
-    ) -> int:
+        search_index: int,
+        metrics: dict[str, float],
+    ) -> MCTSResult:
         assert self.env is not None
-        assert self.opponent_model is not None
         assert self.current_episode_id is not None
         hidden_by_player = [
-            self.opponent_model.initial_state(1, device=self.device)
+            model.initial_state(1, device=self.device)
             for _ in (0, 1)
         ]
         hidden_by_player[player_id] = hidden_before.detach()
         evaluator = PPOPolicyValueEvaluator(
-            model=self.opponent_model,
+            model=model,
             flattener=self.flattener,
             device=self.device,
         )
-        search_index = int(self.opponent_search_metrics["attempted_decisions"])
         search_seed = (
             self.master_seed * 1_000_003
             + self.current_episode_id * 97_409
@@ -1090,21 +1130,41 @@ class PPOTrainer:
                 config=search_config,
                 root_action_mask=root_action_mask,
             )
-        self.opponent_search_metrics["simulations"] += float(
+        metrics["simulations"] += float(
             result.total_simulations
         )
-        self.opponent_search_metrics["evaluator_batches"] += float(
+        metrics["evaluator_batches"] += float(
             result.evaluator_batches
         )
-        self.opponent_search_metrics["evaluated_leaves"] += float(
+        metrics["evaluated_leaves"] += float(
             result.evaluated_leaves
         )
-        self.opponent_search_metrics["maximum_evaluator_batch_size"] = max(
-            self.opponent_search_metrics["maximum_evaluator_batch_size"],
+        metrics["maximum_evaluator_batch_size"] = max(
+            metrics["maximum_evaluator_batch_size"],
             float(result.maximum_evaluator_batch_size),
         )
-        self.opponent_search_metrics["ipc_round_trips"] += float(
+        metrics["ipc_round_trips"] += float(
             result.ipc_round_trips
+        )
+        return result
+
+    def _search_opponent_action(
+        self,
+        *,
+        player_id: int,
+        hidden_before: torch.Tensor,
+        policy_mask: torch.Tensor,
+    ) -> int:
+        assert self.opponent_model is not None
+        result = self._search_policy_result(
+            model=self.opponent_model,
+            player_id=player_id,
+            hidden_before=hidden_before,
+            policy_mask=policy_mask,
+            search_index=int(
+                self.opponent_search_metrics["attempted_decisions"]
+            ),
+            metrics=self.opponent_search_metrics,
         )
         return result.selected_action
 
@@ -1119,7 +1179,7 @@ class PPOTrainer:
         vector: torch.Tensor,
         card_indices: torch.Tensor,
         mask: torch.Tensor,
-    ) -> tuple[int, float, float, torch.Tensor, bool]:
+    ) -> tuple[int, float, float, torch.Tensor, bool, np.ndarray | None]:
         assert self.current_opponent is not None
         is_external_opponent = (
             player_id != self.learner_player
@@ -1140,21 +1200,90 @@ class PPOTrainer:
                     -1, action_tensor
                 )
             self.hidden_by_player[player_id] = next_hidden.detach()
+            trainable = (
+                not self.config.opponent_decks
+                or player_id == self.learner_player
+            )
+            mcts_policy: np.ndarray | None = None
+            if trainable:
+                self.learner_search_metrics["eligible_decisions"] += 1.0
+            run_search = (
+                trainable
+                and self.config.learner_search_probability > 0
+                and self.opponent_rng.random()
+                < self.config.learner_search_probability
+            )
+            if run_search:
+                self.learner_search_metrics["attempted_decisions"] += 1.0
+                search_started = time.perf_counter()
+                try:
+                    result = self._search_policy_result(
+                        model=self.model,
+                        player_id=player_id,
+                        hidden_before=hidden_before,
+                        policy_mask=mask,
+                        search_index=int(
+                            self.learner_search_metrics[
+                                "attempted_decisions"
+                            ]
+                        ) + 100_000_000,
+                        metrics=self.learner_search_metrics,
+                    )
+                except KnownDeckDeterminizationError:
+                    self.learner_search_metrics[
+                        "fallback_decisions"
+                    ] += 1.0
+                else:
+                    target = result.visit_policy(
+                        temperature=self.config.learner_search_temperature
+                    )
+                    mcts_policy = np.zeros(
+                        mask.shape[-1], dtype=np.float32
+                    )
+                    for candidate, probability in target.items():
+                        mcts_policy[candidate] = probability
+                    searched = torch.multinomial(
+                        torch.from_numpy(mcts_policy).to(self.device),
+                        1,
+                        generator=self.torch_generator,
+                    )
+                    action_tensor = searched.reshape(1, 1)
+                    log_prob = torch.log_softmax(
+                        masked, dim=-1
+                    ).gather(-1, action_tensor)
+                    self.learner_search_metrics[
+                        "completed_decisions"
+                    ] += 1.0
+                    if int(searched.item()) != int(
+                        torch.argmax(masked, dim=-1).item()
+                    ):
+                        self.learner_search_metrics[
+                            "changed_actions"
+                        ] += 1.0
+                finally:
+                    self.learner_search_metrics["search_seconds"] += (
+                        time.perf_counter() - search_started
+                    )
             return (
                 int(action_tensor.item()),
                 float(log_prob.item()),
                 float(value.item()),
                 hidden_before,
-                (
-                    not self.config.opponent_decks
-                    or player_id == self.learner_player
-                ),
+                trainable,
+                mcts_policy,
             )
 
         legal = torch.nonzero(mask.squeeze(0), as_tuple=False).squeeze(-1)
         if self.current_opponent.kind == "random_legal":
             action = int(legal[self.opponent_rng.randrange(legal.numel())].item())
-            return action, 0.0, 0.0, self.hidden_by_player[player_id], False
+            return (
+                action,
+                0.0,
+                0.0,
+                self.hidden_by_player[player_id],
+                False,
+                None,
+            )
         if self.current_opponent.kind == "fixed":
             return (
                 int(legal[0].item()),
@@ -1162,6 +1291,7 @@ class PPOTrainer:
                 0.0,
                 self.hidden_by_player[player_id],
                 False,
+                None,
             )
         if self.opponent_model is None or self.opponent_hidden is None:
             raise RuntimeError("frozen opponent model is not initialized")
@@ -1213,6 +1343,7 @@ class PPOTrainer:
             float(value.item()),
             hidden_before,
             False,
+            None,
         )
 
     def _value_for_player(self, player_id: int) -> float:
@@ -1344,6 +1475,7 @@ class PPOTrainer:
             self.fusion_cancel_guard.extra_pp_suppressed_actions
         )
         opponent_search_before = dict(self.opponent_search_metrics)
+        learner_search_before = dict(self.learner_search_metrics)
         starting_episodes = self.completed_episodes
         records: list[_Record] = []
         bootstrap: dict[tuple[int, int], float] = {}
@@ -1373,9 +1505,14 @@ class PPOTrainer:
                 self.device
             ).unsqueeze(0)
             mask = torch.from_numpy(mask_np).to(self.device).unsqueeze(0)
-            action, log_prob, value, hidden_before, trainable = self._policy_action(
-                player_id, vector, card_indices, mask
-            )
+            (
+                action,
+                log_prob,
+                value,
+                hidden_before,
+                trainable,
+                mcts_policy,
+            ) = self._policy_action(player_id, vector, card_indices, mask)
             self.fusion_cancel_guard.record_selected_action(
                 self.env,
                 player_id,
@@ -1396,6 +1533,7 @@ class PPOTrainer:
                 hidden_before=hidden_before.squeeze(0).cpu().numpy().copy(),
                 trainable=trainable,
                 opponent_id=self.current_opponent.opponent_id,
+                mcts_policy=mcts_policy,
             ))
             if trainable:
                 episode_record_indices.setdefault((episode_id, player_id), []).append(index)
@@ -1462,6 +1600,12 @@ class PPOTrainer:
                     value - opponent_search_before.get(key, 0.0)
                 )
                 for key, value in self.opponent_search_metrics.items()
+            },
+            **{
+                f"learner_search_{key}": float(
+                    value - learner_search_before.get(key, 0.0)
+                )
+                for key, value in self.learner_search_metrics.items()
             },
         }
         return records, bootstrap, boundaries
@@ -1553,6 +1697,12 @@ class PPOTrainer:
                     opponent_search_reuse_determinized_environment=(
                         self.config
                         .opponent_search_reuse_determinized_environment
+                    ),
+                    learner_search_probability=(
+                        self.config.learner_search_probability
+                    ),
+                    learner_search_temperature=(
+                        self.config.learner_search_temperature
                     ),
                 ),
             )
@@ -1692,6 +1842,7 @@ class PPOTrainer:
                             or step.player_id == learner_player
                         ),
                         opponent_id=entry.opponent_id,
+                        mcts_policy=step.mcts_policy,
                     ))
                 bootstrap.update(episode.bootstrap)
                 boundaries[episode.episode_id] = episode.boundary
@@ -1963,6 +2114,18 @@ class PPOTrainer:
             self.opponent_search_metrics[metric] += float(
                 aggregate_timing.get(timing_key, 0.0)
             )
+        for metric in (
+            "eligible_decisions",
+            "attempted_decisions",
+            "completed_decisions",
+            "fallback_decisions",
+            "changed_actions",
+        ):
+            self.learner_search_metrics[metric] += float(
+                aggregate_timing.get(
+                    f"learner_search_{metric}", 0.0
+                )
+            )
         self.opponent_search_metrics[
             "maximum_evaluator_batch_size"
         ] = max(
@@ -2098,6 +2261,10 @@ class PPOTrainer:
         batch_advantages = np.zeros((batch, length), dtype=np.float32)
         batch_returns = np.zeros((batch, length), dtype=np.float32)
         valid = np.zeros((batch, length), dtype=np.bool_)
+        mcts_policies = np.zeros(
+            (batch, length, self.env.ACTION_SIZE), dtype=np.float32
+        )
+        mcts_valid = np.zeros((batch, length), dtype=np.bool_)
         initial_hidden = np.zeros(
             (batch, self.config.hidden_size), dtype=np.float32
         )
@@ -2114,6 +2281,28 @@ class PPOTrainer:
                 batch_advantages[row, column] = advantages[int(index)]
                 batch_returns[row, column] = returns[int(index)]
                 valid[row, column] = True
+                if record.mcts_policy is not None:
+                    target = np.asarray(
+                        record.mcts_policy, dtype=np.float32
+                    )
+                    if target.shape != (self.env.ACTION_SIZE,):
+                        raise ValueError(
+                            "MCTS policy target has the wrong action size"
+                        )
+                    if (
+                        not bool(np.isfinite(target).all())
+                        or bool((target < 0).any())
+                        or not np.isclose(float(target.sum()), 1.0, atol=1e-5)
+                    ):
+                        raise ValueError(
+                            "MCTS policy target must be a finite probability distribution"
+                        )
+                    if bool((target[~record.action_mask] > 1e-7).any()):
+                        raise ValueError(
+                            "MCTS policy target assigns mass to an illegal action"
+                        )
+                    mcts_policies[row, column] = target
+                    mcts_valid[row, column] = True
         if (
             bool((card_indices < 0).any())
             or bool(
@@ -2144,6 +2333,8 @@ class PPOTrainer:
                     advantages=tensor(batch_advantages),
                     returns=tensor(batch_returns),
                     valid=tensor(valid, torch.bool),
+                    mcts_policies=tensor(mcts_policies),
+                    mcts_valid=tensor(mcts_valid, torch.bool),
                     initial_hidden=tensor(initial_hidden),
                 ),
                 {},
@@ -2159,6 +2350,8 @@ class PPOTrainer:
             batch_advantages,
             batch_returns,
             valid,
+            mcts_policies,
+            mcts_valid,
             initial_hidden,
         )
         valid_tokens = int(valid.sum())
@@ -2180,6 +2373,8 @@ class PPOTrainer:
             torch.from_numpy(batch_advantages),
             torch.from_numpy(batch_returns),
             torch.from_numpy(valid).to(dtype=torch.bool),
+            torch.from_numpy(mcts_policies),
+            torch.from_numpy(mcts_valid).to(dtype=torch.bool),
             torch.from_numpy(initial_hidden),
         )
         profile["cpu_tensor_construction_seconds"] = (
@@ -2213,7 +2408,9 @@ class PPOTrainer:
                 advantages=device_tensors[5],
                 returns=device_tensors[6],
                 valid=device_tensors[7],
-                initial_hidden=device_tensors[8],
+                mcts_policies=device_tensors[8],
+                mcts_valid=device_tensors[9],
+                initial_hidden=device_tensors[10],
             ),
             profile,
         )
@@ -2250,6 +2447,14 @@ class PPOTrainer:
             "clip_fraction": 0.0,
         }
         policy_diagnostic_tokens = 0
+        search_diagnostic_sums = {
+            "mcts_policy_loss": 0.0,
+            "mcts_policy_kl": 0.0,
+            "mcts_target_entropy": 0.0,
+            "mcts_top1_agreement": 0.0,
+        }
+        mcts_target_tokens = 0
+        ppo_policy_tokens = 0
         clipped_gradient_minibatches = 0
         maximum_grad_norm = 0.0
         updates = 0
@@ -2525,25 +2730,76 @@ class PPOTrainer:
                 log_probs = log_probs_all.gather(-1, actions.unsqueeze(-1)).squeeze(-1)
                 probabilities = torch.softmax(masked_logits, dim=-1)
                 entropy = -(probabilities * log_probs_all).sum(dim=-1).mean()
-                log_ratios = log_probs - batch.old_log_probs[flat_valid]
-                ratios = torch.exp(log_ratios)
-                approx_kl = ((ratios - 1.0) - log_ratios).mean()
-                clip_fraction = (
-                    (ratios - 1.0).abs() > self.config.clip_ratio
-                ).to(dtype=torch.float32).mean()
                 advantage_values = batch.advantages[flat_valid]
-                unclipped = ratios * advantage_values
-                clipped = torch.clamp(
-                    ratios,
-                    1.0 - self.config.clip_ratio,
-                    1.0 + self.config.clip_ratio,
-                ) * advantage_values
-                policy_loss = -torch.minimum(unclipped, clipped).mean()
+                search_mask = batch.mcts_valid[flat_valid]
+                ppo_mask = ~search_mask
+                if bool(ppo_mask.any()):
+                    log_ratios = (
+                        log_probs[ppo_mask]
+                        - batch.old_log_probs[flat_valid][ppo_mask]
+                    )
+                    ratios = torch.exp(log_ratios)
+                    approx_kl = ((ratios - 1.0) - log_ratios).mean()
+                    clip_fraction = (
+                        (ratios - 1.0).abs() > self.config.clip_ratio
+                    ).to(dtype=torch.float32).mean()
+                    ppo_advantages = advantage_values[ppo_mask]
+                    unclipped = ratios * ppo_advantages
+                    clipped = torch.clamp(
+                        ratios,
+                        1.0 - self.config.clip_ratio,
+                        1.0 + self.config.clip_ratio,
+                    ) * ppo_advantages
+                    policy_loss = -torch.minimum(
+                        unclipped, clipped
+                    ).mean()
+                else:
+                    zero = logits[flat_valid].sum() * 0.0
+                    approx_kl = zero
+                    clip_fraction = zero
+                    policy_loss = zero
+                if bool(search_mask.any()):
+                    search_targets = batch.mcts_policies[flat_valid][
+                        search_mask
+                    ]
+                    search_log_probs = log_probs_all[search_mask]
+                    safe_search_log_probs = torch.where(
+                        search_targets > 0,
+                        search_log_probs,
+                        torch.zeros_like(search_log_probs),
+                    )
+                    search_cross_entropy_rows = -(
+                        search_targets * safe_search_log_probs
+                    ).sum(dim=-1)
+                    mcts_policy_loss = search_cross_entropy_rows.mean()
+                    safe_target_logs = torch.where(
+                        search_targets > 0,
+                        torch.log(search_targets.clamp_min(1e-12)),
+                        torch.zeros_like(search_targets),
+                    )
+                    target_entropy_rows = -(
+                        search_targets * safe_target_logs
+                    ).sum(dim=-1)
+                    mcts_policy_kl_rows = (
+                        search_cross_entropy_rows - target_entropy_rows
+                    )
+                    mcts_top1_rows = (
+                        torch.argmax(search_targets, dim=-1)
+                        == torch.argmax(search_log_probs, dim=-1)
+                    ).to(dtype=torch.float32)
+                else:
+                    zero = logits[flat_valid].sum() * 0.0
+                    mcts_policy_loss = zero
+                    target_entropy_rows = zero.reshape(1)[:0]
+                    mcts_policy_kl_rows = zero.reshape(1)[:0]
+                    mcts_top1_rows = zero.reshape(1)[:0]
                 value_loss = torch.nn.functional.mse_loss(
                     values[flat_valid], batch.returns[flat_valid]
                 )
                 loss = (
                     policy_loss
+                    + self.config.learner_search_policy_coefficient
+                    * mcts_policy_loss
                     + self.config.value_coefficient * value_loss
                     - self.config.entropy_coefficient * entropy
                 )
@@ -2645,7 +2901,7 @@ class PPOTrainer:
                 metrics["entropy"] += float(entropy.item())
                 grad_norm_value = float(grad_norm.item())
                 metrics["grad_norm"] += grad_norm_value
-                effective_tokens = int(advantage_values.numel())
+                effective_tokens = int(ppo_mask.sum().item())
                 policy_diagnostic_sums["approx_kl"] += (
                     float(approx_kl.item()) * effective_tokens
                 )
@@ -2653,6 +2909,22 @@ class PPOTrainer:
                     float(clip_fraction.item()) * effective_tokens
                 )
                 policy_diagnostic_tokens += effective_tokens
+                search_tokens = int(search_mask.sum().item())
+                mcts_target_tokens += search_tokens
+                ppo_policy_tokens += effective_tokens
+                if search_tokens:
+                    search_diagnostic_sums["mcts_policy_loss"] += (
+                        float(mcts_policy_loss.item()) * search_tokens
+                    )
+                    search_diagnostic_sums["mcts_policy_kl"] += float(
+                        mcts_policy_kl_rows.sum().item()
+                    )
+                    search_diagnostic_sums["mcts_target_entropy"] += float(
+                        target_entropy_rows.sum().item()
+                    )
+                    search_diagnostic_sums["mcts_top1_agreement"] += float(
+                        mcts_top1_rows.sum().item()
+                    )
                 maximum_grad_norm = max(maximum_grad_norm, grad_norm_value)
                 clipped_gradient_minibatches += int(
                     grad_norm_value > self.config.max_grad_norm
@@ -2685,6 +2957,18 @@ class PPOTrainer:
                 for key, value in policy_diagnostic_sums.items()
             }
         )
+        metrics.update({
+            key: value / max(1, mcts_target_tokens)
+            for key, value in search_diagnostic_sums.items()
+        })
+        metrics.update({
+            "mcts_target_tokens": float(mcts_target_tokens),
+            "ppo_policy_tokens": float(ppo_policy_tokens),
+            "mcts_target_fraction": (
+                mcts_target_tokens
+                / max(1, mcts_target_tokens + ppo_policy_tokens)
+            ),
+        })
         metrics.update({
             "grad_norm_max": maximum_grad_norm,
             "grad_clip_fraction": (

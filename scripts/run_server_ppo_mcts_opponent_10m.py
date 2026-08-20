@@ -106,6 +106,7 @@ def _command(
     metrics: Path,
     target_steps: int,
     manifest: Path | None,
+    search_target: str,
     search_probability: float,
     search_determinizations: int,
     search_simulations: int,
@@ -148,7 +149,13 @@ def _command(
         "--resume-runtime-overrides",
         "--resume-opponent-search-overrides",
         "--opponent-search-probability",
-        str(search_probability),
+        str(search_probability if search_target == "opponent" else 0.0),
+        "--learner-search-probability",
+        str(search_probability if search_target == "learner" else 0.0),
+        "--learner-search-temperature",
+        "1.0",
+        "--learner-search-policy-coefficient",
+        "1.0",
         "--opponent-search-determinizations",
         str(search_determinizations),
         "--opponent-search-simulations",
@@ -197,8 +204,8 @@ def _command(
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Continue the six server B-30M lineages for 10M steps while a "
-            "sparse leakage-guarded MCTS controls frozen-opponent decisions"
+            "Continue the six server B-30M lineages with leakage-guarded "
+            "MCTS acting on either frozen-opponent or learner decisions"
         )
     )
     parser.add_argument(
@@ -230,6 +237,11 @@ def main() -> None:
         default="search_sparse_2pct_1x16_d8_uniform_root",
     )
     parser.add_argument("--search-probability", type=float, default=SEARCH_PROBABILITY)
+    parser.add_argument(
+        "--search-target",
+        choices=("opponent", "learner"),
+        default="opponent",
+    )
     parser.add_argument(
         "--search-determinizations",
         type=int,
@@ -335,13 +347,17 @@ def main() -> None:
         "additional_steps_per_lineage": additional_steps,
         "seeds": list(selected_seeds),
         "ppo_semantics": (
-            "MCTS controls only frozen non-trainable opponent decisions; "
-            "learner actions and PPO old log-probabilities remain on-policy"
+            "learner search actions are excluded from PPO ratio loss and "
+            "trained against the complete PUCT visit distribution"
+            if args.search_target == "learner"
+            else (
+                "MCTS controls only frozen non-trainable opponent decisions; "
+                "learner actions and PPO old log-probabilities remain on-policy"
+            )
         ),
         "search": {
-            "probability_per_eligible_frozen_opponent_decision": (
-                args.search_probability
-            ),
+            "target": args.search_target,
+            "probability_per_eligible_decision": args.search_probability,
             "determinizations": args.search_determinizations,
             "simulations": args.search_simulations,
             "max_depth": args.search_max_depth,
@@ -449,6 +465,7 @@ def main() -> None:
                     metrics=Path(job["metrics"]),
                     target_steps=int(job["target_steps"]),
                     manifest=Path(job["manifest"]),
+                    search_target=args.search_target,
                     search_probability=args.search_probability,
                     search_determinizations=args.search_determinizations,
                     search_simulations=args.search_simulations,

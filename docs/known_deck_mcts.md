@@ -135,12 +135,14 @@ policy/value call. A lock serializes those calls with ordinary central PPO
 inference so two host threads never mutate/use one model concurrently.
 
 This path remains off by default and requires
-`--opponent-search-process-workers` when vector rollout is enabled. Search is
-still restricted to the non-trainable frozen-opponent side, so learner actions
-and PPO old log probabilities remain on-policy. The worker serializes an engine
-template only for decisions actually selected by the sparse-search gate; this
-is correct and adequate for the first integration, but a compact per-episode
-template cache is a remaining IPC optimization.
+`--opponent-search-process-workers` when vector rollout is enabled. The legacy
+option name now controls the shared PUCT execution pool for both frozen-
+opponent and learner searches. The first eligible searched decision in each
+episode serializes one complete engine template. Later searched decisions from
+that episode send only `EnvironmentSnapshot`; the central collector restores
+those snapshots into an episode-scoped template and drops it when the episode
+ends. This keeps static rules, card data, and deck assets out of repeated IPC
+without sharing mutable state across episodes.
 
 A local RTX 4080 two-root smoke used one determinization, two simulations,
 depth two, leaf batch one, and two CPU processes. The shared batch preserved
@@ -169,6 +171,148 @@ the learner's sampled actions and old log-probabilities on-policy while testing
 whether a slightly more tactical opponent produces a stronger learner. The
 existing B-40M continuation is the control; this experiment is not evidence of
 an improvement until both populations receive the same frozen evaluation.
+
+## Learner PUCT distillation
+
+`--learner-search-probability` moves search onto decisions owned by the
+trainable policy. PUCT uses the current network policy as its prior and the
+current value head for leaves. Known-deck determinization continues to sample
+private opponent zones from the public information set; the true hidden hand
+is never supplied to the evaluator. Search returns the complete root visit
+distribution rather than a one-hot selected action. A configurable
+temperature turns those visits into a soft target, and rollout samples the
+executed action from that target.
+
+A searched learner transition is deliberately excluded from the PPO ratio
+loss because its behavior policy is the search distribution, not the raw
+network distribution stored in `old_log_prob`. It remains eligible for the
+critic target and receives a policy cross-entropy loss against the root visit
+distribution. Non-searched learner transitions retain ordinary clipped PPO:
+
+```text
+loss = PPO(non-search transitions)
+     + learner_search_policy_coefficient * CE(PUCT visits, policy)
+     + value_coefficient * value loss
+     - entropy_coefficient * entropy
+```
+
+Training reports include `mcts_policy_loss`, `mcts_policy_kl`,
+`mcts_target_entropy`, `mcts_top1_agreement`, `mcts_target_fraction`, and the
+separate PPO/MCTS optimizer-token counts. A 100% learner-search test is part of
+the suite specifically to prove that the PPO ratio path receives zero policy
+tokens while value and search-distillation updates remain finite.
+
+The first intended throughput configuration is frequent shallow search:
+25% learner decisions, four determinizations, and 8 simulations per
+determinization. This averages eight simulations per environment decision,
+only 1.56x the search work of the historical 2% x 4 x 64 experiment, while
+producing enough concurrent roots to exercise the shared service. Both raw
+policy and search-assisted strength must be reported; only raw-policy gains
+demonstrate that search knowledge was distilled into the network.
+
+### 2026-08-19 learner-search throughput result
+
+The intended D4/S8 configuration was run for a short 8,192-step continuation
+of all six 30M lineages on the two-GPU server. Each trainer used four rollout
+workers and its own four-process search service; three trainers shared each
+GPU. All six runs completed without a trainer error or illegal-action failure.
+
+- Per-lineage throughput ranged from 5.28 to 6.11 agent steps/s (median 5.69),
+  for a summed concurrent rate of 34.27 steps/s. Including startup and the
+  final straggler, the six-run wall-clock rate was 30.68 steps/s.
+- The 25% gate attempted search on 6,324 of 25,483 eligible learner decisions
+  (24.82%), but determinization succeeded on only 2,318. Thus only 9.10% of
+  eligible learner decisions produced a PUCT target; 4,006 attempts followed
+  the explicit policy fallback path.
+- The service averaged 1.34 roots per batch. CPU search did fuse leaves
+  (73,688 leaves in 5,171 evaluator calls, 14.25 leaves/call), but roots from
+  different trainers could not share a service.
+- Central rollout orchestration spent 87.44% of measured collection time
+  waiting for worker messages. PPO updates were only about 0.4% of one
+  representative lineage's pipeline wall time, so a larger optimizer batch is
+  not the missing throughput lever for this configuration.
+
+This result passes the correctness gate but fails the scale gate. A six-lineage
+10M experiment would take roughly 20 days at the measured aggregate rate, so
+it should not be started with this blocking per-trainer topology. The next
+performance slice is a shared per-GPU service plus a cheap determinization
+eligibility preflight; support for generated/fused and deck-mutated private
+states must also expand before the configured 25% gate can yield close to 25%
+training targets. The machine-readable summary is
+`data/reports/known_deck_mcts/server_learner_puct_throughput_20260819.json`.
+
+### 2026-08-19 determinization-preflight A/B
+
+Profiling the failed scale gate exposed a more severe issue than root batch
+size: every expected `KnownDeckDeterminizationError` closed the otherwise
+healthy persistent executor and restarted all four CPU search processes. One
+unsupported hidden card could also reject other compatible roots already
+coalesced into the same `search_many` call.
+
+The optimized path runs a non-mutating structural preflight inside the rollout
+worker before pickling the environment. An ineligible root sends only its
+small reason code and immediately uses the raw-policy action. As a second line
+of defence, the global service treats a determinization rejection as
+recoverable and keeps its process pool hot. Public-observation and root-mask
+invariance are still checked on the sampled worlds; no search correctness
+guard was removed.
+
+The same six lineages and exactly the same 25% D4/S8 runtime configuration were
+then repeated for 8,192 requested steps each:
+
+- summed concurrent throughput rose from 34.27 to 183.60 steps/s (5.36x);
+  end-to-end wall throughput rose from 30.68 to 164.55 steps/s (5.36x);
+- persistent executor resets were zero, and the six stderr logs were empty;
+- worker-message waiting fell from 87.44% to 30.36% of collection time;
+- preflight itself used only 0.43 seconds across all six runs and avoided
+  2,302 full snapshots; snapshot time fell from 111.91 to 71.67 seconds;
+- 3,832 of 24,952 eligible learner decisions received a search target
+  (15.36%), versus 9.10% before. Only 17 batched roots reached the service and
+  were rejected by the deeper invariance check.
+
+At the measured rate, six 10M continuations are now roughly a 3.8-day
+steady-throughput job, or 4.2 days using the complete short-run wall rate. The
+implementation still costs about 32% versus the historical 269.03 steps/s
+non-comparable reference, but it no longer fails the practical scale gate.
+Cross-trainer service ownership is therefore deferred until a new profile
+shows that it beats the complexity of centralizing six distinct learner
+models. The next cheaper levers are compact search snapshots and broader
+determinization coverage. The complete A/B summary is
+`data/reports/known_deck_mcts/server_learner_puct_preflight_ab_20260819.json`.
+
+### 2026-08-20 worker and compact-snapshot A/B
+
+The same six B-30M lineages were used to tune host-side concurrency without
+changing the 25% learner-search gate or D4/S8 search budget. Six rollout
+workers plus two persistent search workers per trainer was the stable host
+sweet spot. Eight rollout workers produced no summed-throughput gain and a
+worse end-to-end wall rate, while five rollout/three search workers lost
+throughput. With the winning 6/2 split, a 20 ms root-coalescing window beat
+both 5 ms and 50 ms; the longer window made slightly larger batches but added
+more worker waiting than it saved.
+
+The compact snapshot path was then compared against the unmodified 6/2/20 ms
+baseline for the same 4,096 requested steps per lineage. Both runs had exactly
+13,586 eligible learner decisions, 3,323 search attempts, 2,015 completed
+search targets, and zero executor resets.
+
+- summed per-lineage throughput increased from 199.02 to 221.72 agent
+  steps/s (+11.41%);
+- median lineage throughput increased from 32.16 to 35.34 steps/s (+9.88%);
+- full-run wall throughput increased from 162.21 to 172.24 steps/s (+6.19%);
+- repeated search payloads fell from 2.667 GB to 526.6 MB (-80.26%);
+- worker search serialization fell from 37.95 to 8.71 seconds. Restoring the
+  compact snapshots centrally cost 7.43 seconds, so the end-to-end gain
+  remains positive after accounting for the new work;
+- the service still completed 14.83% of all eligible learner decisions and
+  averaged 1.55 roots per service batch, so the speedup did not come from
+  silently doing less search.
+
+The machine-readable comparison is
+`data/reports/known_deck_mcts/server_learner_puct_snapshot_cache_ab_20260820.json`.
+The next lower-risk transport optimization is to stop attaching the same
+complete template to every parent-to-tree-worker search command after that
+compatibility has already been cached by a persistent worker.
 
 ## Public hand-belief pipeline
 
