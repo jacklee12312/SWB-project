@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import unquote, urlparse
 
+from swb.integration.vision import VisionSnapshotStore
 from swb.simulator.service import MatchSimulator
 
 
@@ -18,6 +19,7 @@ LOCAL_FRONTEND_ORIGIN = re.compile(
 
 class SimulatorHTTPServer(ThreadingHTTPServer):
     simulator: MatchSimulator
+    vision_store: VisionSnapshotStore
 
 
 class SimulatorRequestHandler(BaseHTTPRequestHandler):
@@ -38,6 +40,9 @@ class SimulatorRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(self.server.simulator.state())
             except ValueError as error:
                 self._send_json({"error": str(error)}, status=HTTPStatus.CONFLICT)
+            return
+        if path == "/api/vision/state":
+            self._send_json(self.server.vision_store.state())
             return
         if path == "/api/history":
             self._send_json(self.server.simulator.list_history())
@@ -96,6 +101,10 @@ class SimulatorRequestHandler(BaseHTTPRequestHandler):
                 )
                 self._send_json(state)
                 return
+            if path == "/api/vision/snapshot":
+                receipt = self.server.vision_store.ingest(body)
+                self._send_json(receipt, status=HTTPStatus.ACCEPTED)
+                return
             self.send_error(HTTPStatus.NOT_FOUND)
         except (KeyError, TypeError, ValueError) as error:
             self._send_json(
@@ -151,7 +160,11 @@ def build_server(
     *,
     host: str = "127.0.0.1",
     port: int = 8765,
+    vision_store: VisionSnapshotStore | None = None,
 ) -> SimulatorHTTPServer:
     server = SimulatorHTTPServer((host, port), SimulatorRequestHandler)
     server.simulator = simulator
+    server.vision_store = vision_store or VisionSnapshotStore(
+        simulator.assets.catalog.resolve
+    )
     return server

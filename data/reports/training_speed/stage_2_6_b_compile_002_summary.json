@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "report_kind": "ppo_compiled_central_inference_gate",
+  "created_at": "2026-08-11",
+  "checkpoint": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+  "checkpoint_sha256": "eaa48822cd55947c93b9354e6d6ab69765fff0dd1dd5c6569f7099c2fd004268",
+  "hardware": {
+    "platform": "Windows 11",
+    "gpu": "NVIDIA GeForce RTX 4080",
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "triton_windows": "3.7.1.post27"
+  },
+  "runtime": {
+    "rollout_workers": 18,
+    "worker_torch_threads": 1,
+    "central_inference_batch_wait_ms": 3.0,
+    "compiled_scope": "trusted no-grad central rollout inference only",
+    "shared_unbound_dynamic_graph": true,
+    "ppo_learner_compiled": false,
+    "checkpoint_contains_compiled_state": false
+  },
+  "numerical_gate": {
+    "rtol": 0.0001,
+    "atol": 0.00001,
+    "maximum_observed_absolute_difference": 0.0000286102294921875,
+    "all_outputs_close": true,
+    "batch_sizes": [1, 4, 6, 12, 18]
+  },
+  "matched_30k_profile": {
+    "eager": {
+      "stable_agent_steps": 27350,
+      "stable_seconds": 153.167832599953,
+      "stable_agent_steps_per_second": 178.56,
+      "rollout_seconds": 114.907761999872,
+      "update_seconds": 38.2600706000812
+    },
+    "compiled": {
+      "stable_agent_steps": 27436,
+      "stable_seconds": 85.6455184007064,
+      "stable_agent_steps_per_second": 320.34,
+      "rollout_seconds": 48.203856400447,
+      "update_seconds": 37.4416620002594,
+      "first_rollout_seconds": 103.822773399996
+    },
+    "steady_speedup_fraction": 0.794
+  },
+  "compiled_wait_screens": {
+    "2_ms_agent_steps_per_second": 299.360664921793,
+    "3_ms_agent_steps_per_second": 320.34,
+    "4_ms_agent_steps_per_second": 303.819897826824,
+    "adopted_wait_ms": 3.0
+  },
+  "train_cli_50k_smoke": {
+    "trained_agent_steps": 50207,
+    "ppo_updates": 18,
+    "cold_start_inclusive_agent_steps_per_second": 195.05269164114,
+    "cold_start_excluded_agent_steps_per_second": 318.773770838872,
+    "cold_start_seconds": 104.471491300035,
+    "truncated_episodes": 0,
+    "illegal_action_errors": 0,
+    "action_mask_mismatch_errors": 0,
+    "checkpoint_reloaded_without_triton": true
+  },
+  "decision": {
+    "passed": true,
+    "portable_default": "eager",
+    "long_training_runtime": "compiled central inference opt-in",
+    "reason": "79.4% matched steady gain with portable checkpoints and zero smoke safety failures"
+  }
+}

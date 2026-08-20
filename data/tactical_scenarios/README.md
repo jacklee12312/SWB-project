@@ -25,6 +25,9 @@ This avoids treating transient entity IDs or presentation board slots as policy
 semantics. The stored target-state hash makes any incompatible rules, deck, RNG,
 or action-prefix change fail loudly.
 
+Selectors may set `source_zone` to `board` or `hand`. Cases created before hand
+selectors were introduced omit the field and continue to default to `board`.
+
 The evaluator teacher-forces the recorded prefix. At every earlier decision of
 the evaluated player it still runs the candidate checkpoint once to advance
 that checkpoint's recurrent hidden state, then executes the recorded action.
@@ -75,3 +78,25 @@ python -m scripts.evaluate_tactical_suite `
 ```
 
 The JSON report is machine-readable; a Markdown summary is written beside it.
+
+## Checked-in cases
+
+- `TACT-SE-0001`: prefer Super Evolution on the Storm follower that can attack
+  immediately over a newly played follower that cannot attack this turn;
+- `TACT-EP-0002`: on an empty enemy board with no productive two-cost action,
+  prefer ending the turn over enabling Extra PP;
+- `TACT-AOE-0003`: with no enemy followers left, prefer productive ramp over an
+  area spell that destroys two allied followers;
+- `TACT-DEF-0004`: at low health against a wide board, prefer Enhance 10 Zooey's
+  full-turn damage immunity over a non-protective aggressive follower.
+
+The last three cases were extracted from
+`20260814T023404852973Z-c2ae783c`, a completed 20M Dragon-versus-Havencraft
+simulator match. They deliberately grade one immediate relative preference
+each; they do not claim that the preferred move guarantees a win.
+
+`TACT-SE-0001`'s replay-state guard was migrated after the Extra PP/runtime
+state upgrade. The audited current replay preserves the original turn, both
+leader health totals, Super Evolution points, empty opposing board, both allied
+followers and all four legal target actions; only the complete private-state
+hash changed.

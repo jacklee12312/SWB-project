@@ -19,12 +19,16 @@ def _source_card(
     *,
     player_index: int,
     entity_id: int,
-) -> Mapping[str, Any]:
+) -> tuple[Mapping[str, Any], str]:
     player = before["players"][player_index]
-    for card in player["board"]:
-        if int(card["entity_id"]) == entity_id:
-            return card
-    raise TacticalCaseError(f"board entity {entity_id} is absent at the target")
+    for source_zone in ("board", "hand"):
+        cards = player.get(source_zone) or []
+        for card in cards:
+            if int(card["entity_id"]) == entity_id:
+                return card, source_zone
+    raise TacticalCaseError(
+        f"source entity {entity_id} is absent from the board and hand at the target"
+    )
 
 
 def _selector_from_candidate(
@@ -35,14 +39,14 @@ def _selector_from_candidate(
 ) -> dict[str, Any]:
     selector: dict[str, Any] = {"kind": str(candidate["kind"])}
     if candidate.get("source_entity_id") is not None:
-        source = _source_card(
+        source, source_zone = _source_card(
             before,
             player_index=player_index,
             entity_id=int(candidate["source_entity_id"]),
         )
         same_card_sources = [
             card
-            for card in before["players"][player_index]["board"]
+            for card in (before["players"][player_index].get(source_zone) or [])
             if int(card["card_id"]) == int(source["card_id"])
         ]
         occurrence = next(
@@ -54,6 +58,7 @@ def _selector_from_candidate(
             {
                 "source_card_id": int(source["card_id"]),
                 "source_name": str(source["name"]),
+                "source_zone": source_zone,
                 "source_occurrence": occurrence,
             }
         )
@@ -186,6 +191,7 @@ def extract_case(
             ),
             "opponent_board_count": len(before["players"][1 - evaluated_player]["board"]),
             "evaluated_board": before["players"][evaluated_player]["board"],
+            "evaluated_hand": before["players"][evaluated_player].get("hand") or [],
         },
         "reference_policy": {
             "selected_action_id": int(decision["selected_action_id"]),

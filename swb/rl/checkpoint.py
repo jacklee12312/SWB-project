@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import os
 import platform
 import random
@@ -7,19 +8,69 @@ import subprocess
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import numpy as np
 import torch
 
 from swb.engine.environment import MATCH_SETUP_LEGACY, ShadowverseEnv
 from swb.rl.ppo import PPOConfig, PPOTrainer
-from swb.rl.opponents import OpponentEntry, OpponentPool
+from swb.rl.opponents import (
+    OpponentEntry,
+    OpponentEpisodeScheduler,
+    OpponentPool,
+)
 from swb.rl.runtime import WorkerAssetsSnapshot
 from swb.rl.versioning import ExperimentVersions
 
 
 CHECKPOINT_SCHEMA_VERSION = 2
+CHECKPOINT_CONFIG_OVERRIDE_FIELDS = frozenset({
+    "rollout_workers",
+    "rollout_worker_torch_threads",
+    "central_inference_batch_wait_seconds",
+    "opponent_current_weight",
+    "opponent_random_weight",
+    "opponent_fixed_weight",
+    "opponent_historical_weight",
+    "opponent_external_manifest",
+    "opponent_external_weight",
+    "opponent_model_cache_size",
+    "opponent_model_cache_max_bytes",
+    "opponent_max_history",
+    "opponent_snapshot_interval_steps",
+    "opponent_batching_mode",
+    "opponent_search_probability",
+    "opponent_search_determinizations",
+    "opponent_search_simulations",
+    "opponent_search_max_depth",
+    "opponent_search_c_puct",
+    "opponent_search_root_uniform_prior_mix",
+    "opponent_search_leaf_batch_size",
+    "opponent_search_tree_workers",
+    "opponent_search_process_workers",
+    "opponent_search_reuse_determinized_environment",
+    "opponent_search_batch_wait_seconds",
+    "learner_search_probability",
+    "learner_search_temperature",
+    "learner_search_policy_coefficient",
+    # Explicit experimental PPO overrides. These are never applied by a
+    # normal resume; callers must name each changed field so ablations remain
+    # visible in the checkpoint and training report.
+    "learning_rate",
+    "max_grad_norm",
+})
+OPPONENT_POOL_CONFIG_FIELDS = frozenset({
+    "opponent_current_weight",
+    "opponent_random_weight",
+    "opponent_fixed_weight",
+    "opponent_historical_weight",
+    "opponent_external_manifest",
+    "opponent_external_weight",
+    "opponent_max_history",
+    "opponent_snapshot_interval_steps",
+    "opponent_batching_mode",
+})
 
 
 def _git_state() -> dict[str, object]:
@@ -71,6 +122,17 @@ def build_checkpoint(trainer: PPOTrainer) -> dict[str, object]:
                 else asdict(trainer.current_opponent)
             ),
             "opponent_pool": trainer.opponent_pool.state_dict(),
+            "opponent_scheduler": trainer.opponent_scheduler.state_dict(),
+            "opponent_cache_metrics": trainer.opponent_cache_metrics(),
+            "opponent_search_metrics": dict(trainer.opponent_search_metrics),
+            "learner_search_metrics": dict(trainer.learner_search_metrics),
+            "resume_config_overrides": getattr(
+                trainer, "resume_config_overrides", {}
+            ),
+            "opponent_pool_replaced_on_load": getattr(
+                trainer, "opponent_pool_replaced_on_load", False
+            ),
+            "fork_metadata": getattr(trainer, "fork_metadata", None),
             "opponent_assignments": list(trainer.opponent_assignments),
             "matchup_statistics": dict(trainer.matchup_statistics),
             "current_matchup_assignment": trainer.current_matchup_assignment,
@@ -139,6 +201,12 @@ def build_checkpoint(trainer: PPOTrainer) -> dict[str, object]:
                 "card_embedding_dim": trainer.config.card_embedding_dim,
             },
             "opponent_pool": trainer.opponent_pool.state_dict(),
+            "opponent_scheduler": trainer.opponent_scheduler.state_dict(),
+            "external_opponent_manifest": (
+                None
+                if trainer.external_opponent_manifest is None
+                else trainer.external_opponent_manifest.summary()
+            ),
             "opponent_assignments": list(trainer.opponent_assignments),
         },
     }
@@ -180,16 +248,66 @@ def _load_payload(path: str | Path) -> dict[str, Any]:
     return payload
 
 
+def _sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def load_checkpoint(
     path: str | Path,
     snapshot: WorkerAssetsSnapshot,
     *,
     device: str = "cpu",
     restore_rng_state: bool = True,
+    config_overrides: Mapping[str, object] | None = None,
+    replace_opponent_pool: bool = False,
+    fork_master_seed: int | None = None,
 ) -> PPOTrainer:
+    if fork_master_seed is not None and (
+        not isinstance(fork_master_seed, int)
+        or isinstance(fork_master_seed, bool)
+        or fork_master_seed < 0
+    ):
+        raise ValueError("fork_master_seed must be a non-negative integer")
+    if fork_master_seed is not None and not replace_opponent_pool:
+        raise ValueError(
+            "fork_master_seed requires replace_opponent_pool=true"
+        )
     payload = _load_payload(path)
     trainer_state = payload["trainer"]
+    parent_master_seed = int(trainer_state["master_seed"])
+    effective_master_seed = (
+        parent_master_seed
+        if fork_master_seed is None
+        else fork_master_seed
+    )
     config_payload = dict(trainer_state["config"])
+    overrides = dict(config_overrides or {})
+    unsupported_overrides = sorted(
+        set(overrides) - CHECKPOINT_CONFIG_OVERRIDE_FIELDS
+    )
+    if unsupported_overrides:
+        raise ValueError(
+            "unsupported checkpoint config overrides: "
+            + ", ".join(unsupported_overrides)
+        )
+    changed_pool_fields = {
+        field
+        for field in OPPONENT_POOL_CONFIG_FIELDS
+        if field in overrides and overrides[field] != config_payload.get(field)
+    }
+    if changed_pool_fields and not replace_opponent_pool:
+        raise ValueError(
+            "opponent-pool config overrides require replace_opponent_pool=true"
+        )
+    if replace_opponent_pool and not changed_pool_fields:
+        raise ValueError(
+            "replace_opponent_pool=true requires an opponent-pool config change"
+        )
+    config_payload.update(overrides)
     # Schema-v2 checkpoints created before official setup integration did not
     # record this field and must retain their historical fixed-player/no-
     # mulligan behavior when resumed.
@@ -211,52 +329,126 @@ def load_checkpoint(
     )
     trainer = PPOTrainer(
         snapshot,
-        master_seed=int(trainer_state["master_seed"]),
+        master_seed=effective_master_seed,
         config=PPOConfig(**config_payload),
         device=device,
     )
     checkpoint_versions = ExperimentVersions(**payload["versions"])
     checkpoint_versions.assert_compatible(_versions(trainer))
 
+    fresh_opponent_pool = trainer.opponent_pool
+
     trainer.model.load_state_dict(payload["model_state"])
     trainer.optimizer.load_state_dict(payload["optimizer_state"])
-    trainer.next_episode_id = int(trainer_state["next_episode_id"])
-    trainer.current_episode_id = int(trainer_state["current_episode_id"])
-    trainer.completed_episodes = int(trainer_state["completed_episodes"])
+    if "learning_rate" in overrides:
+        for parameter_group in trainer.optimizer.param_groups:
+            parameter_group["lr"] = trainer.config.learning_rate
     trainer.agent_steps = int(trainer_state["agent_steps"])
     trainer.update_count = int(trainer_state["update_count"])
-    trainer.learner_player = int(trainer_state["learner_player"])
+    if fork_master_seed is None:
+        trainer.next_episode_id = int(trainer_state["next_episode_id"])
+        trainer.current_episode_id = int(trainer_state["current_episode_id"])
+        trainer.completed_episodes = int(trainer_state["completed_episodes"])
+        trainer.learner_player = int(trainer_state["learner_player"])
+    else:
+        trainer.next_episode_id = 0
+        trainer.current_episode_id = 0
+        trainer.completed_episodes = 0
+        trainer.learner_player = 0
     trainer.current_opponent = (
         None
-        if trainer_state["current_opponent"] is None
+        if replace_opponent_pool or trainer_state["current_opponent"] is None
         else OpponentEntry(**trainer_state["current_opponent"])
     )
-    trainer.opponent_pool = OpponentPool.from_state_dict(
-        trainer_state["opponent_pool"]
+    if replace_opponent_pool:
+        trainer.opponent_pool = fresh_opponent_pool
+        trainer.opponent_pool.selection_count = 0
+        trainer.opponent_pool.selection_counts.clear()
+        trainer.opponent_pool.selection_counts_by_opponent.clear()
+    else:
+        trainer.opponent_pool = OpponentPool.from_state_dict(
+            trainer_state["opponent_pool"],
+            expected_external_manifest_sha256=(
+                None
+                if trainer.external_opponent_manifest is None
+                else trainer.external_opponent_manifest.file_sha256
+            ),
+            expected_external_entries=(
+                None
+                if trainer.external_opponent_manifest is None
+                else trainer.external_opponent_manifest.entries
+            ),
+        )
+    trainer.opponent_scheduler = OpponentEpisodeScheduler(
+        trainer.opponent_pool,
+        worker_count=trainer.config.rollout_workers,
+        mode=trainer.config.opponent_batching_mode,
     )
-    trainer.opponent_assignments = list(
-        trainer_state.get("opponent_assignments", [])
+    if not replace_opponent_pool:
+        trainer.opponent_scheduler.load_state_dict(
+            trainer_state.get("opponent_scheduler", {
+                "worker_count": trainer.config.rollout_workers,
+                "mode": trainer.config.opponent_batching_mode,
+                "pending": [],
+            })
+        )
+    cache_metrics = (
+        {}
+        if replace_opponent_pool
+        else trainer_state.get("opponent_cache_metrics", {})
     )
-    trainer.matchup_statistics = dict(
-        trainer_state.get("matchup_statistics", {})
+    trainer.opponent_assignments = (
+        []
+        if replace_opponent_pool
+        else list(trainer_state.get("opponent_assignments", []))
+    )
+    trainer.resume_config_overrides = overrides
+    trainer.opponent_pool_replaced_on_load = replace_opponent_pool
+    trainer.fork_metadata = (
+        trainer_state.get("fork_metadata")
+        if fork_master_seed is None
+        else {
+            "parent_checkpoint": str(Path(path).resolve()),
+            "parent_checkpoint_sha256": _sha256_file(path),
+            "parent_master_seed": parent_master_seed,
+            "fork_master_seed": fork_master_seed,
+            "parent_agent_steps": int(trainer_state["agent_steps"]),
+            "parent_update_count": int(trainer_state["update_count"]),
+        }
+    )
+    trainer.matchup_statistics = (
+        dict(trainer_state.get("matchup_statistics", {}))
+        if fork_master_seed is None
+        else {}
     )
     for stats in trainer.matchup_statistics.values():
         if "learner_first" in stats:
             stats["learner_player_0"] = stats.pop("learner_first")
         if "learner_second" in stats:
             stats["learner_player_1"] = stats.pop("learner_second")
-    trainer.current_matchup_assignment = trainer_state.get(
-        "current_matchup_assignment"
+    trainer.current_matchup_assignment = (
+        None
+        if replace_opponent_pool or fork_master_seed is not None
+        else trainer_state.get("current_matchup_assignment")
     )
-    trainer.current_episode_agent_steps = int(
-        trainer_state.get("current_episode_agent_steps", 0)
+    trainer.current_episode_agent_steps = (
+        0
+        if replace_opponent_pool
+        else int(trainer_state.get("current_episode_agent_steps", 0))
     )
-    trainer.opponent_rng.setstate(trainer_state["opponent_rng_state"])
-    trainer.hidden_by_player = {
-        int(player): hidden.to(trainer.device)
-        for player, hidden in trainer_state["hidden_by_player"].items()
-    }
-    if restore_rng_state:
+    if fork_master_seed is None:
+        trainer.opponent_rng.setstate(trainer_state["opponent_rng_state"])
+        trainer.hidden_by_player = {
+            int(player): hidden.to(trainer.device)
+            for player, hidden in trainer_state["hidden_by_player"].items()
+        }
+    else:
+        trainer.opponent_rng.seed(fork_master_seed)
+        trainer.hidden_by_player = {
+            player: trainer.model.initial_state(1, device=trainer.device)
+            for player in (0, 1)
+        }
+    if restore_rng_state and fork_master_seed is None:
         try:
             trainer.torch_generator.set_state(
                 trainer_state["torch_generator_state"]
@@ -268,46 +460,95 @@ def load_checkpoint(
                 "same device type used to create the checkpoint"
             ) from exc
 
-    environment_state = payload["environment"]
-    decks = []
-    for card_ids in environment_state["deck_card_ids"]:
-        definitions = []
-        for card_id in card_ids:
-            definition = trainer.assets.catalog.resolve(card_id)
-            if definition is None:
-                raise ValueError(
-                    f"checkpoint deck references missing card {card_id}"
-                )
-            definitions.append(definition)
-        decks.append(definitions)
-    classes = environment_state["classes"]
-    trainer.env = ShadowverseEnv(
-        decks[0],
-        decks[1],
-        class_a=classes[0],
-        class_b=classes[1],
-        seed=0,
-        rulebook=trainer.assets.rulebook,
-        card_resolver=trainer.assets.catalog.resolve,
-        observation_version=trainer.config.observation_version,
-        card_vocabulary=trainer.assets.catalog.card_vocabulary,
-        max_game_turns=trainer.config.max_game_turns,
-        max_agent_steps=trainer.config.max_agent_steps_per_episode,
-        training_mode=True,
-        match_setup=trainer.config.match_setup,
-    )
-    trainer.env.restore(environment_state["snapshot"])
-    mask = trainer.env.action_mask()
-    trainer.info = trainer.env.info(action_mask=mask)
-    trainer._prepare_opponent()
-    if trainer.opponent_hidden is not None and trainer_state["opponent_hidden"] is not None:
+    if fork_master_seed is None:
+        environment_state = payload["environment"]
+        decks = []
+        for card_ids in environment_state["deck_card_ids"]:
+            definitions = []
+            for card_id in card_ids:
+                definition = trainer.assets.catalog.resolve(card_id)
+                if definition is None:
+                    raise ValueError(
+                        f"checkpoint deck references missing card {card_id}"
+                    )
+                definitions.append(definition)
+            decks.append(definitions)
+        classes = environment_state["classes"]
+        trainer.env = ShadowverseEnv(
+            decks[0],
+            decks[1],
+            class_a=classes[0],
+            class_b=classes[1],
+            seed=0,
+            rulebook=trainer.assets.rulebook,
+            card_resolver=trainer.assets.catalog.resolve,
+            observation_version=trainer.config.observation_version,
+            card_vocabulary=trainer.assets.catalog.card_vocabulary,
+            max_game_turns=trainer.config.max_game_turns,
+            max_agent_steps=trainer.config.max_agent_steps_per_episode,
+            training_mode=True,
+            match_setup=trainer.config.match_setup,
+        )
+        trainer.env.restore(environment_state["snapshot"])
+        mask = trainer.env.action_mask()
+        trainer.info = trainer.env.info(action_mask=mask)
+        if replace_opponent_pool and trainer.config.rollout_workers == 1:
+            trainer._start_episode()
+        else:
+            trainer._prepare_opponent()
+    elif trainer.config.rollout_workers == 1:
+        trainer.next_episode_id = 0
+        trainer.opponent_assignments.clear()
+        trainer.opponent_pool.selection_count = 0
+        trainer.opponent_pool.selection_counts.clear()
+        trainer.opponent_pool.selection_counts_by_opponent.clear()
+        trainer._start_episode()
+    else:
+        trainer._prepare_opponent()
+    if (
+        fork_master_seed is None
+        and not replace_opponent_pool
+        and trainer.opponent_hidden is not None
+        and trainer_state["opponent_hidden"] is not None
+    ):
         trainer.opponent_hidden = trainer_state["opponent_hidden"].to(trainer.device)
+    trainer._opponent_cache_hits = int(cache_metrics.get("hits", 0))
+    trainer._opponent_cache_misses = int(cache_metrics.get("misses", 0))
+    trainer._opponent_cache_evictions = int(cache_metrics.get("evictions", 0))
+    trainer._opponent_cache_load_seconds = float(
+        cache_metrics.get("load_seconds", 0.0)
+    )
+    trainer._opponent_model_switches = int(
+        cache_metrics.get("model_switches", 0)
+    )
+    trainer._last_opponent_cache_key = cache_metrics.get("last_key")
+    trainer.opponent_search_metrics.update({
+        str(key): float(value)
+        for key, value in trainer_state.get(
+            "opponent_search_metrics", {}
+        ).items()
+        if key in trainer.opponent_search_metrics
+    })
+    trainer.learner_search_metrics.update({
+        str(key): float(value)
+        for key, value in trainer_state.get(
+            "learner_search_metrics", {}
+        ).items()
+        if key in trainer.learner_search_metrics
+    })
 
-    if restore_rng_state:
+    if restore_rng_state and fork_master_seed is None:
         rng = payload["rng"]
         random.setstate(rng["python"])
         np.random.set_state(rng["numpy"])
         torch.set_rng_state(rng["torch_cpu"])
         if torch.cuda.is_available() and rng["torch_cuda"] is not None:
             torch.cuda.set_rng_state_all(rng["torch_cuda"])
+    elif fork_master_seed is not None:
+        random.seed(fork_master_seed)
+        np.random.seed(fork_master_seed % (2**32))
+        torch.manual_seed(fork_master_seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(fork_master_seed)
+        trainer.torch_generator.manual_seed(fork_master_seed)
     return trainer

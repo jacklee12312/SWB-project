@@ -1,0 +1,80 @@
+{
+  "adopted_runtime": {
+    "central_inference_batch_wait_ms": 3.0,
+    "opponent_batching_mode": "episode_seed_clustered",
+    "opponent_model_cache_max_mib": 512,
+    "opponent_model_cache_size": 7,
+    "rollout_workers": 18,
+    "system_resource_monitor_during_scale": false,
+    "worker_torch_threads": 1
+  },
+  "environment_limit": {
+    "cuda_version": "13.0",
+    "torch_compile_inductor": "not_adopted_missing_triton",
+    "torch_version": "2.13.0+cu130"
+  },
+  "formal_wait_comparison": {
+    "additional_agent_steps_requested_per_run": 51200,
+    "decision": "adopt_3ms",
+    "excluded_warmup_updates": 2,
+    "five_ms_agent_steps_per_second": 225.61288606806414,
+    "fork_master_seed": 20269002,
+    "three_ms_agent_steps_per_second": 229.0829260829944,
+    "three_ms_relative_gain": 0.01538050452438866
+  },
+  "parameter_validation_optimization": {
+    "after_seconds": 0.052793500013649464,
+    "before_seconds": 0.8958693000022322,
+    "behavior": "retain per-minibatch finite loss/gradient checks and run the complete model-parameter scan once before update returns",
+    "relative_reduction": 0.9410700868826313,
+    "steady_update_sample_count": 5
+  },
+  "passed": true,
+  "report_kind": "ppo_league_scale_5m_performance_decision",
+  "schema_version": 1,
+  "scope": "same frozen G2 learner and 18-opponent scale manifest; profiling updates the model only in memory",
+  "screen": {
+    "baseline_7w2t_3ms_agent_steps_per_second": 128.29233105739493,
+    "finalist_18w1t_3ms_agent_steps_per_second": 186.6126579086205,
+    "relative_gain": 0.45458934583653665
+  },
+  "sources": {
+    "formal_3ms": {
+      "path": "data/reports/league_training/scale_5m/performance/raw/formal_18w1t_3ms_50k.json",
+      "sha256": "7a9502528cb8c04dbab795ca57159046a6bde0aa8f9d287413370bc42176aaac"
+    },
+    "formal_5ms": {
+      "path": "data/reports/league_training/scale_5m/performance/raw/formal_18w1t_5ms_50k.json",
+      "sha256": "258497718eff0eeb99c716a5058a64dd65cb72b01e6324ad432144c4d934cfe8"
+    },
+    "short_baseline": {
+      "path": "data/reports/league_training/scale_5m/performance/raw/baseline_7w2t_3ms.json",
+      "sha256": "3ed25f35e4abd766053f81eaa6ae7c9225c54d3f90e8335f7a1cfba8e4fe374a"
+    },
+    "short_finalist": {
+      "path": "data/reports/league_training/scale_5m/performance/raw/candidate_18w1t_3ms_validation_once.json",
+      "sha256": "a2d19db276b22edd57259096e3aa0cfb07c7f7e14bc513446dcc1f8f5a691b64"
+    },
+    "short_finalist_before_validation_change": {
+      "path": "data/reports/league_training/scale_5m/performance/raw/candidate_18w1t_3ms.json",
+      "sha256": "c0f9e147be8acd52a431583c2ee9d106736acd2780a89e602fbdfb688d69a413"
+    },
+    "system_safety": {
+      "path": "data/reports/league_training/scale_5m/performance/raw/finalist_18w1t_3ms_system.json",
+      "sha256": "3b5dbfd04c2b3f3bf71f2e2ee65f717daadee605b62d989bb3538bafdeefb784"
+    }
+  },
+  "system_safety": {
+    "gpu_any_hardware_throttle": false,
+    "gpu_memory_peak_mib": 12937.0,
+    "gpu_temperature_peak_celsius": 50.0,
+    "gpu_utilization_median_percent": 27.0,
+    "gpu_utilization_p95_percent": 82.0,
+    "no_page_in_or_page_out": true,
+    "pagefile_sin_change_bytes": 0,
+    "pagefile_sout_change_bytes": 0,
+    "passed": true,
+    "ram_used_peak_bytes": 28619137024,
+    "sample_count": 212
+  }
+}

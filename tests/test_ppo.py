@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -23,7 +24,7 @@ from swb.rl.policy import (
     LEGACY_POLICY_ARCHITECTURE,
     EntityActionRecurrentActorCritic,
 )
-from swb.rl.opponents import OpponentPool
+from swb.rl.opponents import OpponentEntry, OpponentEpisodeScheduler, OpponentPool
 from swb.rl.fixed_decks import (
     OFFICIAL_QR_EVOLVE_HAVEN,
     get_fixed_training_deck,
@@ -70,6 +71,41 @@ class MaskedPolicyTests(unittest.TestCase):
                 model_dim=30,
                 attention_heads=8,
             )
+        with self.assertRaisesRegex(ValueError, "requires.*process_workers"):
+            PPOConfig(
+                rollout_workers=2,
+                opponent_search_probability=0.1,
+            )
+        vector_search = PPOConfig(
+            rollout_workers=2,
+            opponent_search_probability=0.1,
+            opponent_search_process_workers=2,
+        )
+        self.assertEqual(vector_search.rollout_workers, 2)
+        with self.assertRaisesRegex(ValueError, "between 0 and 1"):
+            PPOConfig(opponent_search_probability=1.1)
+        with self.assertRaisesRegex(ValueError, "between 0 and 1"):
+            PPOConfig(learner_search_probability=1.1)
+        with self.assertRaisesRegex(ValueError, "temperature"):
+            PPOConfig(learner_search_temperature=0.0)
+        with self.assertRaisesRegex(ValueError, "coefficient"):
+            PPOConfig(learner_search_policy_coefficient=-0.1)
+        with self.assertRaisesRegex(ValueError, "requires.*process_workers"):
+            PPOConfig(
+                rollout_workers=2,
+                learner_search_probability=0.25,
+            )
+        with self.assertRaisesRegex(ValueError, "positive"):
+            PPOConfig(opponent_search_leaf_batch_size=0)
+        with self.assertRaisesRegex(ValueError, "integer >= 0"):
+            PPOConfig(opponent_search_process_workers=-1)
+        with self.assertRaisesRegex(ValueError, "tree_workers must be 1"):
+            PPOConfig(
+                opponent_search_tree_workers=2,
+                opponent_search_process_workers=2,
+            )
+        with self.assertRaisesRegex(ValueError, "must be a bool"):
+            PPOConfig(opponent_search_reuse_determinized_environment=1)
 
     def test_multiprocess_rollout_rejects_unsupported_opponent_mixing(self) -> None:
         with self.assertRaisesRegex(ValueError, "zero random/fixed"):
@@ -84,6 +120,36 @@ class MaskedPolicyTests(unittest.TestCase):
             opponent_historical_weight=0.25,
         )
         self.assertEqual(config.opponent_historical_weight, 0.25)
+        external = PPOConfig(
+            rollout_workers=2,
+            opponent_current_weight=0.0,
+            opponent_external_manifest="generation.json",
+            opponent_external_weight=1.0,
+            opponent_model_cache_size=2,
+        )
+        self.assertEqual(external.opponent_external_weight, 1.0)
+        clustered = PPOConfig(
+            rollout_workers=3,
+            opponent_current_weight=0.0,
+            opponent_external_manifest="generation.json",
+            opponent_external_weight=1.0,
+            opponent_model_cache_size=1,
+            opponent_batching_mode="episode_seed_clustered",
+        )
+        self.assertEqual(clustered.opponent_model_cache_size, 1)
+        with self.assertRaisesRegex(ValueError, "requires opponent_external_manifest"):
+            PPOConfig(
+                opponent_current_weight=0.0,
+                opponent_external_weight=1.0,
+            )
+        with self.assertRaisesRegex(ValueError, "at least rollout_workers"):
+            PPOConfig(
+                rollout_workers=3,
+                opponent_current_weight=0.0,
+                opponent_external_manifest="generation.json",
+                opponent_external_weight=1.0,
+                opponent_model_cache_size=2,
+            )
 
     def test_card_slots_use_stable_indices_and_trainable_embeddings(self) -> None:
         observation = {
@@ -282,6 +348,129 @@ class PPOTrainerTests(unittest.TestCase):
             self.assertIn(episode_id, boundaries)
             self.assertTrue(math.isfinite(value))
 
+    def test_frozen_opponent_search_changes_only_nontrainable_action(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=778,
+            config=PPOConfig(
+                rollout_steps=4,
+                hidden_size=16,
+                max_agent_steps_per_episode=8,
+                opponent_search_probability=1.0,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=2,
+            ),
+        )
+        try:
+            assert trainer.env is not None and trainer.info is not None
+            player = trainer.env.decision_player
+            trainer.learner_player = 1 - player
+            trainer.current_opponent = OpponentEntry(
+                opponent_id="test-history",
+                kind="historical",
+                weight=1.0,
+                checkpoint_path="unused-by-test.pt",
+            )
+            trainer.opponent_model = trainer.model
+            trainer.opponent_hidden = trainer.model.initial_state(
+                1, device=trainer.device
+            )
+            mask_np = np.asarray(trainer.info["action_mask"], dtype=np.bool_)
+            observation = trainer.env.observation(
+                perspective=player,
+                action_mask=mask_np,
+            )
+            vector = torch.from_numpy(
+                trainer.flattener.encode(observation)
+            ).unsqueeze(0)
+            card_indices = torch.from_numpy(
+                trainer.flattener.encode_cards(observation)
+            ).unsqueeze(0)
+            mask = torch.from_numpy(mask_np).unsqueeze(0)
+            selected = int(np.flatnonzero(mask_np)[0])
+
+            with patch.object(
+                trainer,
+                "_search_opponent_action",
+                return_value=selected,
+            ) as search:
+                (
+                    action,
+                    log_prob,
+                    value,
+                    _,
+                    trainable,
+                    mcts_policy,
+                ) = trainer._policy_action(player, vector, card_indices, mask)
+
+            self.assertEqual(action, selected)
+            self.assertFalse(trainable)
+            self.assertIsNone(mcts_policy)
+            self.assertTrue(math.isfinite(log_prob))
+            self.assertTrue(math.isfinite(value))
+            search.assert_called_once()
+            self.assertEqual(
+                trainer.opponent_search_metrics["completed_decisions"], 1.0
+            )
+        finally:
+            trainer.close()
+
+    def test_training_search_can_use_persistent_process_trees(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=780,
+            config=PPOConfig(
+                rollout_steps=4,
+                hidden_size=16,
+                max_agent_steps_per_episode=8,
+                opponent_search_probability=1.0,
+                opponent_search_determinizations=2,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_process_workers=2,
+            ),
+        )
+        try:
+            assert trainer.env is not None and trainer.info is not None
+            player = trainer.env.decision_player
+            trainer.opponent_model = trainer.model
+            hidden = trainer.model.initial_state(1, device=trainer.device)
+            policy_mask = torch.from_numpy(
+                np.asarray(trainer.info["action_mask"], dtype=np.bool_)
+            ).unsqueeze(0)
+
+            action = trainer._search_opponent_action(
+                player_id=player,
+                hidden_before=hidden,
+                policy_mask=policy_mask,
+            )
+
+            self.assertTrue(bool(policy_mask[0, action]))
+            self.assertIsNotNone(trainer._opponent_search_executor)
+            self.assertGreater(
+                trainer.opponent_search_metrics["ipc_round_trips"], 0.0
+            )
+            executor = trainer._opponent_search_executor
+            assert executor is not None
+            worker_pids = executor.worker_pids
+            trainer._start_episode()
+            self.assertIs(trainer._opponent_search_executor, executor)
+            trainer.opponent_model = trainer.model
+            assert trainer.env is not None and trainer.info is not None
+            next_player = trainer.env.decision_player
+            next_hidden = trainer.model.initial_state(1, device=trainer.device)
+            next_mask = torch.from_numpy(
+                np.asarray(trainer.info["action_mask"], dtype=np.bool_)
+            ).unsqueeze(0)
+            trainer._search_opponent_action(
+                player_id=next_player,
+                hidden_before=next_hidden,
+                policy_mask=next_mask,
+            )
+            self.assertEqual(executor.worker_pids, worker_pids)
+        finally:
+            trainer.close()
+
     def test_episode_schedule_changes_training_classes_deterministically(self) -> None:
         trainer = PPOTrainer(
             self.snapshot,
@@ -417,6 +606,11 @@ class PPOTrainerTests(unittest.TestCase):
                     checkpoint,
                     agent_steps=8,
                 )
+                trainer.opponent_scheduler = OpponentEpisodeScheduler(
+                    trainer.opponent_pool,
+                    worker_count=trainer.config.rollout_workers,
+                    mode=trainer.config.opponent_batching_mode,
+                )
                 records, bootstrap, _ = trainer.collect_rollout()
             assignments = {
                 int(assignment["episode_id"]): assignment
@@ -440,6 +634,187 @@ class PPOTrainerTests(unittest.TestCase):
                 )
             metrics = trainer.update(records, bootstrap)
             self.assertTrue(all(math.isfinite(value) for value in metrics.values()))
+        finally:
+            trainer.close()
+
+    def test_vector_rollout_uses_shared_asynchronous_mcts_service(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=785,
+            config=PPOConfig(
+                rollout_steps=4,
+                rollout_workers=2,
+                sequence_length=2,
+                minibatch_sequences=1,
+                update_epochs=1,
+                hidden_size=16,
+                card_embedding_dim=8,
+                policy_architecture=ENTITY_ACTION_POLICY_ARCHITECTURE,
+                observation_version="v4.1",
+                model_dim=32,
+                transformer_layers=1,
+                attention_heads=4,
+                feedforward_dim=64,
+                max_agent_steps_per_episode=4,
+                training_class_ids=(6,),
+                training_deck=OFFICIAL_QR_EVOLVE_HAVEN,
+                opponent_search_probability=1.0,
+                opponent_search_determinizations=1,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_leaf_batch_size=1,
+                opponent_search_process_workers=2,
+                opponent_search_batch_wait_seconds=0.5,
+            ),
+        )
+        try:
+            with tempfile.TemporaryDirectory() as temp_dir:
+                checkpoint = Path(temp_dir) / "history.pt"
+                save_checkpoint_atomic(checkpoint, trainer)
+                trainer.opponent_pool = OpponentPool(
+                    trainer.master_seed,
+                    current_weight=0.0,
+                    historical_weight=1.0,
+                    snapshot_interval_steps=8,
+                )
+                trainer.opponent_pool.register_snapshot(
+                    checkpoint,
+                    agent_steps=8,
+                )
+                trainer.opponent_scheduler = OpponentEpisodeScheduler(
+                    trainer.opponent_pool,
+                    worker_count=trainer.config.rollout_workers,
+                    mode=trainer.config.opponent_batching_mode,
+                )
+                records, _, _ = trainer.collect_rollout()
+
+            self.assertTrue(any(not record.trainable for record in records))
+            timing = trainer.last_collect_timing
+            self.assertGreater(
+                timing["opponent_search_attempted_decisions"], 0.0
+            )
+            self.assertEqual(
+                timing["opponent_search_completed_decisions"],
+                timing["opponent_search_attempted_decisions"],
+            )
+            self.assertGreater(
+                timing["opponent_search_service_evaluated_leaves"], 0.0
+            )
+            self.assertGreaterEqual(
+                timing["opponent_search_service_maximum_roots_per_batch"],
+                2.0,
+            )
+            self.assertGreater(
+                timing["opponent_search_service_tree_template_cache_hits"],
+                0.0,
+            )
+            self.assertEqual(
+                timing["opponent_search_service_tree_template_cache_misses"],
+                0.0,
+            )
+            self.assertEqual(
+                timing["opponent_search_service_tree_template_payload_bytes"],
+                0.0,
+            )
+            self.assertEqual(
+                trainer.opponent_search_metrics["completed_decisions"],
+                timing["opponent_search_completed_decisions"],
+            )
+            self.assertGreater(
+                trainer.opponent_search_metrics["evaluated_leaves"], 0.0
+            )
+        finally:
+            trainer.close()
+
+    def test_vector_learner_search_trains_on_visit_policy_not_ppo_ratio(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=786,
+            config=PPOConfig(
+                rollout_steps=4,
+                rollout_workers=2,
+                sequence_length=2,
+                minibatch_sequences=1,
+                update_epochs=1,
+                hidden_size=16,
+                card_embedding_dim=8,
+                policy_architecture=ENTITY_ACTION_POLICY_ARCHITECTURE,
+                observation_version="v4.1",
+                model_dim=32,
+                transformer_layers=1,
+                attention_heads=4,
+                feedforward_dim=64,
+                max_agent_steps_per_episode=4,
+                training_class_ids=(6,),
+                training_deck=OFFICIAL_QR_EVOLVE_HAVEN,
+                learner_search_probability=1.0,
+                learner_search_temperature=1.0,
+                learner_search_policy_coefficient=1.0,
+                opponent_search_determinizations=1,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_leaf_batch_size=1,
+                opponent_search_process_workers=2,
+                opponent_search_batch_wait_seconds=0.5,
+            ),
+        )
+        try:
+            records, bootstrap, _ = trainer.collect_rollout()
+            trainable = [record for record in records if record.trainable]
+            self.assertTrue(trainable)
+            self.assertTrue(all(
+                record.mcts_policy is not None for record in trainable
+            ))
+            for record in trainable:
+                assert record.mcts_policy is not None
+                self.assertAlmostEqual(float(record.mcts_policy.sum()), 1.0)
+                self.assertFalse(bool(
+                    (record.mcts_policy[~record.action_mask] > 0).any()
+                ))
+            metrics = trainer.update(records, bootstrap)
+            self.assertEqual(metrics["mcts_target_fraction"], 1.0)
+            self.assertGreater(metrics["mcts_target_tokens"], 0.0)
+            self.assertEqual(metrics["ppo_policy_tokens"], 0.0)
+            self.assertTrue(math.isfinite(metrics["mcts_policy_loss"]))
+            self.assertTrue(math.isfinite(metrics["mcts_policy_kl"]))
+            self.assertEqual(
+                trainer.last_collect_timing[
+                    "learner_search_completed_decisions"
+                ],
+                trainer.last_collect_timing[
+                    "learner_search_attempted_decisions"
+                ],
+            )
+            timing = trainer.last_collect_timing
+            self.assertGreater(
+                timing["worker_search_template_decisions"],
+                0.0,
+            )
+            self.assertGreater(
+                timing["worker_search_state_snapshot_decisions"],
+                0.0,
+            )
+            self.assertEqual(
+                timing["worker_search_template_decisions"]
+                + timing["worker_search_state_snapshot_decisions"],
+                timing["learner_search_completed_decisions"],
+            )
+            template_bytes_per_decision = (
+                timing["worker_search_template_bytes"]
+                / timing["worker_search_template_decisions"]
+            )
+            snapshot_bytes_per_decision = (
+                timing["worker_search_state_snapshot_bytes"]
+                / timing["worker_search_state_snapshot_decisions"]
+            )
+            self.assertLess(
+                snapshot_bytes_per_decision,
+                template_bytes_per_decision,
+            )
+            self.assertGreaterEqual(
+                timing["central_search_state_snapshot_restore_seconds"],
+                0.0,
+            )
         finally:
             trainer.close()
 
@@ -875,6 +1250,88 @@ class PPOTrainerTests(unittest.TestCase):
         finally:
             trainer.close()
 
+    def test_compiled_central_inference_is_runtime_only_and_keeps_validation(
+        self,
+    ) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=1782,
+            config=PPOConfig(
+                rollout_steps=4,
+                rollout_workers=1,
+                sequence_length=2,
+                minibatch_sequences=1,
+                update_epochs=1,
+                hidden_size=32,
+                card_embedding_dim=16,
+                policy_architecture=ENTITY_ACTION_POLICY_ARCHITECTURE,
+                observation_version="v4.1",
+                model_dim=32,
+                transformer_layers=1,
+                attention_heads=4,
+                feedforward_dim=64,
+                max_agent_steps_per_episode=4,
+                training_class_ids=(6,),
+                training_deck=OFFICIAL_QR_EVOLVE_HAVEN,
+            ),
+        )
+        try:
+            assert trainer.env is not None and trainer.info is not None
+            observation = trainer.env.observation(
+                perspective=trainer.env.decision_player,
+                action_mask=trainer.info["action_mask"],
+            )
+            vector = torch.from_numpy(
+                trainer.flattener.encode(observation)
+            ).unsqueeze(0)
+            card_indices = torch.from_numpy(
+                trainer.flattener.encode_cards(observation)
+            ).unsqueeze(0)
+            hidden = trainer.model.initial_state(
+                1, device=torch.device("cpu")
+            )
+            trainer.model.eval()
+            trainer.device = torch.device("cuda")
+            with (
+                patch(
+                    "swb.rl.policy._COMPILED_V41_CENTRAL_FORWARD",
+                    None,
+                ),
+                patch.object(
+                    torch,
+                    "compile",
+                    side_effect=lambda function, **_kwargs: function,
+                ) as compile_mock,
+            ):
+                trainer.enable_compiled_central_inference()
+                trainer.enable_compiled_central_inference()
+                self.assertTrue(
+                    trainer.compiled_central_inference_enabled
+                )
+                compile_mock.assert_called_once()
+                with torch.no_grad():
+                    expected = trainer.model.forward_step(
+                        vector, hidden, card_indices
+                    )
+                    actual = (
+                        trainer.model.central_inference_forward_step(
+                            vector, hidden, card_indices
+                        )
+                    )
+                for first, second in zip(expected, actual):
+                    torch.testing.assert_close(first, second)
+            invalid = card_indices.clone()
+            invalid[0, 0] = -1
+            with self.assertRaisesRegex(
+                ValueError, "outside the policy vocabulary"
+            ):
+                trainer.model.forward_step(vector, hidden, invalid)
+        finally:
+            trainer.close()
+        self.assertNotIn(
+            "_compiled_central_forward_step", trainer.model.__dict__
+        )
+
     def test_batched_v41_learner_update_drift_is_bounded(
         self,
     ) -> None:
@@ -943,7 +1400,10 @@ class PPOTrainerTests(unittest.TestCase):
                     trainers[0].model.state_dict().items()
                 )
             )
-            self.assertGreater(maximum_parameter_error, 1e-6)
+            # The optimized and reference paths may converge more closely as
+            # PyTorch kernels change; only the upper drift bound is a semantic
+            # requirement.  Requiring a minimum error makes improved numeric
+            # agreement fail the regression.
             self.assertLess(maximum_parameter_error, 1e-3)
         finally:
             for trainer in trainers:
@@ -952,16 +1412,97 @@ class PPOTrainerTests(unittest.TestCase):
     def test_update_changes_parameters_and_reports_finite_metrics(self) -> None:
         trainer = self.make_trainer()
         records, bootstrap, _ = trainer.collect_rollout()
+        advantages, returns, expected_rollout_diagnostics = trainer._advantages(
+            records, bootstrap
+        )
+        trainable = np.asarray(
+            [record.trainable for record in records], dtype=np.bool_
+        )
+        trainable_values = np.asarray(
+            [record.value for record in records if record.trainable],
+            dtype=np.float32,
+        )
+        raw_advantages = returns[trainable] - trainable_values
+        return_variance = float(np.var(returns[trainable]))
+        expected_explained_variance = (
+            0.0
+            if return_variance <= 1e-12
+            else 1.0
+            - float(np.var(raw_advantages)) / return_variance
+        )
+        self.assertAlmostEqual(
+            expected_rollout_diagnostics["advantage_raw_mean"],
+            float(raw_advantages.mean()),
+            places=7,
+        )
+        self.assertAlmostEqual(
+            expected_rollout_diagnostics["explained_variance"],
+            expected_explained_variance,
+            places=7,
+        )
+        self.assertAlmostEqual(
+            float(advantages[trainable].mean()), 0.0, places=5
+        )
         before = {
             key: value.detach().clone()
             for key, value in trainer.model.state_dict().items()
         }
         metrics = trainer.update(records, bootstrap)
         self.assertTrue(all(math.isfinite(value) for value in metrics.values()))
+        for key, expected in expected_rollout_diagnostics.items():
+            self.assertIn(key, metrics)
+            self.assertAlmostEqual(metrics[key], expected, places=7)
+        for key in (
+            "approx_kl",
+            "clip_fraction",
+            "grad_norm_max",
+            "grad_clip_fraction",
+        ):
+            self.assertIn(key, metrics)
+        self.assertGreaterEqual(metrics["approx_kl"], 0.0)
+        self.assertGreaterEqual(metrics["clip_fraction"], 0.0)
+        self.assertLessEqual(metrics["clip_fraction"], 1.0)
+        self.assertGreaterEqual(metrics["grad_clip_fraction"], 0.0)
+        self.assertLessEqual(metrics["grad_clip_fraction"], 1.0)
+        self.assertGreaterEqual(
+            metrics["grad_norm_max"], metrics["grad_norm"]
+        )
         self.assertTrue(any(
             not torch.equal(before[key], value)
             for key, value in trainer.model.state_dict().items()
         ))
+
+    def test_update_rejects_non_finite_parameters_before_return(self) -> None:
+        trainer = PPOTrainer(
+            self.snapshot,
+            master_seed=778,
+            config=PPOConfig(
+                rollout_steps=8,
+                sequence_length=4,
+                minibatch_sequences=8,
+                update_epochs=1,
+                hidden_size=32,
+                max_agent_steps_per_episode=8,
+            ),
+        )
+        try:
+            records, bootstrap, _ = trainer.collect_rollout()
+            original_step = trainer.optimizer.step
+
+            def corrupting_step(*args, **kwargs):
+                result = original_step(*args, **kwargs)
+                with torch.no_grad():
+                    next(trainer.model.parameters()).flatten()[0] = float("inf")
+                return result
+
+            trainer.optimizer.step = corrupting_step
+            with self.assertRaisesRegex(
+                FloatingPointError,
+                "non-finite PPO model parameter",
+            ):
+                trainer.update(records, bootstrap)
+        finally:
+            trainer.close()
 
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is unavailable")
     def test_cuda_collection_and_update_keep_randomness_on_device(self) -> None:
@@ -1315,6 +1856,7 @@ class PPOTrainerTests(unittest.TestCase):
             self.assertEqual(len(boundaries), 2)
             rollout = trainer._policy_vector_rollout
             self.assertIsNotNone(rollout)
+            self.assertEqual(rollout.config.max_agent_steps, 8)
             process_ids = tuple(process.pid for process in rollout.processes)
             self.assertTrue(all(process.is_alive() for process in rollout.processes))
             metrics = trainer.update(records, bootstrap)

@@ -81,6 +81,20 @@ history. Use `--checkpoint` to choose the initial model,
 local GPU inference, and `--frontend-port` / `--port` when the default ports are
 occupied.
 
+### SWB Vision bridge
+
+The simulator service now accepts versioned card-level snapshots from the
+separate `E:\SWB vision` runtime at `POST /api/vision/snapshot`. Inspect the
+latest validated snapshot, local Catalog mapping, and policy readiness gate at
+`GET /api/vision/state`; the latest record is atomically persisted under the
+ignored `data/vision_bridge/latest.json`.
+
+This first boundary accepts only cross-frame-confirmed card identities. It does
+not mutate deterministic engine state and cannot invoke PPO yet: side, zone,
+runtime stats, resources, scene stability, and real-client legal actions remain
+explicit blockers. See [Vision integration v1](docs/vision_integration.md) for
+the contract and launch commands.
+
 All-class checkpoints whose training configuration has no fixed
 `training_deck` are also playable. They show no specialist marker, use the
 human and AI deck selections from the toolbar, and fall back deterministically
@@ -97,14 +111,18 @@ Policy-quality mistakes found in completed simulator matches can be preserved
 under `data/tactical_scenarios/`. Each case stores the exact fixed decks, match
 seed, deterministic action prefix, expected decision-state hash, and semantic
 preferred/disfavored actions. The semantic labels identify cards and action
-kinds instead of depending on transient entity IDs. Recurrent checkpoints are
+kinds from either the board or hand instead of depending on transient entity
+IDs. Recurrent checkpoints are
 teacher-forced through every earlier decision made by the evaluated player, so
 the hidden state at the target is reconstructed before scoring.
 
-The first case, `TACT-SE-0001`, captures the turn-19 Haven decision where the
+The checked-in suite contains four cases. `TACT-SE-0001` captures the turn-19 Haven decision where the
 opposing board is empty and the policy strongly prefers super-evolving a newly
-played follower over the Storm follower that can attack immediately. Run the
-checked-in case against one or more checkpoints with:
+played follower over the Storm follower that can attack immediately. Three
+additional cases extracted from a 20M Dragon match cover an empty-board Extra
+PP waste, a self-destructive area spell, and declining Enhance 10 Zooey while
+facing lethal pressure. Run the checked-in cases against one or more
+checkpoints with:
 
 ```powershell
 python -m scripts.evaluate_tactical_suite `
@@ -417,6 +435,12 @@ rules core:
   confidence interval, relative Elo, duration, done split, illegal/mask
   consistency, invariant checking, deck/checkpoint/version hashes, and visited
   cards/classes/mechanisms/resources without mutating training state.
+- Fixed evaluation also exposes `heuristic_v1`, a deterministic, card-ID-
+  independent rules anchor. It keeps a low-cost opening hand, prioritizes
+  lethal attacks and favorable trades, spends evolution for immediate combat
+  value, and conservatively banks early Extra PP. Its version is recorded in
+  every report so results remain comparable as stronger heuristic revisions
+  are added; it is not part of the PPO/PFSP training pool by default.
 - `SWBAECEnv` and the one-learner `SWBGymEnv` wrappers pass the official
   PettingZoo API test and Gymnasium environment checker, respectively.
 - Training-facing AEC/Gym adapters, single- and multi-process PPO rollout,
@@ -447,6 +471,17 @@ rules core:
   written separately. League snapshots use a bounded history directory and
   therefore do not remove the retained periodic recovery/model-selection
   checkpoints.
+
+The public [G2 league experiment report](docs/experiments/g2_league_20260806.md)
+records the completed six-lineage 1.25M-to-1.50M run, its failed promotion
+gate, fixed-parent validation, active-population matrix, cross-generation
+screen, safety audit, source hashes, and interpretation limits. A compact
+[machine-readable summary](data/reports/league_training/g2_public_summary.json)
+is checked in with it. This corrects the earlier GitHub-visible record, which
+ended at G1 even though the local G2 experiment and evaluation had completed.
+New PPO runs also emit the critic and policy-health fields defined in the
+[PPO diagnostics reference](docs/ppo_diagnostics.md); those fields are not
+retroactively available for G2.
 
 The checked-in reports under `data/reports/` are reproducibility and smoke
 artifacts, not policy-strength claims. The 2026-07-21 embedding/vector CPU
@@ -479,7 +514,9 @@ python -m scripts.evaluate_deck_matchups data/checkpoints/ppo_haven_specialist_8
 python -m scripts.evaluate_ppo data/checkpoints/ppo_evolve_haven_smoke.pt --training-deck official_qr_evolve_haven_20260727 --seed-count 250 --master-seed 20260801
 python -m scripts.train_ppo --rollout-workers 6 --central-inference-batch-wait-ms 1 --total-agent-steps 10000 --opponent-current-weight 1 --opponent-random-weight 0 --opponent-fixed-weight 0 --opponent-historical-weight 0
 python -m scripts.evaluate_ppo data/checkpoints/ppo_smoke.pt
-python -m scripts.train_ppo --classes 1 2 3 4 5 6 7 --rollout-workers 6 --rollout-worker-threads 2 --central-inference-batch-wait-ms 1 --total-agent-steps 1000000 --opponent-current-weight 1 --opponent-random-weight 0 --opponent-fixed-weight 0 --opponent-historical-weight 0.25 --opponent-snapshot-interval-steps 100000 --checkpoint-interval-agent-steps 100000 --checkpoint data/checkpoints/ppo_7x7/final.pt
+python -m scripts.evaluate_ppo data/checkpoints/ppo_smoke.pt --opponent heuristic_v1 --seed-count 98 --max-agent-steps 512
+python -m scripts.train_ppo --classes 1 2 3 4 5 6 7 --rollout-workers 7 --rollout-worker-threads 2 --central-inference-batch-wait-ms 0.5 --total-agent-steps 1000000 --opponent-current-weight 1 --opponent-random-weight 0 --opponent-fixed-weight 0 --opponent-historical-weight 0.25 --opponent-snapshot-interval-steps 100000 --checkpoint-interval-agent-steps 100000 --monitor-system --checkpoint data/checkpoints/ppo_7x7/final.pt
+python -m scripts.train_ppo --resume data/checkpoints/ppo_7x7/final.pt --resume-runtime-overrides --rollout-workers 7 --rollout-worker-threads 2 --central-inference-batch-wait-ms 0.5 --total-agent-steps 3000000 --checkpoint data/checkpoints/ppo_7x7/final_3m.pt --checkpoint-interval-agent-steps 100000 --monitor-system --metrics-output data/reports/ppo_7x7_3m.json --device cuda
 python -m scripts.evaluate_ppo data/checkpoints/ppo_7x7/final.pt --classes 1 2 3 4 5 6 7 --full-matchup-matrix --opponent historical --opponent-checkpoint data/checkpoints/ppo_7x7/baseline.pt
 python -m scripts.benchmark_rl_env
 python -m scripts.profile_ppo_training --checkpoint data/checkpoints/ppo_evolve_haven_entity_action_4m.pt --additional-agent-steps 100000 --device cuda --output data/reports/ppo_evolve_haven_entity_action_4m_profile_100k.json
@@ -549,14 +586,37 @@ database snapshot has 735/735 exact collectible rules; 734 enter newly sampled
 training decks, while one ruling-uncertain card is explicitly excluded by the
 auditable Catalog policy above.
 
+The first offline [known-deck MCTS slice](docs/known_deck_mcts.md) is now
+available for tactical experiments. It samples opponent hand allocation and
+both unknown deck orders without changing the searching player's public
+Observation or legal actions, then aggregates independent PUCT trees. The
+initial slice explicitly rejects private generated/fused cards and deck-content
+mutations, while resetting unobservable per-copy progress and buffs to printed
+state with audit counts. It is a leakage-guarded search baseline, not yet a
+production imperfect-information search policy or a replacement for PPO.
+The same slice now includes a leakage-safe opponent-hand dataset/training
+pipeline: sanitized v4.1 public history is paired with hidden-hand labels,
+held-out games are compared with an exact uniform known-deck baseline, and an
+admitted predictor can weight MCTS determinizations. A running sparse training
+experiment applies search only to frozen opponents so PPO learner actions stay
+on-policy. Search now also has an opt-in optimized execution path: lightweight
+engine snapshots, sampled-world workspace reuse, independent CPU trees, and
+batched GPU leaf evaluation. A local same-budget tactical benchmark improved
+from about 0.70 to 0.20-0.21 seconds at 1x16 simulations and from about 3.17 to
+0.66-0.68 seconds at 4x16; existing training remains on the legacy defaults
+until each experiment explicitly opts in.
+
 ## Implemented Engine Surface
 
 The deterministic rules core supports:
 
 - official match setup and shared limits: four-card opening hands, an optional
   interactive 0-to-4-card mulligan that cannot redraw the same physical card,
-  seeded random first-player selection, the second player's one-use Extra PP
-  with a one-time refresh at the start of its sixth turn, first-player turn-5
+  seeded random first-player selection, the second player's refundable Extra
+  PP with a one-time refresh at the start of its sixth turn. Activating Extra
+  PP provisionally adds 1 PP; it counts as used only when a payment exceeds
+  the base PP that remained, otherwise it is returned at turn end. The core
+  also supports first-player turn-5
   versus second-player turn-4 normal evolution, nine-card hand capacity, and a
   five-slot leader area shared by Faiths and emblems. Pass
   `match_setup="official"` for seeded random first-player assignment and the
@@ -1736,7 +1796,9 @@ player turn number plus evolutions completed while that specific card remained
 in hand; entering hand resets its evolution contribution. This adds nine
 features without changing the pre-existing action IDs.
 The final ten v1 fields expose first-player identity, mulligan progress, and
-both players' public Extra PP availability, use count, and active-turn state.
+both players' public Extra PP availability, committed-use count, and
+active-turn state. A provisional activation is distinguishable as active with
+an unchanged use count; public `info["extra_pp"]` also exposes `pending`.
 This moves v1 to 304 floats and `observation-v3.6`. Extra PP is appended as
 action 111, moving the layout to 112 actions without renumbering actions
 0 through 110. During an interactive mulligan, the existing 16 choice actions
@@ -1973,7 +2035,12 @@ The environment has 112 actions:
 - `61..78`: graveyard choice paging and slots
 - `79..105`: fusion or special play-mode actions for hand slots
 - `106..110`: super-evolve a board slot
-- `111`: use the second player's Extra PP when available
+- `111`: provisionally activate the second player's Extra PP when available
+
+The engine keeps action 111 legal for the human/client-accurate flow. PPO and
+deterministic AI sampling use a policy-only mask that suppresses action 111
+when activating it would unlock no new PP-paying action. This avoids training
+on a provable no-op without changing the 112-action checkpoint contract.
 
 Always apply `info["action_mask"]` before sampling or selecting an action.
 By default, `info()` is public and redacts debug transcripts/events. Use

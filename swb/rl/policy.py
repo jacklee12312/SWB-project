@@ -23,6 +23,9 @@ POLICY_ARCHITECTURES = frozenset({
 })
 
 
+_COMPILED_V41_CENTRAL_FORWARD = None
+
+
 class MaskedPolicyNetwork(nn.Module):
     architecture: str
     input_size: int
@@ -46,6 +49,31 @@ class MaskedPolicyNetwork(nn.Module):
 
     def specification(self) -> dict[str, object]:
         raise NotImplementedError
+
+    def central_inference_forward_step(
+        self,
+        observation: torch.Tensor,
+        hidden: torch.Tensor,
+        card_indices: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Run the optional compiled rollout-only forward path.
+
+        ``forward_step`` remains the validated public entry point.  The
+        compiled callable is installed only by the trainer after observations
+        and card indices have been produced by the trusted RL environment.
+        """
+        compiled = self.__dict__.get("_compiled_central_forward_step")
+        if compiled is None:
+            return self.forward_step(observation, hidden, card_indices)
+        return compiled(self, observation, hidden, card_indices)
+
+    def enable_compiled_central_inference(self) -> None:
+        raise ValueError(
+            "compiled central inference is unsupported by this policy"
+        )
+
+    def disable_compiled_central_inference(self) -> None:
+        self.__dict__.pop("_compiled_central_forward_step", None)
 
 
 class RecurrentMaskedActorCritic(MaskedPolicyNetwork):
@@ -1672,6 +1700,29 @@ class EntityActionRecurrentActorCritic(MaskedPolicyNetwork):
             recurrent_input,
             action_features,
             hidden,
+        )
+
+    def enable_compiled_central_inference(self) -> None:
+        global _COMPILED_V41_CENTRAL_FORWARD
+
+        if not self.v4_1_observation:
+            raise ValueError(
+                "compiled central inference currently requires v4.1"
+            )
+        if "_compiled_central_forward_step" in self.__dict__:
+            return
+        if _COMPILED_V41_CENTRAL_FORWARD is None:
+            _COMPILED_V41_CENTRAL_FORWARD = torch.compile(
+                EntityActionRecurrentActorCritic._forward_step_v4_1,
+                backend="inductor",
+                dynamic=True,
+                fullgraph=False,
+            )
+        # Every compatible model in this process shares the same unbound graph;
+        # parameters remain inputs rather than forcing one compile per opponent.
+        # Bypass nn.Module registration because this is never checkpoint state.
+        self.__dict__["_compiled_central_forward_step"] = (
+            _COMPILED_V41_CENTRAL_FORWARD
         )
 
     @staticmethod

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "case_id": "TACT-EP-0002",
+  "title": "空场且无有效2费动作时不要启用Extra PP",
+  "category": "extra_pp_resource_planning",
+  "objective": "prefer_preserving_extra_pp_over_empty_action",
+  "provenance": {
+    "source_history": "data/match_history/20260814T023404852973Z-c2ae783c.json",
+    "source_history_sha256": "9e495b02c232168bd5dac985138ef97539386344d95767716689940ff374887a",
+    "match_id": "20260814T023404852973Z-c2ae783c",
+    "source_checkpoint": "seed_20260906/final.pt"
+  },
+  "setup": {
+    "seed": 1297365456,
+    "human_player": 0,
+    "evaluated_player": 1,
+    "human_deck": "official_qr_evolve_haven_20260727",
+    "human_deck_sha256": "c6d0184d738b70c1a3201a124c609d00a47648134d13a2f34c103806aff57fa5",
+    "ai_deck": "international_qr_dragon_20260728",
+    "ai_deck_sha256": "78955d8897955478067dc5810ad1eac7224b8a2262ce280d03035fff816d829b",
+    "match_setup": "official",
+    "action_layout_version": "action-112-v2"
+  },
+  "prefix": {
+    "actions": [
+      {
+        "sequence": 1,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 60,
+        "kind": "choice"
+      },
+      {
+        "sequence": 2,
+        "player_index": 1,
+        "actor_role": "ai",
+        "action_id": 46,
+        "kind": "choice"
+      },
+      {
+        "sequence": 3,
+        "player_index": 0,
+        "actor_role": "human",
+        "action_id": 0,
+        "kind": "end_turn"
+      }
+    ],
+    "action_trace_sha256": "29b57447ba7bd0f0dcc3714b50bb58474e9a079fa67e46cdfd683c552ba0d455",
+    "expected_state_sha256": "20fb07d1157519c2c520e1463ff1cad69068f74f7f59755c70147d0941356c4a"
+  },
+  "decision": {
+    "target_sequence": 4,
+    "player_index": 1,
+    "grading": "pairwise_preference",
+    "preferred": [
+      {
+        "kind": "end_turn"
+      }
+    ],
+    "disfavored": [
+      {
+        "kind": "extra_pp"
+      }
+    ],
+    "confidence": "high",
+    "rationale": "AI只有1 PP，对方空场，手中的2费懒惰的波摇花既没有随从目标也未满足觉醒。结束回合可以保留Extra PP和手牌；启用Extra PP会把策略带入无收益的空放解牌路线。"
+  },
+  "state_summary": {
+    "turn": 2,
+    "evaluated_leader_health": 20,
+    "opponent_leader_health": 20,
+    "evaluated_super_evolution_points": 2,
+    "opponent_board_count": 0,
+    "evaluated_board": [],
+    "evaluated_hand": [
+      {
+        "index": 0,
+        "entity_id": 13,
+        "card_id": 10844120,
+        "name": "金银绚烂·璐米欧儿&雅尔贞特",
+        "type": "随从",
+        "cost": 8,
+        "printed_cost": 8,
+        "attack": 6,
+        "health": 6,
+        "keywords": [
+          "入场曲",
+          "超进化时"
+        ],
+        "spellboost": 0,
+        "union_bursts": [],
+        "image_url": "/api/images/108441200.png"
+      },
+      {
+        "index": 1,
+        "entity_id": 6,
+        "card_id": 10344120,
+        "name": "烈绝的显现·嘉尔缪",
+        "type": "随从",
+        "cost": 5,
+        "printed_cost": 5,
+        "attack": 5,
+        "health": 5,
+        "keywords": [
+          "入场曲",
+          "烈绝的灭牙",
+          "爆能强化",
+          "纹章"
+        ],
+        "spellboost": 0,
+        "union_bursts": [],
+        "image_url": "/api/images/103441200.png"
+      },
+      {
+        "index": 2,
+        "entity_id": 7,
+        "card_id": 10543310,
+        "name": "懒惰的波摇花",
+        "type": "法术",
+        "cost": 2,
+        "printed_cost": 2,
+        "attack": null,
+        "health": null,
+        "keywords": [
+          "觉醒"
+        ],
+        "spellboost": 0,
+        "union_bursts": [],
+        "image_url": "/api/images/105433100.png"
+      },
+      {
+        "index": 3,
+        "entity_id": 8,
+        "card_id": 10644110,
+        "name": "断头的斩姬·相枛津",
+        "type": "随从",
+        "cost": 7,
+        "printed_cost": 7,
+        "attack": 5,
+        "health": 4,
+        "keywords": [
+          "入场曲",
+          "必杀",
+          "灵气",
+          "疾驰",
+          "赤流"
+        ],
+        "spellboost": 0,
+        "union_bursts": [],
+        "image_url": "/api/images/106441100.png"
+      },
+      {
+        "index": 4,
+        "entity_id": 15,
+        "card_id": 10543310,
+        "name": "懒惰的波摇花",
+        "type": "法术",
+        "cost": 2,
+        "printed_cost": 2,
+        "attack": null,
+        "health": null,
+        "keywords": [
+          "觉醒"
+        ],
+        "spellboost": 0,
+        "union_bursts": [],
+        "image_url": "/api/images/105433100.png"
+      }
+    ]
+  },
+  "reference_policy": {
+    "selected_action_id": 111,
+    "selected_probability": 0.9998227953910828,
+    "value": 0.020199861377477646,
+    "preferred": {
+      "action_id": 0,
+      "logit": -11.924630165100098,
+      "probability": 0.00017725043289829046
+    },
+    "disfavored": {
+      "action_id": 111,
+      "logit": -3.2868599891662598,
+      "probability": 0.9998227953910828
+    }
+  }
+}

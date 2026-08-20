@@ -6,6 +6,7 @@ import multiprocessing as mp
 import pickle
 import queue
 import random
+import threading
 import time
 import traceback
 from collections import deque
@@ -16,10 +17,12 @@ from typing import Any, Mapping
 import numpy as np
 
 from swb.engine.environment import (
+    EnvironmentSnapshot,
     MATCH_SETUP_OFFICIAL,
     MATCH_SETUP_VALUES,
     ShadowverseEnv,
 )
+from swb.rl.action_guard import FusionCancelActionGuard
 from swb.rl.class_schedule import class_pair_for_episode, normalize_class_ids
 from swb.rl.deck_schedule import (
     DeckMatchup,
@@ -58,6 +61,18 @@ class RolloutConfig:
     profile_ipc_timing: bool = False
     profile_central_timing: bool = False
     observation_version: str = "v4"
+    opponent_search_probability: float = 0.0
+    opponent_search_determinizations: int = 1
+    opponent_search_simulations: int = 16
+    opponent_search_max_depth: int = 8
+    opponent_search_c_puct: float = 1.5
+    opponent_search_root_uniform_prior_mix: float = 0.25
+    opponent_search_leaf_batch_size: int = 1
+    opponent_search_process_workers: int = 0
+    opponent_search_batch_wait_seconds: float = 0.002
+    opponent_search_reuse_determinized_environment: bool = False
+    learner_search_probability: float = 0.0
+    learner_search_temperature: float = 1.0
 
     def __post_init__(self) -> None:
         if self.worker_count <= 0:
@@ -88,6 +103,50 @@ class RolloutConfig:
             raise ValueError(
                 "observation_version must be 'v3', 'v4', or 'v4.1'"
             )
+        if not 0.0 <= self.opponent_search_probability <= 1.0:
+            raise ValueError(
+                "opponent_search_probability must be between 0 and 1"
+            )
+        if not 0.0 <= self.learner_search_probability <= 1.0:
+            raise ValueError(
+                "learner_search_probability must be between 0 and 1"
+            )
+        if (
+            not math.isfinite(self.learner_search_temperature)
+            or self.learner_search_temperature <= 0
+        ):
+            raise ValueError(
+                "learner_search_temperature must be positive and finite"
+            )
+        if any(value <= 0 for value in (
+            self.opponent_search_determinizations,
+            self.opponent_search_simulations,
+            self.opponent_search_max_depth,
+            self.opponent_search_leaf_batch_size,
+        )):
+            raise ValueError("opponent search integer settings must be positive")
+        if self.opponent_search_simulations < 2:
+            raise ValueError(
+                "opponent_search_simulations must be at least 2"
+            )
+        if self.opponent_search_c_puct <= 0:
+            raise ValueError("opponent_search_c_puct must be positive")
+        if not 0.0 <= self.opponent_search_root_uniform_prior_mix <= 1.0:
+            raise ValueError(
+                "opponent_search_root_uniform_prior_mix must be between 0 and 1"
+            )
+        if (
+            self.opponent_search_probability > 0
+            or self.learner_search_probability > 0
+        ):
+            if self.opponent_search_process_workers <= 0:
+                raise ValueError(
+                    "vector MCTS requires process workers"
+                )
+            if self.opponent_search_batch_wait_seconds < 0:
+                raise ValueError(
+                    "opponent_search_batch_wait_seconds must be non-negative"
+                )
         if self.opponent_decks:
             if self.training_deck is None:
                 raise ValueError(
@@ -280,6 +339,7 @@ class PolicyStep:
     value: float
     reward: float
     hidden_before: np.ndarray
+    mcts_policy: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -291,9 +351,9 @@ class PolicyOpponentAssignment:
     learner_player: int | None = None
 
     def __post_init__(self) -> None:
-        if self.kind not in {"current", "historical"}:
+        if self.kind not in {"current", "historical", "external"}:
             raise ValueError(
-                "central policy rollout supports current or historical "
+                "central policy rollout supports current, historical, or external "
                 "opponents"
             )
         if self.kind == "current":
@@ -304,7 +364,30 @@ class PolicyOpponentAssignment:
                 )
         elif self.learner_player not in (0, 1):
             raise ValueError(
-                "historical self-play requires learner_player 0 or 1"
+                "frozen-opponent self-play requires learner_player 0 or 1"
+            )
+
+
+@dataclass(frozen=True)
+class PolicySearchPayload:
+    env_pickle: bytes | None
+    snapshot_pickle: bytes | None
+    seed: int
+    target: str = "opponent"
+    preflight_reason: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.target not in {"opponent", "learner"}:
+            raise ValueError("search target must be opponent or learner")
+        payload_count = sum((
+            self.env_pickle is not None,
+            self.snapshot_pickle is not None,
+            self.preflight_reason is not None,
+        ))
+        if payload_count != 1:
+            raise ValueError(
+                "search payload requires exactly one environment template, "
+                "dynamic snapshot, or preflight rejection"
             )
 
 
@@ -421,11 +504,16 @@ def _run_episode(
         rulebook_sha256=snapshot.rulebook_sha256,
     ).to_dict()
     chooser = random.Random(seeds.policy_seed)
+    fusion_cancel_guard = FusionCancelActionGuard()
     steps: list[TrajectoryStep] = []
     seen_players: set[int] = set()
     while not env.terminated and not env.truncated:
         player_id = env.decision_player
-        mask = np.asarray(info["action_mask"], dtype=np.int8)
+        mask = fusion_cancel_guard.policy_mask(
+            env,
+            player_id,
+            info["action_mask"],
+        ).astype(np.int8, copy=False)
         legal = np.flatnonzero(mask)
         if legal.size == 0:
             raise RuntimeError(
@@ -436,6 +524,7 @@ def _run_episode(
             perspective=player_id,
             action_mask=mask,
         )
+        fusion_cancel_guard.record_selected_action(env, player_id, action)
         result = env.step(action)
         steps.append(TrajectoryStep(
             episode_id=episode_id,
@@ -528,6 +617,7 @@ def _run_central_policy_episode(
     episode_id: int,
     input_queue: Any,
     output_queue: Any,
+    assignment: PolicyOpponentAssignment,
     *,
     assignment_wait_seconds: float,
 ) -> None:
@@ -575,6 +665,8 @@ def _run_central_policy_episode(
     observation, info = env.reset(seed=seeds.engine_seed)
     reset_seconds = time.perf_counter() - reset_started
     flattener = ObservationFlattener.from_observation(observation)
+    fusion_cancel_guard = FusionCancelActionGuard()
+    search_rng = random.Random(seeds.policy_seed ^ 0x4D435453)
     setup_seconds = time.perf_counter() - setup_started
     observation_seconds = 0.0
     decision_observation_construction_seconds = 0.0
@@ -592,16 +684,104 @@ def _run_central_policy_episode(
     resolution_seconds = 0.0
     mulligan_seconds = 0.0
     mulligan_steps = 0
+    search_snapshot_seconds = 0.0
+    search_snapshot_bytes = 0.0
+    search_template_seconds = 0.0
+    search_template_bytes = 0.0
+    search_template_decisions = 0
+    search_state_snapshot_seconds = 0.0
+    search_state_snapshot_bytes = 0.0
+    search_state_snapshot_decisions = 0
+    search_preflight_seconds = 0.0
+    search_preflight_rejected_decisions = 0
+    search_requested_decisions = 0
+    search_template_sent = False
     step_index = 0
     while not env.terminated and not env.truncated:
         observation_started = time.perf_counter()
         player_id = env.decision_player
         vector_np = flattener.encode(observation)
         card_indices_np = flattener.encode_cards(observation)
-        mask_np = np.asarray(info["action_mask"], dtype=np.bool_)
+        mask_np = fusion_cancel_guard.policy_mask(
+            env,
+            player_id,
+            info["action_mask"],
+        )
         observation_seconds += time.perf_counter() - observation_started
 
         inference_started = time.perf_counter()
+        search_payload: PolicySearchPayload | None = None
+        is_frozen_opponent = (
+            assignment.kind in {"historical", "external"}
+            and player_id != assignment.learner_player
+        )
+        is_trainable_action = not is_frozen_opponent
+        search_target: str | None = None
+        if is_trainable_action and (
+            config.learner_search_probability > 0
+            and search_rng.random() < config.learner_search_probability
+        ):
+            search_target = "learner"
+        elif is_frozen_opponent and (
+            config.opponent_search_probability > 0
+            and search_rng.random() < config.opponent_search_probability
+        ):
+            search_target = "opponent"
+        if search_target is not None:
+            from swb.search.determinization import (
+                known_deck_determinization_preflight,
+            )
+
+            preflight_started = time.perf_counter()
+            preflight = known_deck_determinization_preflight(
+                env,
+                perspective=player_id,
+            )
+            search_preflight_seconds += (
+                time.perf_counter() - preflight_started
+            )
+            search_requested_decisions += 1
+            env_pickle: bytes | None = None
+            snapshot_pickle: bytes | None = None
+            if preflight.eligible:
+                snapshot_started = time.perf_counter()
+                if not search_template_sent:
+                    env_pickle = pickle.dumps(
+                        env,
+                        protocol=pickle.HIGHEST_PROTOCOL,
+                    )
+                    search_template_sent = True
+                    elapsed = time.perf_counter() - snapshot_started
+                    payload_bytes = float(len(env_pickle))
+                    search_template_seconds += elapsed
+                    search_template_bytes += payload_bytes
+                    search_template_decisions += 1
+                else:
+                    snapshot_pickle = pickle.dumps(
+                        env.snapshot(),
+                        protocol=pickle.HIGHEST_PROTOCOL,
+                    )
+                    elapsed = time.perf_counter() - snapshot_started
+                    payload_bytes = float(len(snapshot_pickle))
+                    search_state_snapshot_seconds += elapsed
+                    search_state_snapshot_bytes += payload_bytes
+                    search_state_snapshot_decisions += 1
+                search_snapshot_seconds += elapsed
+                search_snapshot_bytes += payload_bytes
+            else:
+                search_preflight_rejected_decisions += 1
+            search_payload = PolicySearchPayload(
+                env_pickle=env_pickle,
+                snapshot_pickle=snapshot_pickle,
+                seed=(
+                    config.master_seed * 1_000_003
+                    + episode_id * 97_409
+                    + step_index * 7_919
+                    + search_requested_decisions
+                ) % (2**31 - 1),
+                target=search_target,
+                preflight_reason=preflight.reason,
+            )
         request = (
             "policy_inference",
             worker_id,
@@ -612,6 +792,7 @@ def _run_central_policy_episode(
             vector_np,
             card_indices_np,
             mask_np,
+            search_payload,
         )
         if config.profile_ipc_timing:
             envelope = _profile_policy_request(request)
@@ -657,6 +838,7 @@ def _run_central_policy_episode(
             time.perf_counter() - inference_started
         )
 
+        fusion_cancel_guard.record_selected_action(env, player_id, action)
         engine_step_started = time.perf_counter()
         phase_before_step = str(info["phase"])
         step_timing: dict[str, float] = {}
@@ -771,7 +953,42 @@ def _run_central_policy_episode(
             ),
             "worker_terminated_episode_count": float(env.terminated),
             "worker_truncated_episode_count": float(env.truncated),
+            "worker_fusion_retry_suppressed_decisions": float(
+                fusion_cancel_guard.suppressed_decisions
+            ),
+            "worker_fusion_retry_suppressed_actions": float(
+                fusion_cancel_guard.suppressed_actions
+            ),
+            "worker_empty_extra_pp_suppressed_decisions": float(
+                fusion_cancel_guard.extra_pp_suppressed_decisions
+            ),
+            "worker_empty_extra_pp_suppressed_actions": float(
+                fusion_cancel_guard.extra_pp_suppressed_actions
+            ),
             "worker_torch_threads": float(config.worker_torch_threads),
+            "worker_search_snapshot_seconds": search_snapshot_seconds,
+            "worker_search_snapshot_bytes": search_snapshot_bytes,
+            "worker_search_template_seconds": search_template_seconds,
+            "worker_search_template_bytes": search_template_bytes,
+            "worker_search_template_decisions": float(
+                search_template_decisions
+            ),
+            "worker_search_state_snapshot_seconds": (
+                search_state_snapshot_seconds
+            ),
+            "worker_search_state_snapshot_bytes": (
+                search_state_snapshot_bytes
+            ),
+            "worker_search_state_snapshot_decisions": float(
+                search_state_snapshot_decisions
+            ),
+            "worker_search_preflight_seconds": search_preflight_seconds,
+            "worker_search_preflight_rejected_decisions": float(
+                search_preflight_rejected_decisions
+            ),
+            "worker_search_requested_decisions": float(
+                search_requested_decisions
+            ),
         },
     ))
 
@@ -800,7 +1017,9 @@ def _policy_worker_main(
             command = message[0]
             if command != "episode":
                 raise RuntimeError(f"unexpected policy worker command {command!r}")
-            _, generation, episode_id = message
+            _, generation, episode_id, assignment = message
+            if not isinstance(assignment, PolicyOpponentAssignment):
+                raise RuntimeError("policy worker received invalid opponent assignment")
             try:
                 _run_central_policy_episode(
                     snapshot,
@@ -811,6 +1030,7 @@ def _policy_worker_main(
                     int(episode_id),
                     input_queue,
                     output_queue,
+                    assignment,
                     assignment_wait_seconds=assignment_wait_seconds,
                 )
             except Exception as exc:
@@ -950,6 +1170,31 @@ class PolicyVectorRollout:
         self._processes: list[mp.Process] = []
         self._generation = 0
         self.last_timing: dict[str, float] = {}
+        self._inference_lock = threading.Lock()
+        self._opponent_search_service = None
+        self._owns_opponent_search_service = False
+        self._report_opponent_search_service_metrics = True
+
+    def set_search_service(
+        self,
+        service: Any,
+        *,
+        report_global_metrics: bool = False,
+    ) -> None:
+        """Borrow a process-wide search service owned by the caller."""
+
+        if self._opponent_search_service is service:
+            self._report_opponent_search_service_metrics = bool(
+                report_global_metrics
+            )
+            return
+        if self._opponent_search_service is not None:
+            raise RuntimeError("vector rollout already owns a search service")
+        self._opponent_search_service = service
+        self._owns_opponent_search_service = False
+        self._report_opponent_search_service_metrics = bool(
+            report_global_metrics
+        )
 
     @property
     def processes(self) -> tuple[mp.Process, ...]:
@@ -1014,19 +1259,19 @@ class PolicyVectorRollout:
             and message
             and message[0] == "policy_inference"
         ):
-            if len(message) == 9:
+            if len(message) == 10:
                 metadata: dict[str, float] = {}
-            elif len(message) == 10 and isinstance(message[9], Mapping):
+            elif len(message) == 11 and isinstance(message[10], Mapping):
                 metadata = {
                     str(key): float(value)
-                    for key, value in message[9].items()
+                    for key, value in message[10].items()
                 }
             else:
                 raise RolloutWorkerError(
                     "central profiling received an invalid policy request"
                 )
             metadata["central_received_at"] = received_at
-            message = (*message[:9], metadata)
+            message = (*message[:10], metadata)
         if message[0] == "error":
             _, worker_id, episode_id, error_type, error, stack = message
             self.close()
@@ -1046,6 +1291,7 @@ class PolicyVectorRollout:
         *,
         profile_central_timing: bool,
         max_batch_size: int,
+        search_log_probs: dict[tuple[int, int], np.ndarray] | None = None,
     ) -> dict[str, float]:
         import torch
 
@@ -1161,10 +1407,12 @@ class PolicyVectorRollout:
                     distribution_start.record()
                 distribution_started = time.perf_counter()
             else:
-                logits, values, next_hidden = model.forward_step(
-                    observations,
-                    hidden,
-                    card_indices,
+                logits, values, next_hidden = (
+                    model.central_inference_forward_step(
+                        observations,
+                        hidden,
+                        card_indices,
+                    )
                 )
             masked_logits = model.masked_logits(logits, action_masks)
             probabilities = torch.softmax(masked_logits, dim=-1)
@@ -1272,6 +1520,14 @@ class PolicyVectorRollout:
                 reward=0.0,
                 hidden_before=hidden_cpu[row].copy(),
             ))
+            if (
+                search_log_probs is not None
+                and len(request) >= 10
+                and isinstance(request[9], PolicySearchPayload)
+            ):
+                search_log_probs[(episode_id, step_index)] = (
+                    log_probs_cpu[row].numpy().copy()
+                )
             hidden_by_player[(episode_id, player_id)] = (
                 next_hidden[row : row + 1].detach()
             )
@@ -1307,12 +1563,12 @@ class PolicyVectorRollout:
                 device.type == "cuda"
             )
         ipc_timings = [
-            request[9]
+            request[10]
             for request in requests
             if (
-                len(request) == 10
-                and isinstance(request[9], Mapping)
-                and "send_seconds" in request[9]
+                len(request) == 11
+                and isinstance(request[10], Mapping)
+                and "send_seconds" in request[10]
             )
         ]
         if ipc_timings:
@@ -1381,6 +1637,7 @@ class PolicyVectorRollout:
             PolicyOpponentAssignment,
         ] | None = None,
         historical_models: Mapping[str, Any] | None = None,
+        flattener: Any | None = None,
     ) -> tuple[PolicyEpisode, ...]:
         if not episode_ids:
             raise ValueError("episode_ids must not be empty")
@@ -1406,12 +1663,35 @@ class PolicyVectorRollout:
             policy_models.update(historical_models)
         for assignment in opponents.values():
             if (
-                assignment.kind == "historical"
+                assignment.kind in {"historical", "external"}
                 and assignment.opponent_id not in policy_models
             ):
                 raise ValueError(
-                    f"missing historical model {assignment.opponent_id!r}"
+                    f"missing frozen model {assignment.opponent_id!r}"
                 )
+        search_enabled = (
+            self.config.opponent_search_probability > 0
+            or self.config.learner_search_probability > 0
+        )
+        if search_enabled and flattener is None:
+            raise ValueError("vector opponent search requires a flattener")
+        if search_enabled and self._opponent_search_service is None:
+            from swb.search.global_mcts import (
+                GlobalPPOKnownDeckMCTSService,
+            )
+
+            self._opponent_search_service = GlobalPPOKnownDeckMCTSService(
+                process_workers=(
+                    self.config.opponent_search_process_workers
+                ),
+                start_method=self.config.start_method,
+                batch_wait_seconds=(
+                    self.config.opponent_search_batch_wait_seconds
+                ),
+                max_batch_size=self.config.worker_count,
+            )
+            self._owns_opponent_search_service = True
+            self._report_opponent_search_service_metrics = True
         collect_started = time.perf_counter()
         rollout_startup_started = time.perf_counter()
         self.start()
@@ -1454,7 +1734,7 @@ class PolicyVectorRollout:
         for episode_id in episode_ids:
             worker_id = episode_id % self.config.worker_count
             self._input_queues[worker_id].put((
-                "episode", generation, episode_id
+                "episode", generation, episode_id, opponents[episode_id]
             ))
         episode_dispatch_seconds = (
             time.perf_counter() - episode_dispatch_started
@@ -1468,16 +1748,134 @@ class PolicyVectorRollout:
         queue_to_batch_wait_seconds = 0.0
         episode_completion_seconds = 0.0
         model_restore_seconds = 0.0
+        search_log_probs: dict[tuple[int, int], np.ndarray] = {}
+        pending_searches: dict[Any, tuple[tuple, PolicyStep, np.ndarray]] = {}
+        search_environments: dict[int, ShadowverseEnv] = {}
+        search_timing: dict[str, float] = {
+            "opponent_search_eligible_decisions": 0.0,
+            "opponent_search_attempted_decisions": 0.0,
+            "opponent_search_completed_decisions": 0.0,
+            "opponent_search_fallback_decisions": 0.0,
+            "opponent_search_preflight_rejected_decisions": 0.0,
+            "opponent_search_changed_actions": 0.0,
+            "learner_search_eligible_decisions": 0.0,
+            "learner_search_attempted_decisions": 0.0,
+            "learner_search_completed_decisions": 0.0,
+            "learner_search_fallback_decisions": 0.0,
+            "learner_search_preflight_rejected_decisions": 0.0,
+            "learner_search_changed_actions": 0.0,
+            "central_search_template_load_seconds": 0.0,
+            "central_search_state_snapshot_load_seconds": 0.0,
+            "central_search_state_snapshot_restore_seconds": 0.0,
+        }
+        search_service_before = (
+            {}
+            if (
+                self._opponent_search_service is None
+                or not self._report_opponent_search_service_metrics
+            )
+            else self._opponent_search_service.metrics
+        )
+
+        def request_metadata(request: tuple) -> Mapping[str, float] | None:
+            if len(request) == 11 and isinstance(request[10], Mapping):
+                return request[10]
+            return None
+
+        def dispatch_action(request: tuple, action: int) -> None:
+            worker_id = int(request[1])
+            episode_id = int(request[3])
+            step_index = int(request[4])
+            metadata = request_metadata(request)
+            response = (
+                "policy_action",
+                generation,
+                episode_id,
+                step_index,
+                int(action),
+            )
+            if metadata is not None and "received_at" in metadata:
+                response = (*response, float(metadata["received_at"]))
+            self._input_queues[worker_id].put(response)
+
         try:
             while len(completed) < len(episode_ids):
+                for future in tuple(pending_searches):
+                    if not future.done():
+                        continue
+                    request, record, policy_log_probs = (
+                        pending_searches.pop(future)
+                    )
+                    search_payload = request[9]
+                    if not isinstance(search_payload, PolicySearchPayload):
+                        raise RolloutWorkerError(
+                            "pending MCTS request lacks a search payload"
+                        )
+                    metric_prefix = f"{search_payload.target}_search"
+                    try:
+                        result = future.result()
+                    except Exception as exc:
+                        from swb.search.determinization import (
+                            KnownDeckDeterminizationError,
+                        )
+
+                        if not isinstance(exc, KnownDeckDeterminizationError):
+                            raise
+                        search_timing[
+                            f"{metric_prefix}_fallback_decisions"
+                        ] += 1.0
+                    else:
+                        if search_payload.target == "learner":
+                            target = result.visit_policy(
+                                temperature=(
+                                    self.config.learner_search_temperature
+                                )
+                            )
+                            record.mcts_policy = np.zeros(
+                                record.action_mask.size,
+                                dtype=np.float32,
+                            )
+                            for candidate, probability in target.items():
+                                record.mcts_policy[candidate] = probability
+                            selected = int(torch.multinomial(
+                                torch.from_numpy(record.mcts_policy),
+                                1,
+                                generator=generators[record.episode_id],
+                            ).item())
+                        else:
+                            selected = int(result.selected_action)
+                        if not bool(record.action_mask[selected]):
+                            raise RolloutWorkerError(
+                                "global MCTS selected an illegal root action"
+                            )
+                        baseline_argmax = int(np.argmax(policy_log_probs))
+                        if selected != baseline_argmax:
+                            search_timing[
+                                f"{metric_prefix}_changed_actions"
+                            ] += 1.0
+                        record.action = selected
+                        record.old_log_prob = float(
+                            policy_log_probs[selected]
+                        )
+                        search_timing[
+                            f"{metric_prefix}_completed_decisions"
+                        ] += 1.0
+                    dispatch_action(request, record.action)
                 if pending_messages:
                     message = pending_messages.popleft()
                 else:
                     message_wait_started = time.perf_counter()
-                    message = self._next_message()
+                    message = self._next_message(
+                        timeout_seconds=(
+                            0.005 if pending_searches else None
+                        ),
+                        allow_timeout=bool(pending_searches),
+                    )
                     worker_message_wait_seconds += (
                         time.perf_counter() - message_wait_started
                     )
+                    if message is None:
+                        continue
                 assert message is not None
                 if message[0] == "policy_inference":
                     requests = [message]
@@ -1504,10 +1902,10 @@ class PolicyVectorRollout:
                     batch_formed_at = time.perf_counter()
                     if self.config.profile_central_timing:
                         for request in requests:
+                            metadata = request_metadata(request)
                             if (
-                                len(request) != 10
-                                or not isinstance(request[9], Mapping)
-                                or "central_received_at" not in request[9]
+                                metadata is None
+                                or "central_received_at" not in metadata
                             ):
                                 raise RolloutWorkerError(
                                     "central request lacks queue timing"
@@ -1516,7 +1914,7 @@ class PolicyVectorRollout:
                                 0.0,
                                 batch_formed_at
                                 - float(
-                                    request[9]["central_received_at"]
+                                    metadata["central_received_at"]
                                 ),
                             )
                     grouped_requests: dict[str, list[tuple]] = {}
@@ -1526,7 +1924,7 @@ class PolicyVectorRollout:
                         assignment = opponents[episode_id]
                         policy_id = "current"
                         if (
-                            assignment.kind == "historical"
+                            assignment.kind in {"historical", "external"}
                             and player_id != assignment.learner_player
                         ):
                             policy_id = assignment.opponent_id
@@ -1535,17 +1933,19 @@ class PolicyVectorRollout:
                         )
                     batch_timing: dict[str, float] = {}
                     for policy_id, policy_requests in grouped_requests.items():
-                        policy_timing = self._serve_inference_batch(
-                            policy_models[policy_id],
-                            policy_requests,
-                            episode_records,
-                            hidden_by_player,
-                            generators,
-                            profile_central_timing=(
-                                self.config.profile_central_timing
-                            ),
-                            max_batch_size=self.config.worker_count,
-                        )
+                        with self._inference_lock:
+                            policy_timing = self._serve_inference_batch(
+                                policy_models[policy_id],
+                                policy_requests,
+                                episode_records,
+                                hidden_by_player,
+                                generators,
+                                profile_central_timing=(
+                                    self.config.profile_central_timing
+                                ),
+                                max_batch_size=self.config.worker_count,
+                                search_log_probs=search_log_probs,
+                            )
                         for key, value in policy_timing.items():
                             if key == "central_max_batch_size":
                                 batch_timing[key] = max(
@@ -1559,29 +1959,194 @@ class PolicyVectorRollout:
                                 )
                     dispatch_started = time.perf_counter()
                     for request in requests:
-                        worker_id = int(request[1])
                         episode_id = int(request[3])
                         step_index = int(request[4])
-                        action = episode_records[episode_id][-1].action
-                        request_received_at = (
-                            float(request[9]["received_at"])
-                            if (
-                                len(request) == 10
-                                and isinstance(request[9], Mapping)
-                                and "received_at" in request[9]
+                        player_id = int(request[5])
+                        record = episode_records[episode_id][-1]
+                        assignment = opponents[episode_id]
+                        is_frozen_opponent = (
+                            assignment.kind in {"historical", "external"}
+                            and player_id != assignment.learner_player
+                        )
+                        if is_frozen_opponent:
+                            search_timing[
+                                "opponent_search_eligible_decisions"
+                            ] += 1.0
+                        else:
+                            search_timing[
+                                "learner_search_eligible_decisions"
+                            ] += 1.0
+                        search_payload = request[9]
+                        if not isinstance(
+                            search_payload, PolicySearchPayload
+                        ):
+                            dispatch_action(request, record.action)
+                            continue
+                        expected_target = (
+                            "opponent" if is_frozen_opponent else "learner"
+                        )
+                        if search_payload.target != expected_target:
+                            raise RolloutWorkerError(
+                                "worker MCTS target disagrees with action ownership"
                             )
-                            else None
+                        metric_prefix = f"{search_payload.target}_search"
+                        search_timing[
+                            f"{metric_prefix}_attempted_decisions"
+                        ] += 1.0
+                        if search_payload.preflight_reason is not None:
+                            if (
+                                search_payload.env_pickle is not None
+                                or search_payload.snapshot_pickle is not None
+                            ):
+                                raise RolloutWorkerError(
+                                    "preflight-rejected search carried a snapshot"
+                                )
+                            search_timing[
+                                f"{metric_prefix}_fallback_decisions"
+                            ] += 1.0
+                            search_timing[
+                                f"{metric_prefix}_preflight_rejected_decisions"
+                            ] += 1.0
+                            search_log_probs.pop((episode_id, step_index))
+                            dispatch_action(request, record.action)
+                            continue
+                        if (
+                            search_payload.env_pickle is None
+                            and search_payload.snapshot_pickle is None
+                        ):
+                            raise RolloutWorkerError(
+                                "eligible search payload lacks an environment snapshot"
+                            )
+                        if any(
+                            int(pending[0][3]) == episode_id
+                            for pending in pending_searches.values()
+                        ):
+                            raise RolloutWorkerError(
+                                "one episode submitted overlapping MCTS searches"
+                            )
+                        if search_payload.env_pickle is not None:
+                            if episode_id in search_environments:
+                                raise RolloutWorkerError(
+                                    "episode submitted a duplicate MCTS template"
+                                )
+                            load_started = time.perf_counter()
+                            search_env = pickle.loads(
+                                search_payload.env_pickle
+                            )
+                            search_timing[
+                                "central_search_template_load_seconds"
+                            ] += time.perf_counter() - load_started
+                            if not isinstance(search_env, ShadowverseEnv):
+                                raise RolloutWorkerError(
+                                    "MCTS template is not a ShadowverseEnv"
+                                )
+                            search_environments[episode_id] = search_env
+                        else:
+                            search_env = search_environments.get(episode_id)
+                            if search_env is None:
+                                raise RolloutWorkerError(
+                                    "MCTS snapshot arrived before its episode template"
+                                )
+                            load_started = time.perf_counter()
+                            state_snapshot = pickle.loads(
+                                search_payload.snapshot_pickle
+                            )
+                            search_timing[
+                                "central_search_state_snapshot_load_seconds"
+                            ] += time.perf_counter() - load_started
+                            if not isinstance(
+                                state_snapshot, EnvironmentSnapshot
+                            ):
+                                raise RolloutWorkerError(
+                                    "MCTS state payload is not an EnvironmentSnapshot"
+                                )
+                            restore_started = time.perf_counter()
+                            search_env.restore(state_snapshot)
+                            search_timing[
+                                "central_search_state_snapshot_restore_seconds"
+                            ] += time.perf_counter() - restore_started
+                        assert self._opponent_search_service is not None
+                        assert flattener is not None
+                        from swb.search.mcts import MCTSConfig
+                        from swb.search.multiprocess_mcts import (
+                            PPOKnownDeckMCTSRequest,
                         )
-                        response = (
-                            "policy_action",
-                            generation,
-                            episode_id,
-                            step_index,
-                            action,
+                        from swb.search.ppo_evaluator import (
+                            PPOPolicyValueEvaluator,
+                            RecurrentEvaluatorState,
                         )
-                        if request_received_at is not None:
-                            response = (*response, request_received_at)
-                        self._input_queues[worker_id].put(response)
+
+                        policy_id = (
+                            assignment.opponent_id
+                            if is_frozen_opponent
+                            else "current"
+                        )
+                        search_model = policy_models[policy_id]
+                        search_device = next(
+                            search_model.parameters()
+                        ).device
+                        hidden_states = [
+                            search_model.initial_state(
+                                1, device=search_device
+                            )
+                            for _ in (0, 1)
+                        ]
+                        hidden_states[player_id] = torch.from_numpy(
+                            record.hidden_before
+                        ).to(search_device).reshape(1, -1)
+                        evaluator = PPOPolicyValueEvaluator(
+                            model=search_model,
+                            flattener=flattener,
+                            device=search_device,
+                            inference_lock=self._inference_lock,
+                        )
+                        search_request = PPOKnownDeckMCTSRequest(
+                            env=search_env,
+                            root_player=player_id,
+                            evaluator_state=RecurrentEvaluatorState(
+                                hidden_by_player=(
+                                    hidden_states[0], hidden_states[1]
+                                )
+                            ),
+                            config=MCTSConfig(
+                                determinizations=(
+                                    self.config
+                                    .opponent_search_determinizations
+                                ),
+                                simulations_per_determinization=(
+                                    self.config.opponent_search_simulations
+                                ),
+                                max_depth=(
+                                    self.config.opponent_search_max_depth
+                                ),
+                                c_puct=self.config.opponent_search_c_puct,
+                                root_uniform_prior_mix=(
+                                    self.config
+                                    .opponent_search_root_uniform_prior_mix
+                                ),
+                                seed=search_payload.seed,
+                                leaf_batch_size=(
+                                    self.config.opponent_search_leaf_batch_size
+                                ),
+                                tree_workers=1,
+                                reuse_determinized_environment=(
+                                    self.config
+                                    .opponent_search_reuse_determinized_environment
+                                ),
+                            ),
+                            root_action_mask=record.action_mask,
+                        )
+                        future = self._opponent_search_service.submit(
+                            search_request,
+                            evaluator,
+                        )
+                        pending_searches[future] = (
+                            request,
+                            record,
+                            search_log_probs.pop(
+                                (episode_id, step_index)
+                            ),
+                        )
                     batch_timing["central_response_dispatch_seconds"] = (
                         time.perf_counter() - dispatch_started
                     )
@@ -1619,6 +2184,14 @@ class PolicyVectorRollout:
                     raise RolloutWorkerError(
                         "worker completed the wrong policy generation"
                     )
+                if any(
+                    int(pending[0][3]) == episode_id
+                    for pending in pending_searches.values()
+                ):
+                    raise RolloutWorkerError(
+                        "episode ended with an unresolved MCTS search"
+                    )
+                search_environments.pop(episode_id, None)
                 records = episode_records[episode_id]
                 if int(worker_timing["worker_agent_steps"]) != len(records):
                     raise RolloutWorkerError(
@@ -1648,12 +2221,13 @@ class PolicyVectorRollout:
                                 )
                             )
                 else:
-                    bootstrap, bootstrap_seconds = self._bootstrap_values(
-                        model,
-                        episode_id,
-                        bootstrap_inputs,
-                        hidden_by_player,
-                    )
+                    with self._inference_lock:
+                        bootstrap, bootstrap_seconds = self._bootstrap_values(
+                            model,
+                            episode_id,
+                            bootstrap_inputs,
+                            hidden_by_player,
+                        )
                 central_timing["central_bootstrap_seconds"] = (
                     central_timing.get("central_bootstrap_seconds", 0.0)
                     + bootstrap_seconds
@@ -1689,6 +2263,23 @@ class PolicyVectorRollout:
         collection_finalize_seconds = (
             time.perf_counter() - collection_finalize_started
         )
+        if pending_searches:
+            raise RolloutWorkerError(
+                "policy collection ended with unresolved MCTS searches"
+            )
+        if search_environments:
+            raise RolloutWorkerError(
+                "policy collection retained completed MCTS templates"
+            )
+        if (
+            self._opponent_search_service is not None
+            and self._report_opponent_search_service_metrics
+        ):
+            search_service_after = self._opponent_search_service.metrics
+            for key, value in search_service_after.items():
+                search_timing[f"opponent_search_service_{key}"] = float(
+                    value - search_service_before.get(key, 0.0)
+                )
         timing = {
             "central_rollout_startup_seconds": rollout_startup_seconds,
             "central_collection_setup_seconds": collection_setup_seconds,
@@ -1716,6 +2307,7 @@ class PolicyVectorRollout:
             "episodes": float(len(ordered)),
         }
         timing.update(central_timing)
+        timing.update(search_timing)
         if self.config.profile_central_timing:
             gpu_busy_seconds = timing.get(
                 "central_gpu_busy_seconds", 0.0
@@ -1762,6 +2354,15 @@ class PolicyVectorRollout:
         return ordered
 
     def close(self, *, timeout_seconds: float = 10.0) -> None:
+        if (
+            self._opponent_search_service is not None
+            and self._owns_opponent_search_service
+        ):
+            self._opponent_search_service.close(
+                timeout_seconds=max(30.0, timeout_seconds)
+            )
+        self._opponent_search_service = None
+        self._owns_opponent_search_service = False
         for input_queue in self._input_queues:
             input_queue.put(None)
         for process in self._processes:

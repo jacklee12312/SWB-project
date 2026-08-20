@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "report_kind": "ppo_20m_vs_7m_manifest",
+  "created_at": "2026-08-14T09:27:15.6379194+08:00",
+  "master_seed": 20260816,
+  "seed_count": 1,
+  "games_per_job": 98,
+  "expected_jobs": 36,
+  "expected_games": 3528,
+  "max_agent_steps": 512,
+  "classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "full_matchup_matrix": true,
+  "mirrored_player_positions": true,
+  "interpretation": "same-rule frozen 7M anchor comparison across every 20M x 7M lineage pair",
+  "jobs": [
+    {
+      "Id": "20m_20260903_vs_7m_20260903",
+      "Learner": "20260903",
+      "Opponent": "20260903",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260903/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260903/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260903_vs_20260903.json"
+    },
+    {
+      "Id": "20m_20260903_vs_7m_20260904",
+      "Learner": "20260903",
+      "Opponent": "20260904",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260903/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260904/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260903_vs_20260904.json"
+    },
+    {
+      "Id": "20m_20260903_vs_7m_20260905",
+      "Learner": "20260903",
+      "Opponent": "20260905",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260903/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260905/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260903_vs_20260905.json"
+    },
+    {
+      "Id": "20m_20260903_vs_7m_20260906",
+      "Learner": "20260903",
+      "Opponent": "20260906",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260903/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260906/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260903_vs_20260906.json"
+    },
+    {
+      "Id": "20m_20260903_vs_7m_20260907",
+      "Learner": "20260903",
+      "Opponent": "20260907",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260903/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260903_vs_20260907.json"
+    },
+    {
+      "Id": "20m_20260903_vs_7m_20260908",
+      "Learner": "20260903",
+      "Opponent": "20260908",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260903/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260908/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260903_vs_20260908.json"
+    },
+    {
+      "Id": "20m_20260904_vs_7m_20260903",
+      "Learner": "20260904",
+      "Opponent": "20260903",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260904/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260903/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260904_vs_20260903.json"
+    },
+    {
+      "Id": "20m_20260904_vs_7m_20260904",
+      "Learner": "20260904",
+      "Opponent": "20260904",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260904/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260904/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260904_vs_20260904.json"
+    },
+    {
+      "Id": "20m_20260904_vs_7m_20260905",
+      "Learner": "20260904",
+      "Opponent": "20260905",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260904/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260905/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260904_vs_20260905.json"
+    },
+    {
+      "Id": "20m_20260904_vs_7m_20260906",
+      "Learner": "20260904",
+      "Opponent": "20260906",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260904/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260906/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260904_vs_20260906.json"
+    },
+    {
+      "Id": "20m_20260904_vs_7m_20260907",
+      "Learner": "20260904",
+      "Opponent": "20260907",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260904/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260904_vs_20260907.json"
+    },
+    {
+      "Id": "20m_20260904_vs_7m_20260908",
+      "Learner": "20260904",
+      "Opponent": "20260908",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260904/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260908/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260904_vs_20260908.json"
+    },
+    {
+      "Id": "20m_20260905_vs_7m_20260903",
+      "Learner": "20260905",
+      "Opponent": "20260903",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260905/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260903/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260905_vs_20260903.json"
+    },
+    {
+      "Id": "20m_20260905_vs_7m_20260904",
+      "Learner": "20260905",
+      "Opponent": "20260904",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260905/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260904/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260905_vs_20260904.json"
+    },
+    {
+      "Id": "20m_20260905_vs_7m_20260905",
+      "Learner": "20260905",
+      "Opponent": "20260905",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260905/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260905/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260905_vs_20260905.json"
+    },
+    {
+      "Id": "20m_20260905_vs_7m_20260906",
+      "Learner": "20260905",
+      "Opponent": "20260906",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260905/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260906/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260905_vs_20260906.json"
+    },
+    {
+      "Id": "20m_20260905_vs_7m_20260907",
+      "Learner": "20260905",
+      "Opponent": "20260907",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260905/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260905_vs_20260907.json"
+    },
+    {
+      "Id": "20m_20260905_vs_7m_20260908",
+      "Learner": "20260905",
+      "Opponent": "20260908",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260905/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260908/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260905_vs_20260908.json"
+    },
+    {
+      "Id": "20m_20260906_vs_7m_20260903",
+      "Learner": "20260906",
+      "Opponent": "20260903",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260906/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260903/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260906_vs_20260903.json"
+    },
+    {
+      "Id": "20m_20260906_vs_7m_20260904",
+      "Learner": "20260906",
+      "Opponent": "20260904",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260906/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260904/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260906_vs_20260904.json"
+    },
+    {
+      "Id": "20m_20260906_vs_7m_20260905",
+      "Learner": "20260906",
+      "Opponent": "20260905",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260906/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260905/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260906_vs_20260905.json"
+    },
+    {
+      "Id": "20m_20260906_vs_7m_20260906",
+      "Learner": "20260906",
+      "Opponent": "20260906",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260906/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260906/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260906_vs_20260906.json"
+    },
+    {
+      "Id": "20m_20260906_vs_7m_20260907",
+      "Learner": "20260906",
+      "Opponent": "20260907",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260906/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260906_vs_20260907.json"
+    },
+    {
+      "Id": "20m_20260906_vs_7m_20260908",
+      "Learner": "20260906",
+      "Opponent": "20260908",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260906/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260908/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260906_vs_20260908.json"
+    },
+    {
+      "Id": "20m_20260907_vs_7m_20260903",
+      "Learner": "20260907",
+      "Opponent": "20260903",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260907/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260903/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260907_vs_20260903.json"
+    },
+    {
+      "Id": "20m_20260907_vs_7m_20260904",
+      "Learner": "20260907",
+      "Opponent": "20260904",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260907/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260904/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260907_vs_20260904.json"
+    },
+    {
+      "Id": "20m_20260907_vs_7m_20260905",
+      "Learner": "20260907",
+      "Opponent": "20260905",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260907/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260905/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260907_vs_20260905.json"
+    },
+    {
+      "Id": "20m_20260907_vs_7m_20260906",
+      "Learner": "20260907",
+      "Opponent": "20260906",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260907/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260906/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260907_vs_20260906.json"
+    },
+    {
+      "Id": "20m_20260907_vs_7m_20260907",
+      "Learner": "20260907",
+      "Opponent": "20260907",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260907/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260907_vs_20260907.json"
+    },
+    {
+      "Id": "20m_20260907_vs_7m_20260908",
+      "Learner": "20260907",
+      "Opponent": "20260908",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260907/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260908/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260907_vs_20260908.json"
+    },
+    {
+      "Id": "20m_20260908_vs_7m_20260903",
+      "Learner": "20260908",
+      "Opponent": "20260903",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260908/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260903/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260908_vs_20260903.json"
+    },
+    {
+      "Id": "20m_20260908_vs_7m_20260904",
+      "Learner": "20260908",
+      "Opponent": "20260904",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260908/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260904/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260908_vs_20260904.json"
+    },
+    {
+      "Id": "20m_20260908_vs_7m_20260905",
+      "Learner": "20260908",
+      "Opponent": "20260905",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260908/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260905/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260908_vs_20260905.json"
+    },
+    {
+      "Id": "20m_20260908_vs_7m_20260906",
+      "Learner": "20260908",
+      "Opponent": "20260906",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260908/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260906/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260908_vs_20260906.json"
+    },
+    {
+      "Id": "20m_20260908_vs_7m_20260907",
+      "Learner": "20260908",
+      "Opponent": "20260907",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260908/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260907/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260908_vs_20260907.json"
+    },
+    {
+      "Id": "20m_20260908_vs_7m_20260908",
+      "Learner": "20260908",
+      "Opponent": "20260908",
+      "LearnerPath": "data/checkpoints/ppo_league_scale_20m/generation_021/seed_20260908/final.pt",
+      "OpponentPath": "data/checkpoints/ppo_league_scale_5m/generation_008/seed_20260908/final.pt",
+      "Output": "data/reports/ppo_20m_vs_7m_20260814/raw/seed_20260908_vs_20260908.json"
+    }
+  ]
+}

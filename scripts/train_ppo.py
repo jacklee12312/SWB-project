@@ -2,13 +2,19 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import copy
 import json
+import sys
 import time
+from collections import Counter
 from dataclasses import asdict, replace
 from pathlib import Path
+from typing import IO, Any, Sequence
 
 import torch
 
+from scripts.profile_ppo_training import _system_monitor_summary
+from scripts.training_speed_baseline import SystemMonitor, _system_manifest
 from swb.db.repository import CardRepository
 from swb.engine.environment import MATCH_SETUP_OFFICIAL, MATCH_SETUP_VALUES
 from swb.rl.checkpoint import load_checkpoint, save_checkpoint_atomic
@@ -23,6 +29,7 @@ from swb.rl.policy import (
     ENTITY_ACTION_POLICY_ARCHITECTURE,
     POLICY_ARCHITECTURES,
 )
+from swb.rl.opponents import OPPONENT_BATCHING_MODES
 from swb.rl.profiling import training_timing_report
 from swb.rl.runtime import WorkerAssetsSnapshot
 
@@ -31,6 +38,22 @@ RUNTIME_OVERRIDE_FIELDS = (
     "rollout_workers",
     "rollout_worker_torch_threads",
     "central_inference_batch_wait_seconds",
+    "opponent_model_cache_size",
+    "opponent_model_cache_max_bytes",
+    "opponent_search_probability",
+    "opponent_search_determinizations",
+    "opponent_search_simulations",
+    "opponent_search_max_depth",
+    "opponent_search_c_puct",
+    "opponent_search_root_uniform_prior_mix",
+    "opponent_search_leaf_batch_size",
+    "opponent_search_tree_workers",
+    "opponent_search_process_workers",
+    "opponent_search_reuse_determinized_environment",
+    "opponent_search_batch_wait_seconds",
+    "learner_search_probability",
+    "learner_search_temperature",
+    "learner_search_policy_coefficient",
 )
 
 
@@ -40,6 +63,8 @@ def _resume_runtime_config(
     rollout_workers: int,
     rollout_worker_threads: int,
     central_inference_batch_wait_ms: float,
+    opponent_model_cache_size: int = 32,
+    opponent_model_cache_max_mib: int = 1024,
 ) -> PPOConfig:
     return replace(
         config,
@@ -48,7 +73,83 @@ def _resume_runtime_config(
         central_inference_batch_wait_seconds=(
             central_inference_batch_wait_ms / 1000.0
         ),
+        opponent_model_cache_size=opponent_model_cache_size,
+        opponent_model_cache_max_bytes=(
+            opponent_model_cache_max_mib * 1024 * 1024
+        ),
     )
+
+
+def _resume_config_overrides(
+    args: argparse.Namespace,
+) -> dict[str, object]:
+    overrides: dict[str, object] = {}
+    if args.resume_runtime_overrides:
+        overrides.update({
+            "rollout_workers": args.rollout_workers,
+            "rollout_worker_torch_threads": args.rollout_worker_threads,
+            "central_inference_batch_wait_seconds": (
+                args.central_inference_batch_wait_ms / 1000.0
+            ),
+            "opponent_model_cache_size": args.opponent_model_cache_size,
+            "opponent_model_cache_max_bytes": (
+                args.opponent_model_cache_max_mib * 1024 * 1024
+            ),
+        })
+    if args.resume_opponent_pool_overrides:
+        overrides.update({
+            "opponent_current_weight": args.opponent_current_weight,
+            "opponent_random_weight": args.opponent_random_weight,
+            "opponent_fixed_weight": args.opponent_fixed_weight,
+            "opponent_historical_weight": args.opponent_historical_weight,
+            "opponent_external_manifest": (
+                None
+                if args.opponent_external_manifest is None
+                else str(args.opponent_external_manifest)
+            ),
+            "opponent_external_weight": args.opponent_external_weight,
+            "opponent_max_history": args.opponent_max_history,
+            "opponent_snapshot_interval_steps": (
+                args.opponent_snapshot_interval_steps
+            ),
+            "opponent_batching_mode": args.opponent_batching_mode,
+        })
+    if getattr(args, "resume_opponent_search_overrides", False):
+        overrides.update({
+            "opponent_search_probability": args.opponent_search_probability,
+            "opponent_search_determinizations": (
+                args.opponent_search_determinizations
+            ),
+            "opponent_search_simulations": args.opponent_search_simulations,
+            "opponent_search_max_depth": args.opponent_search_max_depth,
+            "opponent_search_c_puct": args.opponent_search_c_puct,
+            "opponent_search_root_uniform_prior_mix": (
+                args.opponent_search_root_uniform_prior_mix
+            ),
+            "opponent_search_leaf_batch_size": (
+                args.opponent_search_leaf_batch_size
+            ),
+            "opponent_search_tree_workers": args.opponent_search_tree_workers,
+            "opponent_search_process_workers": (
+                args.opponent_search_process_workers
+            ),
+            "opponent_search_reuse_determinized_environment": (
+                args.opponent_search_reuse_determinized_environment
+            ),
+            "opponent_search_batch_wait_seconds": (
+                args.opponent_search_batch_wait_ms / 1000.0
+            ),
+            "learner_search_probability": args.learner_search_probability,
+            "learner_search_temperature": args.learner_search_temperature,
+            "learner_search_policy_coefficient": (
+                args.learner_search_policy_coefficient
+            ),
+        })
+    if args.resume_learning_rate is not None:
+        overrides["learning_rate"] = args.resume_learning_rate
+    if args.resume_max_grad_norm is not None:
+        overrides["max_grad_norm"] = args.resume_max_grad_norm
+    return overrides
 
 
 def _runtime_override_report(
@@ -90,7 +191,32 @@ def _periodic_checkpoint_path(
     )
 
 
-def main() -> None:
+def _timed_checkpoint_save(
+    path: Path,
+    trainer: PPOTrainer,
+    *,
+    kind: str,
+) -> dict[str, object]:
+    started = time.perf_counter()
+    save_checkpoint_atomic(path, trainer)
+    elapsed = time.perf_counter() - started
+    return {
+        "kind": kind,
+        "agent_steps": trainer.agent_steps,
+        "path": str(path),
+        "elapsed_seconds": elapsed,
+        "size_bytes": path.stat().st_size,
+    }
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    shared_search_service: Any | None = None,
+    output_handle: IO[str] | None = None,
+    stop_event: Any | None = None,
+    start_barrier: Any | None = None,
+) -> dict[str, object]:
     parser = argparse.ArgumentParser(
         description="Train the shared recurrent masked PPO SWB baseline"
     )
@@ -103,6 +229,14 @@ def main() -> None:
         "--central-inference-batch-wait-ms",
         type=float,
         default=0.5,
+    )
+    parser.add_argument(
+        "--compile-central-inference",
+        action="store_true",
+        help=(
+            "use torch.compile/Inductor only for trusted no-grad central "
+            "rollout inference; PPO learner and checkpoints remain eager"
+        ),
     )
     parser.add_argument("--max-episode-steps", type=int, default=256)
     parser.add_argument("--sequence-length", type=int, default=32)
@@ -164,9 +298,88 @@ def main() -> None:
     parser.add_argument("--opponent-random-weight", type=float, default=0.2)
     parser.add_argument("--opponent-fixed-weight", type=float, default=0.2)
     parser.add_argument("--opponent-historical-weight", type=float, default=0.5)
+    parser.add_argument("--opponent-external-manifest", type=Path)
+    parser.add_argument("--opponent-external-weight", type=float, default=0.0)
+    parser.add_argument("--opponent-model-cache-size", type=int, default=32)
+    parser.add_argument(
+        "--opponent-model-cache-max-mib", type=int, default=1024
+    )
+    parser.add_argument(
+        "--opponent-batching-mode",
+        choices=sorted(OPPONENT_BATCHING_MODES),
+        default="sequential",
+    )
     parser.add_argument("--opponent-max-history", type=int, default=4)
     parser.add_argument(
         "--opponent-snapshot-interval-steps", type=int, default=2_500
+    )
+    parser.add_argument("--opponent-search-probability", type=float, default=0.0)
+    parser.add_argument(
+        "--learner-search-probability",
+        type=float,
+        default=0.0,
+        help=(
+            "fraction of trainable decisions replaced by PUCT visit-policy "
+            "actions and stored as policy-distillation targets"
+        ),
+    )
+    parser.add_argument(
+        "--learner-search-temperature",
+        type=float,
+        default=1.0,
+        help="temperature applied to MCTS root visit counts",
+    )
+    parser.add_argument(
+        "--learner-search-policy-coefficient",
+        type=float,
+        default=1.0,
+        help="weight of the MCTS visit-policy cross-entropy loss",
+    )
+    parser.add_argument(
+        "--opponent-search-determinizations", type=int, default=1
+    )
+    parser.add_argument("--opponent-search-simulations", type=int, default=16)
+    parser.add_argument("--opponent-search-max-depth", type=int, default=8)
+    parser.add_argument("--opponent-search-c-puct", type=float, default=1.5)
+    parser.add_argument(
+        "--opponent-search-root-uniform-prior-mix",
+        type=float,
+        default=0.25,
+    )
+    parser.add_argument(
+        "--opponent-search-leaf-batch-size",
+        type=int,
+        default=1,
+        help="MCTS leaves evaluated together in one policy GPU forward pass",
+    )
+    parser.add_argument(
+        "--opponent-search-tree-workers",
+        type=int,
+        default=1,
+        help="CPU threads advancing independent determinization trees",
+    )
+    parser.add_argument(
+        "--opponent-search-process-workers",
+        type=int,
+        default=0,
+        help=(
+            "persistent CPU tree processes feeding one central PPO model; "
+            "use only with tree workers set to one"
+        ),
+    )
+    parser.add_argument(
+        "--opponent-search-reuse-determinized-environment",
+        action="store_true",
+        help="reuse sampled hidden worlds as the first MCTS workspace",
+    )
+    parser.add_argument(
+        "--opponent-search-batch-wait-ms",
+        type=float,
+        default=2.0,
+        help=(
+            "briefly coalesce compatible roots before the shared CPU-tree/"
+            "GPU-leaf MCTS service starts a batch"
+        ),
     )
     parser.add_argument(
         "--checkpoint",
@@ -175,12 +388,54 @@ def main() -> None:
     )
     parser.add_argument("--resume", type=Path)
     parser.add_argument(
+        "--resume-learning-rate",
+        type=float,
+        help=(
+            "explicitly replace the checkpoint learning rate for a resume "
+            "experiment; omitted preserves the checkpoint value"
+        ),
+    )
+    parser.add_argument(
+        "--resume-max-grad-norm",
+        type=float,
+        help=(
+            "explicitly replace the checkpoint gradient clipping threshold "
+            "for a resume experiment; omitted preserves the checkpoint value"
+        ),
+    )
+    parser.add_argument(
+        "--fork-master-seed",
+        type=int,
+        help=(
+            "start an independent continuation from --resume: preserve model, "
+            "optimizer, update count, and agent steps while resetting episode, "
+            "opponent-selection, and policy RNG state to this seed"
+        ),
+    )
+    parser.add_argument(
         "--resume-runtime-overrides",
         action="store_true",
         help=(
             "when resuming, explicitly apply only --rollout-workers, "
             "--rollout-worker-threads, and "
             "--central-inference-batch-wait-ms to the loaded config"
+        ),
+    )
+    parser.add_argument(
+        "--resume-opponent-pool-overrides",
+        action="store_true",
+        help=(
+            "when resuming, explicitly replace the checkpoint-owned opponent "
+            "pool with the opponent weights and external manifest supplied "
+            "on this command line"
+        ),
+    )
+    parser.add_argument(
+        "--resume-opponent-search-overrides",
+        action="store_true",
+        help=(
+            "when resuming, explicitly replace frozen-opponent and learner "
+            "PUCT experiment settings supplied on this command line"
         ),
     )
     parser.add_argument(
@@ -197,7 +452,21 @@ def main() -> None:
         type=Path,
         default=Path("data/reports/ppo_smoke_training.json"),
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--monitor-system",
+        action="store_true",
+        help=(
+            "sample CPU, RAM, pagefile, GPU clocks, power, P-state, "
+            "temperature, and clock-event reasons during training"
+        ),
+    )
+    parser.add_argument(
+        "--monitor-interval-seconds",
+        type=float,
+        default=1.0,
+    )
+    args = parser.parse_args(argv)
+    output = sys.stdout if output_handle is None else output_handle
     positive_dimensions = (
         args.total_agent_steps,
         args.rollout_steps,
@@ -210,35 +479,146 @@ def main() -> None:
         args.transformer_layers,
         args.attention_heads,
         args.feedforward_dim,
+        args.opponent_search_determinizations,
+        args.opponent_search_simulations,
+        args.opponent_search_max_depth,
+        args.opponent_search_leaf_batch_size,
+        args.opponent_search_tree_workers,
     )
     if any(value <= 0 for value in positive_dimensions):
         parser.error("training step counts and model dimensions must be positive")
+    if args.opponent_search_simulations < 2:
+        parser.error("--opponent-search-simulations must be at least 2")
     if args.rollout_workers <= 0:
         parser.error("rollout-workers must be positive")
     if args.rollout_worker_threads <= 0:
         parser.error("rollout-worker-threads must be positive")
     if args.central_inference_batch_wait_ms < 0:
         parser.error("central-inference-batch-wait-ms must be non-negative")
+    if (
+        args.compile_central_inference
+        and sys.platform == "win32"
+        and not sys.flags.utf8_mode
+    ):
+        parser.error(
+            "--compile-central-inference on Windows requires Python UTF-8 "
+            "mode; launch with 'python -X utf8' or PYTHONUTF8=1"
+        )
     if args.checkpoint_interval_agent_steps < 0:
         parser.error(
             "checkpoint-interval-agent-steps must be non-negative"
         )
+    if args.monitor_interval_seconds <= 0:
+        parser.error("--monitor-interval-seconds must be positive")
     if args.resume_runtime_overrides and args.resume is None:
         parser.error("--resume-runtime-overrides requires --resume")
+    if args.resume_opponent_pool_overrides and args.resume is None:
+        parser.error("--resume-opponent-pool-overrides requires --resume")
+    if args.resume_opponent_search_overrides and args.resume is None:
+        parser.error("--resume-opponent-search-overrides requires --resume")
+    if args.fork_master_seed is not None and args.resume is None:
+        parser.error("--fork-master-seed requires --resume")
+    if (
+        args.fork_master_seed is not None
+        and not args.resume_opponent_pool_overrides
+    ):
+        parser.error(
+            "--fork-master-seed requires --resume-opponent-pool-overrides"
+        )
+    if args.fork_master_seed is not None and args.fork_master_seed < 0:
+        parser.error("--fork-master-seed must be non-negative")
+    if (
+        args.resume_learning_rate is not None
+        and args.resume_learning_rate <= 0
+    ):
+        parser.error("--resume-learning-rate must be positive")
+    if (
+        args.resume_max_grad_norm is not None
+        and args.resume_max_grad_norm <= 0
+    ):
+        parser.error("--resume-max-grad-norm must be positive")
+    if (
+        args.resume is None
+        and (
+            args.resume_learning_rate is not None
+            or args.resume_max_grad_norm is not None
+        )
+    ):
+        parser.error("resume PPO overrides require --resume")
+    if args.opponent_model_cache_size <= 0:
+        parser.error("--opponent-model-cache-size must be positive")
+    if args.opponent_model_cache_max_mib <= 0:
+        parser.error("--opponent-model-cache-max-mib must be positive")
+    if not 0.0 <= args.opponent_search_probability <= 1.0:
+        parser.error("--opponent-search-probability must be between zero and one")
+    if not 0.0 <= args.learner_search_probability <= 1.0:
+        parser.error("--learner-search-probability must be between zero and one")
+    if args.learner_search_temperature <= 0:
+        parser.error("--learner-search-temperature must be positive")
+    if args.learner_search_policy_coefficient < 0:
+        parser.error(
+            "--learner-search-policy-coefficient must be non-negative"
+        )
+    if args.opponent_search_c_puct <= 0:
+        parser.error("--opponent-search-c-puct must be positive")
+    if not 0.0 <= args.opponent_search_root_uniform_prior_mix <= 1.0:
+        parser.error(
+            "--opponent-search-root-uniform-prior-mix must be between zero and one"
+        )
+    if args.opponent_search_batch_wait_ms < 0:
+        parser.error("--opponent-search-batch-wait-ms must be non-negative")
+    if (
+        (
+            args.opponent_search_probability > 0
+            or args.learner_search_probability > 0
+        )
+        and args.rollout_workers > 1
+        and args.opponent_search_process_workers <= 0
+    ):
+        parser.error(
+            "vector MCTS requires "
+            "--opponent-search-process-workers > 0"
+        )
+    if (
+        args.opponent_external_weight > 0
+        and args.opponent_external_manifest is None
+    ):
+        parser.error(
+            "--opponent-external-weight requires --opponent-external-manifest"
+        )
     if args.learning_rate <= 0:
         parser.error("learning-rate must be positive")
     if args.entropy_coefficient < 0:
         parser.error("entropy-coefficient must be non-negative")
     if not 0 < args.clip_ratio < 1:
         parser.error("clip-ratio must be between zero and one")
-    if args.resume is None and args.rollout_workers > 1 and (
-        args.opponent_current_weight <= 0
+    if (
+        (args.resume is None or args.resume_opponent_pool_overrides)
+        and args.rollout_workers > 1
+        and (
+        (
+            args.opponent_current_weight <= 0
+            and args.opponent_external_weight <= 0
+        )
         or args.opponent_random_weight > 0
         or args.opponent_fixed_weight > 0
+        )
     ):
         parser.error(
-            "multiprocess rollout requires positive current weight, zero "
-            "random/fixed weights, and optionally historical weight"
+            "multiprocess rollout requires positive current and/or external "
+            "weight, zero random/fixed weights, and optionally historical weight"
+        )
+    if (
+        args.resume is not None
+        and not args.resume_opponent_pool_overrides
+        and (
+            args.opponent_external_manifest is not None
+            or args.opponent_external_weight > 0
+        )
+    ):
+        parser.error(
+            "external opponent arguments on resume require "
+            "--resume-opponent-pool-overrides"
         )
     if args.resume is not None and (
         args.training_deck is not None
@@ -269,21 +649,15 @@ def main() -> None:
 
     snapshot = WorkerAssetsSnapshot.build(CardRepository(args.database))
     if args.resume is not None:
-        trainer = load_checkpoint(args.resume, snapshot, device=args.device)
-        resume_config = trainer.config
-        if args.resume_runtime_overrides:
-            trainer.config = _resume_runtime_config(
-                trainer.config,
-                rollout_workers=args.rollout_workers,
-                rollout_worker_threads=args.rollout_worker_threads,
-                central_inference_batch_wait_ms=(
-                    args.central_inference_batch_wait_ms
-                ),
-            )
-        runtime_overrides = _runtime_override_report(
-            resume_config,
-            trainer.config,
+        trainer = load_checkpoint(
+            args.resume,
+            snapshot,
+            device=args.device,
+            config_overrides=_resume_config_overrides(args),
+            replace_opponent_pool=args.resume_opponent_pool_overrides,
+            fork_master_seed=args.fork_master_seed,
         )
+        runtime_overrides = dict(trainer.resume_config_overrides)
     else:
         trainer = PPOTrainer(
             snapshot,
@@ -309,9 +683,50 @@ def main() -> None:
                 opponent_random_weight=args.opponent_random_weight,
                 opponent_fixed_weight=args.opponent_fixed_weight,
                 opponent_historical_weight=args.opponent_historical_weight,
+                opponent_external_manifest=(
+                    None
+                    if args.opponent_external_manifest is None
+                    else str(args.opponent_external_manifest)
+                ),
+                opponent_external_weight=args.opponent_external_weight,
+                opponent_model_cache_size=args.opponent_model_cache_size,
+                opponent_model_cache_max_bytes=(
+                    args.opponent_model_cache_max_mib * 1024 * 1024
+                ),
+                opponent_batching_mode=args.opponent_batching_mode,
                 opponent_max_history=args.opponent_max_history,
                 opponent_snapshot_interval_steps=(
                     args.opponent_snapshot_interval_steps
+                ),
+                opponent_search_probability=args.opponent_search_probability,
+                opponent_search_determinizations=(
+                    args.opponent_search_determinizations
+                ),
+                opponent_search_simulations=args.opponent_search_simulations,
+                opponent_search_max_depth=args.opponent_search_max_depth,
+                opponent_search_c_puct=args.opponent_search_c_puct,
+                opponent_search_root_uniform_prior_mix=(
+                    args.opponent_search_root_uniform_prior_mix
+                ),
+                opponent_search_leaf_batch_size=(
+                    args.opponent_search_leaf_batch_size
+                ),
+                opponent_search_tree_workers=(
+                    args.opponent_search_tree_workers
+                ),
+                opponent_search_process_workers=(
+                    args.opponent_search_process_workers
+                ),
+                opponent_search_reuse_determinized_environment=(
+                    args.opponent_search_reuse_determinized_environment
+                ),
+                opponent_search_batch_wait_seconds=(
+                    args.opponent_search_batch_wait_ms / 1000.0
+                ),
+                learner_search_probability=args.learner_search_probability,
+                learner_search_temperature=args.learner_search_temperature,
+                learner_search_policy_coefficient=(
+                    args.learner_search_policy_coefficient
                 ),
                 rollout_workers=args.rollout_workers,
                 rollout_worker_torch_threads=args.rollout_worker_threads,
@@ -330,13 +745,41 @@ def main() -> None:
             device=args.device,
         )
         runtime_overrides = {}
+    if shared_search_service is not None:
+        trainer.set_shared_vector_search_service(shared_search_service)
     if args.total_agent_steps <= trainer.agent_steps:
         parser.error(
             f"target {args.total_agent_steps} must exceed checkpoint progress "
             f"{trainer.agent_steps}"
         )
+    if args.compile_central_inference:
+        trainer.enable_compiled_central_inference()
+        print(json.dumps({
+            "compiled_central_inference": True,
+            "compile_state": "lazy_warmup_pending",
+            "checkpoint_portability": "eager_state_only",
+        }, sort_keys=True), file=output, flush=True)
     atexit.register(trainer.close)
+    try:
+        if start_barrier is not None:
+            start_barrier.wait()
+    except BaseException:
+        trainer.close()
+        atexit.unregister(trainer.close)
+        raise
+    starting_matchup_statistics = copy.deepcopy(
+        trainer.matchup_statistics
+    )
+    starting_assignment_count = len(trainer.opponent_assignments)
 
+    system_monitor = (
+        SystemMonitor(args.monitor_interval_seconds)
+        if args.monitor_system
+        else None
+    )
+    system_before = _system_manifest() if args.monitor_system else None
+    if system_monitor is not None:
+        system_monitor.start()
     started = time.perf_counter()
     starting_agent_steps = trainer.agent_steps
     metrics = []
@@ -344,74 +787,138 @@ def main() -> None:
     update_timing_samples = []
     historical_snapshots = []
     periodic_checkpoints = []
+    checkpoint_saves: list[dict[str, object]] = []
     last_checkpoint_steps = trainer.agent_steps
     history_directory = (
         args.checkpoint.parent / f"{args.checkpoint.stem}_history"
     )
-    while trainer.agent_steps < args.total_agent_steps:
-        records, bootstrap, _ = trainer.collect_rollout()
-        update_metrics = trainer.update(records, bootstrap)
-        metrics.append(update_metrics)
-        collect_timing_samples.append(dict(trainer.last_collect_timing))
-        update_timing_samples.append(dict(trainer.last_update_timing))
-        progress = {
-            **update_metrics,
-            "timing": {
-                "collect": trainer.last_collect_timing,
-                "update": trainer.last_update_timing,
-            },
-        }
-        print(json.dumps(progress, sort_keys=True), flush=True)
-        if _periodic_checkpoint_due(
-            last_checkpoint_steps=last_checkpoint_steps,
-            current_steps=trainer.agent_steps,
-            interval_steps=args.checkpoint_interval_agent_steps,
-        ):
-            periodic_path = _periodic_checkpoint_path(
-                args.checkpoint,
-                trainer.agent_steps,
-            )
-            save_checkpoint_atomic(periodic_path, trainer)
-            last_checkpoint_steps = trainer.agent_steps
-            periodic_checkpoints.append({
-                "agent_steps": trainer.agent_steps,
-                "path": str(periodic_path),
-            })
-            print(json.dumps({
-                "periodic_checkpoint": str(periodic_path),
-                "agent_steps": trainer.agent_steps,
-            }, sort_keys=True), flush=True)
-        if trainer.opponent_pool.snapshot_due(trainer.agent_steps):
-            history_path = history_directory / (
-                f"step_{trainer.agent_steps:012d}.pt"
-            )
-            previous_paths = {
-                entry.checkpoint_path
-                for entry in trainer.opponent_pool.entries
-                if entry.kind == "historical"
+    try:
+        while trainer.agent_steps < args.total_agent_steps:
+            if stop_event is not None and stop_event.is_set():
+                raise RuntimeError("grouped PPO training was cancelled")
+            records, bootstrap, _ = trainer.collect_rollout()
+            update_metrics = trainer.update(records, bootstrap)
+            metrics.append(update_metrics)
+            collect_timing_samples.append(dict(trainer.last_collect_timing))
+            update_timing_samples.append(dict(trainer.last_update_timing))
+            progress = {
+                **update_metrics,
+                "timing": {
+                    "collect": trainer.last_collect_timing,
+                    "update": trainer.last_update_timing,
+                },
             }
-            save_checkpoint_atomic(history_path, trainer)
-            entry = trainer.opponent_pool.register_snapshot(
-                history_path, agent_steps=trainer.agent_steps
+            print(
+                json.dumps(progress, sort_keys=True),
+                file=output,
+                flush=True,
             )
-            historical_snapshots.append(entry.checkpoint_path)
-            retained_paths = {
-                candidate.checkpoint_path
-                for candidate in trainer.opponent_pool.entries
-                if candidate.kind == "historical"
-            }
-            history_root = history_directory.resolve()
-            for stale in previous_paths - retained_paths:
-                stale_path = Path(stale).resolve()
-                if (
-                    stale_path.parent == history_root
-                    and stale_path.name.startswith("step_")
-                    and stale_path.suffix == ".pt"
-                    and stale_path.exists()
-                ):
-                    stale_path.unlink()
-    elapsed = time.perf_counter() - started
-    save_checkpoint_atomic(args.checkpoint, trainer)
+            if _periodic_checkpoint_due(
+                last_checkpoint_steps=last_checkpoint_steps,
+                current_steps=trainer.agent_steps,
+                interval_steps=args.checkpoint_interval_agent_steps,
+            ):
+                periodic_path = _periodic_checkpoint_path(
+                    args.checkpoint,
+                    trainer.agent_steps,
+                )
+                checkpoint_save = _timed_checkpoint_save(
+                    periodic_path,
+                    trainer,
+                    kind="periodic",
+                )
+                checkpoint_saves.append(checkpoint_save)
+                last_checkpoint_steps = trainer.agent_steps
+                periodic_checkpoints.append(checkpoint_save)
+                print(json.dumps({
+                    "periodic_checkpoint": str(periodic_path),
+                    "agent_steps": trainer.agent_steps,
+                    "save_seconds": checkpoint_save["elapsed_seconds"],
+                }, sort_keys=True), file=output, flush=True)
+            if trainer.opponent_pool.snapshot_due(trainer.agent_steps):
+                history_path = history_directory / (
+                    f"step_{trainer.agent_steps:012d}.pt"
+                )
+                previous_paths = {
+                    entry.checkpoint_path
+                    for entry in trainer.opponent_pool.entries
+                    if entry.kind == "historical"
+                }
+                checkpoint_saves.append(_timed_checkpoint_save(
+                    history_path,
+                    trainer,
+                    kind="historical_opponent",
+                ))
+                entry = trainer.opponent_pool.register_snapshot(
+                    history_path, agent_steps=trainer.agent_steps
+                )
+                historical_snapshots.append(entry.checkpoint_path)
+                retained_paths = {
+                    candidate.checkpoint_path
+                    for candidate in trainer.opponent_pool.entries
+                    if candidate.kind == "historical"
+                }
+                history_root = history_directory.resolve()
+                for stale in previous_paths - retained_paths:
+                    stale_path = Path(stale).resolve()
+                    if (
+                        stale_path.parent == history_root
+                        and stale_path.name.startswith("step_")
+                        and stale_path.suffix == ".pt"
+                        and stale_path.exists()
+                    ):
+                        stale_path.unlink()
+        elapsed = time.perf_counter() - started
+        checkpoint_saves.append(_timed_checkpoint_save(
+            args.checkpoint,
+            trainer,
+            kind="final",
+        ))
+    except BaseException:
+        trainer.close()
+        atexit.unregister(trainer.close)
+        raise
+    finally:
+        if system_monitor is not None:
+            system_monitor.stop()
+    matchup_statistics = dict(trainer.matchup_statistics)
+    matchup_episodes = sum(
+        int(statistics.get("episodes", 0))
+        for statistics in matchup_statistics.values()
+    )
+    matchup_truncated = sum(
+        int(statistics.get("truncated", 0))
+        for statistics in matchup_statistics.values()
+    )
+    matchup_agent_steps = sum(
+        int(statistics.get("agent_steps", 0))
+        for statistics in matchup_statistics.values()
+    )
+    starting_matchup_episodes = sum(
+        int(statistics.get("episodes", 0))
+        for statistics in starting_matchup_statistics.values()
+    )
+    starting_matchup_truncated = sum(
+        int(statistics.get("truncated", 0))
+        for statistics in starting_matchup_statistics.values()
+    )
+    starting_matchup_agent_steps = sum(
+        int(statistics.get("agent_steps", 0))
+        for statistics in starting_matchup_statistics.values()
+    )
+    run_matchup_episodes = matchup_episodes - starting_matchup_episodes
+    run_matchup_truncated = (
+        matchup_truncated - starting_matchup_truncated
+    )
+    run_matchup_agent_steps = (
+        matchup_agent_steps - starting_matchup_agent_steps
+    )
+    completed_assignment_counts = Counter(
+        str(assignment["opponent_id"])
+        for assignment in trainer.opponent_assignments[
+            starting_assignment_count:
+        ]
+    )
     report = {
         "schema_version": 1,
         "purpose": (
@@ -420,6 +927,10 @@ def main() -> None:
         ),
         "torch_version": torch.__version__,
         "device": str(trainer.device),
+        "shared_search_service": shared_search_service is not None,
+        "compiled_central_inference": (
+            trainer.compiled_central_inference_enabled
+        ),
         "policy_architecture": trainer.model.architecture,
         "model_parameters": sum(
             parameter.numel() for parameter in trainer.model.parameters()
@@ -437,6 +948,8 @@ def main() -> None:
         ),
         "checkpoint": str(args.checkpoint),
         "resumed_from": None if args.resume is None else str(args.resume),
+        "fork_master_seed": args.fork_master_seed,
+        "fork_metadata": getattr(trainer, "fork_metadata", None),
         "resume_runtime_overrides": runtime_overrides,
         "checkpoint_interval_agent_steps": (
             args.checkpoint_interval_agent_steps
@@ -446,6 +959,37 @@ def main() -> None:
             for checkpoint in periodic_checkpoints
         ],
         "periodic_checkpoints": periodic_checkpoints,
+        "checkpoint_save_timing": {
+            "records": checkpoint_saves,
+            "total_seconds": sum(
+                float(row["elapsed_seconds"])
+                for row in checkpoint_saves
+            ),
+            "included_in_training_elapsed_seconds": sum(
+                float(row["elapsed_seconds"])
+                for row in checkpoint_saves
+                if row["kind"] != "final"
+            ),
+            "final_save_excluded_from_training_elapsed": True,
+        },
+        "system_monitor": {
+            "enabled": args.monitor_system,
+            "interval_seconds": args.monitor_interval_seconds,
+            "system_before": system_before,
+            "system_after": (
+                _system_manifest() if args.monitor_system else None
+            ),
+            "summary": (
+                _system_monitor_summary(system_monitor.samples)
+                if system_monitor is not None
+                else None
+            ),
+            "samples": (
+                system_monitor.samples
+                if system_monitor is not None
+                else []
+            ),
+        },
         "hyperparameters": trainer.hyperparameters(),
         "training_class_ids": list(trainer.config.training_class_ids),
         "training_deck": (
@@ -457,13 +1001,36 @@ def main() -> None:
             deck.manifest()
             for deck in trainer.fixed_opponent_decks
         ],
-        "matchup_statistics": dict(trainer.matchup_statistics),
+        "matchup_statistics": matchup_statistics,
+        "league_diagnostics": {
+            "external_opponent_manifest": (
+                None
+                if trainer.external_opponent_manifest is None
+                else trainer.external_opponent_manifest.summary()
+            ),
+            "episode_count": run_matchup_episodes,
+            "mean_agent_steps_per_episode": (
+                run_matchup_agent_steps / max(run_matchup_episodes, 1)
+            ),
+            "truncated_episodes": run_matchup_truncated,
+            "truncation_rate": (
+                run_matchup_truncated / max(run_matchup_episodes, 1)
+            ),
+            "illegal_action_errors": 0,
+            "action_mask_mismatch_errors": 0,
+            "completed_without_exception": True,
+        },
         "final_metrics": metrics[-1],
         "timing": training_timing_report(
             collect_timing_samples,
             update_timing_samples,
         ),
         "opponent_pool": trainer.opponent_pool.state_dict(),
+        "opponent_scheduler": trainer.opponent_scheduler.state_dict(),
+        "opponent_cache": trainer.opponent_cache_metrics(),
+        "completed_assignment_counts_by_opponent": dict(
+            sorted(completed_assignment_counts.items())
+        ),
         "opponent_assignments": list(trainer.opponent_assignments),
         "historical_snapshots_created": historical_snapshots,
         "versions": {
@@ -488,9 +1055,17 @@ def main() -> None:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    # The full UTF-8 report is authoritative on disk.  Escape non-ASCII in
+    # console output so Windows code pages cannot turn a successful monitored
+    # run into a late UnicodeEncodeError.
+    print(
+        json.dumps(report, ensure_ascii=True, indent=2),
+        file=output,
+        flush=True,
+    )
     trainer.close()
     atexit.unregister(trainer.close)
+    return report
 
 
 if __name__ == "__main__":

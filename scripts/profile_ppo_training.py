@@ -4,6 +4,7 @@ import argparse
 import atexit
 import hashlib
 import json
+import math
 import os
 import platform
 import statistics
@@ -60,6 +61,50 @@ def _system_monitor_summary(
         for sample in gpu_samples
         if sample.get("memory_used_mib") is not None
     ]
+    cpu_frequencies = [
+        float(sample["cpu_frequency_mhz"])
+        for sample in samples
+        if sample.get("cpu_frequency_mhz") is not None
+    ]
+
+    def gpu_values(field: str) -> list[float]:
+        return [
+            float(sample[field])
+            for sample in gpu_samples
+            if sample.get(field) is not None
+        ]
+
+    def percentile(values: Sequence[float], fraction: float) -> float | None:
+        if not values:
+            return None
+        ordered = sorted(values)
+        index = max(0, min(len(ordered) - 1, math.ceil(
+            fraction * len(ordered)
+        ) - 1))
+        return ordered[index]
+
+    gpu_utilization = gpu_values("utilization_percent")
+    gpu_memory_utilization = gpu_values("memory_utilization_percent")
+    gpu_power = gpu_values("power_watts")
+    gpu_power_limit = gpu_values("power_limit_watts")
+    gpu_temperature = gpu_values("temperature_celsius")
+    gpu_graphics_clock = gpu_values("graphics_clock_mhz")
+    gpu_memory_clock = gpu_values("memory_clock_mhz")
+    pstate_counts: dict[str, int] = {}
+    for sample in gpu_samples:
+        pstate = sample.get("pstate")
+        if pstate is not None:
+            name = str(pstate)
+            pstate_counts[name] = pstate_counts.get(name, 0) + 1
+    clock_event_fields = (
+        "software_power_cap_active",
+        "hardware_thermal_slowdown_active",
+        "hardware_power_brake_slowdown_active",
+    )
+    active_clock_event_samples = {
+        field: sum(bool(sample.get(field, False)) for sample in gpu_samples)
+        for field in clock_event_fields
+    }
     return {
         "sample_count": len(samples),
         "elapsed_seconds": float(samples[-1]["elapsed_seconds"]),
@@ -68,6 +113,13 @@ def _system_monitor_summary(
             float(value)
             for sample in samples
             for value in sample["cpu_per_core_percent"]
+        ),
+        "cpu_frequency_median_mhz": (
+            statistics.median(cpu_frequencies)
+            if cpu_frequencies else None
+        ),
+        "cpu_frequency_minimum_mhz": (
+            min(cpu_frequencies) if cpu_frequencies else None
         ),
         "ram_used_first_bytes": ram_used[0],
         "ram_used_last_bytes": ram_used[-1],
@@ -84,6 +136,57 @@ def _system_monitor_summary(
         ),
         "gpu_memory_peak_mib": (
             max(gpu_memory) if gpu_memory else None
+        ),
+        "gpu_utilization_median_percent": (
+            statistics.median(gpu_utilization)
+            if gpu_utilization else None
+        ),
+        "gpu_utilization_p95_percent": percentile(
+            gpu_utilization, 0.95
+        ),
+        "gpu_memory_utilization_median_percent": (
+            statistics.median(gpu_memory_utilization)
+            if gpu_memory_utilization else None
+        ),
+        "gpu_power_median_watts": (
+            statistics.median(gpu_power) if gpu_power else None
+        ),
+        "gpu_power_p95_watts": percentile(gpu_power, 0.95),
+        "gpu_power_limit_watts": (
+            statistics.median(gpu_power_limit)
+            if gpu_power_limit else None
+        ),
+        "gpu_temperature_median_celsius": (
+            statistics.median(gpu_temperature)
+            if gpu_temperature else None
+        ),
+        "gpu_temperature_peak_celsius": (
+            max(gpu_temperature) if gpu_temperature else None
+        ),
+        "gpu_graphics_clock_median_mhz": (
+            statistics.median(gpu_graphics_clock)
+            if gpu_graphics_clock else None
+        ),
+        "gpu_graphics_clock_minimum_mhz": (
+            min(gpu_graphics_clock) if gpu_graphics_clock else None
+        ),
+        "gpu_graphics_clock_p95_mhz": percentile(
+            gpu_graphics_clock, 0.95
+        ),
+        "gpu_memory_clock_median_mhz": (
+            statistics.median(gpu_memory_clock)
+            if gpu_memory_clock else None
+        ),
+        "gpu_pstate_sample_counts": pstate_counts,
+        "gpu_active_clock_event_sample_counts": (
+            active_clock_event_samples
+        ),
+        "gpu_any_hardware_throttle": any(
+            active_clock_event_samples[field] > 0
+            for field in (
+                "hardware_thermal_slowdown_active",
+                "hardware_power_brake_slowdown_active",
+            )
         ),
         "no_page_in_or_page_out": (
             pagefile_sin[-1] == pagefile_sin[0]
@@ -111,6 +214,26 @@ def main() -> None:
         type=float,
     )
     parser.add_argument(
+        "--opponent-external-manifest",
+        type=Path,
+        help=(
+            "replace the checkpoint-owned opponent pool with this external "
+            "manifest for a side-effect-free League/PFSP profile"
+        ),
+    )
+    parser.add_argument(
+        "--fork-master-seed",
+        type=int,
+        help=(
+            "reset episode, opponent-selection, and policy RNG state while "
+            "profiling a replacement opponent pool"
+        ),
+    )
+    parser.add_argument("--opponent-model-cache-size", type=int, default=7)
+    parser.add_argument(
+        "--opponent-model-cache-max-mib", type=int, default=512
+    )
+    parser.add_argument(
         "--profile-ipc-timing",
         action="store_true",
         help=(
@@ -132,6 +255,14 @@ def main() -> None:
         help=(
             "record learner padding, H2D, CUDA component events, effective "
             "tokens, and explicit/implicit synchronization timing"
+        ),
+    )
+    parser.add_argument(
+        "--compile-central-inference",
+        action="store_true",
+        help=(
+            "use torch.compile/Inductor only for trusted no-grad central "
+            "rollout inference; checkpoint and PPO learner remain eager"
         ),
     )
     parser.add_argument(
@@ -173,13 +304,30 @@ def main() -> None:
         parser.error(
             "--central-inference-batch-wait-ms must be non-negative"
         )
+    if args.opponent_model_cache_size <= 0:
+        parser.error("--opponent-model-cache-size must be positive")
+    if args.opponent_model_cache_max_mib <= 0:
+        parser.error("--opponent-model-cache-max-mib must be positive")
+    if args.fork_master_seed is not None and args.fork_master_seed < 0:
+        parser.error("--fork-master-seed must be non-negative")
+    if (
+        args.fork_master_seed is not None
+        and args.opponent_external_manifest is None
+    ):
+        parser.error(
+            "--fork-master-seed requires --opponent-external-manifest"
+        )
     if args.device.startswith("cuda") and not torch.cuda.is_available():
         parser.error("CUDA was requested but is unavailable")
+    if args.compile_central_inference and args.profile_central_timing:
+        parser.error(
+            "--compile-central-inference cannot be combined with "
+            "--profile-central-timing hooks"
+        )
 
     snapshot = WorkerAssetsSnapshot.build(CardRepository(args.database))
     checkpoint_stat = args.checkpoint.stat()
     checkpoint_sha256 = _sha256(args.checkpoint)
-    trainer = load_checkpoint(args.checkpoint, snapshot, device=args.device)
     runtime_overrides = {}
     if args.rollout_workers is not None:
         runtime_overrides["rollout_workers"] = args.rollout_workers
@@ -191,14 +339,44 @@ def main() -> None:
         runtime_overrides["central_inference_batch_wait_seconds"] = (
             args.central_inference_batch_wait_ms / 1000.0
         )
+    profiling_overrides = {}
     if args.profile_ipc_timing:
-        runtime_overrides["profile_ipc_timing"] = True
+        profiling_overrides["profile_ipc_timing"] = True
     if args.profile_central_timing:
-        runtime_overrides["profile_central_timing"] = True
+        profiling_overrides["profile_central_timing"] = True
     if args.profile_learner_timing:
-        runtime_overrides["profile_learner_timing"] = True
-    if runtime_overrides:
-        trainer.config = replace(trainer.config, **runtime_overrides)
+        profiling_overrides["profile_learner_timing"] = True
+    replace_opponent_pool = args.opponent_external_manifest is not None
+    if replace_opponent_pool:
+        runtime_overrides.update({
+            "opponent_current_weight": 0.0,
+            "opponent_random_weight": 0.0,
+            "opponent_fixed_weight": 0.0,
+            "opponent_historical_weight": 0.0,
+            "opponent_external_manifest": str(
+                args.opponent_external_manifest.resolve()
+            ),
+            "opponent_external_weight": 1.0,
+            "opponent_model_cache_size": args.opponent_model_cache_size,
+            "opponent_model_cache_max_bytes": (
+                args.opponent_model_cache_max_mib * 1024 * 1024
+            ),
+            "opponent_batching_mode": "episode_seed_clustered",
+            "opponent_max_history": 4,
+            "opponent_snapshot_interval_steps": 250_000,
+        })
+    trainer = load_checkpoint(
+        args.checkpoint,
+        snapshot,
+        device=args.device,
+        config_overrides=runtime_overrides or None,
+        replace_opponent_pool=replace_opponent_pool,
+        fork_master_seed=args.fork_master_seed,
+    )
+    if profiling_overrides:
+        trainer.config = replace(trainer.config, **profiling_overrides)
+    if args.compile_central_inference:
+        trainer.enable_compiled_central_inference()
     atexit.register(trainer.close)
     starting_agent_steps = trainer.agent_steps
     starting_episodes = trainer.completed_episodes
@@ -289,6 +467,24 @@ def main() -> None:
             ),
             "profile_learner_timing": (
                 trainer.config.profile_learner_timing
+            ),
+            "compiled_central_inference": (
+                trainer.compiled_central_inference_enabled
+            ),
+            "opponent_pool_replaced": replace_opponent_pool,
+            "opponent_external_manifest": (
+                None
+                if args.opponent_external_manifest is None
+                else str(args.opponent_external_manifest.resolve())
+            ),
+            "opponent_model_cache_size": (
+                trainer.config.opponent_model_cache_size
+            ),
+            "opponent_model_cache_max_bytes": (
+                trainer.config.opponent_model_cache_max_bytes
+            ),
+            "opponent_batching_mode": (
+                trainer.config.opponent_batching_mode
             ),
         },
         "ipc_timing_methodology": {

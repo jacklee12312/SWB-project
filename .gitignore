@@ -21,7 +21,48 @@ data/backups/
 data/card_images/
 data/checkpoints/
 data/match_history/
+data/vision_bridge/
+data/reports/known_deck_mcts/
+data/hand_belief/
 data/**/*.log
+
+# High-volume local RL experiment outputs. Keep curated manifests and compact
+# public summaries outside these raw directories so they remain reviewable and
+# can be committed normally.
+data/reports/league_training/generations/
+data/reports/league_training/scale_5m/generations/
+data/reports/league_training/scale_20m/generations/
+data/reports/league_training/scale_5m/performance/raw/
+data/reports/league_training/generation_000_payoff_evaluations/seed_*.json
+data/reports/league_training/generation_runner_smoke_forward/generation_*/
+data/reports/league_training/inference_optimization_*/
+data/reports/league_training/sampler_screen_*/archive_baseline/
+data/reports/league_training/sampler_screen_*/candidate_evaluations/
+data/reports/league_training/sampler_screen_*/generation_000_active_matrix/
+data/reports/league_training/sampler_screen_*/training/
+data/reports/league_training/diagnostic_probe_*/training/
+data/reports/league_training/diagnostic_probe_*/evaluations/
+data/reports/league_training/diagnostic_probe_*/run_status.json
+data/reports/league_training/diagnostic_probe_smoke/
+data/reports/league_training/gradient_clip_ablation_*/training/
+data/reports/league_training/gradient_clip_ablation_*/evaluations/
+data/reports/league_training/gradient_clip_ablation_*/run_status.json
+data/reports/league_training/frozen_gauntlet_*/evaluations/
+data/reports/league_training/frozen_gauntlet_*/run_status.json
+data/reports/league_training/frozen_gauntlet_*/progress_rows.json
+data/reports/league_training/frozen_gauntlet_*/runner.pid
+data/reports/league_training/scale_5m/final_7m_strength/internal/
+data/reports/league_training/scale_5m/final_7m_strength/vs_g2/
+data/reports/league_training/scale_5m/final_7m_strength/vs_heuristic/
+data/reports/league_training/scale_5m/final_7m_strength/launcher.log
+data/reports/league_training/scale_5m/final_7m_strength/runner.pid
+
+# Per-match evaluation payloads are reproducible but too noisy for source
+# control. Keep compact manifests, summaries, analyses, and plots beside them.
+data/reports/ppo_*_strength_*/vs_*/
+data/reports/ppo_*_vs_*_*/raw/
+data/reports/tactical_suite/*_raw.json
+data/reports/tactical_suite/*_raw.md
 
 # Local database/query scratch files
 data/swb.db

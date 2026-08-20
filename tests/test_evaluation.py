@@ -17,6 +17,7 @@ from swb.rl.fixed_decks import (
     OFFICIAL_QR_EVOLVE_HAVEN,
     get_fixed_training_deck,
 )
+from swb.rl.heuristic_policy import HEURISTIC_POLICY_VERSION
 from swb.rl.ppo import PPOConfig, PPOTrainer
 from swb.rl.policy import ENTITY_ACTION_POLICY_ARCHITECTURE
 from swb.rl.runtime import WorkerAssetsSnapshot
@@ -74,6 +75,92 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(first["coverage"]["classes"])
         self.assertTrue(first["coverage"]["mechanisms"])
 
+    def test_heuristic_anchor_is_available_and_versioned(self) -> None:
+        report = evaluate(
+            self.make_trainer(),
+            self.snapshot,
+            EvaluationConfig(
+                master_seed=57,
+                seed_count=1,
+                max_agent_steps=8,
+                opponent_kind="heuristic_v1",
+                class_ids=(1,),
+            ),
+        )
+
+        self.assertEqual(
+            report["configuration"]["heuristic_policy_version"],
+            HEURISTIC_POLICY_VERSION,
+        )
+        self.assertEqual(report["metrics"]["illegal_actions"], 0)
+        self.assertEqual(report["metrics"]["action_mask_mismatches"], 0)
+
+    def test_mcts_current_searches_same_checkpoint_without_illegal_actions(self) -> None:
+        report = evaluate(
+            self.make_trainer(),
+            self.snapshot,
+            EvaluationConfig(
+                master_seed=58,
+                seed_count=1,
+                max_agent_steps=4,
+                opponent_kind="mcts_current",
+                class_ids=(1,),
+                opponent_search_determinizations=1,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_leaf_batch_size=1,
+                opponent_search_reuse_determinized_environment=True,
+            ),
+        )
+
+        search = report["metrics"]["opponent_search"]
+        self.assertGreater(search["eligible_decisions"], 0)
+        self.assertEqual(
+            search["eligible_decisions"],
+            search["completed_decisions"] + search["fallback_decisions"],
+        )
+        self.assertEqual(report["metrics"]["illegal_actions"], 0)
+        self.assertEqual(report["metrics"]["action_mask_mismatches"], 0)
+        self.assertEqual(
+            report["configuration"]["opponent_search"]["simulations_per_determinization"],
+            2,
+        )
+
+    def test_mcts_process_workers_are_used_and_closed_after_each_game(self) -> None:
+        report = evaluate(
+            self.make_trainer(),
+            self.snapshot,
+            EvaluationConfig(
+                master_seed=60,
+                seed_count=1,
+                max_agent_steps=4,
+                opponent_kind="mcts_current",
+                class_ids=(1,),
+                opponent_search_determinizations=1,
+                opponent_search_simulations=2,
+                opponent_search_max_depth=1,
+                opponent_search_leaf_batch_size=1,
+                opponent_search_process_workers=1,
+            ),
+        )
+
+        search = report["metrics"]["opponent_search"]
+        self.assertGreater(search["completed_decisions"], 0)
+        self.assertGreater(search["evaluator_batches"], 0)
+        self.assertGreater(search["ipc_round_trips"], 0)
+        self.assertEqual(
+            report["configuration"]["opponent_search"]["process_workers"],
+            1,
+        )
+        self.assertEqual(report["metrics"]["illegal_actions"], 0)
+
+    def test_mcts_process_workers_reject_nested_tree_threads(self) -> None:
+        with self.assertRaisesRegex(ValueError, "tree_workers must be 1"):
+            EvaluationConfig(
+                opponent_search_tree_workers=2,
+                opponent_search_process_workers=2,
+            )
+
     def test_full_matchup_matrix_reports_every_ordered_cell(self) -> None:
         trainer = self.make_trainer()
         report = evaluate(
@@ -91,6 +178,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(report["configuration"]["full_matchup_matrix"])
         self.assertEqual(report["configuration"]["matchup_count"], 4)
         self.assertEqual(report["configuration"]["mirrored_games"], 8)
+        self.assertNotIn("matchup_shard_count", report["configuration"])
         self.assertEqual(
             set(report["metrics"]["per_matchup"]),
             {"1_vs_1", "1_vs_2", "2_vs_1", "2_vs_2"},
@@ -111,6 +199,54 @@ class EvaluationTests(unittest.TestCase):
                 for side in (0, 1)
             },
         )
+
+    def test_matchup_shards_partition_full_matrix_reproducibly(self) -> None:
+        trainer = self.make_trainer()
+        common = {
+            "master_seed": 59,
+            "seed_count": 1,
+            "max_agent_steps": 8,
+            "opponent_kind": "fixed",
+            "class_ids": (1, 2),
+            "full_matchup_matrix": True,
+            "matchup_shard_count": 2,
+        }
+        first = evaluate(
+            trainer,
+            self.snapshot,
+            EvaluationConfig(**common, matchup_shard_index=0),
+        )
+        second = evaluate(
+            trainer,
+            self.snapshot,
+            EvaluationConfig(**common, matchup_shard_index=1),
+        )
+
+        first_cells = set(first["metrics"]["per_matchup"])
+        second_cells = set(second["metrics"]["per_matchup"])
+        self.assertFalse(first_cells & second_cells)
+        self.assertEqual(
+            first_cells | second_cells,
+            {"1_vs_1", "1_vs_2", "2_vs_1", "2_vs_2"},
+        )
+        for index, report in enumerate((first, second)):
+            self.assertEqual(report["metrics"]["games"], 4)
+            self.assertEqual(report["configuration"]["matchup_count"], 2)
+            self.assertEqual(report["configuration"]["matchup_count_total"], 4)
+            self.assertEqual(report["configuration"]["matchup_shard_index"], index)
+            self.assertEqual(report["configuration"]["matchup_shard_count"], 2)
+
+    def test_matchup_shard_contract_rejects_empty_or_invalid_shards(self) -> None:
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            EvaluationConfig(class_ids=(1,), matchup_shard_count=0)
+        with self.assertRaisesRegex(ValueError, "must be in"):
+            EvaluationConfig(
+                class_ids=(1, 2),
+                matchup_shard_count=2,
+                matchup_shard_index=2,
+            )
+        with self.assertRaisesRegex(ValueError, "cannot exceed"):
+            EvaluationConfig(class_ids=(1,), matchup_shard_count=2)
 
     def test_evaluation_does_not_change_training_or_rng_state(self) -> None:
         trainer = self.make_trainer()

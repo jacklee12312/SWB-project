@@ -1,0 +1,2617 @@
+{
+  "conditions": [
+    {
+      "all_critic_second_half_positive": true,
+      "all_safety_passed": true,
+      "changed_factor": "none",
+      "delta_vs_baseline": {
+        "grad_clip_fraction_pp": 0.0,
+        "mean_approx_kl": 0.0,
+        "screening_win_rate_pp": 0.0,
+        "second_half_explained_variance": 0.0
+      },
+      "id": "baseline_g0_5_lr1e_4",
+      "label": "baseline: grad=0.5, lr=1e-4",
+      "learning_rate": 0.0001,
+      "max_grad_norm": 0.5,
+      "maximum_approx_kl": 0.03452990839883317,
+      "mean_agent_steps_per_second": 154.08757903938434,
+      "mean_approx_kl": 0.014147403877795168,
+      "mean_clip_fraction": 0.05230680344289698,
+      "mean_grad_clip_fraction": 0.935127674258109,
+      "mean_grad_norm": 1.0243522570860495,
+      "mean_second_half_explained_variance": 0.40630920449373503,
+      "run_count": 3,
+      "screening": {
+        "confidence_interval_95": [
+          0.47015905343500497,
+          0.5835608016293375
+        ],
+        "games": 294,
+        "win_rate": 0.5272108843537415,
+        "wins": 155
+      }
+    },
+    {
+      "all_critic_second_half_positive": true,
+      "all_safety_passed": true,
+      "changed_factor": "max_grad_norm",
+      "delta_vs_baseline": {
+        "grad_clip_fraction_pp": -59.35292924811559,
+        "mean_approx_kl": 0.010486134562861004,
+        "screening_win_rate_pp": -5.4421768707483,
+        "second_half_explained_variance": 0.008201518054835877
+      },
+      "id": "grad_1_0",
+      "label": "max_grad_norm=1.0",
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1.0,
+      "maximum_approx_kl": 0.07405485471046218,
+      "mean_agent_steps_per_second": 154.27800453926352,
+      "mean_approx_kl": 0.02463353844065617,
+      "mean_clip_fraction": 0.07460079740297847,
+      "mean_grad_clip_fraction": 0.3415983817769532,
+      "mean_grad_norm": 0.9715416775621505,
+      "mean_second_half_explained_variance": 0.4145107225485709,
+      "run_count": 3,
+      "screening": {
+        "confidence_interval_95": [
+          0.4164391983706625,
+          0.5298409465649951
+        ],
+        "games": 294,
+        "win_rate": 0.47278911564625853,
+        "wins": 139
+      }
+    },
+    {
+      "all_critic_second_half_positive": true,
+      "all_safety_passed": true,
+      "changed_factor": "max_grad_norm",
+      "delta_vs_baseline": {
+        "grad_clip_fraction_pp": -89.13866930171278,
+        "mean_approx_kl": 0.017767504140527926,
+        "screening_win_rate_pp": -3.74149659863946,
+        "second_half_explained_variance": -0.018549159094570666
+      },
+      "id": "grad_2_0",
+      "label": "max_grad_norm=2.0",
+      "learning_rate": 0.0001,
+      "max_grad_norm": 2.0,
+      "maximum_approx_kl": 0.09234661623314382,
+      "mean_agent_steps_per_second": 154.8058473940808,
+      "mean_approx_kl": 0.03191490801832309,
+      "mean_clip_fraction": 0.07856402106005589,
+      "mean_grad_clip_fraction": 0.04374098124098124,
+      "mean_grad_norm": 1.053413363670847,
+      "mean_second_half_explained_variance": 0.38776004539916437,
+      "run_count": 3,
+      "screening": {
+        "confidence_interval_95": [
+          0.4331552613052589,
+          0.5466997930456127
+        ],
+        "games": 294,
+        "win_rate": 0.4897959183673469,
+        "wins": 144
+      }
+    },
+    {
+      "all_critic_second_half_positive": true,
+      "all_safety_passed": true,
+      "changed_factor": "learning_rate",
+      "delta_vs_baseline": {
+        "grad_clip_fraction_pp": 3.483397641006325,
+        "mean_approx_kl": -0.00789107071220211,
+        "screening_win_rate_pp": 0.0,
+        "second_half_explained_variance": -0.018168083536555857
+      },
+      "id": "lr_5e_5",
+      "label": "learning_rate=5e-5",
+      "learning_rate": 5e-05,
+      "max_grad_norm": 0.5,
+      "maximum_approx_kl": 0.024104635427493044,
+      "mean_agent_steps_per_second": 155.0813439369447,
+      "mean_approx_kl": 0.006256333165593059,
+      "mean_clip_fraction": 0.0306746996149318,
+      "mean_grad_clip_fraction": 0.9699616506681723,
+      "mean_grad_norm": 1.1072739787062975,
+      "mean_second_half_explained_variance": 0.3881411209571792,
+      "run_count": 3,
+      "screening": {
+        "confidence_interval_95": [
+          0.47015905343500497,
+          0.5835608016293375
+        ],
+        "games": 294,
+        "win_rate": 0.5272108843537415,
+        "wins": 155
+      }
+    }
+  ],
+  "decision": {
+    "automatic_default_change": false,
+    "baseline_update_metrics_stable": true,
+    "conclusion": "high_clip_fraction_not_evidence_of_aggressive_ppo",
+    "reason": "short 3-lineage/50K diagnostics may clear the PPO alarm but 98-game screens do not justify a default hyperparameter change",
+    "viable_relaxed_thresholds_for_larger_confirmation": []
+  },
+  "experiment_id": "gradient_clip_ablation_v1",
+  "experiment_manifest_sha256": "42a470f858cb378378b1c334650c7b00a8de611552b610a0a92f71e577695614",
+  "report_kind": "ppo_gradient_clip_ablation_summary",
+  "runs": [
+    {
+      "agent_steps_per_second": 154.01286376216734,
+      "condition_id": "baseline_g0_5_lr1e_4",
+      "episodes": 651,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.43252467204457545,
+          0.6263904306010359
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.5306122448979592
+      },
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.4302799593318591,
+          "last": 1.2839335203170776,
+          "maximum": 1.88468599319458,
+          "mean": 1.3820114569230513,
+          "median": 1.3700739741325378,
+          "minimum": 1.0373270511627197,
+          "second_half_mean": 1.3337429545142434
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": -0.008152449503540993,
+          "last": 0.012669088318943977,
+          "maximum": 0.19745661318302155,
+          "mean": 0.00474045103923841,
+          "median": 0.016308199614286423,
+          "minimum": -0.17519232630729675,
+          "second_half_mean": 0.01763335158201781
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.4019674767147412,
+          "last": -1.6205401420593262,
+          "maximum": -0.7144572138786316,
+          "mean": -1.4570700986818834,
+          "median": -1.4820762872695923,
+          "minimum": -1.7981393337249756,
+          "second_half_mean": -1.5121727206490256
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.4170239405198531,
+          "last": 0.4394482970237732,
+          "maximum": 0.46503299474716187,
+          "mean": 0.4233174540779807,
+          "median": 0.4214784801006317,
+          "minimum": 0.3768615126609802,
+          "second_half_mean": 0.4296109676361084
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.006450074200901962,
+          "last": 0.010943990977971002,
+          "maximum": 0.015040844030424744,
+          "mean": 0.00810357865260402,
+          "median": 0.007701492862744673,
+          "minimum": 0.003204771250574878,
+          "second_half_mean": 0.009757083104306079
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.04017140428804771,
+          "last": 0.0443262408891237,
+          "maximum": 0.06484375050349626,
+          "mean": 0.04254573267826583,
+          "median": 0.044460418117324776,
+          "minimum": 0.021842354557460135,
+          "second_half_mean": 0.044920061068483945
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.3345698718933058,
+          "last": 0.2757287393989308,
+          "maximum": 0.37654118426144123,
+          "mean": 0.3263890450896929,
+          "median": 0.3294241248319546,
+          "minimum": 0.2757287393989308,
+          "second_half_mean": 0.31820821828608004
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.4748311829289427,
+          "last": 0.2894686084628556,
+          "maximum": 0.6513450329394072,
+          "mean": 0.44381188030693847,
+          "median": 0.43925117058139246,
+          "minimum": 0.25820684064172206,
+          "second_half_mean": 0.4127925776849342
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.8587662337662337,
+          "last": 0.9285714285714286,
+          "maximum": 1.0,
+          "mean": 0.8697240259740259,
+          "median": 0.875,
+          "minimum": 0.625,
+          "second_half_mean": 0.8806818181818182
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 0.8288756278524925,
+          "last": 0.932222204548972,
+          "maximum": 1.121823332139424,
+          "mean": 0.8573745517826183,
+          "median": 0.8657587263733149,
+          "minimum": 0.6894855145365,
+          "second_half_mean": 0.8858734757127441
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 1.670371489091353,
+          "last": 2.8119988441467285,
+          "maximum": 4.029879570007324,
+          "mean": 1.8117075887593357,
+          "median": 1.5853190422058105,
+          "minimum": 1.0884840488433838,
+          "second_half_mean": 1.9530436884273181
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": -0.004415005527815209,
+          "last": -0.07112992804364435,
+          "maximum": 0.09373601572588086,
+          "mean": 0.001228224599031677,
+          "median": 0.0027874085519995007,
+          "minimum": -0.07112992804364435,
+          "second_half_mean": 0.006871454725878564
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": -0.003129725011107935,
+          "last": 0.17054899036884308,
+          "maximum": 0.29398754239082336,
+          "mean": 0.013001481354215437,
+          "median": 0.0011904606071766466,
+          "minimum": -0.32115063071250916,
+          "second_half_mean": 0.029132687719538808
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5795146335255016,
+          "last": 0.5213341116905212,
+          "maximum": 0.6590413451194763,
+          "mean": 0.5724413069811735,
+          "median": 0.5770547091960907,
+          "minimum": 0.5188412666320801,
+          "second_half_mean": 0.5653679804368452
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": 0.00815244975753806,
+          "last": -0.012669090181589127,
+          "maximum": 0.17519232630729675,
+          "mean": -0.004740451081571254,
+          "median": -0.016308200545608997,
+          "minimum": -0.19745661318302155,
+          "second_half_mean": -0.017633351920680565
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.16857215922650404,
+          "last": 0.17564381193369627,
+          "maximum": 0.21272071397730283,
+          "mean": 0.17598893707421573,
+          "median": 0.1765395646604399,
+          "minimum": 0.12917097378522158,
+          "second_half_mean": 0.18340571492192745
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.005022716115821491,
+          "last": 0.15787988901138306,
+          "maximum": 0.29968562722206116,
+          "mean": 0.008261027491905472,
+          "median": 0.002019619569182396,
+          "minimum": -0.3767750561237335,
+          "second_half_mean": 0.011499338867989454
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.42193027247082104,
+          "last": 0.3119475543498993,
+          "maximum": 0.5306841731071472,
+          "mean": 0.41448964178562164,
+          "median": 0.40796633064746857,
+          "minimum": 0.30810534954071045,
+          "second_half_mean": 0.40704901110042224
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 50530,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 155.04680929291104,
+      "condition_id": "baseline_g0_5_lr1e_4",
+      "episodes": 721,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.4625100210917256,
+          0.6553201841994971
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.5612244897959183
+      },
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.4535299431193958,
+          "last": 1.4762885570526123,
+          "maximum": 1.795877456665039,
+          "mean": 1.4541202837770635,
+          "median": 1.505964994430542,
+          "minimum": 1.0808186531066895,
+          "second_half_mean": 1.4547106244347312
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": 0.007028193213045597,
+          "last": 0.07146712392568588,
+          "maximum": 0.2505311965942383,
+          "mean": 0.007252427595879205,
+          "median": 0.0022810219670645893,
+          "minimum": -0.1514064520597458,
+          "second_half_mean": 0.007476661978712814
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.3314916762438687,
+          "last": -1.2784134149551392,
+          "maximum": -0.8465025424957275,
+          "mean": -1.348687469959259,
+          "median": -1.3168405890464783,
+          "minimum": -1.7292636632919312,
+          "second_half_mean": -1.3658832636746494
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.4586822065440091,
+          "last": 0.47516971826553345,
+          "maximum": 0.5416313409805298,
+          "mean": 0.46023106439547107,
+          "median": 0.4607654958963394,
+          "minimum": 0.406577467918396,
+          "second_half_mean": 0.461779922246933
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.01882709236922755,
+          "last": 0.02182631724798386,
+          "maximum": 0.03452990839883317,
+          "mean": 0.01858886380444252,
+          "median": 0.017488176478765778,
+          "minimum": 0.007117173811993711,
+          "second_half_mean": 0.01835063523965749
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.055109970392824364,
+          "last": 0.061006826695862125,
+          "maximum": 0.0748000001847744,
+          "mean": 0.055270966157377324,
+          "median": 0.055425753258754575,
+          "minimum": 0.031126481789190013,
+          "second_half_mean": 0.05543196192193028
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.3132838048363403,
+          "last": 0.2478518443448203,
+          "maximum": 0.35321958487232524,
+          "mean": 0.2933555871280499,
+          "median": 0.2853945195674896,
+          "minimum": 0.2478518443448203,
+          "second_half_mean": 0.2734273694197595
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.3516007604921844,
+          "last": 0.3688986912285498,
+          "maximum": 0.5167228618664708,
+          "mean": 0.3656749209882,
+          "median": 0.3860683761061734,
+          "minimum": 0.05417776119150586,
+          "second_half_mean": 0.3797490814842156
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.9661796536796536,
+          "last": 0.8571428571428571,
+          "maximum": 1.0,
+          "mean": 0.9695616883116883,
+          "median": 1.0,
+          "minimum": 0.8571428571428571,
+          "second_half_mean": 0.972943722943723
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 1.0542772829661637,
+          "last": 1.226030747805323,
+          "maximum": 1.2669010098491396,
+          "mean": 1.050189056760305,
+          "median": 1.0425879561475346,
+          "minimum": 0.8998477657636007,
+          "second_half_mean": 1.0461008305544461
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 2.2247339378703725,
+          "last": 4.738969326019287,
+          "maximum": 4.738969326019287,
+          "mean": 2.270052671432495,
+          "median": 1.9166397452354431,
+          "minimum": 1.2624380588531494,
+          "second_half_mean": 2.3153714049946177
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": 0.0029146349071666145,
+          "last": 0.014834572161946977,
+          "maximum": 0.10637396939897112,
+          "mean": 0.005792162066703013,
+          "median": -0.0021990404264735325,
+          "minimum": -0.05797918194106647,
+          "second_half_mean": 0.008669689226239412
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": -0.010635338935323736,
+          "last": 0.08411576598882675,
+          "maximum": 0.1606007069349289,
+          "mean": 0.009021580367433753,
+          "median": 0.029287999495863914,
+          "minimum": -0.27837979793548584,
+          "second_half_mean": 0.028678499670191246
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5736448277126659,
+          "last": 0.5981349945068359,
+          "maximum": 0.6141671538352966,
+          "mean": 0.5805147994648326,
+          "median": 0.5792904794216156,
+          "minimum": 0.541395366191864,
+          "second_half_mean": 0.5873847712169994
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": -0.007028192874382843,
+          "last": -0.07146712392568588,
+          "maximum": 0.1514064520597458,
+          "mean": -0.00725242793454196,
+          "median": -0.0022810219670645893,
+          "minimum": -0.2505311965942383,
+          "second_half_mean": -0.007476662994701077
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.21247662338569306,
+          "last": 0.23898813128471375,
+          "maximum": 0.29248876745502156,
+          "mean": 0.21258372082919272,
+          "median": 0.20882397677217213,
+          "minimum": 0.1750458420387336,
+          "second_half_mean": 0.2126908182726923
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": -0.017663527682254262,
+          "last": 0.01264862809330225,
+          "maximum": 0.15794968605041504,
+          "mean": 0.0017691532425074415,
+          "median": 0.010441202204674482,
+          "minimum": -0.13679726421833038,
+          "second_half_mean": 0.021201834167269142
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.3717059926553206,
+          "last": 0.40528008341789246,
+          "maximum": 0.43662792444229126,
+          "mean": 0.37695271047678863,
+          "median": 0.3783469498157501,
+          "minimum": 0.29965463280677795,
+          "second_half_mean": 0.3821994282982566
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 51167,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 153.20306406307463,
+      "condition_id": "baseline_g0_5_lr1e_4",
+      "episodes": 672,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.3930921034542956,
+          0.5872695289971671
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.4897959183673469
+      },
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 23,
+          "first_half_mean": 1.4105164462869817,
+          "last": 1.3892176151275635,
+          "maximum": 1.870534896850586,
+          "mean": 1.3906990704329119,
+          "median": 1.3615084886550903,
+          "minimum": 1.0808595418930054,
+          "second_half_mean": 1.372533142566681
+        },
+        "advantage_raw_mean": {
+          "count": 23,
+          "first_half_mean": 0.0018740545915947719,
+          "last": 0.15093451738357544,
+          "maximum": 0.15093451738357544,
+          "mean": 0.0031576813704779615,
+          "median": -0.0027841113042086363,
+          "minimum": -0.1661299467086792,
+          "second_half_mean": 0.004334339251120885
+        },
+        "advantage_raw_min": {
+          "count": 23,
+          "first_half_mean": -1.4561082883314653,
+          "last": -0.9449576735496521,
+          "maximum": -0.889904260635376,
+          "mean": -1.4624709020490232,
+          "median": -1.509658694267273,
+          "minimum": -1.8232831954956055,
+          "second_half_mean": -1.4683032979567845
+        },
+        "advantage_raw_std": {
+          "count": 23,
+          "first_half_mean": 0.43114781379699707,
+          "last": 0.4074917137622833,
+          "maximum": 0.4619574248790741,
+          "mean": 0.43055433423622796,
+          "median": 0.4343888461589813,
+          "minimum": 0.38350045680999756,
+          "second_half_mean": 0.4300103113055229
+        },
+        "approx_kl": {
+          "count": 23,
+          "first_half_mean": 0.01655609549801841,
+          "last": 0.014066996378299959,
+          "maximum": 0.02964068614422643,
+          "mean": 0.015749769176338965,
+          "median": 0.014269102684149786,
+          "minimum": 0.008763546915394597,
+          "second_half_mean": 0.015010636714799472
+        },
+        "clip_fraction": {
+          "count": 23,
+          "first_half_mean": 0.05912622880749592,
+          "last": 0.06403732150054495,
+          "maximum": 0.07105030932702906,
+          "mean": 0.059103711493047786,
+          "median": 0.06185566961866539,
+          "minimum": 0.043087121190513826,
+          "second_half_mean": 0.05908307062147033
+        },
+        "entropy": {
+          "count": 23,
+          "first_half_mean": 0.3385600777205838,
+          "last": 0.3582837922232492,
+          "maximum": 0.39627865701913834,
+          "mean": 0.34165232083673436,
+          "median": 0.3429451311628024,
+          "minimum": 0.3090160723243441,
+          "second_half_mean": 0.344486877026539
+        },
+        "explained_variance": {
+          "count": 23,
+          "first_half_mean": 0.42810174057497724,
+          "last": 0.49381023936303103,
+          "maximum": 0.5458590610271004,
+          "mean": 0.42720654774214833,
+          "median": 0.42328472651720583,
+          "minimum": 0.2837139246039665,
+          "second_half_mean": 0.42638595431205517
+        },
+        "grad_clip_fraction": {
+          "count": 23,
+          "first_half_mean": 0.9626623376623376,
+          "last": 1.0,
+          "maximum": 1.0,
+          "mean": 0.9660973084886129,
+          "median": 1.0,
+          "minimum": 0.8571428571428571,
+          "second_half_mean": 0.9692460317460317
+        },
+        "grad_norm": {
+          "count": 23,
+          "first_half_mean": 1.1417356633875535,
+          "last": 1.0636416290487563,
+          "maximum": 1.8473566962139947,
+          "mean": 1.1654931627152252,
+          "median": 1.1513566374778748,
+          "minimum": 0.8756113002697626,
+          "second_half_mean": 1.1872708704322577
+        },
+        "grad_norm_max": {
+          "count": 23,
+          "first_half_mean": 2.5833209969780664,
+          "last": 1.5633751153945923,
+          "maximum": 11.9857816696167,
+          "mean": 2.9767987779949023,
+          "median": 2.0909173488616943,
+          "minimum": 1.386122465133667,
+          "second_half_mean": 3.337486743927002
+        },
+        "policy_loss": {
+          "count": 23,
+          "first_half_mean": -0.00260615224085216,
+          "last": -0.048821479082107544,
+          "maximum": 0.02641534885125501,
+          "mean": -0.02304449460893873,
+          "median": -0.01325072709005326,
+          "minimum": -0.25336327802922043,
+          "second_half_mean": -0.04177964177968476
+        },
+        "return_mean": {
+          "count": 23,
+          "first_half_mean": 0.010087997567924585,
+          "last": 0.15138651430606842,
+          "maximum": 0.30966293811798096,
+          "mean": 0.012554117113999699,
+          "median": -0.005604838021099567,
+          "minimum": -0.1867150366306305,
+          "second_half_mean": 0.014814726697901884
+        },
+        "return_std": {
+          "count": 23,
+          "first_half_mean": 0.5724216157739813,
+          "last": 0.5727460384368896,
+          "maximum": 0.6117202639579773,
+          "mean": 0.5711870530377263,
+          "median": 0.5720025300979614,
+          "minimum": 0.530040979385376,
+          "second_half_mean": 0.5700553705294927
+        },
+        "value_bias": {
+          "count": 23,
+          "first_half_mean": -0.0018740531522780657,
+          "last": -0.15093451738357544,
+          "maximum": 0.1661299467086792,
+          "mean": -0.0031576800342325282,
+          "median": 0.0027841113042086363,
+          "minimum": -0.15093451738357544,
+          "second_half_mean": -0.004334338009357452
+        },
+        "value_loss": {
+          "count": 23,
+          "first_half_mean": 0.1862410150500603,
+          "last": 0.17093047233564512,
+          "maximum": 0.3020967308964048,
+          "mean": 0.19028645765236876,
+          "median": 0.18712629484278814,
+          "minimum": 0.1471539762403284,
+          "second_half_mean": 0.19399478003781823
+        },
+        "value_mean": {
+          "count": 23,
+          "first_half_mean": 0.008213940478692,
+          "last": 0.0004519995709415525,
+          "maximum": 0.251520574092865,
+          "mean": 0.009396434137749526,
+          "median": 0.0004519995709415525,
+          "minimum": -0.2545105218887329,
+          "second_half_mean": 0.010480386658552257
+        },
+        "value_std": {
+          "count": 23,
+          "first_half_mean": 0.39031127095222473,
+          "last": 0.4625285267829895,
+          "maximum": 0.4625285267829895,
+          "mean": 0.3904582443444625,
+          "median": 0.3933650553226471,
+          "minimum": 0.3140191435813904,
+          "second_half_mean": 0.3905929699540138
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 51893,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 153.56070775054337,
+      "condition_id": "grad_1_0",
+      "episodes": 630,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.4524754605807967,
+          0.6457163771618889
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.5510204081632653
+      },
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.4256341674111106,
+          "last": 1.2324621677398682,
+          "maximum": 1.7340909242630005,
+          "mean": 1.386642342264002,
+          "median": 1.4050012826919556,
+          "minimum": 1.0940076112747192,
+          "second_half_mean": 1.3476505171168933
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": -0.02006979523734613,
+          "last": -0.05290434882044792,
+          "maximum": 0.08926335722208023,
+          "mean": -0.008295207136225972,
+          "median": 0.003598568553570658,
+          "minimum": -0.12543733417987823,
+          "second_half_mean": 0.0034793809648941865
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.4933313889936968,
+          "last": -1.5712981224060059,
+          "maximum": -1.0544201135635376,
+          "mean": -1.4333970600908452,
+          "median": -1.4110965728759766,
+          "minimum": -2.028830051422119,
+          "second_half_mean": -1.373462731187994
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.4217769666151567,
+          "last": 0.4733847975730896,
+          "maximum": 0.4926106631755829,
+          "mean": 0.4197579256512902,
+          "median": 0.4214908331632614,
+          "minimum": 0.3638349771499634,
+          "second_half_mean": 0.4177388846874237
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.015763374834697894,
+          "last": 0.024082269846716756,
+          "maximum": 0.024082269846716756,
+          "mean": 0.014306386172479296,
+          "median": 0.013639648088329898,
+          "minimum": 0.007111819745883475,
+          "second_half_mean": 0.012849397510260695
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.06815304410186741,
+          "last": 0.07438423564070332,
+          "maximum": 0.08791208989072195,
+          "mean": 0.06395271508896003,
+          "median": 0.06069394556302993,
+          "minimum": 0.04786245393926852,
+          "second_half_mean": 0.05975238607605264
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.31956111523625136,
+          "last": 0.3246634379029274,
+          "maximum": 0.3699380283554395,
+          "mean": 0.3241658425563342,
+          "median": 0.32462409883737564,
+          "minimum": 0.29299475465502056,
+          "second_half_mean": 0.32877056987641695
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.4829184941667018,
+          "last": 0.3224281384332687,
+          "maximum": 0.5968891765776643,
+          "mean": 0.4594674295435542,
+          "median": 0.444907692878255,
+          "minimum": 0.28186707467701155,
+          "second_half_mean": 0.4360163649204065
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.19101731601731603,
+          "last": 0.4166666666666667,
+          "maximum": 0.5,
+          "mean": 0.20914502164502166,
+          "median": 0.20089285714285715,
+          "minimum": 0.0,
+          "second_half_mean": 0.22727272727272727
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 0.8150432388584465,
+          "last": 0.7790829042593638,
+          "maximum": 1.050642375435148,
+          "mean": 0.8195408933163012,
+          "median": 0.7863378276427586,
+          "minimum": 0.674681156873703,
+          "second_half_mean": 0.8240385477741559
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 1.7098831371827559,
+          "last": 1.25141441822052,
+          "maximum": 3.4325473308563232,
+          "mean": 1.6600492948835546,
+          "median": 1.5689472556114197,
+          "minimum": 0.9832450747489929,
+          "second_half_mean": 1.6102154525843533
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": -0.007854981196099828,
+          "last": -0.0019778029527515173,
+          "maximum": 0.056074480700772256,
+          "mean": -0.010933844689811475,
+          "median": -0.004369184568834801,
+          "minimum": -0.15538439819855349,
+          "second_half_mean": -0.01401270818352312
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": -0.014414669607173313,
+          "last": 0.00741294352337718,
+          "maximum": 0.1767497956752777,
+          "mean": -0.040523642314259305,
+          "median": -0.02836288046091795,
+          "minimum": -0.2593832314014435,
+          "second_half_mean": -0.06663261502134529
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5884431925686923,
+          "last": 0.5750910639762878,
+          "maximum": 0.6427396535873413,
+          "mean": 0.5736586112867702,
+          "median": 0.573191225528717,
+          "minimum": 0.4751507341861725,
+          "second_half_mean": 0.5588740300048481
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": 0.0200697969306599,
+          "last": 0.05290435627102852,
+          "maximum": 0.12543734908103943,
+          "mean": 0.008295209057078782,
+          "median": -0.0035985701833851635,
+          "minimum": -0.08926334977149963,
+          "second_half_mean": -0.003479378816502338
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.1714560040413882,
+          "last": 0.2165215772887071,
+          "maximum": 0.23389439284801483,
+          "mean": 0.1719088909272669,
+          "median": 0.17152786464430392,
+          "minimum": 0.13103020510503224,
+          "second_half_mean": 0.17236177781314563
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.00565512596883557,
+          "last": 0.06031728535890579,
+          "maximum": 0.24023956060409546,
+          "mean": -0.032228435860650446,
+          "median": -0.046929534524679184,
+          "minimum": -0.27088499069213867,
+          "second_half_mean": -0.07011199769013646
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.42464167150584137,
+          "last": 0.3829696774482727,
+          "maximum": 0.5027422308921814,
+          "mean": 0.4113883213563399,
+          "median": 0.4074256122112274,
+          "minimum": 0.3298635482788086,
+          "second_half_mean": 0.39813497120683844
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 50210,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 157.24799421989565,
+      "condition_id": "grad_1_0",
+      "episodes": 707,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.354283622838111,
+          0.5475245394192032
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.4489795918367347
+      },
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 21,
+          "first_half_mean": 1.5657739639282227,
+          "last": 1.6817682981491089,
+          "maximum": 1.9066834449768066,
+          "mean": 1.5267753601074219,
+          "median": 1.5245012044906616,
+          "minimum": 1.0093371868133545,
+          "second_half_mean": 1.4913220839066939
+        },
+        "advantage_raw_mean": {
+          "count": 21,
+          "first_half_mean": -0.0022781788371503352,
+          "last": -0.010871712118387222,
+          "maximum": 0.10031577944755554,
+          "mean": -0.0034989178446786745,
+          "median": -0.010871712118387222,
+          "minimum": -0.10051660984754562,
+          "second_half_mean": -0.004608680578795346
+        },
+        "advantage_raw_min": {
+          "count": 21,
+          "first_half_mean": -1.480141043663025,
+          "last": -1.339112639427185,
+          "maximum": -1.1523339748382568,
+          "mean": -1.4110407942817325,
+          "median": -1.368463397026062,
+          "minimum": -1.8612655401229858,
+          "second_half_mean": -1.348222385753285
+        },
+        "advantage_raw_std": {
+          "count": 21,
+          "first_half_mean": 0.47484936714172366,
+          "last": 0.43258726596832275,
+          "maximum": 0.5416313409805298,
+          "mean": 0.4641781193869455,
+          "median": 0.4640055298805237,
+          "minimum": 0.4162612557411194,
+          "second_half_mean": 0.45447698506441986
+        },
+        "approx_kl": {
+          "count": 21,
+          "first_half_mean": 0.0375303428449814,
+          "last": 0.03501559881118226,
+          "maximum": 0.06841741213716611,
+          "mean": 0.03190293709829617,
+          "median": 0.03136294894031958,
+          "minimum": 0.012042814411142924,
+          "second_half_mean": 0.02678711369221868
+        },
+        "clip_fraction": {
+          "count": 21,
+          "first_half_mean": 0.08046152902745726,
+          "last": 0.06604696684671883,
+          "maximum": 0.1014249810694474,
+          "mean": 0.07607104993927886,
+          "median": 0.07540322628488104,
+          "minimum": 0.0543269217287441,
+          "second_half_mean": 0.07207970531366213
+        },
+        "entropy": {
+          "count": 21,
+          "first_half_mean": 0.30901510808395133,
+          "last": 0.33602671325206757,
+          "maximum": 0.38256618194282055,
+          "mean": 0.32444555724521174,
+          "median": 0.33270284107753206,
+          "minimum": 0.27996374666690826,
+          "second_half_mean": 0.33847323830090303
+        },
+        "explained_variance": {
+          "count": 21,
+          "first_half_mean": 0.33409654738547667,
+          "last": 0.5076203546959528,
+          "maximum": 0.5076203546959528,
+          "mean": 0.3556991805238252,
+          "median": 0.334438851230357,
+          "minimum": 0.05417776119150586,
+          "second_half_mean": 0.37533793792232384
+        },
+        "grad_clip_fraction": {
+          "count": 21,
+          "first_half_mean": 0.39375,
+          "last": 0.5,
+          "maximum": 0.6875,
+          "mean": 0.40858843537414963,
+          "median": 0.42857142857142855,
+          "minimum": 0.21428571428571427,
+          "second_half_mean": 0.4220779220779221
+        },
+        "grad_norm": {
+          "count": 21,
+          "first_half_mean": 1.0987451358387867,
+          "last": 1.168149436513583,
+          "maximum": 1.9009678587317467,
+          "mean": 1.105762407682042,
+          "median": 1.0748327587332045,
+          "minimum": 0.8612135996421179,
+          "second_half_mean": 1.112141745721365
+        },
+        "grad_norm_max": {
+          "count": 21,
+          "first_half_mean": 2.6967937111854554,
+          "last": 2.398094415664673,
+          "maximum": 13.126797676086426,
+          "mean": 2.9574830418541316,
+          "median": 2.440228223800659,
+          "minimum": 1.1732392311096191,
+          "second_half_mean": 3.1944733424620195
+        },
+        "policy_loss": {
+          "count": 21,
+          "first_half_mean": -0.005873876845552807,
+          "last": -0.10263509054978688,
+          "maximum": 0.04608035726206643,
+          "mean": -0.017339377635519723,
+          "median": -0.020387520215341022,
+          "minimum": -0.10263509054978688,
+          "second_half_mean": -0.02776256017185328
+        },
+        "return_mean": {
+          "count": 21,
+          "first_half_mean": -0.0017080788500607013,
+          "last": -0.12727054953575134,
+          "maximum": 0.12187009304761887,
+          "mean": -0.02370997988397167,
+          "median": -0.032060857862234116,
+          "minimum": -0.18265005946159363,
+          "second_half_mean": -0.043711708096618
+        },
+        "return_std": {
+          "count": 21,
+          "first_half_mean": 0.5854439973831177,
+          "last": 0.616486668586731,
+          "maximum": 0.6371637582778931,
+          "mean": 0.5813528952144441,
+          "median": 0.5805990099906921,
+          "minimum": 0.5482642650604248,
+          "second_half_mean": 0.5776337114247408
+        },
+        "value_bias": {
+          "count": 21,
+          "first_half_mean": 0.0022781780920922757,
+          "last": 0.010871712118387222,
+          "maximum": 0.10051660984754562,
+          "mean": 0.00349891713509957,
+          "median": 0.010871712118387222,
+          "minimum": -0.10031577944755554,
+          "second_half_mean": 0.004608679901469837
+        },
+        "value_loss": {
+          "count": 21,
+          "first_half_mean": 0.22642521083887135,
+          "last": 0.18525254726409912,
+          "maximum": 0.27881287783384323,
+          "mean": 0.2170443018051519,
+          "median": 0.21569295600056648,
+          "minimum": 0.17296959025164446,
+          "second_half_mean": 0.20851620268358878
+        },
+        "value_mean": {
+          "count": 21,
+          "first_half_mean": 0.0005700992420315743,
+          "last": -0.11639881879091263,
+          "maximum": 0.15563543140888214,
+          "mean": -0.02021106130753954,
+          "median": -0.006982770282775164,
+          "minimum": -0.13794191181659698,
+          "second_half_mean": -0.03910302544351329
+        },
+        "value_std": {
+          "count": 21,
+          "first_half_mean": 0.38026353120803835,
+          "last": 0.46184805035591125,
+          "maximum": 0.480025976896286,
+          "mean": 0.3673817714055379,
+          "median": 0.3762393295764923,
+          "minimum": 0.276172399520874,
+          "second_half_mean": 0.3556710806759921
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": true,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 50253,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 152.02531164735154,
+      "condition_id": "grad_1_0",
+      "episodes": 693,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.32559186361349046,
+          0.5173011959982126
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.41836734693877553
+      },
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.445621837269176,
+          "last": 1.148205041885376,
+          "maximum": 1.8388118743896484,
+          "mean": 1.4666920683600686,
+          "median": 1.4762752056121826,
+          "minimum": 1.0463676452636719,
+          "second_half_mean": 1.487762299450961
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": -0.013363543897867203,
+          "last": 0.009540768340229988,
+          "maximum": 0.11618952453136444,
+          "mean": 0.009927546203305776,
+          "median": 0.015075013041496277,
+          "minimum": -0.07937542349100113,
+          "second_half_mean": 0.03321863630447875
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.5446505329825662,
+          "last": -1.6417818069458008,
+          "maximum": -0.8794941306114197,
+          "mean": -1.4914332384412938,
+          "median": -1.4955546855926514,
+          "minimum": -1.9886224269866943,
+          "second_half_mean": -1.4382159439000217
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.4421172385865992,
+          "last": 0.41099491715431213,
+          "maximum": 0.5036609768867493,
+          "mean": 0.437380928884853,
+          "median": 0.4345244914293289,
+          "minimum": 0.3965033292770386,
+          "second_half_mean": 0.43264461918310687
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.031836050810030554,
+          "last": 0.018394820904484806,
+          "maximum": 0.07405485471046218,
+          "mean": 0.027691292051193053,
+          "median": 0.02590313154480453,
+          "minimum": 0.011889434646919916,
+          "second_half_mean": 0.02354653329235555
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.08403140079585726,
+          "last": 0.07428571318054483,
+          "maximum": 0.10763052088249639,
+          "mean": 0.0837786271806965,
+          "median": 0.08345697328395159,
+          "minimum": 0.05783938699763404,
+          "second_half_mean": 0.08352585356553574
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.35848353082289947,
+          "last": 0.36951250831286114,
+          "maximum": 0.4147488996386528,
+          "mean": 0.36902661599799413,
+          "median": 0.3655162835493684,
+          "minimum": 0.325804481903712,
+          "second_half_mean": 0.37956970117308875
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.4085838666122035,
+          "last": 0.4985947509413886,
+          "maximum": 0.5197772756605833,
+          "mean": 0.42038086570759287,
+          "median": 0.45054410958060315,
+          "minimum": 0.15870065165883807,
+          "second_half_mean": 0.4321778648029823
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.4499458874458874,
+          "last": 0.08333333333333333,
+          "maximum": 0.7142857142857143,
+          "mean": 0.40706168831168826,
+          "median": 0.4375,
+          "minimum": 0.08333333333333333,
+          "second_half_mean": 0.36417748917748916
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 1.012934288550249,
+          "last": 0.7697106748819351,
+          "maximum": 1.132985191685813,
+          "mean": 0.9893217316881081,
+          "median": 1.0028448976310236,
+          "minimum": 0.7697106748819351,
+          "second_half_mean": 0.9657091748259671
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 1.9764483516866511,
+          "last": 1.1191729307174683,
+          "maximum": 2.584949016571045,
+          "mean": 1.9170939868146724,
+          "median": 1.8452637195587158,
+          "minimum": 1.1191729307174683,
+          "second_half_mean": 1.8577396219426936
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": 0.003446343353431917,
+          "last": -0.005420904490165412,
+          "maximum": 0.11622652341611683,
+          "mean": 0.007078597328941352,
+          "median": 0.0014473398997714476,
+          "minimum": -0.04427650357995715,
+          "second_half_mean": 0.010710851304450786
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": -0.0240750482136553,
+          "last": 0.234315425157547,
+          "maximum": 0.234315425157547,
+          "mean": -0.016883255786855112,
+          "median": -0.05046377703547478,
+          "minimum": -0.12877632677555084,
+          "second_half_mean": -0.009691463360054926
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.578065113587813,
+          "last": 0.5804195404052734,
+          "maximum": 0.623286783695221,
+          "mean": 0.577589137987657,
+          "median": 0.5801980197429657,
+          "minimum": 0.517713189125061,
+          "second_half_mean": 0.5771131623875011
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": 0.013363542373884808,
+          "last": -0.009540772065520287,
+          "maximum": 0.07937542349100113,
+          "mean": -0.009927547663788904,
+          "median": -0.015075013972818851,
+          "minimum": -0.11618952453136444,
+          "second_half_mean": -0.03321863770146261
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.19045384767592166,
+          "last": 0.16745196096599102,
+          "maximum": 0.24864867755344935,
+          "mean": 0.18867335849990843,
+          "median": 0.1868318310007453,
+          "minimum": 0.15647631457873754,
+          "second_half_mean": 0.1868928693238952
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": -0.010711507633624768,
+          "last": 0.22477462887763977,
+          "maximum": 0.22477462887763977,
+          "mean": -0.026810805659889327,
+          "median": -0.03678087331354618,
+          "minimum": -0.1712549328804016,
+          "second_half_mean": -0.04291010368615389
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.39237532019615173,
+          "last": 0.4038349986076355,
+          "maximum": 0.4351218044757843,
+          "mean": 0.38917428796941583,
+          "median": 0.3939555883407593,
+          "minimum": 0.2996770441532135,
+          "second_half_mean": 0.38597325574267993
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": true,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 51846,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 151.5974192843294,
+      "condition_id": "grad_2_0",
+      "episodes": 644,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.42260806300816717,
+          0.6166686720889072
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.5204081632653061
+      },
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.3309465375813572,
+          "last": 1.7759716510772705,
+          "maximum": 1.925668478012085,
+          "mean": 1.3254677897149867,
+          "median": 1.2944915890693665,
+          "minimum": 0.7256066203117371,
+          "second_half_mean": 1.3199890418486162
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": -0.0012814964760433543,
+          "last": 0.11367394775152206,
+          "maximum": 0.11367394775152206,
+          "mean": -0.0006192561916329644,
+          "median": 0.010476706549525261,
+          "minimum": -0.16003918647766113,
+          "second_half_mean": 4.2984092777425594e-05
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.5826070417057385,
+          "last": -1.140243411064148,
+          "maximum": -1.0841025114059448,
+          "mean": -1.4767346544699236,
+          "median": -1.3888594508171082,
+          "minimum": -2.2367193698883057,
+          "second_half_mean": -1.3708622672341086
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.4288042431527918,
+          "last": 0.4358106255531311,
+          "maximum": 0.49640578031539917,
+          "mean": 0.4277310154654763,
+          "median": 0.4246528446674347,
+          "minimum": 0.38020163774490356,
+          "second_half_mean": 0.42665778777816077
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.011693917228682089,
+          "last": 0.016698851761628303,
+          "maximum": 0.04133249711322478,
+          "mean": 0.014744351026924398,
+          "median": 0.012995325562822678,
+          "minimum": 0.0037404136342313304,
+          "second_half_mean": 0.017794784825166707
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.05967402432476048,
+          "last": 0.05978260852998422,
+          "maximum": 0.1000844608588031,
+          "mean": 0.06334809512054161,
+          "median": 0.0612540943650816,
+          "minimum": 0.03574542277642796,
+          "second_half_mean": 0.06702216591632273
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.3689454970276588,
+          "last": 0.33331695199012756,
+          "maximum": 0.4246776912893568,
+          "mean": 0.34588792349627134,
+          "median": 0.34785402140447075,
+          "minimum": 0.28865038851896924,
+          "second_half_mean": 0.32283034996488397
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.41201387021988173,
+          "last": 0.22037147272301105,
+          "maximum": 0.5460555600345168,
+          "mean": 0.3867726603665523,
+          "median": 0.41447970545281637,
+          "minimum": 0.22037147272301105,
+          "second_half_mean": 0.361531450513223
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.0,
+          "last": 0.0,
+          "maximum": 0.14285714285714285,
+          "mean": 0.015422077922077922,
+          "median": 0.0,
+          "minimum": 0.0,
+          "second_half_mean": 0.030844155844155844
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 0.7798828018014824,
+          "last": 0.8424614082489695,
+          "maximum": 1.10874829813838,
+          "mean": 0.8061275344938685,
+          "median": 0.7780247371466387,
+          "minimum": 0.6123743851979574,
+          "second_half_mean": 0.8323722671862547
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 1.5605245503512295,
+          "last": 1.3114464282989502,
+          "maximum": 3.7727508544921875,
+          "mean": 1.6917368498715488,
+          "median": 1.5231316685676575,
+          "minimum": 1.072665810585022,
+          "second_half_mean": 1.822949149391868
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": -0.0030684514128445804,
+          "last": -0.004812983529908317,
+          "maximum": 0.059552120443965705,
+          "mean": -0.020000295209455468,
+          "median": -0.006071076246111521,
+          "minimum": -0.19043064430089934,
+          "second_half_mean": -0.03693213900606636
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": 0.04838719496249475,
+          "last": 0.09878421574831009,
+          "maximum": 0.3396703898906708,
+          "mean": 0.03441636908841743,
+          "median": 0.014228757470846176,
+          "minimum": -0.18373779952526093,
+          "second_half_mean": 0.0204455432143401
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5608208667148243,
+          "last": 0.49357590079307556,
+          "maximum": 0.5968264937400818,
+          "mean": 0.5494518727064133,
+          "median": 0.5543946027755737,
+          "minimum": 0.4877493977546692,
+          "second_half_mean": 0.5380828786980022
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": 0.0012814971745352852,
+          "last": -0.11367394775152206,
+          "maximum": 0.16003918647766113,
+          "mean": 0.0006192572182044387,
+          "median": -0.010476707364432514,
+          "minimum": -0.11367394775152206,
+          "second_half_mean": -4.298273812640797e-05
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.1801713330659096,
+          "last": 0.19463683079395974,
+          "maximum": 0.2344922828488052,
+          "mean": 0.18151066671286858,
+          "median": 0.17791055934503675,
+          "minimum": 0.12626155798456498,
+          "second_half_mean": 0.18285000035982757
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.049668688591654325,
+          "last": -0.014889739453792572,
+          "maximum": 0.3155405521392822,
+          "mean": 0.035035623539112166,
+          "median": 0.0171285318210721,
+          "minimum": -0.2189042717218399,
+          "second_half_mean": 0.02040255848657001
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.3869530910795385,
+          "last": 0.30120742321014404,
+          "maximum": 0.44335857033729553,
+          "mean": 0.362014116211371,
+          "median": 0.37096790969371796,
+          "minimum": 0.2466433048248291,
+          "second_half_mean": 0.33707514134320343
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 50875,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 158.48774408217508,
+      "condition_id": "grad_2_0",
+      "episodes": 749,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.41273047100283283,
+          0.6069078965457043
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.5102040816326531
+      },
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.465999180620367,
+          "last": 1.3817380666732788,
+          "maximum": 1.9708489179611206,
+          "mean": 1.4447784017432819,
+          "median": 1.4200008511543274,
+          "minimum": 0.9770194888114929,
+          "second_half_mean": 1.423557622866197
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": 0.008623964491892944,
+          "last": -0.01871381141245365,
+          "maximum": 0.1586161106824875,
+          "mean": 0.010684033495966683,
+          "median": 0.012981499778106809,
+          "minimum": -0.09688320010900497,
+          "second_half_mean": 0.012744102500040422
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.4207519617947666,
+          "last": -1.4620639085769653,
+          "maximum": -1.1582220792770386,
+          "mean": -1.4162439866499468,
+          "median": -1.404934287071228,
+          "minimum": -1.8340426683425903,
+          "second_half_mean": -1.411736011505127
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.47307250987399707,
+          "last": 0.4637172818183899,
+          "maximum": 0.5416313409805298,
+          "mean": 0.46428734199567273,
+          "median": 0.4657561480998993,
+          "minimum": 0.4008420407772064,
+          "second_half_mean": 0.4555021741173484
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.04295346224761828,
+          "last": 0.010972884940873437,
+          "maximum": 0.09234661623314382,
+          "mean": 0.04054442496193235,
+          "median": 0.03631182352357945,
+          "minimum": 0.010972884940873437,
+          "second_half_mean": 0.03813538767624643
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.09967638536550072,
+          "last": 0.05472013304662037,
+          "maximum": 0.12346185710574512,
+          "mean": 0.08831165354465702,
+          "median": 0.08055616148664112,
+          "minimum": 0.05472013304662037,
+          "second_half_mean": 0.07694692172381332
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.3321634005126241,
+          "last": 0.286826596728393,
+          "maximum": 0.3832194336823055,
+          "mean": 0.32263193538339885,
+          "median": 0.32681781159979956,
+          "minimum": 0.26878220800842556,
+          "second_half_mean": 0.31310047025417354
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.3038592055768788,
+          "last": 0.4182121563921696,
+          "maximum": 0.576944904863143,
+          "mean": 0.3517922289257475,
+          "median": 0.3567048368233931,
+          "minimum": 0.05417776119150586,
+          "second_half_mean": 0.39972525227461625
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.06439393939393939,
+          "last": 0.0,
+          "maximum": 0.14285714285714285,
+          "mean": 0.06845238095238095,
+          "median": 0.07142857142857142,
+          "minimum": 0.0,
+          "second_half_mean": 0.07251082251082251
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 1.2374966372272154,
+          "last": 0.8319504133292607,
+          "maximum": 4.084751793316433,
+          "mean": 1.2761203557156124,
+          "median": 1.0671082064509392,
+          "minimum": 0.8319504133292607,
+          "second_half_mean": 1.3147440742040095
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 4.59019433368336,
+          "last": 1.6923363208770752,
+          "maximum": 45.21379852294922,
+          "mean": 5.522000876339999,
+          "median": 2.7591419219970703,
+          "minimum": 1.3767893314361572,
+          "second_half_mean": 6.453807418996638
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": 0.016864612208073556,
+          "last": -0.04108406802905457,
+          "maximum": 0.20601409254595637,
+          "mean": 0.01031516941863483,
+          "median": 0.002885753243823447,
+          "minimum": -0.04108406802905457,
+          "second_half_mean": 0.003765726629196106
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": 0.04011138274588368,
+          "last": 0.00497697526589036,
+          "maximum": 0.24489107728004456,
+          "mean": 0.03019557175734504,
+          "median": 0.0237423088401556,
+          "minimum": -0.10263537615537643,
+          "second_half_mean": 0.02027976076880639
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5696674693714489,
+          "last": 0.6079543232917786,
+          "maximum": 0.6500129699707031,
+          "mean": 0.5808691138570959,
+          "median": 0.5782443583011627,
+          "minimum": 0.5448099374771118,
+          "second_half_mean": 0.5920707583427429
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": -0.008623965507881208,
+          "last": 0.01871381141245365,
+          "maximum": 0.09688318520784378,
+          "mean": -0.010684035168114033,
+          "median": -0.012981501407921314,
+          "minimum": -0.1586161106824875,
+          "second_half_mean": -0.012744104828346859
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.22326409884978454,
+          "last": 0.21698237742696488,
+          "maximum": 0.26706428701678914,
+          "mean": 0.2158561884551571,
+          "median": 0.2149260759885822,
+          "minimum": 0.16262596286833286,
+          "second_half_mean": 0.20844827806052965
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.03148741533302448,
+          "last": 0.023690786212682724,
+          "maximum": 0.15743570029735565,
+          "mean": 0.019511537393555045,
+          "median": 0.03181802108883858,
+          "minimum": -0.12772323191165924,
+          "second_half_mean": 0.00753565945408561
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.3415564935315739,
+          "last": 0.4213579297065735,
+          "maximum": 0.4488467574119568,
+          "mean": 0.3566382886333899,
+          "median": 0.34046249091625214,
+          "minimum": 0.24989689886569977,
+          "second_half_mean": 0.37172008373520593
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": true,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 52343,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 154.33237881573794,
+      "condition_id": "grad_2_0",
+      "episodes": 672,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.3446798158005028,
+          0.5374899789082743
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.4387755102040816
+      },
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.355896451256492,
+          "last": 1.4504319429397583,
+          "maximum": 1.8879411220550537,
+          "mean": 1.41672560301694,
+          "median": 1.3566157817840576,
+          "minimum": 1.1957073211669922,
+          "second_half_mean": 1.4775547547773882
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": 0.0012407305608080192,
+          "last": 0.10738139599561691,
+          "maximum": 0.10738139599561691,
+          "mean": -0.0001675383166664026,
+          "median": -0.006631451076827943,
+          "minimum": -0.16192936897277832,
+          "second_half_mean": -0.0015758071941408243
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.521026773886247,
+          "last": -1.3869352340698242,
+          "maximum": -1.1739715337753296,
+          "mean": -1.4748067964207043,
+          "median": -1.4467488527297974,
+          "minimum": -1.9553186893463135,
+          "second_half_mean": -1.4285868189551614
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.43363660844889557,
+          "last": 0.42609354853630066,
+          "maximum": 0.5147258043289185,
+          "mean": 0.4389417753978209,
+          "median": 0.43420910835266113,
+          "minimum": 0.38555777072906494,
+          "second_half_mean": 0.4442469423467463
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.048809915576815514,
+          "last": 0.025082683764892387,
+          "maximum": 0.08849215509300114,
+          "mean": 0.04045594806611252,
+          "median": 0.03750736835098689,
+          "minimum": 0.013236728037077997,
+          "second_half_mean": 0.032101980555409526
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.0891029422239312,
+          "last": 0.05913978465718972,
+          "maximum": 0.11809685718036314,
+          "mean": 0.08403231451496905,
+          "median": 0.08314479547336631,
+          "minimum": 0.046890424327283124,
+          "second_half_mean": 0.0789616868060069
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.3162698547126024,
+          "last": 0.26995083317160606,
+          "maximum": 0.35572158651692526,
+          "mean": 0.2981997387084578,
+          "median": 0.28900617726945454,
+          "minimum": 0.25471238472632,
+          "second_half_mean": 0.2801296227043132
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.394151175143054,
+          "last": 0.42057242165861075,
+          "maximum": 0.6257859605476579,
+          "mean": 0.3980873042763539,
+          "median": 0.42121158205168197,
+          "minimum": 0.14642539579832814,
+          "second_half_mean": 0.4020234334096539
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.04031385281385281,
+          "last": 0.0,
+          "maximum": 0.08333333333333333,
+          "mean": 0.04734848484848484,
+          "median": 0.07142857142857142,
+          "minimum": 0.0,
+          "second_half_mean": 0.05438311688311688
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 1.0756997763949299,
+          "last": 0.954293966293335,
+          "maximum": 1.4683295985062916,
+          "mean": 1.07799220080306,
+          "median": 1.0568665763629335,
+          "minimum": 0.8625165947846004,
+          "second_half_mean": 1.0802846252111904
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 3.0838523452932183,
+          "last": 1.8020950555801392,
+          "maximum": 7.23176383972168,
+          "mean": 2.845972418785095,
+          "median": 2.454559087753296,
+          "minimum": 1.427223563194275,
+          "second_half_mean": 2.608092492276972
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": -0.010893124099508393,
+          "last": -0.015042477617195496,
+          "maximum": 0.0906623402344329,
+          "mean": -0.012012330549355854,
+          "median": -0.006421583970742567,
+          "minimum": -0.10905715171247721,
+          "second_half_mean": -0.013131536999203315
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": 0.03005100968717174,
+          "last": 0.11919426172971725,
+          "maximum": 0.19514118134975433,
+          "mean": 0.034700921419161285,
+          "median": 0.012874099891632795,
+          "minimum": -0.0736883357167244,
+          "second_half_mean": 0.03935083315115084
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5608345378528942,
+          "last": 0.559764564037323,
+          "maximum": 0.6542304754257202,
+          "mean": 0.569673012603413,
+          "median": 0.566409558057785,
+          "minimum": 0.5207662582397461,
+          "second_half_mean": 0.5785114873539318
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": -0.0012407298834825103,
+          "last": -0.10738139599561691,
+          "maximum": 0.16192936897277832,
+          "mean": 0.0001675386659123681,
+          "median": 0.006631450611166656,
+          "minimum": -0.10738139599561691,
+          "second_half_mean": 0.0015758072153072465
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.18783072921854657,
+          "last": 0.17431960875789324,
+          "maximum": 0.2550343666225672,
+          "mean": 0.19241689321447922,
+          "median": 0.19274072907865047,
+          "minimum": 0.1417721797313009,
+          "second_half_mean": 0.19700305721041184
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.0288102783432061,
+          "last": 0.011812864802777767,
+          "maximum": 0.1708129346370697,
+          "mean": 0.03486846061423421,
+          "median": 0.026327532716095448,
+          "minimum": -0.10668692737817764,
+          "second_half_mean": 0.040926642885262314
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.35718540440906177,
+          "last": 0.3455927073955536,
+          "maximum": 0.5119182467460632,
+          "mean": 0.37410097366029565,
+          "median": 0.37366706132888794,
+          "minimum": 0.28932487964630127,
+          "second_half_mean": 0.39101654291152954
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": true,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 50493,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 154.2749049620841,
+      "condition_id": "lr_5e_5",
+      "episodes": 651,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.5030495272292229,
+          0.6933341482561485
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.6020408163265306
+      },
+      "evaluation_seed": 20261001,
+      "fork_seed": 20263003,
+      "lineage_seed": 20260903,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.4501768350601196,
+          "last": 1.428665041923523,
+          "maximum": 1.7882715463638306,
+          "mean": 1.3573327227072283,
+          "median": 1.3369015455245972,
+          "minimum": 0.7852131128311157,
+          "second_half_mean": 1.264488610354337
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": -0.003229975758586079,
+          "last": 0.08926750719547272,
+          "maximum": 0.11040927469730377,
+          "mean": 0.0007176505195357921,
+          "median": 0.012890607584267855,
+          "minimum": -0.1744326651096344,
+          "second_half_mean": 0.004665276797657663
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.3807429725473577,
+          "last": -1.2459765672683716,
+          "maximum": -1.1477609872817993,
+          "mean": -1.446894038807262,
+          "median": -1.3790468573570251,
+          "minimum": -2.0976977348327637,
+          "second_half_mean": -1.5130451050671665
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.4261777319691398,
+          "last": 0.44494447112083435,
+          "maximum": 0.4693366587162018,
+          "mean": 0.4280196265740828,
+          "median": 0.42377156019210815,
+          "minimum": 0.4022693634033203,
+          "second_half_mean": 0.4298615211790258
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.0030599157431773732,
+          "last": 0.003201828031773791,
+          "maximum": 0.005561945444292825,
+          "mean": 0.003017663333499142,
+          "median": 0.0031374523733199225,
+          "minimum": 0.001357455226918901,
+          "second_half_mean": 0.0029754109238209103
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.02691666291913042,
+          "last": 0.025803722500290515,
+          "maximum": 0.0560413343189299,
+          "mean": 0.024649518299142817,
+          "median": 0.0242073128053786,
+          "minimum": 0.012037036801619386,
+          "second_half_mean": 0.022382373679155212
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.33907681837823095,
+          "last": 0.2974035825048174,
+          "maximum": 0.3628287762403488,
+          "mean": 0.3286647609499529,
+          "median": 0.3291044160723686,
+          "minimum": 0.29557977865139645,
+          "second_half_mean": 0.31825270352167484
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.4521311117940043,
+          "last": 0.2681258703661267,
+          "maximum": 0.5505345718515874,
+          "mean": 0.42969135577482337,
+          "median": 0.4261751884711533,
+          "minimum": 0.2681258703661267,
+          "second_half_mean": 0.40725159975564257
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.9099025974025974,
+          "last": 1.0,
+          "maximum": 1.0,
+          "mean": 0.9349296536796536,
+          "median": 0.9285714285714286,
+          "minimum": 0.7857142857142857,
+          "second_half_mean": 0.95995670995671
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 0.8715489727255457,
+          "last": 1.0260804678712572,
+          "maximum": 1.0997413013662611,
+          "mean": 0.9017673306836387,
+          "median": 0.9045213106132689,
+          "minimum": 0.760140041510264,
+          "second_half_mean": 0.9319856886417319
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 1.640943256291476,
+          "last": 2.2006337642669678,
+          "maximum": 2.57320499420166,
+          "mean": 1.699610547585921,
+          "median": 1.72068589925766,
+          "minimum": 1.1163057088851929,
+          "second_half_mean": 1.7582778388803655
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": -0.016286337416436626,
+          "last": -0.03158496275344597,
+          "maximum": 0.024190500378608704,
+          "mean": -0.010141491839643989,
+          "median": -0.010338135601376138,
+          "minimum": -0.056613205320900306,
+          "second_half_mean": -0.003996646262851349
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": 0.05247725732624531,
+          "last": 0.13764755427837372,
+          "maximum": 0.2199070006608963,
+          "mean": 0.049215951511128384,
+          "median": 0.059224892407655716,
+          "minimum": -0.1819247454404831,
+          "second_half_mean": 0.04595464569601146
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5780184648253701,
+          "last": 0.5201008915901184,
+          "maximum": 0.6196478605270386,
+          "mean": 0.5695063851096414,
+          "median": 0.5763305425643921,
+          "minimum": 0.5191778540611267,
+          "second_half_mean": 0.5609943053939126
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": 0.0032299751235934145,
+          "last": -0.08926750719547272,
+          "maximum": 0.1744326651096344,
+          "mean": -0.0007176505407022142,
+          "median": -0.012890606187283993,
+          "minimum": -0.11040927469730377,
+          "second_half_mean": -0.004665276204997843
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.18083729187139508,
+          "last": 0.20658789042915618,
+          "maximum": 0.22222369643194334,
+          "mean": 0.18464164321060855,
+          "median": 0.18271809736532824,
+          "minimum": 0.16182872715095678,
+          "second_half_mean": 0.18844599454982197
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.055707232568899846,
+          "last": 0.0483800545334816,
+          "maximum": 0.23863756656646729,
+          "mean": 0.048498301609387534,
+          "median": 0.04965687170624733,
+          "minimum": -0.16451534628868103,
+          "second_half_mean": 0.04128937064987523
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.39697876843539154,
+          "last": 0.36315128207206726,
+          "maximum": 0.4714638590812683,
+          "mean": 0.398931007493626,
+          "median": 0.3942936062812805,
+          "minimum": 0.3451904058456421,
+          "second_half_mean": 0.4008832465518605
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 50864,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 157.32066572183066,
+      "condition_id": "lr_5e_5",
+      "episodes": 721,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.3930921034542956,
+          0.5872695289971671
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.4897959183673469
+      },
+      "evaluation_seed": 20261003,
+      "fork_seed": 20263005,
+      "lineage_seed": 20260905,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 22,
+          "first_half_mean": 1.5418615016070278,
+          "last": 1.3828918933868408,
+          "maximum": 1.780613660812378,
+          "mean": 1.4861178127202122,
+          "median": 1.4698261618614197,
+          "minimum": 1.1020381450653076,
+          "second_half_mean": 1.4303741238333962
+        },
+        "advantage_raw_mean": {
+          "count": 22,
+          "first_half_mean": 0.016028950668194077,
+          "last": 0.13717669248580933,
+          "maximum": 0.14657028019428253,
+          "mean": 0.013923807852816853,
+          "median": 0.0075432960875332355,
+          "minimum": -0.14907099306583405,
+          "second_half_mean": 0.011818665037439629
+        },
+        "advantage_raw_min": {
+          "count": 22,
+          "first_half_mean": -1.3888265869834207,
+          "last": -1.5416386127471924,
+          "maximum": -1.062156319618225,
+          "mean": -1.4245800375938416,
+          "median": -1.3973727226257324,
+          "minimum": -1.9562463760375977,
+          "second_half_mean": -1.4603334882042625
+        },
+        "advantage_raw_std": {
+          "count": 22,
+          "first_half_mean": 0.46581021222201263,
+          "last": 0.42028841376304626,
+          "maximum": 0.5416313409805298,
+          "mean": 0.45959562063217163,
+          "median": 0.4587848633527756,
+          "minimum": 0.41655659675598145,
+          "second_half_mean": 0.45338102904233063
+        },
+        "approx_kl": {
+          "count": 22,
+          "first_half_mean": 0.005866534043546811,
+          "last": 0.005183234214533357,
+          "maximum": 0.024104635427493044,
+          "mean": 0.007015538311981941,
+          "median": 0.006318497567855033,
+          "minimum": 0.0033965221487665693,
+          "second_half_mean": 0.00816454258041707
+        },
+        "clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.029532017609553984,
+          "last": 0.027015793782133216,
+          "maximum": 0.038961038242892494,
+          "mean": 0.029697548461565703,
+          "median": 0.02898142549231147,
+          "minimum": 0.01880424333333955,
+          "second_half_mean": 0.029863079313577425
+        },
+        "entropy": {
+          "count": 22,
+          "first_half_mean": 0.3098590470914975,
+          "last": 0.2924871891736984,
+          "maximum": 0.34660511783191134,
+          "mean": 0.30185982207787826,
+          "median": 0.29874880319195135,
+          "minimum": 0.2652134345844388,
+          "second_half_mean": 0.293860597064259
+        },
+        "explained_variance": {
+          "count": 22,
+          "first_half_mean": 0.35378062333860755,
+          "last": 0.3047259389214263,
+          "maximum": 0.5025742523335422,
+          "mean": 0.3559823583873953,
+          "median": 0.3766718513070555,
+          "minimum": 0.05417776119150586,
+          "second_half_mean": 0.3581840934361829
+        },
+        "grad_clip_fraction": {
+          "count": 22,
+          "first_half_mean": 0.9867424242424242,
+          "last": 0.9285714285714286,
+          "maximum": 1.0,
+          "mean": 0.983495670995671,
+          "median": 1.0,
+          "minimum": 0.9166666666666666,
+          "second_half_mean": 0.9802489177489178
+        },
+        "grad_norm": {
+          "count": 22,
+          "first_half_mean": 1.1573156431897893,
+          "last": 0.9973111365522657,
+          "maximum": 3.793421047074454,
+          "mean": 1.251885089406429,
+          "median": 1.124201012464861,
+          "minimum": 0.9403407648205757,
+          "second_half_mean": 1.3464545356230688
+        },
+        "grad_norm_max": {
+          "count": 22,
+          "first_half_mean": 2.4867027456110176,
+          "last": 1.8908913135528564,
+          "maximum": 38.56664276123047,
+          "mean": 3.893496112389998,
+          "median": 2.148834466934204,
+          "minimum": 1.4502226114273071,
+          "second_half_mean": 5.3002894791689785
+        },
+        "policy_loss": {
+          "count": 22,
+          "first_half_mean": 0.022623739578736972,
+          "last": 0.013973279590053218,
+          "maximum": 0.13407741952687502,
+          "mean": 0.00552681606092583,
+          "median": 0.0022702868528930204,
+          "minimum": -0.04549826269171068,
+          "second_half_mean": -0.01157010745688531
+        },
+        "return_mean": {
+          "count": 22,
+          "first_half_mean": 0.017214391041885723,
+          "last": 0.2936538755893707,
+          "maximum": 0.2936538755893707,
+          "mean": 0.051276431334289635,
+          "median": 0.06709901988506317,
+          "minimum": -0.19337689876556396,
+          "second_half_mean": 0.08533847162669356
+        },
+        "return_std": {
+          "count": 22,
+          "first_half_mean": 0.5821661027995023,
+          "last": 0.5040450692176819,
+          "maximum": 0.6216816306114197,
+          "mean": 0.5761477026072416,
+          "median": 0.5815218985080719,
+          "minimum": 0.5040450692176819,
+          "second_half_mean": 0.5701293024149808
+        },
+        "value_bias": {
+          "count": 22,
+          "first_half_mean": -0.016028950922191143,
+          "last": -0.13717669248580933,
+          "maximum": 0.14907099306583405,
+          "mean": -0.013923807810484008,
+          "median": -0.007543294923380017,
+          "minimum": -0.14657028019428253,
+          "second_half_mean": -0.011818664698776874
+        },
+        "value_loss": {
+          "count": 22,
+          "first_half_mean": 0.21998655577734502,
+          "last": 0.1907080246933869,
+          "maximum": 0.29728985329469043,
+          "mean": 0.21486324500151432,
+          "median": 0.20894423127174377,
+          "minimum": 0.1793210506439209,
+          "second_half_mean": 0.20973993422568363
+        },
+        "value_mean": {
+          "count": 22,
+          "first_half_mean": 0.0011854376643896103,
+          "last": 0.1564771682024002,
+          "maximum": 0.1564771682024002,
+          "mean": 0.03735262274064801,
+          "median": 0.04623275808990002,
+          "minimum": -0.12539394199848175,
+          "second_half_mean": 0.07351980781690641
+        },
+        "value_std": {
+          "count": 22,
+          "first_half_mean": 0.37917246330868115,
+          "last": 0.3020179569721222,
+          "maximum": 0.4271969497203827,
+          "mean": 0.3731521286747672,
+          "median": 0.37808361649513245,
+          "minimum": 0.3020179569721222,
+          "second_half_mean": 0.36713179404085333
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 51349,
+      "truncation_rate": 0.0
+    },
+    {
+      "agent_steps_per_second": 153.64846112691933,
+      "condition_id": "lr_5e_5",
+      "episodes": 686,
+      "evaluation": {
+        "confidence_interval_95": [
+          0.3930921034542956,
+          0.5872695289971671
+        ],
+        "games": 98,
+        "truncated_rate": 0.0,
+        "win_rate": 0.4897959183673469
+      },
+      "evaluation_seed": 20261005,
+      "fork_seed": 20263007,
+      "lineage_seed": 20260907,
+      "metric_series": {
+        "advantage_raw_max": {
+          "count": 23,
+          "first_half_mean": 1.5144174749200994,
+          "last": 1.4098485708236694,
+          "maximum": 1.8110679388046265,
+          "mean": 1.4693413013997285,
+          "median": 1.497135043144226,
+          "minimum": 0.779874861240387,
+          "second_half_mean": 1.4280214756727219
+        },
+        "advantage_raw_mean": {
+          "count": 23,
+          "first_half_mean": 0.00572650439359925,
+          "last": 0.13695208728313446,
+          "maximum": 0.13695208728313446,
+          "mean": -0.0046083135732814026,
+          "median": -0.018538163974881172,
+          "minimum": -0.17019608616828918,
+          "second_half_mean": -0.014081896709588667
+        },
+        "advantage_raw_min": {
+          "count": 23,
+          "first_half_mean": -1.4335650964216753,
+          "last": -1.306891679763794,
+          "maximum": -1.0053101778030396,
+          "mean": -1.4461114251095315,
+          "median": -1.518263578414917,
+          "minimum": -1.7863132953643799,
+          "second_half_mean": -1.4576122264067333
+        },
+        "advantage_raw_std": {
+          "count": 23,
+          "first_half_mean": 0.42841972546143964,
+          "last": 0.4406435489654541,
+          "maximum": 0.49134665727615356,
+          "mean": 0.4348874364210212,
+          "median": 0.43737107515335083,
+          "minimum": 0.400692343711853,
+          "second_half_mean": 0.44081617146730423
+        },
+        "approx_kl": {
+          "count": 23,
+          "first_half_mean": 0.008067105125661785,
+          "last": 0.006340716106300855,
+          "maximum": 0.019900256389712316,
+          "mean": 0.008735797851298093,
+          "median": 0.007400564582612248,
+          "minimum": 0.0042183854570263515,
+          "second_half_mean": 0.009348766183131376
+        },
+        "clip_fraction": {
+          "count": 23,
+          "first_half_mean": 0.04081085007126793,
+          "last": 0.033358320737651354,
+          "maximum": 0.056594489412712244,
+          "mean": 0.037677032084086876,
+          "median": 0.03740157525964433,
+          "minimum": 0.023103749117048322,
+          "second_half_mean": 0.03480436559583757
+        },
+        "entropy": {
+          "count": 23,
+          "first_half_mean": 0.3554099823461112,
+          "last": 0.36156695149838924,
+          "maximum": 0.3806539823611577,
+          "mean": 0.34298880135748483,
+          "median": 0.3408604810635249,
+          "minimum": 0.3088829964399338,
+          "second_half_mean": 0.3316027187845773
+        },
+        "explained_variance": {
+          "count": 23,
+          "first_half_mean": 0.41976024422130803,
+          "last": 0.37007948509207356,
+          "maximum": 0.5406223729071664,
+          "mean": 0.408922379243084,
+          "median": 0.43182174583242106,
+          "minimum": 0.1615933044606519,
+          "second_half_mean": 0.39898766967971205
+        },
+        "grad_clip_fraction": {
+          "count": 23,
+          "first_half_mean": 0.9935064935064936,
+          "last": 1.0,
+          "maximum": 1.0,
+          "mean": 0.9914596273291925,
+          "median": 1.0,
+          "minimum": 0.9285714285714286,
+          "second_half_mean": 0.9895833333333334
+        },
+        "grad_norm": {
+          "count": 23,
+          "first_half_mean": 1.1661667353211542,
+          "last": 1.2964071333408356,
+          "maximum": 1.5964681692421436,
+          "mean": 1.1681695160288248,
+          "median": 1.159524992108345,
+          "minimum": 0.9409619782652173,
+          "second_half_mean": 1.1700053983441894
+        },
+        "grad_norm_max": {
+          "count": 23,
+          "first_half_mean": 3.0989325696771797,
+          "last": 2.3001461029052734,
+          "maximum": 10.338741302490234,
+          "mean": 2.8261640745660532,
+          "median": 2.3536794185638428,
+          "minimum": 1.5715075731277466,
+          "second_half_mean": 2.576126287380854
+        },
+        "policy_loss": {
+          "count": 23,
+          "first_half_mean": 0.016938754613410472,
+          "last": 0.012421007500961423,
+          "maximum": 0.24116426496766508,
+          "mean": 0.006465311021866773,
+          "median": -0.0063551366329193115,
+          "minimum": -0.0500505647311608,
+          "second_half_mean": -0.0031353456037149525
+        },
+        "return_mean": {
+          "count": 23,
+          "first_half_mean": 0.007091913329945369,
+          "last": 0.07575150579214096,
+          "maximum": 0.2681638300418854,
+          "mean": 0.010621127928101012,
+          "median": 0.025327110663056374,
+          "minimum": -0.18325915932655334,
+          "second_half_mean": 0.013856241309743686
+        },
+        "return_std": {
+          "count": 23,
+          "first_half_mean": 0.5647830800576643,
+          "last": 0.5551937222480774,
+          "maximum": 0.6144957542419434,
+          "mean": 0.5680021617723547,
+          "median": 0.5701444149017334,
+          "minimum": 0.5135066509246826,
+          "second_half_mean": 0.5709529866774877
+        },
+        "value_bias": {
+          "count": 23,
+          "first_half_mean": -0.005726504224267873,
+          "last": -0.13695208728313446,
+          "maximum": 0.17019610106945038,
+          "mean": 0.004608313937711975,
+          "median": 0.018538162112236023,
+          "minimum": -0.13695208728313446,
+          "second_half_mean": 0.014081897252860168
+        },
+        "value_loss": {
+          "count": 23,
+          "first_half_mean": 0.20391084643552537,
+          "last": 0.20885859709233046,
+          "maximum": 0.3352313020732254,
+          "mean": 0.20028807496503534,
+          "median": 0.1921334575329508,
+          "minimum": 0.16549364539484182,
+          "second_half_mean": 0.19696720111708613
+        },
+        "value_mean": {
+          "count": 23,
+          "first_half_mean": 0.0013654083013534546,
+          "last": -0.06120055913925171,
+          "maximum": 0.15697336196899414,
+          "mean": 0.015229443253939162,
+          "median": -0.00047524450928904116,
+          "minimum": -0.14758551120758057,
+          "second_half_mean": 0.02793814196047606
+        },
+        "value_std": {
+          "count": 23,
+          "first_half_mean": 0.38153545693917706,
+          "last": 0.3639936149120331,
+          "maximum": 0.4497123062610626,
+          "mean": 0.37976518532504205,
+          "median": 0.37577196955680847,
+          "minimum": 0.2992803752422333,
+          "second_half_mean": 0.3781424363454183
+        }
+      },
+      "persistent_alerts": {
+        "approx_kl": false,
+        "clip_fraction": false
+      },
+      "safety_passed": true,
+      "trained_agent_steps": 51933,
+      "truncation_rate": 0.0
+    }
+  ],
+  "schema_version": 1
+}

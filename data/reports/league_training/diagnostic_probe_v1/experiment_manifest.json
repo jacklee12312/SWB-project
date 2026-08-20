@@ -1,0 +1,216 @@
+{
+  "alert_policy": {
+    "consecutive_updates": 3,
+    "critic_majority_count": 4,
+    "critic_unhealthy_condition": "second-half mean explained_variance <= 0",
+    "immediate_stop_conditions": [
+      "non-finite required metric",
+      "illegal action",
+      "action-mask mismatch",
+      "training exception"
+    ],
+    "thresholds": {
+      "approx_kl": 0.03,
+      "clip_fraction": 0.3,
+      "grad_clip_fraction": 0.5
+    }
+  },
+  "code": {
+    "git_branch": "feature/league-core",
+    "git_commit": "ca66bed8ceb13715bcf8457c9a57ccd7b98fa34c",
+    "note": "training/evaluation code hashes are frozen; the orchestration script and documentation may be uncommitted",
+    "source_file_sha256": {
+      "scripts/evaluate_ppo.py": "4fd2861aff4c964b99d6effb77a79f8168bec8fe9bda8202aa9db982be50f46f",
+      "scripts/train_ppo.py": "7e71126bcd3997e9da323bdffe8de7f07ac22c13ead2148e0c0dfc92800c8131",
+      "swb/rl/opponents.py": "7ff6aaf6f958d92da17e2bf574c792f4ef808ea97105ab92a023e79acb1d5af0",
+      "swb/rl/policy.py": "f53575c87fbcd355b8bb9276b922163adc48fbf482c44561c4cbb63ba977d6d9",
+      "swb/rl/ppo.py": "e180a381b86e90d9f80449041a3deea06f69122606a00bf1a5f61be66faee37f"
+    }
+  },
+  "evaluation": {
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "full_matchup_matrix": true,
+    "games_per_lineage": 98,
+    "max_agent_steps": 512,
+    "opponent": "own frozen G1 source checkpoint",
+    "seed_count": 1,
+    "seed_partition": "PFSP tuning partition; final held-out seeds untouched"
+  },
+  "experiment_id": "ppo_diagnostic_probe_v1",
+  "immutable": true,
+  "lineages": [
+    {
+      "evaluation_seed": 20261001,
+      "lineage_seed": 20260903,
+      "output_checkpoint": "data/checkpoints/ppo_diagnostic_probe_v1/seed_20260903/final.pt",
+      "requested_additional_agent_steps": 100000,
+      "source_agent_steps": 1251592,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260903/final.pt",
+      "source_checkpoint_sha256": "c3b7b689cd9d8ebece200edec37f666488e55dfe4dcaf6f58ca547f67c39a5ae",
+      "target_agent_steps": 1351592,
+      "training_fork_seed": 20263003
+    },
+    {
+      "evaluation_seed": 20261002,
+      "lineage_seed": 20260904,
+      "output_checkpoint": "data/checkpoints/ppo_diagnostic_probe_v1/seed_20260904/final.pt",
+      "requested_additional_agent_steps": 100000,
+      "source_agent_steps": 1250138,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260904/final.pt",
+      "source_checkpoint_sha256": "261dc0daaef9c12cd595aea37ec6f78563c2f802694897d9e964f65f190e3f12",
+      "target_agent_steps": 1350138,
+      "training_fork_seed": 20263004
+    },
+    {
+      "evaluation_seed": 20261003,
+      "lineage_seed": 20260905,
+      "output_checkpoint": "data/checkpoints/ppo_diagnostic_probe_v1/seed_20260905/final.pt",
+      "requested_additional_agent_steps": 100000,
+      "source_agent_steps": 1252604,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260905/final.pt",
+      "source_checkpoint_sha256": "b967adbb6dc1234002d089f8d14aec9bbbfd2a6f3b8ccdfe1940fa82e34792bd",
+      "target_agent_steps": 1352604,
+      "training_fork_seed": 20263005
+    },
+    {
+      "evaluation_seed": 20261004,
+      "lineage_seed": 20260906,
+      "output_checkpoint": "data/checkpoints/ppo_diagnostic_probe_v1/seed_20260906/final.pt",
+      "requested_additional_agent_steps": 100000,
+      "source_agent_steps": 1251765,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260906/final.pt",
+      "source_checkpoint_sha256": "8c3da19d22b8a3618c52963c17c27c7fcb8fa45a0be52ddd2aba7f7236911e4b",
+      "target_agent_steps": 1351765,
+      "training_fork_seed": 20263006
+    },
+    {
+      "evaluation_seed": 20261005,
+      "lineage_seed": 20260907,
+      "output_checkpoint": "data/checkpoints/ppo_diagnostic_probe_v1/seed_20260907/final.pt",
+      "requested_additional_agent_steps": 100000,
+      "source_agent_steps": 1251450,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260907/final.pt",
+      "source_checkpoint_sha256": "37d81b4984f1fddc1db4ca2a35c861059526bc4306db84449b50ffa4eba687c4",
+      "target_agent_steps": 1351450,
+      "training_fork_seed": 20263007
+    },
+    {
+      "evaluation_seed": 20261006,
+      "lineage_seed": 20260908,
+      "output_checkpoint": "data/checkpoints/ppo_diagnostic_probe_v1/seed_20260908/final.pt",
+      "requested_additional_agent_steps": 100000,
+      "source_agent_steps": 1251217,
+      "source_checkpoint": "data/checkpoints/ppo_evolving_league/generation_001/seed_20260908/final.pt",
+      "source_checkpoint_sha256": "ed82c9230e4a62bb20ada59ce6c307f0a1f34575bee46b16fd3e30fbb2f528bc",
+      "target_agent_steps": 1351217,
+      "training_fork_seed": 20263008
+    }
+  ],
+  "purpose": "distinguish critic failure, aggressive PPO updates, and normal seed/opponent-sampling divergence before further scaling",
+  "report_kind": "ppo_diagnostic_probe_experiment_manifest",
+  "required_update_metrics": [
+    "policy_loss",
+    "value_loss",
+    "entropy",
+    "explained_variance",
+    "value_mean",
+    "value_std",
+    "return_mean",
+    "return_std",
+    "value_bias",
+    "advantage_raw_mean",
+    "advantage_raw_std",
+    "advantage_raw_min",
+    "advantage_raw_max",
+    "approx_kl",
+    "clip_fraction",
+    "grad_norm",
+    "grad_norm_max",
+    "grad_clip_fraction"
+  ],
+  "schema_version": 1,
+  "shared_opponent_manifest": {
+    "active_latest_weight": 0.7,
+    "evaluation_anchor_weight": 0.0,
+    "historical_archive_weight": 0.3,
+    "path": "data/reports/league_training/diagnostic_probe_v1/shared_opponent_manifest.json",
+    "sha256": "fdfbdfcdd2bd47440acdc0932b6491faaf96f74ed4efa02d18e69b49020fc1e5"
+  },
+  "source_population_manifest": {
+    "generation": 1,
+    "path": "data/reports/league_training/generations/generation_001/population_manifest.json",
+    "sha256": "2796d9cb9e29dde217114f8f1ce8f71da2083757cd0c672c29936cbff25779ba"
+  },
+  "training": {
+    "additional_agent_steps_per_lineage": 100000,
+    "central_inference_batch_wait_ms": 3.0,
+    "checkpoint_interval_agent_steps": 100000,
+    "device": "cuda",
+    "new_auxiliary_objectives": [],
+    "opponent_batching_mode": "episode_seed_clustered",
+    "rollout_worker_threads": 2,
+    "rollout_workers": 7,
+    "serial": true,
+    "source_hyperparameters": {
+      "attention_heads": 8,
+      "card_embedding_dim": 128,
+      "central_inference_batch_wait_seconds": 0.003,
+      "clip_ratio": 0.2,
+      "entropy_coefficient": 0.01,
+      "feedforward_dim": 1024,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden_size": 512,
+      "learning_rate": 0.0001,
+      "match_setup": "official",
+      "max_agent_steps_per_episode": 256,
+      "max_game_turns": 200,
+      "max_grad_norm": 0.5,
+      "minibatch_sequences": 8,
+      "model_dim": 256,
+      "observation_version": "v4.1",
+      "opponent_batching_mode": "episode_seed_clustered",
+      "opponent_current_weight": 0.0,
+      "opponent_decks": [],
+      "opponent_external_weight": 1.0,
+      "opponent_fixed_weight": 0.0,
+      "opponent_historical_weight": 0.0,
+      "opponent_max_history": 4,
+      "opponent_model_cache_max_bytes": 536870912,
+      "opponent_model_cache_size": 7,
+      "opponent_random_weight": 0.0,
+      "opponent_snapshot_interval_steps": 250000,
+      "policy_architecture": "entity_action_v1",
+      "profile_central_timing": false,
+      "profile_ipc_timing": false,
+      "profile_learner_timing": false,
+      "rollout_result_timeout_seconds": 120.0,
+      "rollout_steps": 2048,
+      "rollout_worker_torch_threads": 2,
+      "rollout_workers": 7,
+      "sequence_length": 32,
+      "training_class_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "training_deck": null,
+      "transformer_layers": 4,
+      "update_epochs": 2,
+      "value_coefficient": 0.5
+    },
+    "sparse_terminal_reward": true
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "report_kind": "mcts_persistent_process_pipeline_benchmark",
+  "configuration": {
+    "checkpoint": "data\\checkpoints\\perf_experiments\\mcts_pipeline_local_smoke.pt",
+    "device": "cuda",
+    "class_id": 6,
+    "seed": 20260819,
+    "repeats": 2,
+    "determinizations": 1,
+    "simulations_per_determinization": 2,
+    "max_depth": 2,
+    "leaf_batch_size": 1,
+    "process_workers": 2
+  },
+  "parity": {
+    "all_results_identical": true,
+    "per_repeat": [
+      true,
+      true
+    ],
+    "per_batched_root": [
+      true,
+      true
+    ],
+    "selected_actions": {
+      "local": [
+        0,
+        0
+      ],
+      "sequential_process": [
+        0,
+        0
+      ],
+      "shared_multi_root": [
+        0,
+        0
+      ]
+    }
+  },
+  "timing": {
+    "local_seconds": 0.2460228999843821,
+    "process_startup_seconds": 3.2017506000120193,
+    "persistent_search_seconds": 0.058600999996997416,
+    "shared_multi_root_search_seconds": 0.03571830003056675,
+    "search_speedup": 4.198271360505585,
+    "multi_root_vs_sequential_process_speedup": 1.6406435901722163,
+    "amortized_speedup_including_startup": 0.07545900877184586
+  },
+  "execution": {
+    "worker_pids": [
+      62788,
+      67032
+    ],
+    "local_maximum_evaluator_batch_size": 1,
+    "process_maximum_evaluator_batch_size": 1,
+    "multi_root_maximum_evaluator_batch_size": 2,
+    "local_evaluator_batches": 4,
+    "process_evaluator_batches": 4,
+    "process_ipc_round_trips": 4,
+    "multi_root_shared_ipc_round_trips": 2,
+    "first_search_workspace_clones": 1,
+    "later_search_workspace_clones": [
+      0
+    ]
+  }
+}

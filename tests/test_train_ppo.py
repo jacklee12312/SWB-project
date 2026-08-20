@@ -1,21 +1,38 @@
 from __future__ import annotations
 
+import tempfile
 import unittest
 from dataclasses import asdict
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from scripts.train_ppo import (
     RUNTIME_OVERRIDE_FIELDS,
     _periodic_checkpoint_due,
     _periodic_checkpoint_path,
+    _resume_config_overrides,
     _resume_runtime_config,
     _runtime_override_report,
+    _timed_checkpoint_save,
 )
 from swb.rl.ppo import PPOConfig
 from swb.rl.policy import ENTITY_ACTION_POLICY_ARCHITECTURE
 
 
 class TrainPPOCommandTests(unittest.TestCase):
+    def test_resume_ppo_overrides_are_explicit(self) -> None:
+        arguments = SimpleNamespace(
+            resume_runtime_overrides=False,
+            resume_opponent_pool_overrides=False,
+            resume_learning_rate=5e-5,
+            resume_max_grad_norm=1.0,
+        )
+        self.assertEqual(
+            _resume_config_overrides(arguments),
+            {"learning_rate": 5e-5, "max_grad_norm": 1.0},
+        )
+
     def test_resume_runtime_override_changes_only_runtime_fields(
         self,
     ) -> None:
@@ -57,6 +74,22 @@ class TrainPPOCommandTests(unittest.TestCase):
                 "rollout_workers",
                 "rollout_worker_torch_threads",
                 "central_inference_batch_wait_seconds",
+                "opponent_model_cache_size",
+                "opponent_model_cache_max_bytes",
+                "opponent_search_probability",
+                "opponent_search_determinizations",
+                "opponent_search_simulations",
+                "opponent_search_max_depth",
+                "opponent_search_c_puct",
+                "opponent_search_root_uniform_prior_mix",
+                "opponent_search_leaf_batch_size",
+                "opponent_search_tree_workers",
+                "opponent_search_process_workers",
+                "opponent_search_reuse_determinized_environment",
+                "opponent_search_batch_wait_seconds",
+                "learner_search_probability",
+                "learner_search_temperature",
+                "learner_search_policy_coefficient",
             },
         )
 
@@ -86,6 +119,30 @@ class TrainPPOCommandTests(unittest.TestCase):
                 "step_000000123456.pt"
             ),
         )
+
+    def test_timed_checkpoint_save_records_kind_size_and_duration(self) -> None:
+        trainer = SimpleNamespace(agent_steps=123)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checkpoint.pt"
+
+            def fake_save(target, unused_trainer) -> None:
+                self.assertIs(unused_trainer, trainer)
+                target.write_bytes(b"checkpoint")
+
+            with patch(
+                "scripts.train_ppo.save_checkpoint_atomic",
+                side_effect=fake_save,
+            ):
+                record = _timed_checkpoint_save(
+                    path,
+                    trainer,
+                    kind="periodic",
+                )
+
+        self.assertEqual(record["kind"], "periodic")
+        self.assertEqual(record["agent_steps"], 123)
+        self.assertEqual(record["size_bytes"], len(b"checkpoint"))
+        self.assertGreaterEqual(record["elapsed_seconds"], 0.0)
 
 
 if __name__ == "__main__":
