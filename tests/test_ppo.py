@@ -704,6 +704,18 @@ class PPOTrainerTests(unittest.TestCase):
                 timing["opponent_search_service_maximum_roots_per_batch"],
                 2.0,
             )
+            self.assertGreater(
+                timing["opponent_search_service_tree_template_cache_hits"],
+                0.0,
+            )
+            self.assertEqual(
+                timing["opponent_search_service_tree_template_cache_misses"],
+                0.0,
+            )
+            self.assertEqual(
+                timing["opponent_search_service_tree_template_payload_bytes"],
+                0.0,
+            )
             self.assertEqual(
                 trainer.opponent_search_metrics["completed_decisions"],
                 timing["opponent_search_completed_decisions"],

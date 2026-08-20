@@ -236,10 +236,13 @@ Relevant design documents:
   per episode and sending only later dynamic snapshots raised the same
   six-lineage D4/S8 configuration from 199.02 to 221.72 summed steps/s and cut
   repeated worker-to-central search payload bytes by 80.26%, with identical
-  search attempts/completions and zero executor resets. Cross-trainer service
-  ownership is deferred until a fresh profile justifies centralizing six
-  distinct learner models; cached parent-to-tree-worker templates and broader
-  determinization coverage are the next lower-risk levers.
+  search attempts/completions and zero executor resets. Matching LRU caches on
+  the parent and persistent tree processes then removed the complete template
+  from 83.92% of tree commands. The strict same-search-count run improved from
+  221.72 to 226.17 summed steps/s and from 172.24 to 177.73 end-to-end; a repeat
+  reached 235.45 and 189.84 respectively, with zero executor resets. The next
+  performance lever is cross-trainer per-GPU batching or a lighter search
+  state; broader determinization coverage remains the correctness lever.
 - The next correctness slice is a public belief ledger for generated/fused and
   deck-mutated states. The next performance gate is a cross-trainer per-GPU
   MCTS service with one CPU pool and frozen-model cache. Workstation settings
@@ -468,11 +471,14 @@ contracts.
 - Snapshot/restore/clone is correct and deterministic, but its payload and clone
   cost have not been optimized for high-branching tactical search.
 - Known-deck information-set PUCT is implemented, but generated/fused hidden
-  cards, deck mutations, redundant parent-to-tree-worker template transfers,
-  and a production tactical search layer remain incomplete. Structural
-  preflight prevents expected blockers from serializing snapshots or
-  restarting the persistent CPU pool; episode-scoped compact snapshots now
-  remove repeated static worker-to-central payloads.
+  cards, deck mutations, a production cross-process cross-trainer search
+  broker, and a production tactical search layer remain incomplete. The
+  same-process cross-seed prototype routes models correctly but failed its
+  throughput gate and remains opt-in. Structural preflight prevents expected
+  blockers from serializing snapshots or restarting the persistent CPU pool;
+  episode-scoped compact snapshots remove repeated static worker-to-central
+  payloads, and matching parent/tree LRU caches remove repeated complete
+  templates from the inner search command path.
 
 ## Deferred Work After The Two Active Stages
 

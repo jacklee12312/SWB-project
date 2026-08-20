@@ -35,7 +35,9 @@ from swb.search.ppo_evaluator import (
     PPOPolicyValueEvaluator,
     RecurrentEvaluatorState,
     concatenate_encoded_leaf_batches,
+    concatenate_encoded_leaf_results,
     recurrent_state_to_numpy,
+    slice_encoded_leaf_batch,
     slice_encoded_leaf_results,
 )
 
@@ -43,7 +45,7 @@ from swb.search.ppo_evaluator import (
 @dataclass(frozen=True)
 class _SearchCommand:
     compatibility: tuple[object, ...]
-    template_pickle: bytes
+    template_pickle: bytes | None
     indexed_snapshots: tuple[tuple[int, EnvironmentSnapshot], ...]
     root_player: int
     root_legal_actions: tuple[int, ...]
@@ -64,6 +66,12 @@ class _IndexedSearchCommand:
 @dataclass(frozen=True)
 class _SearchBatchCommand:
     searches: tuple[_IndexedSearchCommand, ...]
+
+
+@dataclass(frozen=True)
+class _PartitionedLeafBatch:
+    batch: PPOEncodedLeafBatch
+    partitions: tuple[tuple[int, int, int], ...]
 
 
 @dataclass(frozen=True)
@@ -89,6 +97,27 @@ class PPOKnownDeckMCTSRequest:
 _WORKSPACE_COMPATIBILITY_CACHE_SIZE = 32
 
 
+def _compatibility_cache_key(
+    compatibility: tuple[object, ...],
+) -> bytes:
+    return pickle.dumps(
+        compatibility,
+        protocol=pickle.HIGHEST_PROTOCOL,
+    )
+
+
+def _seed_workspace_cache(
+    template: ShadowverseEnv,
+) -> OrderedDict[bytes, tuple[ShadowverseEnv, list[ShadowverseEnv]]]:
+    compatibility = template.snapshot().core.compatibility
+    return OrderedDict((
+        (
+            _compatibility_cache_key(compatibility),
+            (template, []),
+        ),
+    ))
+
+
 def _workspace_pool_for(
     command: _SearchCommand,
     workspace_cache: OrderedDict[
@@ -99,12 +128,13 @@ def _workspace_pool_for(
 ) -> tuple[list[ShadowverseEnv], int]:
     """Return reusable workspaces for one deck/configuration contract."""
 
-    cache_key = pickle.dumps(
-        command.compatibility,
-        protocol=pickle.HIGHEST_PROTOCOL,
-    )
+    cache_key = _compatibility_cache_key(command.compatibility)
     cached = workspace_cache.get(cache_key)
     if cached is None:
+        if command.template_pickle is None:
+            raise RuntimeError(
+                "MCTS worker template cache missed without a template payload"
+            )
         template = pickle.loads(command.template_pickle)
         if template.snapshot().core.compatibility != command.compatibility:
             raise ValueError("MCTS command template compatibility mismatch")
@@ -329,17 +359,30 @@ def _worker_search_batch(
             for (_, _, search, context), count in zip(active, counts)
         ]
         flat_pending = [item for wave in waves for item in wave]
-        requests = tuple(
-            PolicyValueRequest(
-                env=item.env,
-                player=int(item.player),
-                state=item.node.evaluator_state,
+        requests: list[PolicyValueRequest] = []
+        partitions: list[tuple[int, int, int]] = []
+        for (search_index, _, _, _), wave in zip(active, waves):
+            start = len(requests)
+            requests.extend(
+                PolicyValueRequest(
+                    env=item.env,
+                    player=int(item.player),
+                    state=item.node.evaluator_state,
+                )
+                for item in wave
+                if item.terminal_value is None
             )
-            for item in flat_pending
-            if item.terminal_value is None
-        )
+            stop = len(requests)
+            if stop > start:
+                partitions.append((search_index, start, stop))
         if requests:
-            connection.send(("leaves", codec.encode(requests)))
+            connection.send((
+                "leaves",
+                _PartitionedLeafBatch(
+                    batch=codec.encode(requests),
+                    partitions=tuple(partitions),
+                ),
+            ))
             response_kind, response = connection.recv()
             if response_kind != "evaluations":
                 raise RuntimeError(
@@ -394,9 +437,7 @@ def _worker_main(
     try:
         template = pickle.loads(template_pickle)
         codec = PPOLeafBatchCodec(pickle.loads(flattener_pickle))
-        workspace_cache: OrderedDict[
-            bytes, tuple[ShadowverseEnv, list[ShadowverseEnv]]
-        ] = OrderedDict()
+        workspace_cache = _seed_workspace_cache(template)
         connection.send(("ready", None))
         while True:
             kind, payload = connection.recv()
@@ -406,7 +447,7 @@ def _worker_main(
                 if not isinstance(payload, bytes):
                     raise TypeError("MCTS worker reconfiguration must be bytes")
                 template = pickle.loads(payload)
-                workspace_cache.clear()
+                workspace_cache = _seed_workspace_cache(template)
                 connection.send(
                     ("reconfigured", template.snapshot().core.compatibility)
                 )
@@ -479,6 +520,15 @@ class PersistentPPOKnownDeckMCTSExecutor:
         self._processes: list[mp.Process] = []
         self._closed = False
         self._broken = False
+        initial_cache_key = _compatibility_cache_key(self._compatibility)
+        self._worker_template_cache_keys: list[OrderedDict[bytes, None]] = [
+            OrderedDict(((initial_cache_key, None),))
+            for _ in range(process_workers)
+        ]
+        self._search_command_template_cache_hits = 0
+        self._search_command_template_cache_misses = 0
+        self._search_command_template_serializations = 0
+        self._search_command_template_payload_bytes = 0
         template_pickle = pickle.dumps(
             template_env,
             protocol=pickle.HIGHEST_PROTOCOL,
@@ -537,6 +587,47 @@ class PersistentPPOKnownDeckMCTSExecutor:
             for process in self._processes
             if process.pid is not None and process.is_alive()
         )
+
+    @property
+    def search_template_cache_metrics(self) -> dict[str, int]:
+        """Return cumulative parent-to-tree-worker template transport counts."""
+
+        return {
+            "cache_hits": self._search_command_template_cache_hits,
+            "cache_misses": self._search_command_template_cache_misses,
+            "serializations": self._search_command_template_serializations,
+            "payload_bytes": self._search_command_template_payload_bytes,
+        }
+
+    def _template_payload_for_worker(
+        self,
+        worker_index: int,
+        *,
+        compatibility: tuple[object, ...],
+        template_env: ShadowverseEnv,
+        serialized_templates: dict[bytes, bytes],
+    ) -> bytes | None:
+        cache_key = _compatibility_cache_key(compatibility)
+        worker_cache = self._worker_template_cache_keys[worker_index]
+        if cache_key in worker_cache:
+            worker_cache.move_to_end(cache_key)
+            self._search_command_template_cache_hits += 1
+            return None
+
+        payload = serialized_templates.get(cache_key)
+        if payload is None:
+            payload = pickle.dumps(
+                template_env,
+                protocol=pickle.HIGHEST_PROTOCOL,
+            )
+            serialized_templates[cache_key] = payload
+            self._search_command_template_serializations += 1
+        worker_cache[cache_key] = None
+        while len(worker_cache) > _WORKSPACE_COMPATIBILITY_CACHE_SIZE:
+            worker_cache.popitem(last=False)
+        self._search_command_template_cache_misses += 1
+        self._search_command_template_payload_bytes += len(payload)
+        return payload
 
     def compatible_with(self, env: ShadowverseEnv) -> bool:
         return env.snapshot().core.compatibility == self._compatibility
@@ -599,6 +690,11 @@ class PersistentPPOKnownDeckMCTSExecutor:
             self._broken = True
             raise
         self._compatibility = compatibility
+        cache_key = _compatibility_cache_key(compatibility)
+        self._worker_template_cache_keys = [
+            OrderedDict(((cache_key, None),))
+            for _ in self._connections
+        ]
 
     def search(
         self,
@@ -624,8 +720,10 @@ class PersistentPPOKnownDeckMCTSExecutor:
     def search_many(
         self,
         requests: Sequence[PPOKnownDeckMCTSRequest],
+        *,
+        evaluators: Sequence[PPOPolicyValueEvaluator] | None = None,
     ) -> tuple[MCTSResult, ...]:
-        """Search roots with one CPU/GPU pipeline, including different decks."""
+        """Search roots with shared trees and correctly routed PPO evaluators."""
 
         if not requests:
             raise ValueError("at least one MCTS request is required")
@@ -633,6 +731,21 @@ class PersistentPPOKnownDeckMCTSExecutor:
             raise RuntimeError("persistent MCTS executor is closed")
         if self._broken:
             raise RuntimeError("persistent MCTS executor is broken")
+        evaluators_by_search = (
+            tuple(self.evaluator for _ in requests)
+            if evaluators is None
+            else tuple(evaluators)
+        )
+        if len(evaluators_by_search) != len(requests):
+            raise ValueError("evaluators must match the MCTS request count")
+        for evaluator in evaluators_by_search:
+            if evaluator.flattener.size != self.evaluator.flattener.size:
+                raise ValueError("MCTS evaluator observation size changed")
+            if (
+                evaluator.flattener.card_slots
+                != self.evaluator.flattener.card_slots
+            ):
+                raise ValueError("MCTS evaluator card-slot layout changed")
         started = time.perf_counter()
         root_actions_by_search: list[tuple[int, ...]] = []
         audits_by_search: list[list[KnownDeckDeterminizationAudit]] = []
@@ -640,7 +753,6 @@ class PersistentPPOKnownDeckMCTSExecutor:
             list[tuple[int, EnvironmentSnapshot]]
         ] = []
         compatibilities_by_search: list[tuple[object, ...]] = []
-        template_pickles_by_search: list[bytes] = []
         total_worlds = 0
         for request in requests:
             env = request.env
@@ -677,12 +789,7 @@ class PersistentPPOKnownDeckMCTSExecutor:
 
             environment_snapshot = env.snapshot()
             compatibility = environment_snapshot.core.compatibility
-            template_pickle = pickle.dumps(
-                env,
-                protocol=pickle.HIGHEST_PROTOCOL,
-            )
             compatibilities_by_search.append(compatibility)
-            template_pickles_by_search.append(template_pickle)
 
             audits: list[KnownDeckDeterminizationAudit] = []
             indexed_snapshots: list[tuple[int, EnvironmentSnapshot]] = []
@@ -714,6 +821,7 @@ class PersistentPPOKnownDeckMCTSExecutor:
                 task_index += 1
 
         active = set(range(active_count))
+        serialized_templates: dict[bytes, bytes] = {}
         for worker_index in active:
             indexed_commands: list[_IndexedSearchCommand] = []
             for search_index, snapshots in sorted(
@@ -725,7 +833,14 @@ class PersistentPPOKnownDeckMCTSExecutor:
                     search_index=search_index,
                     command=_SearchCommand(
                         compatibility=compatibilities_by_search[search_index],
-                        template_pickle=template_pickles_by_search[search_index],
+                        template_pickle=self._template_payload_for_worker(
+                            worker_index,
+                            compatibility=(
+                                compatibilities_by_search[search_index]
+                            ),
+                            template_env=request.env,
+                            serialized_templates=serialized_templates,
+                        ),
                         indexed_snapshots=tuple(snapshots),
                         root_player=request.root_player,
                         root_legal_actions=(
@@ -771,8 +886,7 @@ class PersistentPPOKnownDeckMCTSExecutor:
                         messages[index] = connection.recv()
                         pending.remove(index)
 
-                leaf_indices: list[int] = []
-                leaf_batches: list[PPOEncodedLeafBatch] = []
+                leaf_payloads: dict[int, _PartitionedLeafBatch] = {}
                 for index in sorted(messages):
                     kind, payload = messages[index]
                     if kind == "error":
@@ -800,41 +914,95 @@ class PersistentPPOKnownDeckMCTSExecutor:
                         active.remove(index)
                         continue
                     if kind != "leaves" or not isinstance(
-                        payload, PPOEncodedLeafBatch
+                        payload, _PartitionedLeafBatch
                     ):
                         raise RuntimeError(
                             f"unexpected MCTS worker message {kind!r}"
                         )
-                    leaf_indices.append(index)
-                    leaf_batches.append(payload)
+                    leaf_payloads[index] = payload
 
-                if leaf_batches:
-                    combined = concatenate_encoded_leaf_batches(leaf_batches)
-                    evaluated = self.evaluator.evaluate_encoded(combined)
-                    aggregate_metrics.evaluator_batches += 1
-                    aggregate_metrics.evaluated_leaves += len(combined)
-                    aggregate_metrics.maximum_evaluator_batch_size = max(
-                        aggregate_metrics.maximum_evaluator_batch_size,
-                        len(combined),
-                    )
-                    ipc_round_trips += 1
-                    offset = 0
-                    for index, batch in zip(leaf_indices, leaf_batches):
-                        stop = offset + len(batch)
-                        self._connections[index].send(
-                            (
-                                "evaluations",
-                                slice_encoded_leaf_results(
-                                    evaluated,
-                                    offset,
+                if leaf_payloads:
+                    evaluator_groups: OrderedDict[
+                        int,
+                        tuple[
+                            PPOPolicyValueEvaluator,
+                            list[tuple[int, int, PPOEncodedLeafBatch]],
+                        ],
+                    ] = OrderedDict()
+                    for worker_index, payload in sorted(
+                        leaf_payloads.items()
+                    ):
+                        for partition_index, (
+                            search_index,
+                            start,
+                            stop,
+                        ) in enumerate(payload.partitions):
+                            evaluator = evaluators_by_search[search_index]
+                            evaluator_key = id(evaluator.model)
+                            if evaluator_key not in evaluator_groups:
+                                evaluator_groups[evaluator_key] = (
+                                    evaluator,
+                                    [],
+                                )
+                            evaluator_groups[evaluator_key][1].append((
+                                worker_index,
+                                partition_index,
+                                slice_encoded_leaf_batch(
+                                    payload.batch,
+                                    start,
                                     stop,
                                 ),
-                            )
+                            ))
+
+                    partition_results: dict[
+                        tuple[int, int], PPOEncodedLeafResults
+                    ] = {}
+                    for evaluator, partitions in evaluator_groups.values():
+                        combined = concatenate_encoded_leaf_batches([
+                            partition[2] for partition in partitions
+                        ])
+                        evaluated = evaluator.evaluate_encoded(combined)
+                        aggregate_metrics.evaluator_batches += 1
+                        aggregate_metrics.evaluated_leaves += len(combined)
+                        aggregate_metrics.maximum_evaluator_batch_size = max(
+                            aggregate_metrics.maximum_evaluator_batch_size,
+                            len(combined),
                         )
-                        offset = stop
-                    if offset != len(evaluated):
-                        raise RuntimeError(
-                            "central PPO result partition mismatch"
+                        offset = 0
+                        for worker_index, partition_index, batch in partitions:
+                            stop = offset + len(batch)
+                            partition_results[(
+                                worker_index,
+                                partition_index,
+                            )] = slice_encoded_leaf_results(
+                                evaluated,
+                                offset,
+                                stop,
+                            )
+                            offset = stop
+                        if offset != len(evaluated):
+                            raise RuntimeError(
+                                "model-specific PPO result partition mismatch"
+                            )
+
+                    ipc_round_trips += 1
+                    for worker_index, payload in sorted(
+                        leaf_payloads.items()
+                    ):
+                        results = [
+                            partition_results[(
+                                worker_index,
+                                partition_index,
+                            )]
+                            for partition_index in range(
+                                len(payload.partitions)
+                            )
+                        ]
+                        self._connections[worker_index].send(
+                            (
+                                "evaluations",
+                                concatenate_encoded_leaf_results(results),
+                            )
                         )
         except BaseException:
             self._broken = True

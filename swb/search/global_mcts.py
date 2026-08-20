@@ -26,9 +26,9 @@ class _QueuedSearch:
 class GlobalPPOKnownDeckMCTSService:
     """One asynchronous CPU-tree/GPU-leaf service shared by rollout games.
 
-    Requests using the same policy model and engine compatibility contract are
-    coalesced. The service thread advances their trees together while rollout
-    workers whose games do not need search can continue producing transitions.
+    Requests using compatible policy architectures and engine contracts are
+    coalesced even when they belong to different seed models. Tree leaves are
+    routed back to the model that owns each root before results are reassembled.
     """
 
     def __init__(
@@ -65,12 +65,18 @@ class GlobalPPOKnownDeckMCTSService:
             "service_batches": 0.0,
             "roots_in_batches": 0.0,
             "maximum_roots_per_batch": 0.0,
+            "models_in_batches": 0.0,
+            "maximum_models_per_batch": 0.0,
             "search_seconds": 0.0,
             "simulations": 0.0,
             "evaluator_batches": 0.0,
             "evaluated_leaves": 0.0,
             "maximum_evaluator_batch_size": 0.0,
             "ipc_round_trips": 0.0,
+            "tree_template_cache_hits": 0.0,
+            "tree_template_cache_misses": 0.0,
+            "tree_template_serializations": 0.0,
+            "tree_template_payload_bytes": 0.0,
         }
         self._closed = False
         self._thread.start()
@@ -95,7 +101,28 @@ class GlobalPPOKnownDeckMCTSService:
 
     @staticmethod
     def _compatible(left: _QueuedSearch, right: _QueuedSearch) -> bool:
-        return left.evaluator.model is right.evaluator.model
+        model_fields = (
+            "architecture",
+            "input_size",
+            "action_size",
+            "hidden_size",
+            "card_embedding_dim",
+            "model_dim",
+        )
+        return (
+            type(left.evaluator.model) is type(right.evaluator.model)
+            and all(
+                getattr(left.evaluator.model, field, None)
+                == getattr(right.evaluator.model, field, None)
+                for field in model_fields
+            )
+            and left.evaluator.flattener.size
+            == right.evaluator.flattener.size
+            and left.evaluator.flattener.card_slots
+            == right.evaluator.flattener.card_slots
+            and getattr(left.evaluator.model, "action_size", None)
+            == getattr(right.evaluator.model, "action_size", None)
+        )
 
     def _run(self) -> None:
         executor: PersistentPPOKnownDeckMCTSExecutor | None = None
@@ -153,9 +180,17 @@ class GlobalPPOKnownDeckMCTSService:
                         )
                     else:
                         executor.set_evaluator(evaluator)
+                    template_metrics_before = (
+                        executor.search_template_cache_metrics
+                    )
                     results = executor.search_many(tuple(
                         item.request for item in batch
+                    ), evaluators=tuple(
+                        item.evaluator for item in batch
                     ))
+                    template_metrics_after = (
+                        executor.search_template_cache_metrics
+                    )
                 except BaseException as exc:
                     with self._metrics_lock:
                         self._metrics["failed_decisions"] += float(len(batch))
@@ -191,6 +226,14 @@ class GlobalPPOKnownDeckMCTSService:
                         self._metrics["maximum_roots_per_batch"],
                         float(len(batch)),
                     )
+                    model_count = float(len({
+                        id(item.evaluator.model) for item in batch
+                    }))
+                    self._metrics["models_in_batches"] += model_count
+                    self._metrics["maximum_models_per_batch"] = max(
+                        self._metrics["maximum_models_per_batch"],
+                        model_count,
+                    )
                     self._metrics["search_seconds"] += elapsed
                     self._metrics["simulations"] += float(sum(
                         result.total_simulations for result in results
@@ -208,6 +251,16 @@ class GlobalPPOKnownDeckMCTSService:
                     self._metrics["ipc_round_trips"] += float(
                         shared.ipc_round_trips
                     )
+                    for metric in (
+                        "cache_hits",
+                        "cache_misses",
+                        "serializations",
+                        "payload_bytes",
+                    ):
+                        self._metrics[f"tree_template_{metric}"] += float(
+                            template_metrics_after[metric]
+                            - template_metrics_before[metric]
+                        )
         finally:
             if executor is not None:
                 executor.close()

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import unittest
+from collections import OrderedDict
 from dataclasses import dataclass
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -30,8 +31,11 @@ from swb.search.mcts import (
 from swb.search.multiprocess_mcts import (
     PPOKnownDeckMCTSRequest,
     PersistentPPOKnownDeckMCTSExecutor,
+    _SearchCommand,
+    _workspace_pool_for,
 )
 from swb.search.ppo_evaluator import (
+    NumpyRecurrentEvaluatorState,
     PPOLeafBatchCodec,
     PPOPolicyValueEvaluator,
     recurrent_state_to_numpy,
@@ -317,6 +321,80 @@ class _BatchUniformEvaluator(_UniformEvaluator):
 
 
 class GlobalMCTSServiceTests(unittest.TestCase):
+    def test_service_batches_compatible_requests_from_distinct_models(
+        self,
+    ) -> None:
+        class FakeModel:
+            action_size = 3
+
+        class FakeExecutor:
+            received_evaluators = None
+
+            def __init__(self, template, evaluator, **kwargs) -> None:
+                del template, evaluator, kwargs
+
+            def set_evaluator(self, evaluator) -> None:
+                del evaluator
+
+            @property
+            def search_template_cache_metrics(self):
+                return {
+                    "cache_hits": 0,
+                    "cache_misses": 0,
+                    "serializations": 0,
+                    "payload_bytes": 0,
+                }
+
+            def search_many(self, requests, *, evaluators=None):
+                type(self).received_evaluators = evaluators
+                return tuple(
+                    SimpleNamespace(
+                        total_simulations=2,
+                        evaluator_batches=2,
+                        evaluated_leaves=4,
+                        maximum_evaluator_batch_size=2,
+                        ipc_round_trips=1,
+                    )
+                    for _ in requests
+                )
+
+            def close(self) -> None:
+                pass
+
+        flattener = SimpleNamespace(size=4, card_slots=2)
+        first_evaluator = SimpleNamespace(
+            model=FakeModel(), flattener=flattener
+        )
+        second_evaluator = SimpleNamespace(
+            model=FakeModel(), flattener=flattener
+        )
+        request = SimpleNamespace(env=object())
+        with patch(
+            "swb.search.global_mcts.PersistentPPOKnownDeckMCTSExecutor",
+            FakeExecutor,
+        ):
+            service = GlobalPPOKnownDeckMCTSService(
+                process_workers=1,
+                batch_wait_seconds=0.05,
+                max_batch_size=2,
+            )
+            try:
+                first = service.submit(request, first_evaluator)
+                second = service.submit(request, second_evaluator)
+                first.result(timeout=2.0)
+                second.result(timeout=2.0)
+                metrics = service.metrics
+            finally:
+                service.close()
+
+        self.assertEqual(
+            FakeExecutor.received_evaluators,
+            (first_evaluator, second_evaluator),
+        )
+        self.assertEqual(metrics["service_batches"], 1.0)
+        self.assertEqual(metrics["maximum_roots_per_batch"], 2.0)
+        self.assertEqual(metrics["maximum_models_per_batch"], 2.0)
+
     def test_determinization_rejection_keeps_process_executor_hot(self) -> None:
         class FakeExecutor:
             instances = 0
@@ -330,7 +408,17 @@ class GlobalMCTSServiceTests(unittest.TestCase):
             def set_evaluator(self, evaluator) -> None:
                 del evaluator
 
-            def search_many(self, requests):
+            @property
+            def search_template_cache_metrics(self):
+                return {
+                    "cache_hits": max(0, self.calls - 1),
+                    "cache_misses": 0,
+                    "serializations": 0,
+                    "payload_bytes": 0,
+                }
+
+            def search_many(self, requests, *, evaluators=None):
+                self.last_evaluators = evaluators
                 self.calls += 1
                 if self.calls == 1:
                     raise KnownDeckDeterminizationError("expected blocker")
@@ -373,6 +461,8 @@ class GlobalMCTSServiceTests(unittest.TestCase):
                 metrics = service.metrics
                 self.assertEqual(metrics["recoverable_rejections"], 1.0)
                 self.assertEqual(metrics["executor_resets"], 0.0)
+                self.assertEqual(metrics["tree_template_cache_hits"], 1.0)
+                self.assertEqual(metrics["tree_template_cache_misses"], 0.0)
             finally:
                 service.close()
 
@@ -381,6 +471,33 @@ class GlobalMCTSServiceTests(unittest.TestCase):
 
 
 class MCTSTests(unittest.TestCase):
+    def test_tree_worker_cache_miss_requires_template_payload(self) -> None:
+        env = environment()
+        compatibility = env.snapshot().core.compatibility
+        command = _SearchCommand(
+            compatibility=compatibility,
+            template_pickle=None,
+            indexed_snapshots=(),
+            root_player=0,
+            root_legal_actions=(0,),
+            evaluator_state=NumpyRecurrentEvaluatorState(hidden_by_player=()),
+            simulations=1,
+            max_depth=1,
+            c_puct=1.5,
+            root_uniform_prior_mix=0.0,
+            leaf_batch_size=1,
+        )
+
+        with self.assertRaisesRegex(
+            RuntimeError,
+            "cache missed without a template payload",
+        ):
+            _workspace_pool_for(
+                command,
+                OrderedDict(),
+                required_workspaces=1,
+            )
+
     def test_optimized_known_deck_search_batches_and_preserves_live_state(self) -> None:
         env = environment()
         original = env._core.deterministic_fingerprint()
@@ -571,6 +688,7 @@ class MCTSTests(unittest.TestCase):
                 evaluator_state=state,
                 config=config,
             )
+            cache_metrics = executor.search_template_cache_metrics
         finally:
             executor.close()
 
@@ -582,6 +700,10 @@ class MCTSTests(unittest.TestCase):
         self.assertGreaterEqual(first.maximum_evaluator_batch_size, 2)
         self.assertGreater(first.workspace_clones, 0)
         self.assertEqual(second.workspace_clones, 0)
+        self.assertEqual(cache_metrics["cache_hits"], 4)
+        self.assertEqual(cache_metrics["cache_misses"], 0)
+        self.assertEqual(cache_metrics["serializations"], 0)
+        self.assertEqual(cache_metrics["payload_bytes"], 0)
         self.assertEqual(executor.worker_pids, ())
 
     def test_persistent_processes_can_reconfigure_between_episodes(self) -> None:
@@ -657,9 +779,13 @@ class MCTSTests(unittest.TestCase):
                 evaluator_state=second_evaluator.initial_state(),
                 config=config,
             )
+            cache_metrics = executor.search_template_cache_metrics
             self.assertEqual(executor.worker_pids, worker_pids)
             self.assertTrue(result.persistent_processes_used)
             self.assertTrue(executor.compatible_with(second_env))
+            self.assertEqual(cache_metrics["cache_hits"], 2)
+            self.assertEqual(cache_metrics["cache_misses"], 0)
+            self.assertEqual(cache_metrics["serializations"], 0)
         finally:
             executor.close()
 
@@ -716,6 +842,80 @@ class MCTSTests(unittest.TestCase):
         self.assertEqual(results[0].actions, results[1].actions)
         self.assertGreaterEqual(results[0].maximum_evaluator_batch_size, 4)
 
+    def test_process_executor_routes_each_root_to_its_own_model(self) -> None:
+        class RecordingEvaluator(PPOPolicyValueEvaluator):
+            def __init__(self, **kwargs) -> None:
+                super().__init__(**kwargs)
+                self.batch_sizes: list[int] = []
+
+            def evaluate_encoded(self, batch):
+                self.batch_sizes.append(len(batch))
+                return super().evaluate_encoded(batch)
+
+        env = environment()
+        flattener = ObservationFlattener.from_observation(env.observation())
+
+        def evaluator(seed: int) -> RecordingEvaluator:
+            torch.manual_seed(seed)
+            model = RecurrentMaskedActorCritic(
+                flattener.size,
+                action_size=env.ACTION_SIZE,
+                hidden_size=16,
+                card_vocabulary_size=len(env.card_vocabulary),
+                card_slot_count=flattener.card_slots,
+                card_embedding_dim=4,
+            )
+            model.eval()
+            return RecordingEvaluator(
+                model=model,
+                flattener=flattener,
+                device=torch.device("cpu"),
+            )
+
+        first_evaluator = evaluator(541)
+        second_evaluator = evaluator(542)
+        config = MCTSConfig(
+            determinizations=1,
+            simulations_per_determinization=2,
+            max_depth=2,
+            seed=543,
+            leaf_batch_size=1,
+            tree_workers=1,
+        )
+        executor = PersistentPPOKnownDeckMCTSExecutor(
+            env,
+            first_evaluator,
+            process_workers=2,
+        )
+        try:
+            results = executor.search_many(
+                (
+                    PPOKnownDeckMCTSRequest(
+                        env=env,
+                        root_player=0,
+                        evaluator_state=first_evaluator.initial_state(),
+                        config=config,
+                    ),
+                    PPOKnownDeckMCTSRequest(
+                        env=env.clone(),
+                        root_player=0,
+                        evaluator_state=second_evaluator.initial_state(),
+                        config=config,
+                    ),
+                ),
+                evaluators=(first_evaluator, second_evaluator),
+            )
+        finally:
+            executor.close()
+
+        self.assertEqual(len(results), 2)
+        self.assertTrue(first_evaluator.batch_sizes)
+        self.assertTrue(second_evaluator.batch_sizes)
+        self.assertEqual(
+            sum(first_evaluator.batch_sizes),
+            sum(second_evaluator.batch_sizes),
+        )
+
     def test_process_executor_batches_roots_with_different_decks(self) -> None:
         torch.manual_seed(54)
         first_env = environment()
@@ -763,7 +963,7 @@ class MCTSTests(unittest.TestCase):
             process_workers=2,
         )
         try:
-            results = executor.search_many((
+            requests = (
                 PPOKnownDeckMCTSRequest(
                     env=first_env,
                     root_player=0,
@@ -776,12 +976,27 @@ class MCTSTests(unittest.TestCase):
                     evaluator_state=evaluator.initial_state(),
                     config=config,
                 ),
-            ))
+            )
+            results = executor.search_many(requests)
+            first_metrics = executor.search_template_cache_metrics
+            executor.search_many(requests)
+            second_metrics = executor.search_template_cache_metrics
         finally:
             executor.close()
 
         self.assertEqual(len(results), 2)
         self.assertGreaterEqual(results[0].maximum_evaluator_batch_size, 4)
+        self.assertEqual(first_metrics["cache_hits"], 2)
+        self.assertEqual(first_metrics["cache_misses"], 2)
+        self.assertEqual(first_metrics["serializations"], 1)
+        self.assertGreater(first_metrics["payload_bytes"], 0)
+        self.assertEqual(second_metrics["cache_misses"], 2)
+        self.assertEqual(second_metrics["serializations"], 1)
+        self.assertEqual(
+            second_metrics["payload_bytes"],
+            first_metrics["payload_bytes"],
+        )
+        self.assertEqual(second_metrics["cache_hits"], 6)
 
     def test_tree_search_discovers_immediate_terminal_win(self) -> None:
         stats = run_mcts(

@@ -31,6 +31,7 @@ NVML_550_LIBRARY = "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.54.15"
 RUNTIME_SOURCE_FILES = (
     "scripts/run_server_ppo_mcts_opponent_10m.py",
     "scripts/train_ppo.py",
+    "scripts/train_ppo_gpu_group.py",
     "swb/rl/checkpoint.py",
     "swb/rl/ppo.py",
     "swb/rl/vector_rollout.py",
@@ -272,6 +273,23 @@ def main() -> None:
         default=2.0,
     )
     parser.add_argument("--jobs-per-gpu", type=int, default=JOBS_PER_GPU)
+    parser.add_argument(
+        "--shared-search-per-gpu",
+        action="store_true",
+        help=(
+            "run all lineages assigned to one GPU in one process and share "
+            "one multi-model CPU-tree/GPU-leaf MCTS service"
+        ),
+    )
+    parser.add_argument(
+        "--shared-search-process-workers",
+        type=int,
+        default=0,
+        help=(
+            "CPU tree processes in each per-GPU service; zero uses "
+            "search-process-workers multiplied by jobs-per-gpu"
+        ),
+    )
     args = parser.parse_args()
     if args.smoke_steps is not None and args.additional_steps is not None:
         parser.error("--smoke-steps and --additional-steps are mutually exclusive")
@@ -293,6 +311,21 @@ def main() -> None:
             parser.error(f"--{name.replace('_', '-')} must be positive")
     if args.search_process_workers < 0:
         parser.error("--search-process-workers cannot be negative")
+    if args.shared_search_process_workers < 0:
+        parser.error("--shared-search-process-workers cannot be negative")
+    if args.shared_search_per_gpu and args.use_mps:
+        parser.error("per-GPU shared search runs one process and cannot use MPS")
+    if args.shared_search_per_gpu and args.rollout_workers <= 1:
+        parser.error("per-GPU shared search requires --rollout-workers > 1")
+    if (
+        args.shared_search_per_gpu
+        and args.shared_search_process_workers <= 0
+        and args.search_process_workers <= 0
+    ):
+        parser.error(
+            "per-GPU shared search requires positive shared or per-job "
+            "search process workers"
+        )
     if args.central_inference_batch_wait_ms < 0:
         parser.error("--central-inference-batch-wait-ms cannot be negative")
     if args.search_batch_wait_ms < 0:
@@ -372,6 +405,12 @@ def main() -> None:
         },
         "runtime": {
             "jobs_per_gpu": args.jobs_per_gpu,
+            "shared_search_per_gpu": args.shared_search_per_gpu,
+            "shared_search_process_workers": (
+                args.shared_search_process_workers
+                if args.shared_search_process_workers > 0
+                else args.search_process_workers * args.jobs_per_gpu
+            ),
             "rollout_workers": args.rollout_workers,
             "central_inference_batch_wait_ms": (
                 args.central_inference_batch_wait_ms
@@ -450,50 +489,162 @@ def main() -> None:
             os.environ["LD_LIBRARY_PATH"] = CUDA_COMPAT_LIBRARY_PATH
             os.environ["LD_PRELOAD"] = NVML_550_LIBRARY
             base.start_mps()
-        for job in jobs:
-            stdout = Path(job["metrics"]).with_suffix(".log").open(
-                "a", encoding="utf-8"
-            )
-            stderr = Path(job["metrics"]).with_suffix(".stderr.log").open(
-                "a", encoding="utf-8"
-            )
-            process = subprocess.Popen(
-                _command(
-                    python=runtime_root / "envs/swb-py311/bin/python",
-                    resume=Path(job["parent"]),
-                    checkpoint=Path(job["checkpoint"]),
-                    metrics=Path(job["metrics"]),
-                    target_steps=int(job["target_steps"]),
-                    manifest=Path(job["manifest"]),
-                    search_target=args.search_target,
-                    search_probability=args.search_probability,
-                    search_determinizations=args.search_determinizations,
-                    search_simulations=args.search_simulations,
-                    search_max_depth=args.search_max_depth,
-                    search_root_uniform_mix=args.search_root_uniform_mix,
-                    search_leaf_batch_size=args.search_leaf_batch_size,
-                    search_process_workers=args.search_process_workers,
-                    rollout_workers=args.rollout_workers,
-                    central_inference_batch_wait_ms=(
-                        args.central_inference_batch_wait_ms
+        if args.shared_search_per_gpu:
+            jobs_by_gpu: dict[int, list[dict[str, object]]] = {}
+            for job in jobs:
+                jobs_by_gpu.setdefault(int(job["gpu"]), []).append(job)
+            for gpu, gpu_jobs in sorted(jobs_by_gpu.items()):
+                grouped_jobs = []
+                for job in gpu_jobs:
+                    command = _command(
+                        python=runtime_root / "envs/swb-py311/bin/python",
+                        resume=Path(job["parent"]),
+                        checkpoint=Path(job["checkpoint"]),
+                        metrics=Path(job["metrics"]),
+                        target_steps=int(job["target_steps"]),
+                        manifest=Path(job["manifest"]),
+                        search_target=args.search_target,
+                        search_probability=args.search_probability,
+                        search_determinizations=args.search_determinizations,
+                        search_simulations=args.search_simulations,
+                        search_max_depth=args.search_max_depth,
+                        search_root_uniform_mix=args.search_root_uniform_mix,
+                        search_leaf_batch_size=args.search_leaf_batch_size,
+                        search_process_workers=max(
+                            1, args.search_process_workers
+                        ),
+                        rollout_workers=args.rollout_workers,
+                        central_inference_batch_wait_ms=(
+                            args.central_inference_batch_wait_ms
+                        ),
+                        search_batch_wait_ms=args.search_batch_wait_ms,
+                    )
+                    grouped_jobs.append({
+                        "seed": int(job["seed"]),
+                        "argv": command[5:],
+                        "stdout": str(
+                            Path(job["metrics"]).with_suffix(".log")
+                        ),
+                        "stderr": str(
+                            Path(job["metrics"]).with_suffix(
+                                ".stderr.log"
+                            )
+                        ),
+                    })
+                group_metrics = report_root / "training" / (
+                    f"gpu_{gpu}_shared_search.json"
+                )
+                group_spec_path = report_root / "runtime" / (
+                    f"gpu_{gpu}_shared_search_jobs.json"
+                )
+                shared_process_workers = (
+                    args.shared_search_process_workers
+                    if args.shared_search_process_workers > 0
+                    else args.search_process_workers * len(gpu_jobs)
+                )
+                _atomic_json(group_spec_path, {
+                    "schema_version": 1,
+                    "gpu": gpu,
+                    "metrics_output": str(group_metrics),
+                    "search_service": {
+                        "process_workers": shared_process_workers,
+                        "start_method": "spawn",
+                        "batch_wait_seconds": (
+                            args.search_batch_wait_ms / 1000.0
+                        ),
+                        "max_batch_size": (
+                            args.rollout_workers * len(gpu_jobs)
+                        ),
+                    },
+                    "jobs": grouped_jobs,
+                })
+                stdout = group_metrics.with_suffix(".log").open(
+                    "a", encoding="utf-8"
+                )
+                stderr = group_metrics.with_suffix(".stderr.log").open(
+                    "a", encoding="utf-8"
+                )
+                process = subprocess.Popen(
+                    [
+                        str(runtime_root / "envs/swb-py311/bin/python"),
+                        "-X",
+                        "utf8",
+                        "-m",
+                        "scripts.train_ppo_gpu_group",
+                        "--job-spec",
+                        str(group_spec_path),
+                    ],
+                    cwd=workspace,
+                    env=job_environment(gpu),
+                    stdout=stdout,
+                    stderr=stderr,
+                )
+                process_job: dict[str, object] = {
+                    "seeds": [int(job["seed"]) for job in gpu_jobs],
+                    "gpu": gpu,
+                    "process": process,
+                    "stdout": stdout,
+                    "stderr": stderr,
+                }
+                processes.append(process_job)
+                log(
+                    f"started shared-search seeds={process_job['seeds']} "
+                    f"pid={process.pid} gpu={gpu} "
+                    f"tree_workers={shared_process_workers}"
+                )
+                time.sleep(2)
+        else:
+            for job in jobs:
+                stdout = Path(job["metrics"]).with_suffix(".log").open(
+                    "a", encoding="utf-8"
+                )
+                stderr = Path(job["metrics"]).with_suffix(
+                    ".stderr.log"
+                ).open("a", encoding="utf-8")
+                process = subprocess.Popen(
+                    _command(
+                        python=runtime_root / "envs/swb-py311/bin/python",
+                        resume=Path(job["parent"]),
+                        checkpoint=Path(job["checkpoint"]),
+                        metrics=Path(job["metrics"]),
+                        target_steps=int(job["target_steps"]),
+                        manifest=Path(job["manifest"]),
+                        search_target=args.search_target,
+                        search_probability=args.search_probability,
+                        search_determinizations=args.search_determinizations,
+                        search_simulations=args.search_simulations,
+                        search_max_depth=args.search_max_depth,
+                        search_root_uniform_mix=args.search_root_uniform_mix,
+                        search_leaf_batch_size=args.search_leaf_batch_size,
+                        search_process_workers=args.search_process_workers,
+                        rollout_workers=args.rollout_workers,
+                        central_inference_batch_wait_ms=(
+                            args.central_inference_batch_wait_ms
+                        ),
+                        search_batch_wait_ms=args.search_batch_wait_ms,
                     ),
-                    search_batch_wait_ms=args.search_batch_wait_ms,
-                ),
-                cwd=workspace,
-                env=job_environment(int(job["gpu"])),
-                stdout=stdout,
-                stderr=stderr,
-            )
-            job.update(process=process, stdout=stdout, stderr=stderr)
-            processes.append(job)
-            log(
-                f"started seed={job['seed']} pid={process.pid} gpu={job['gpu']} "
-                f"target_steps={job['target_steps']}"
-            )
-            status["active_jobs"] = [int(row["seed"]) for row in processes]
-            status["state"] = "running"
-            _atomic_json(status_path, status)
-            time.sleep(2)
+                    cwd=workspace,
+                    env=job_environment(int(job["gpu"])),
+                    stdout=stdout,
+                    stderr=stderr,
+                )
+                job.update(
+                    process=process,
+                    stdout=stdout,
+                    stderr=stderr,
+                    seeds=[int(job["seed"])],
+                )
+                processes.append(job)
+                log(
+                    f"started seed={job['seed']} pid={process.pid} "
+                    f"gpu={job['gpu']} target_steps={job['target_steps']}"
+                )
+                time.sleep(2)
+        status["active_jobs"] = [
+            seed for row in processes for seed in row["seeds"]
+        ]
+        status["state"] = "running"
+        _atomic_json(status_path, status)
 
         while processes:
             time.sleep(5)
@@ -507,11 +658,14 @@ def main() -> None:
                 processes.remove(job)
                 if return_code != 0:
                     raise RuntimeError(
-                        f"seed {job['seed']} failed with exit code {return_code}"
+                        f"seeds {job['seeds']} failed with exit code "
+                        f"{return_code}"
                     )
-                log(f"completed seed={job['seed']}")
-                status["completed_jobs"].append(int(job["seed"]))
-                status["active_jobs"] = [int(row["seed"]) for row in processes]
+                log(f"completed seeds={job['seeds']}")
+                status["completed_jobs"].extend(job["seeds"])
+                status["active_jobs"] = [
+                    seed for row in processes for seed in row["seeds"]
+                ]
                 _atomic_json(status_path, status)
         status["state"] = "completed"
         status["completed_at_epoch_seconds"] = time.time()

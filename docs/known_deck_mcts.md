@@ -310,9 +310,80 @@ search targets, and zero executor resets.
 
 The machine-readable comparison is
 `data/reports/known_deck_mcts/server_learner_puct_snapshot_cache_ab_20260820.json`.
-The next lower-risk transport optimization is to stop attaching the same
-complete template to every parent-to-tree-worker search command after that
-compatibility has already been cached by a persistent worker.
+
+### 2026-08-20 tree-worker template-cache A/B
+
+The remaining parent-to-tree-worker command path still attached a complete
+pickled environment to every root even though each persistent tree process
+already cached workspaces by deck/configuration compatibility. The command
+template is now optional. Parent and worker maintain matching 32-entry LRU
+caches, seeded when the process starts or is reconfigured. A full template is
+serialized and sent only when one worker sees a compatibility key for the
+first time; a cache miss without a template fails explicitly. Training timing
+now records cache hits, misses, serializations, and payload bytes.
+
+The same six B-30M lineages and 6 rollout / 2 search / 20 ms D4/S8
+configuration were repeated twice for 4,096 requested steps per lineage. The
+first run exactly matched the compact-snapshot baseline's 13,586 eligible
+decisions, 3,323 attempts, and 2,015 completed targets:
+
+- summed throughput rose from 221.72 to 226.17 steps/s (+2.01%);
+- wall throughput rose from 172.24 to 177.73 steps/s (+3.19%);
+- 3,382 of 4,030 tree commands used the cache, so 83.92% omitted the complete
+  environment; only 324 unique compatibility templates were serialized and
+  sent 648 times across the two tree workers;
+- executor resets remained zero.
+
+An identical repeat reached 235.45 summed and 189.84 wall steps/s, with 3,380
+hits, 648 misses, 324 serializations, and zero resets. It completed 2,014 rather
+than 2,015 search targets, so the first run is the strict like-for-like claim.
+Across both candidates, mean summed throughput was 230.81 steps/s (+4.10%) and
+pooled wall throughput was 183.59 steps/s (+6.59%). The optimization is kept,
+but the conservative demonstrated gain is the first run's +2.01% summed and
++3.19% wall result because short concurrent runs retain host-scheduling noise.
+The machine-readable comparison is
+`data/reports/known_deck_mcts/server_tree_template_cache_ab_20260820.json`.
+
+### 2026-08-20 per-GPU cross-seed service experiment
+
+The first cross-seed implementation places the three trainers assigned to one
+GPU in one process. They borrow one six-process tree service. Each root retains
+its own evaluator, and leaf partitions are grouped by model identity before
+inference and reassembled in original worker order. The service therefore
+never evaluates one seed's leaf with another seed's weights. Trainer shutdown
+also does not close a service still borrowed by sibling lineages. The old
+one-process-per-seed launcher remains the default; the grouped path requires
+`--shared-search-per-gpu`.
+
+A six-lineage server smoke deliberately used a 25% learner-search gate and
+1x16 search so cross-seed batching would be measurable. The implementation
+worked: batches reached all three models on each GPU, averaged 2.02--2.09
+models and 3.59--3.85 roots, and peaked at 15--17 roots. Search completions
+were effectively matched (957 shared versus 959 independent).
+
+The throughput decision was nevertheless a clear rejection:
+
+- summed lineage throughput fell from 240.72 to 107.04 steps/s (-55.53%);
+- full-run wall throughput fell from 169.39 to 88.01 steps/s (-48.04%);
+- median lineage throughput fell from 40.70 to 17.64 steps/s (-56.66%);
+- summed ordinary central-policy forward time rose from 140.49 to 365.59
+  seconds, while worker-message wait rose from 70.60 to 233.19 seconds.
+
+The failure is not incorrect MCTS routing. It comes from putting three complete
+Python trainer loops and their ordinary rollout inference in one process to
+make an in-memory service shareable. That removes process isolation and
+creates much more host/GPU scheduling contention than cross-seed root fusion
+saves. The grouped path is retained only as an opt-in reference and must not
+be used for long training.
+
+The next valid architecture must keep the three seed trainers in separate
+processes and move only the search broker/tree pool across the boundary. That
+requires either bidirectional leaf-evaluation IPC back to each owning trainer,
+or a broker-side model cache with explicit weight-generation synchronization.
+It should be implemented only as a separate candidate with the independent
+240.72 summed / 169.39 wall steps/s run as its acceptance baseline. The
+machine-readable result is
+`data/reports/known_deck_mcts/server_shared_search_per_gpu_ab_20260820.json`.
 
 ## Public hand-belief pipeline
 
@@ -434,6 +505,7 @@ waves.
   leaf fusion saved.
 
 Therefore the per-trainer global service remains opt-in and is not the server
-default. The next performance slice is one MCTS service and frozen-model cache
-per GPU shared by the three lineage trainers on that GPU. This is the level at
-which requests can be pooled without multiplying CPU search pools.
+default. The later same-process per-GPU prototype did pool requests from three
+seed models correctly, but failed its throughput gate. The next admissible
+slice must retain separate trainer processes and share only a cross-process
+search broker/tree pool.

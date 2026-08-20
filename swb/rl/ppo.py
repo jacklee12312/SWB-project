@@ -593,6 +593,7 @@ class PPOTrainer:
         self.hidden_by_player: dict[int, torch.Tensor] = {}
         self.fusion_cancel_guard = FusionCancelActionGuard()
         self._policy_vector_rollout = None
+        self._shared_vector_search_service: Any | None = None
         self._opponent_model_cache: OrderedDict[
             str, MaskedPolicyNetwork
         ] = OrderedDict()
@@ -669,6 +670,30 @@ class PPOTrainer:
         }
         self._validate_external_opponents()
         self._prepare_opponent()
+
+    def set_shared_vector_search_service(self, service: Any) -> None:
+        """Route vector-rollout searches through a caller-owned service."""
+
+        if self.config.rollout_workers <= 1:
+            raise ValueError(
+                "shared vector search requires more than one rollout worker"
+            )
+        if not (
+            self.config.opponent_search_probability > 0
+            or self.config.learner_search_probability > 0
+        ):
+            raise ValueError("shared vector search requires enabled MCTS")
+        if (
+            self._shared_vector_search_service is not None
+            and self._shared_vector_search_service is not service
+        ):
+            raise RuntimeError("trainer already uses another search service")
+        self._shared_vector_search_service = service
+        if self._policy_vector_rollout is not None:
+            self._policy_vector_rollout.set_search_service(
+                service,
+                report_global_metrics=False,
+            )
 
     def _model_structure_sha256(
         self,
@@ -1706,6 +1731,11 @@ class PPOTrainer:
                     ),
                 ),
             )
+            if self._shared_vector_search_service is not None:
+                self._policy_vector_rollout.set_search_service(
+                    self._shared_vector_search_service,
+                    report_global_metrics=False,
+                )
         records: list[_Record] = []
         bootstrap: dict[tuple[int, int], float] = {}
         boundaries: dict[int, str] = {}

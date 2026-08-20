@@ -1172,6 +1172,29 @@ class PolicyVectorRollout:
         self.last_timing: dict[str, float] = {}
         self._inference_lock = threading.Lock()
         self._opponent_search_service = None
+        self._owns_opponent_search_service = False
+        self._report_opponent_search_service_metrics = True
+
+    def set_search_service(
+        self,
+        service: Any,
+        *,
+        report_global_metrics: bool = False,
+    ) -> None:
+        """Borrow a process-wide search service owned by the caller."""
+
+        if self._opponent_search_service is service:
+            self._report_opponent_search_service_metrics = bool(
+                report_global_metrics
+            )
+            return
+        if self._opponent_search_service is not None:
+            raise RuntimeError("vector rollout already owns a search service")
+        self._opponent_search_service = service
+        self._owns_opponent_search_service = False
+        self._report_opponent_search_service_metrics = bool(
+            report_global_metrics
+        )
 
     @property
     def processes(self) -> tuple[mp.Process, ...]:
@@ -1667,6 +1690,8 @@ class PolicyVectorRollout:
                 ),
                 max_batch_size=self.config.worker_count,
             )
+            self._owns_opponent_search_service = True
+            self._report_opponent_search_service_metrics = True
         collect_started = time.perf_counter()
         rollout_startup_started = time.perf_counter()
         self.start()
@@ -1745,7 +1770,10 @@ class PolicyVectorRollout:
         }
         search_service_before = (
             {}
-            if self._opponent_search_service is None
+            if (
+                self._opponent_search_service is None
+                or not self._report_opponent_search_service_metrics
+            )
             else self._opponent_search_service.metrics
         )
 
@@ -2243,7 +2271,10 @@ class PolicyVectorRollout:
             raise RolloutWorkerError(
                 "policy collection retained completed MCTS templates"
             )
-        if self._opponent_search_service is not None:
+        if (
+            self._opponent_search_service is not None
+            and self._report_opponent_search_service_metrics
+        ):
             search_service_after = self._opponent_search_service.metrics
             for key, value in search_service_after.items():
                 search_timing[f"opponent_search_service_{key}"] = float(
@@ -2323,11 +2354,15 @@ class PolicyVectorRollout:
         return ordered
 
     def close(self, *, timeout_seconds: float = 10.0) -> None:
-        if self._opponent_search_service is not None:
+        if (
+            self._opponent_search_service is not None
+            and self._owns_opponent_search_service
+        ):
             self._opponent_search_service.close(
                 timeout_seconds=max(30.0, timeout_seconds)
             )
-            self._opponent_search_service = None
+        self._opponent_search_service = None
+        self._owns_opponent_search_service = False
         for input_queue in self._input_queues:
             input_queue.put(None)
         for process in self._processes:

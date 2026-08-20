@@ -178,6 +178,36 @@ def concatenate_encoded_leaf_batches(
     )
 
 
+def slice_encoded_leaf_batch(
+    batch: PPOEncodedLeafBatch,
+    start: int,
+    stop: int,
+) -> PPOEncodedLeafBatch:
+    return PPOEncodedLeafBatch(
+        observations=batch.observations[start:stop].copy(),
+        card_indices=batch.card_indices[start:stop].copy(),
+        legal_masks=batch.legal_masks[start:stop].copy(),
+        hidden_inputs=batch.hidden_inputs[start:stop].copy(),
+        players=batch.players[start:stop],
+    )
+
+
+def concatenate_encoded_leaf_results(
+    results: Sequence[PPOEncodedLeafResults],
+) -> PPOEncodedLeafResults:
+    if not results:
+        raise ValueError("at least one encoded PPO leaf result is required")
+    return PPOEncodedLeafResults(
+        probabilities=np.concatenate(
+            [result.probabilities for result in results], axis=0
+        ),
+        values=np.concatenate([result.values for result in results], axis=0),
+        next_hidden=np.concatenate(
+            [result.next_hidden for result in results], axis=0
+        ),
+    )
+
+
 def slice_encoded_leaf_results(
     results: PPOEncodedLeafResults,
     start: int,

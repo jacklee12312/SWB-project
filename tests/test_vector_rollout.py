@@ -204,5 +204,25 @@ class VectorRolloutTests(unittest.TestCase):
         active_ids = {process.pid for process in mp.active_children()}
         self.assertFalse(any(process.pid in active_ids for process in processes))
 
+    def test_policy_rollout_does_not_close_borrowed_search_service(self) -> None:
+        class FakeService:
+            def __init__(self) -> None:
+                self.close_calls = 0
+
+            def close(self, **kwargs) -> None:
+                del kwargs
+                self.close_calls += 1
+
+        service = FakeService()
+        rollout = PolicyVectorRollout(
+            self.snapshot,
+            self.config(worker_count=2),
+        )
+        rollout.set_search_service(service)
+        rollout.close()
+
+        self.assertEqual(service.close_calls, 0)
+        self.assertIsNone(rollout._opponent_search_service)
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,7 @@ import time
 from collections import Counter
 from dataclasses import asdict, replace
 from pathlib import Path
+from typing import IO, Any, Sequence
 
 import torch
 
@@ -208,7 +209,14 @@ def _timed_checkpoint_save(
     }
 
 
-def main() -> None:
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    shared_search_service: Any | None = None,
+    output_handle: IO[str] | None = None,
+    stop_event: Any | None = None,
+    start_barrier: Any | None = None,
+) -> dict[str, object]:
     parser = argparse.ArgumentParser(
         description="Train the shared recurrent masked PPO SWB baseline"
     )
@@ -457,7 +465,8 @@ def main() -> None:
         type=float,
         default=1.0,
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    output = sys.stdout if output_handle is None else output_handle
     positive_dimensions = (
         args.total_agent_steps,
         args.rollout_steps,
@@ -736,6 +745,8 @@ def main() -> None:
             device=args.device,
         )
         runtime_overrides = {}
+    if shared_search_service is not None:
+        trainer.set_shared_vector_search_service(shared_search_service)
     if args.total_agent_steps <= trainer.agent_steps:
         parser.error(
             f"target {args.total_agent_steps} must exceed checkpoint progress "
@@ -747,8 +758,15 @@ def main() -> None:
             "compiled_central_inference": True,
             "compile_state": "lazy_warmup_pending",
             "checkpoint_portability": "eager_state_only",
-        }, sort_keys=True), flush=True)
+        }, sort_keys=True), file=output, flush=True)
     atexit.register(trainer.close)
+    try:
+        if start_barrier is not None:
+            start_barrier.wait()
+    except BaseException:
+        trainer.close()
+        atexit.unregister(trainer.close)
+        raise
     starting_matchup_statistics = copy.deepcopy(
         trainer.matchup_statistics
     )
@@ -776,6 +794,8 @@ def main() -> None:
     )
     try:
         while trainer.agent_steps < args.total_agent_steps:
+            if stop_event is not None and stop_event.is_set():
+                raise RuntimeError("grouped PPO training was cancelled")
             records, bootstrap, _ = trainer.collect_rollout()
             update_metrics = trainer.update(records, bootstrap)
             metrics.append(update_metrics)
@@ -788,7 +808,11 @@ def main() -> None:
                     "update": trainer.last_update_timing,
                 },
             }
-            print(json.dumps(progress, sort_keys=True), flush=True)
+            print(
+                json.dumps(progress, sort_keys=True),
+                file=output,
+                flush=True,
+            )
             if _periodic_checkpoint_due(
                 last_checkpoint_steps=last_checkpoint_steps,
                 current_steps=trainer.agent_steps,
@@ -810,7 +834,7 @@ def main() -> None:
                     "periodic_checkpoint": str(periodic_path),
                     "agent_steps": trainer.agent_steps,
                     "save_seconds": checkpoint_save["elapsed_seconds"],
-                }, sort_keys=True), flush=True)
+                }, sort_keys=True), file=output, flush=True)
             if trainer.opponent_pool.snapshot_due(trainer.agent_steps):
                 history_path = history_directory / (
                     f"step_{trainer.agent_steps:012d}.pt"
@@ -850,6 +874,10 @@ def main() -> None:
             trainer,
             kind="final",
         ))
+    except BaseException:
+        trainer.close()
+        atexit.unregister(trainer.close)
+        raise
     finally:
         if system_monitor is not None:
             system_monitor.stop()
@@ -899,6 +927,7 @@ def main() -> None:
         ),
         "torch_version": torch.__version__,
         "device": str(trainer.device),
+        "shared_search_service": shared_search_service is not None,
         "compiled_central_inference": (
             trainer.compiled_central_inference_enabled
         ),
@@ -1029,9 +1058,14 @@ def main() -> None:
     # The full UTF-8 report is authoritative on disk.  Escape non-ASCII in
     # console output so Windows code pages cannot turn a successful monitored
     # run into a late UnicodeEncodeError.
-    print(json.dumps(report, ensure_ascii=True, indent=2))
+    print(
+        json.dumps(report, ensure_ascii=True, indent=2),
+        file=output,
+        flush=True,
+    )
     trainer.close()
     atexit.unregister(trainer.close)
+    return report
 
 
 if __name__ == "__main__":
