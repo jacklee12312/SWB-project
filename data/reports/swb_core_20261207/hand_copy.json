@@ -1,0 +1,485 @@
+[
+  {
+    "case": "入场和进化各复制一张敌方手牌，原件仍在",
+    "seed": 7,
+    "differences": [
+      {
+        "step": 1,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          90021120
+        ],
+        "after": []
+      },
+      {
+        "step": 1,
+        "field": "hidden_n",
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      },
+      {
+        "step": 2,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          90021120,
+          90021120
+        ],
+        "after": []
+      },
+      {
+        "step": 2,
+        "field": "hidden_n",
+        "expected": 2,
+        "before": 0,
+        "after": 2
+      }
+    ]
+  },
+  {
+    "case": "入场和进化各复制一张敌方手牌，原件仍在",
+    "seed": 41,
+    "differences": [
+      {
+        "step": 1,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          90021120
+        ],
+        "after": []
+      },
+      {
+        "step": 1,
+        "field": "hidden_n",
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      },
+      {
+        "step": 2,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          90021120,
+          90021120
+        ],
+        "after": []
+      },
+      {
+        "step": 2,
+        "field": "hidden_n",
+        "expected": 2,
+        "before": 0,
+        "after": 2
+      }
+    ]
+  },
+  {
+    "case": "入场和进化各复制一张敌方手牌，原件仍在",
+    "seed": 97,
+    "differences": [
+      {
+        "step": 1,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          90021120
+        ],
+        "after": []
+      },
+      {
+        "step": 1,
+        "field": "hidden_n",
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      },
+      {
+        "step": 2,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          90021120,
+          90021120
+        ],
+        "after": []
+      },
+      {
+        "step": 2,
+        "field": "hidden_n",
+        "expected": 2,
+        "before": 0,
+        "after": 2
+      }
+    ]
+  },
+  {
+    "case": "两张不同的原始手牌：非公开复制的身份不得出现在对方视角",
+    "seed": 7,
+    "differences": [
+      {
+        "step": 1,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          10001110
+        ],
+        "after": []
+      },
+      {
+        "step": 1,
+        "field": "hidden_n",
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      }
+    ]
+  },
+  {
+    "case": "两张不同的原始手牌：非公开复制的身份不得出现在对方视角",
+    "seed": 41,
+    "differences": [
+      {
+        "step": 1,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          10001110
+        ],
+        "after": []
+      },
+      {
+        "step": 1,
+        "field": "hidden_n",
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      }
+    ]
+  },
+  {
+    "case": "两张不同的原始手牌：非公开复制的身份不得出现在对方视角",
+    "seed": 97,
+    "differences": [
+      {
+        "step": 1,
+        "field": "exposed_hand",
+        "expected": [],
+        "before": [
+          10002120
+        ],
+        "after": []
+      },
+      {
+        "step": 1,
+        "field": "hidden_n",
+        "expected": 1,
+        "before": 0,
+        "after": 1
+      }
+    ]
+  },
+  {
+    "case": "精确复制保留手牌的已变更费用，敌方原件仍保持该费用",
+    "seed": 7,
+    "differences": [
+      {
+        "step": 1,
+        "field": "costs",
+        "expected": [
+          3
+        ],
+        "before": [
+          7
+        ],
+        "after": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "case": "精确复制保留手牌的已变更费用，敌方原件仍保持该费用",
+    "seed": 41,
+    "differences": [
+      {
+        "step": 1,
+        "field": "costs",
+        "expected": [
+          3
+        ],
+        "before": [
+          7
+        ],
+        "after": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "case": "精确复制保留手牌的已变更费用，敌方原件仍保持该费用",
+    "seed": 97,
+    "differences": [
+      {
+        "step": 1,
+        "field": "costs",
+        "expected": [
+          3
+        ],
+        "before": [
+          7
+        ],
+        "after": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "case": "实打法术生成一费燃尽之缘；入场和进化复制均应保留一费",
+    "seed": 7,
+    "differences": [
+      {
+        "step": 6,
+        "field": "costs",
+        "expected": [
+          2,
+          1
+        ],
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          2,
+          1
+        ]
+      },
+      {
+        "step": 7,
+        "field": "costs",
+        "expected": [
+          2,
+          1,
+          1
+        ],
+        "before": [
+          2,
+          3,
+          3
+        ],
+        "after": [
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case": "实打法术生成一费燃尽之缘；入场和进化复制均应保留一费",
+    "seed": 41,
+    "differences": [
+      {
+        "step": 6,
+        "field": "costs",
+        "expected": [
+          2,
+          1
+        ],
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          2,
+          1
+        ]
+      },
+      {
+        "step": 7,
+        "field": "costs",
+        "expected": [
+          2,
+          1,
+          1
+        ],
+        "before": [
+          2,
+          3,
+          3
+        ],
+        "after": [
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case": "实打法术生成一费燃尽之缘；入场和进化复制均应保留一费",
+    "seed": 97,
+    "differences": [
+      {
+        "step": 6,
+        "field": "costs",
+        "expected": [
+          2,
+          1
+        ],
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          2,
+          1
+        ]
+      },
+      {
+        "step": 7,
+        "field": "costs",
+        "expected": [
+          2,
+          1,
+          1
+        ],
+        "before": [
+          2,
+          3,
+          3
+        ],
+        "after": [
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case": "实打人性的爱生成强化实验体；把复制卡打出检验攻击力",
+    "seed": 7,
+    "differences": [
+      {
+        "step": 6,
+        "field": "stats",
+        "expected": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "before": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "after": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": "实打人性的爱生成强化实验体；把复制卡打出检验攻击力",
+    "seed": 41,
+    "differences": [
+      {
+        "step": 6,
+        "field": "stats",
+        "expected": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "before": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "after": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": "实打人性的爱生成强化实验体；把复制卡打出检验攻击力",
+    "seed": 97,
+    "differences": [
+      {
+        "step": 6,
+        "field": "stats",
+        "expected": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "before": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "after": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      }
+    ]
+  }
+]

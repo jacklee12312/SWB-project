@@ -4,7 +4,22 @@ This repository turns `shadowverse_cards.json` into a normalized SQLite card
 database and provides a small two-player environment suitable for early
 reinforcement-learning experiments.
 
-## Current Scope
+## Rust engine for training
+
+The December 2026 training baseline uses the [tested swb-core revision](https://github.com/jacklee12312/swb-core/tree/78a5a2034e43501926ee3fcc24bdad07f01a2eab).
+This revision shares constructed-deck validation across the single-game and
+batch interfaces. Hot Spring Monkey now keeps the source hand card's cost and
+stats on both Fanfare and Evolve, and both copies stay hidden in the opposing
+player's view.
+
+The card-effect suite passed all 732 runs across 270 scenarios covering the 76
+cards in each of sets 9 and 10 and four associated tokens. The [acceptance
+record](data/reports/swb_core_20261207/summary.json) pins the engine revision,
+bundle and tested Windows binding. The [scenario traces](data/reports/swb_core_20261207/card_effects.jsonl)
+record the expected and observed outcomes for each run. The fork's README
+contains the build and test commands.
+
+## Python engine scope
 
 The database currently preserves 826 cards from `shadowverse_cards.json`,
 including 735 collectible cards and 91 non-collectible/generated cards from set

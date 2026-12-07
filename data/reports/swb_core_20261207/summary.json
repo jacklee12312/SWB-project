@@ -1,0 +1,58 @@
+{
+  "engine": {
+    "repository": "https://github.com/jacklee12312/swb-core",
+    "commit": "78a5a2034e43501926ee3fcc24bdad07f01a2eab",
+    "upstream_base": "0547ab072e3005e0f1414778d0915cc48f18695d",
+    "bundle_sha256": "ffbfea7d043b1697a124a3c3345c74f5e4197d339793f5b454c59d982d9d0f59",
+    "tested_windows_binding_sha256": "d1ba32b1e7c2548f439286e8f8d507e21bd255e9a2e4a0be2ce4a2fb875c752c"
+  },
+  "card_source": {
+    "url": "https://sva.hypd.asia/catalog/objects/c0/c0b274e326da0fba966e3277ed99e3847ce9d8460cc65f5a0e471af81c09fc4a.json",
+    "sha256": "c0b274e326da0fba966e3277ed99e3847ce9d8460cc65f5a0e471af81c09fc4a"
+  },
+  "regression_cases": "card_effects.jsonl",
+  "pack_regressions": {
+    "set9": {
+      "cards": 76,
+      "cases": 145,
+      "runs": 399,
+      "runs_passed": 399
+    },
+    "set10": {
+      "cards": 76,
+      "cases": 119,
+      "runs": 327,
+      "runs_passed": 327
+    },
+    "tokens": {
+      "cards": 4,
+      "cases": 6,
+      "runs": 6,
+      "runs_passed": 6
+    }
+  },
+  "total": {
+    "cards": 156,
+    "cases": 270,
+    "runs": 732,
+    "runs_passed": 732
+  },
+  "hot_spring_monkey": {
+    "card_id": 10912120,
+    "cases": 5,
+    "before_passed": 0,
+    "after_passed": 15,
+    "runs": 15,
+    "comparison": "hand_copy.json"
+  },
+  "verification": {
+    "native_tests_passed": 4,
+    "seeded_random_games": 2000,
+    "seeded_random_steps": 180908,
+    "random_game_failures": 0,
+    "python_tests_passed": 25,
+    "python_command": "python -B -m unittest discover -s tests -v",
+    "rust_command": "cargo test --locked",
+    "binding_smoke": "python -B tools/selftest.py"
+  }
+}
