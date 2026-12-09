@@ -1,0 +1,793 @@
+{
+  "seed": 307,
+  "purpose": "Separate post hoc repeats of the extreme pair; excluded from primary estimates.",
+  "original_rates": {
+    "old": 7713.4305196486075,
+    "merged": 30925.583616535903
+  },
+  "repeat_order": [
+    "merged",
+    "old",
+    "old",
+    "merged"
+  ],
+  "runs": [
+    {
+      "version": "merged",
+      "rate": 7671.339477216252,
+      "totals": {
+        "total_s": 8.542967000044882,
+        "rollout_s": 4.286474899854511,
+        "env_s": 0.4104924995917827,
+        "learner_s": 4.256492100190371,
+        "decisions": 65536,
+        "episodes": 755,
+        "zero_reward_ends": 0,
+        "optimizer_steps": 256
+      },
+      "updates": [
+        {
+          "total_s": 0.5141620000358671,
+          "rollout_s": 0.24897289997898042,
+          "env_s": 0.026539099402725697,
+          "learner_s": 0.2651891000568867,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.020993106067180634
+        },
+        {
+          "total_s": 0.5031971000134945,
+          "rollout_s": 0.2271016000304371,
+          "env_s": 0.0267297993414104,
+          "learner_s": 0.2760954999830574,
+          "decisions": 4096,
+          "episodes": 44,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.029757458716630936
+        },
+        {
+          "total_s": 0.4965121001005173,
+          "rollout_s": 0.2340770000591874,
+          "env_s": 0.02561260061338544,
+          "learner_s": 0.26243510004132986,
+          "decisions": 4096,
+          "episodes": 53,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.009887275286018848
+        },
+        {
+          "total_s": 0.5040397001430392,
+          "rollout_s": 0.24529500002972782,
+          "env_s": 0.024930200073868036,
+          "learner_s": 0.2587447001133114,
+          "decisions": 4096,
+          "episodes": 46,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.043618012219667435
+        },
+        {
+          "total_s": 0.5083483001217246,
+          "rollout_s": 0.2405106001533568,
+          "env_s": 0.025233199587091804,
+          "learner_s": 0.2678376999683678,
+          "decisions": 4096,
+          "episodes": 46,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.037906330078840256
+        },
+        {
+          "total_s": 0.5640865999739617,
+          "rollout_s": 0.2984410999342799,
+          "env_s": 0.025468200212344527,
+          "learner_s": 0.2656455000396818,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.12369249761104584
+        },
+        {
+          "total_s": 0.5687108999118209,
+          "rollout_s": 0.2871085999067873,
+          "env_s": 0.0280180003028363,
+          "learner_s": 0.2816023000050336,
+          "decisions": 4096,
+          "episodes": 49,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.04247353598475456
+        },
+        {
+          "total_s": 0.5661430000327528,
+          "rollout_s": 0.29189039999619126,
+          "env_s": 0.02515689958818257,
+          "learner_s": 0.2742526000365615,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.08069849014282227
+        },
+        {
+          "total_s": 0.504414499970153,
+          "rollout_s": 0.24463379988446832,
+          "env_s": 0.024886300321668386,
+          "learner_s": 0.25978070008568466,
+          "decisions": 4096,
+          "episodes": 44,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.03302973508834839
+        },
+        {
+          "total_s": 0.546250400133431,
+          "rollout_s": 0.2785583999939263,
+          "env_s": 0.0237399993930012,
+          "learner_s": 0.26769200013950467,
+          "decisions": 4096,
+          "episodes": 49,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.0660499706864357
+        },
+        {
+          "total_s": 0.5684239999391139,
+          "rollout_s": 0.2915554998908192,
+          "env_s": 0.02735950076021254,
+          "learner_s": 0.27686850004829466,
+          "decisions": 4096,
+          "episodes": 47,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0641329362988472
+        },
+        {
+          "total_s": 0.5132782999426126,
+          "rollout_s": 0.24654010008089244,
+          "env_s": 0.023959199665114284,
+          "learner_s": 0.2667381998617202,
+          "decisions": 4096,
+          "episodes": 52,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.025600917637348175
+        },
+        {
+          "total_s": 0.5208172998391092,
+          "rollout_s": 0.24579590000212193,
+          "env_s": 0.024583300342783332,
+          "learner_s": 0.27502139983698726,
+          "decisions": 4096,
+          "episodes": 44,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.04614332318305969
+        },
+        {
+          "total_s": 0.49589909985661507,
+          "rollout_s": 0.2475540000014007,
+          "env_s": 0.025523199466988444,
+          "learner_s": 0.24834509985521436,
+          "decisions": 4096,
+          "episodes": 43,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.05387444794178009
+        },
+        {
+          "total_s": 0.500300700077787,
+          "rollout_s": 0.25742879998870194,
+          "env_s": 0.025020600529387593,
+          "learner_s": 0.2428719000890851,
+          "decisions": 4096,
+          "episodes": 50,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.09225505590438843
+        },
+        {
+          "total_s": 0.6683829999528825,
+          "rollout_s": 0.4010111999232322,
+          "env_s": 0.02773239999078214,
+          "learner_s": 0.26737180002965033,
+          "decisions": 4096,
+          "episodes": 53,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.007187363691627979
+        }
+      ],
+      "parameter_delta_max": 0.01941869407892227
+    },
+    {
+      "version": "old",
+      "rate": 6822.78123502817,
+      "totals": {
+        "total_s": 9.605466999812052,
+        "rollout_s": 5.034733299864456,
+        "env_s": 0.6182576012797654,
+        "learner_s": 4.570733699947596,
+        "decisions": 65536,
+        "episodes": 778,
+        "zero_reward_ends": 0,
+        "optimizer_steps": 256
+      },
+      "updates": [
+        {
+          "total_s": 0.5644446001388133,
+          "rollout_s": 0.2830304999370128,
+          "env_s": 0.04415880003944039,
+          "learner_s": 0.28141410020180047,
+          "decisions": 4096,
+          "episodes": 39,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.04279758781194687
+        },
+        {
+          "total_s": 0.5917734999675304,
+          "rollout_s": 0.3222928000614047,
+          "env_s": 0.0392188997939229,
+          "learner_s": 0.26948069990612566,
+          "decisions": 4096,
+          "episodes": 50,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.033203672617673874
+        },
+        {
+          "total_s": 0.6341537998523563,
+          "rollout_s": 0.3601240999996662,
+          "env_s": 0.03855240042321384,
+          "learner_s": 0.2740296998526901,
+          "decisions": 4096,
+          "episodes": 43,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.03094753623008728
+        },
+        {
+          "total_s": 0.6171121997758746,
+          "rollout_s": 0.33522269991226494,
+          "env_s": 0.03592909942381084,
+          "learner_s": 0.28188949986360967,
+          "decisions": 4096,
+          "episodes": 55,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.004741559736430645
+        },
+        {
+          "total_s": 0.5896619001869112,
+          "rollout_s": 0.3136066000442952,
+          "env_s": 0.03822549991309643,
+          "learner_s": 0.27605530014261603,
+          "decisions": 4096,
+          "episodes": 38,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.03069893829524517
+        },
+        {
+          "total_s": 0.5784835999365896,
+          "rollout_s": 0.3149303998798132,
+          "env_s": 0.04021360049955547,
+          "learner_s": 0.2635532000567764,
+          "decisions": 4096,
+          "episodes": 51,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.02796836569905281
+        },
+        {
+          "total_s": 0.5246421000920236,
+          "rollout_s": 0.270253200083971,
+          "env_s": 0.040126799838617444,
+          "learner_s": 0.2543889000080526,
+          "decisions": 4096,
+          "episodes": 46,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0029036104679107666
+        },
+        {
+          "total_s": 0.5495492001064122,
+          "rollout_s": 0.2857360001653433,
+          "env_s": 0.03950220043770969,
+          "learner_s": 0.2638131999410689,
+          "decisions": 4096,
+          "episodes": 54,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.07927018404006958
+        },
+        {
+          "total_s": 0.557976400014013,
+          "rollout_s": 0.29159440007060766,
+          "env_s": 0.036954599898308516,
+          "learner_s": 0.2663819999434054,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0070822956040501595
+        },
+        {
+          "total_s": 0.5614845000673085,
+          "rollout_s": 0.2984404999297112,
+          "env_s": 0.03864200017414987,
+          "learner_s": 0.2630440001375973,
+          "decisions": 4096,
+          "episodes": 48,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.02696169912815094
+        },
+        {
+          "total_s": 0.5176862999796867,
+          "rollout_s": 0.24411620013415813,
+          "env_s": 0.03566179983317852,
+          "learner_s": 0.2735700998455286,
+          "decisions": 4096,
+          "episodes": 57,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.011541671119630337
+        },
+        {
+          "total_s": 0.5171886999160051,
+          "rollout_s": 0.24572999984957278,
+          "env_s": 0.036361200734972954,
+          "learner_s": 0.27145870006643236,
+          "decisions": 4096,
+          "episodes": 40,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0168515145778656
+        },
+        {
+          "total_s": 0.5179328999947757,
+          "rollout_s": 0.2624144998844713,
+          "env_s": 0.03813820006325841,
+          "learner_s": 0.25551840011030436,
+          "decisions": 4096,
+          "episodes": 60,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.01654631644487381
+        },
+        {
+          "total_s": 0.5417623999528587,
+          "rollout_s": 0.2588623999617994,
+          "env_s": 0.037272100104019046,
+          "learner_s": 0.2828999999910593,
+          "decisions": 4096,
+          "episodes": 40,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.024830903857946396
+        },
+        {
+          "total_s": 0.7346273998264223,
+          "rollout_s": 0.3500429999548942,
+          "env_s": 0.040125499246641994,
+          "learner_s": 0.38458439987152815,
+          "decisions": 4096,
+          "episodes": 49,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.024488218128681183
+        },
+        {
+          "total_s": 1.0069875000044703,
+          "rollout_s": 0.59833599999547,
+          "env_s": 0.039174900855869055,
+          "learner_s": 0.4086515000090003,
+          "decisions": 4096,
+          "episodes": 63,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.0035360315814614296
+        }
+      ],
+      "parameter_delta_max": 0.020313236862421036
+    },
+    {
+      "version": "old",
+      "rate": 7154.347247069935,
+      "totals": {
+        "total_s": 9.16030460037291,
+        "rollout_s": 4.7910937000997365,
+        "env_s": 0.6100118996109813,
+        "learner_s": 4.369210900273174,
+        "decisions": 65536,
+        "episodes": 778,
+        "zero_reward_ends": 0,
+        "optimizer_steps": 256
+      },
+      "updates": [
+        {
+          "total_s": 0.6159194000065327,
+          "rollout_s": 0.33994539990089834,
+          "env_s": 0.03923560096882284,
+          "learner_s": 0.27597400010563433,
+          "decisions": 4096,
+          "episodes": 39,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.04279758781194687
+        },
+        {
+          "total_s": 0.6340441999491304,
+          "rollout_s": 0.3523764999117702,
+          "env_s": 0.04019799968227744,
+          "learner_s": 0.2816677000373602,
+          "decisions": 4096,
+          "episodes": 50,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.033203672617673874
+        },
+        {
+          "total_s": 0.6442332998849452,
+          "rollout_s": 0.30644109984859824,
+          "env_s": 0.040501599898561835,
+          "learner_s": 0.3377922000363469,
+          "decisions": 4096,
+          "episodes": 43,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.03094753623008728
+        },
+        {
+          "total_s": 0.7901864000596106,
+          "rollout_s": 0.5136397001333535,
+          "env_s": 0.03801460028626025,
+          "learner_s": 0.27654669992625713,
+          "decisions": 4096,
+          "episodes": 55,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.004741559736430645
+        },
+        {
+          "total_s": 0.614294899860397,
+          "rollout_s": 0.3470099000260234,
+          "env_s": 0.04074049950577319,
+          "learner_s": 0.2672849998343736,
+          "decisions": 4096,
+          "episodes": 38,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.03069893829524517
+        },
+        {
+          "total_s": 0.5485146001446992,
+          "rollout_s": 0.282690400024876,
+          "env_s": 0.039395699044689536,
+          "learner_s": 0.2658242001198232,
+          "decisions": 4096,
+          "episodes": 51,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.02796836569905281
+        },
+        {
+          "total_s": 0.5500855999998748,
+          "rollout_s": 0.27276249998249114,
+          "env_s": 0.037674899911507964,
+          "learner_s": 0.2773231000173837,
+          "decisions": 4096,
+          "episodes": 46,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0029036104679107666
+        },
+        {
+          "total_s": 0.5315473000518978,
+          "rollout_s": 0.2583517001476139,
+          "env_s": 0.0368409005459398,
+          "learner_s": 0.2731955999042839,
+          "decisions": 4096,
+          "episodes": 54,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.07927018404006958
+        },
+        {
+          "total_s": 0.5194928999990225,
+          "rollout_s": 0.2584158999379724,
+          "env_s": 0.03720730007626116,
+          "learner_s": 0.26107700006105006,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0070822956040501595
+        },
+        {
+          "total_s": 0.5300860002171248,
+          "rollout_s": 0.2571983002126217,
+          "env_s": 0.03803119948133826,
+          "learner_s": 0.27288770000450313,
+          "decisions": 4096,
+          "episodes": 48,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.02696169912815094
+        },
+        {
+          "total_s": 0.5326702001038939,
+          "rollout_s": 0.2672349000349641,
+          "env_s": 0.03549640020355582,
+          "learner_s": 0.2654353000689298,
+          "decisions": 4096,
+          "episodes": 57,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.011541671119630337
+        },
+        {
+          "total_s": 0.5152142001315951,
+          "rollout_s": 0.2633068000432104,
+          "env_s": 0.038242199923843145,
+          "learner_s": 0.25190740008838475,
+          "decisions": 4096,
+          "episodes": 40,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0168515145778656
+        },
+        {
+          "total_s": 0.5353639000095427,
+          "rollout_s": 0.2712081999052316,
+          "env_s": 0.035870999563485384,
+          "learner_s": 0.2641557001043111,
+          "decisions": 4096,
+          "episodes": 60,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.01654631644487381
+        },
+        {
+          "total_s": 0.5140949999913573,
+          "rollout_s": 0.24907339992932975,
+          "env_s": 0.03534670057706535,
+          "learner_s": 0.2650216000620276,
+          "decisions": 4096,
+          "episodes": 40,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.024830903857946396
+        },
+        {
+          "total_s": 0.5557387999724597,
+          "rollout_s": 0.2790335000026971,
+          "env_s": 0.039343300042673945,
+          "learner_s": 0.27670529996976256,
+          "decisions": 4096,
+          "episodes": 49,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.024488218128681183
+        },
+        {
+          "total_s": 0.5288178999908268,
+          "rollout_s": 0.2724055000580847,
+          "env_s": 0.037871999898925424,
+          "learner_s": 0.2564123999327421,
+          "decisions": 4096,
+          "episodes": 63,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.0035360315814614296
+        }
+      ],
+      "parameter_delta_max": 0.020313236862421036
+    },
+    {
+      "version": "merged",
+      "rate": 8003.31504495164,
+      "totals": {
+        "total_s": 8.188606800045818,
+        "rollout_s": 3.9289984002243727,
+        "env_s": 0.3997955967206508,
+        "learner_s": 4.259608399821445,
+        "decisions": 65536,
+        "episodes": 755,
+        "zero_reward_ends": 0,
+        "optimizer_steps": 256
+      },
+      "updates": [
+        {
+          "total_s": 0.5027848000172526,
+          "rollout_s": 0.2366522999946028,
+          "env_s": 0.026121599366888404,
+          "learner_s": 0.26613250002264977,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.020993106067180634
+        },
+        {
+          "total_s": 0.5181672000326216,
+          "rollout_s": 0.24373680003918707,
+          "env_s": 0.024789800168946385,
+          "learner_s": 0.27443039999343455,
+          "decisions": 4096,
+          "episodes": 44,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.029757458716630936
+        },
+        {
+          "total_s": 0.49553140019997954,
+          "rollout_s": 0.2286007001530379,
+          "env_s": 0.024231900228187442,
+          "learner_s": 0.26693070004694164,
+          "decisions": 4096,
+          "episodes": 53,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.009887275286018848
+        },
+        {
+          "total_s": 0.5014106000307947,
+          "rollout_s": 0.2359562001656741,
+          "env_s": 0.02432839898392558,
+          "learner_s": 0.26545439986512065,
+          "decisions": 4096,
+          "episodes": 46,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.043618012219667435
+        },
+        {
+          "total_s": 0.4977710999082774,
+          "rollout_s": 0.2329094000160694,
+          "env_s": 0.023476299596950412,
+          "learner_s": 0.264861699892208,
+          "decisions": 4096,
+          "episodes": 46,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.037906330078840256
+        },
+        {
+          "total_s": 0.4990384001284838,
+          "rollout_s": 0.23707200004719198,
+          "env_s": 0.026279199169948697,
+          "learner_s": 0.2619664000812918,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.12369249761104584
+        },
+        {
+          "total_s": 0.4867126999888569,
+          "rollout_s": 0.23396059987135231,
+          "env_s": 0.023933699587360024,
+          "learner_s": 0.2527521001175046,
+          "decisions": 4096,
+          "episodes": 49,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.04247353598475456
+        },
+        {
+          "total_s": 0.4939611000008881,
+          "rollout_s": 0.23426900012418628,
+          "env_s": 0.025480500189587474,
+          "learner_s": 0.25969209987670183,
+          "decisions": 4096,
+          "episodes": 45,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.08069849014282227
+        },
+        {
+          "total_s": 0.5004569999873638,
+          "rollout_s": 0.2288168000523001,
+          "env_s": 0.023463699966669083,
+          "learner_s": 0.2716401999350637,
+          "decisions": 4096,
+          "episodes": 44,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.03302973508834839
+        },
+        {
+          "total_s": 0.48670409992337227,
+          "rollout_s": 0.21352220000699162,
+          "env_s": 0.02368660015054047,
+          "learner_s": 0.27318189991638064,
+          "decisions": 4096,
+          "episodes": 49,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.0660499706864357
+        },
+        {
+          "total_s": 0.5000558998435736,
+          "rollout_s": 0.228908599819988,
+          "env_s": 0.02575510018505156,
+          "learner_s": 0.27114730002358556,
+          "decisions": 4096,
+          "episodes": 47,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.0641329362988472
+        },
+        {
+          "total_s": 0.5376144000329077,
+          "rollout_s": 0.27299019997008145,
+          "env_s": 0.025335899787023664,
+          "learner_s": 0.2646242000628263,
+          "decisions": 4096,
+          "episodes": 52,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.025600917637348175
+        },
+        {
+          "total_s": 0.5672736999113113,
+          "rollout_s": 0.300513899885118,
+          "env_s": 0.02470429940149188,
+          "learner_s": 0.26675980002619326,
+          "decisions": 4096,
+          "episodes": 44,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.04614332318305969
+        },
+        {
+          "total_s": 0.5329354000277817,
+          "rollout_s": 0.2622628000099212,
+          "env_s": 0.02664620033465326,
+          "learner_s": 0.27067260001786053,
+          "decisions": 4096,
+          "episodes": 43,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.05387444794178009
+        },
+        {
+          "total_s": 0.5329447998665273,
+          "rollout_s": 0.2798059999477118,
+          "env_s": 0.02629339974373579,
+          "learner_s": 0.2531387999188155,
+          "decisions": 4096,
+          "episodes": 50,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": 0.09225505590438843
+        },
+        {
+          "total_s": 0.5352442001458257,
+          "rollout_s": 0.2590209001209587,
+          "env_s": 0.025268999859690666,
+          "learner_s": 0.27622330002486706,
+          "decisions": 4096,
+          "episodes": 53,
+          "zero_reward_ends": 0,
+          "optimizer_steps": 16,
+          "last_loss": -0.007187363691627979
+        }
+      ],
+      "parameter_delta_max": 0.01941869407892227
+    }
+  ],
+  "paired_ratios": [
+    1.1243713103142723,
+    1.1186646060867955
+  ],
+  "median_paired_ratio": 1.121517958200534
+}

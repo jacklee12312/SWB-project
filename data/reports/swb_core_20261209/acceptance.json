@@ -1,0 +1,85 @@
+{
+  "engine_commit": "02597ae86072df062090af6c24d1d3cdf8c92c11",
+  "fork_parent": "78a5a2034e43501926ee3fcc24bdad07f01a2eab",
+  "upstream_main": "6fc6c62f1fc216c1ea1e1b4abb4ebb3a700fea20",
+  "summary": {
+    "set9": {
+      "cards": 76,
+      "cases": 145,
+      "cases_passed": 145,
+      "runs": 399,
+      "passed": 399
+    },
+    "set10": {
+      "cards": 76,
+      "cases": 119,
+      "cases_passed": 119,
+      "runs": 327,
+      "passed": 327
+    },
+    "tokens": {
+      "cards": 4,
+      "cases": 6,
+      "cases_passed": 6,
+      "runs": 6,
+      "passed": 6
+    },
+    "total": {
+      "cards": 156,
+      "cases": 270,
+      "cases_passed": 270,
+      "runs": 732,
+      "passed": 732
+    }
+  },
+  "changed_traces": 56,
+  "differences": [],
+  "reference_sha256": "878f0f8cc63b35d2a2a28859e6b346a8adb227315151140d760a377860832440",
+  "binding_sha256": "c9bb58b914d7cabcfd168e6240571c2631260c649a1672185a9c612d9f1d06de",
+  "bundle_sha256": "83f0b58f53ef8d2ea687d19cbf344eb96dc1407c48b9d67df3fe91a5e53fb7db",
+  "traces": "card_effects.jsonl",
+  "reference": "../swb_core_20261207/card_effects.jsonl",
+  "first_replay_passed": 705,
+  "action_migration": {
+    "from": "play_special",
+    "to": "begin_fusion",
+    "failed_before": 27,
+    "affected_scenarios": 9,
+    "changed_expected_or_observed_checks": 0
+  },
+  "verification": {
+    "native_tests": 55,
+    "native_random_play": "2000 games, 180875 steps, 0 failures",
+    "python_tests_passed": 25,
+    "binding_smoke": "passed"
+  },
+  "legacy_python_crosscheck": {
+    "tests": 2901,
+    "result": "FAILED (failures=10, errors=9, skipped=4)",
+    "failures_and_errors": [
+      "test_all_nine_checklist_gates_pass (test_full_pool_gate.FullPoolGateTests.test_all_nine_checklist_gates_pass)",
+      "test_checkpoint_and_profiler_artifacts_are_integrity_checked (test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked)",
+      "test_image_lookup_rejects_traversal (test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal)",
+      "test_portable_package_replays (test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays)",
+      "test_report_records_engine_hash_compatibility_caveat (test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat)",
+      "test_saved_reports_match_current_deterministic_generation (test_card_bug_audit_baseline.CardBugAuditBaselineTests.test_saved_reports_match_current_deterministic_generation)",
+      "test_saved_reports_match_deterministic_generation (test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation)",
+      "test_saved_reports_match_deterministic_generation (test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation)",
+      "test_saved_reports_match_deterministic_generation (test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation)",
+      "test_saved_reports_match_deterministic_generation (test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation)",
+      "test_saved_reports_match_deterministic_generation (test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation)",
+      "test_saved_reports_match_frozen_generation (test_full_pool_gate.FullPoolGateTests.test_saved_reports_match_frozen_generation)",
+      "test_saved_sources_are_frozen_and_current (test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current)",
+      "test_training_speed_baseline (unittest.loader._FailedTest.test_training_speed_baseline)",
+      "test_training_speed_stage_2_4 (unittest.loader._FailedTest.test_training_speed_stage_2_4)",
+      "test_training_speed_stage_2_4_b (unittest.loader._FailedTest.test_training_speed_stage_2_4_b)",
+      "test_training_speed_stage_2_5 (unittest.loader._FailedTest.test_training_speed_stage_2_5)",
+      "test_training_speed_stage_2_6 (unittest.loader._FailedTest.test_training_speed_stage_2_6)",
+      "test_training_speed_stage_2_7 (unittest.loader._FailedTest.test_training_speed_stage_2_7)"
+    ],
+    "same_failures_and_errors_as_december_7": true,
+    "selfplay": "games=1000 wins=[519, 481] draws=0 truncations=0 mean_turns=23.1 first_players=[499, 501] mulligans=2000 replaced=3982 extra_pp_uses=1890 mask_mismatches=0 acceptance=pass",
+    "mixed_match_log": "data/rl_mixed_match.log",
+    "compileall": "passed"
+  }
+}

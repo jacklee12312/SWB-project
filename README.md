@@ -6,7 +6,7 @@ reinforcement-learning experiments.
 
 ## Rust engine for training
 
-The December 2026 training baseline uses the [tested swb-core revision](https://github.com/jacklee12312/swb-core/tree/78a5a2034e43501926ee3fcc24bdad07f01a2eab).
+The training baseline uses the [December 9 swb-core merge](https://github.com/jacklee12312/swb-core/commit/02597ae86072df062090af6c24d1d3cdf8c92c11).
 This revision shares constructed-deck validation across the single-game and
 batch interfaces. Hot Spring Monkey now keeps the source hand card's cost and
 stats on both Fanfare and Evolve, and both copies stay hidden in the opposing
@@ -14,10 +14,18 @@ player's view.
 
 The card-effect suite passed all 732 runs across 270 scenarios covering the 76
 cards in each of sets 9 and 10 and four associated tokens. The [acceptance
-record](data/reports/swb_core_20261207/summary.json) pins the engine revision,
-bundle and tested Windows binding. The [scenario traces](data/reports/swb_core_20261207/card_effects.jsonl)
-record the expected and observed outcomes for each run. The fork's README
-contains the build and test commands.
+record](data/reports/swb_core_20261209/acceptance.json) pins the engine revision,
+bundle and tested Windows binding. The [scenario traces](data/reports/swb_core_20261209/card_effects.jsonl)
+retain the expected and observed outcomes from the [December 7 baseline](data/reports/swb_core_20261207/summary.json).
+The [paired PPO benchmark](data/reports/swb_core_20261209/ppo_throughput.json)
+measures both engine builds on the same GPU, including policy inference,
+environment steps and optimizer updates. With a 403,425-parameter policy and
+128 parallel games on an RTX 3050 Laptop GPU, the six-run medians were 6,944
+decisions/s before the merge and 7,170 after (+3.3%). One merged run reached
+30,926 decisions/s. Two [additional runs with that seed](data/reports/swb_core_20261209/ppo_seed307_recheck.json)
+measured 7,671 and 8,003 decisions/s on the merged engine, compared with 6,823
+and 7,154 on the old engine. The fork's README contains the build, test and
+benchmark commands.
 
 ## Python engine scope
 

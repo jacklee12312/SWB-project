@@ -1,6 +1,6 @@
 # SWB Engine Roadmap
 
-Rust training baseline recorded on 2026-12-07. The Python baseline below was
+Rust training baseline refreshed on 2026-12-09. The Python baseline below was
 last reviewed on 2026-07-29.
 
 This file tracks implementation priorities and known gaps. Treat executable
@@ -8,9 +8,11 @@ code and tests as the source of truth when this file drifts.
 
 ## Rust training baseline
 
-The [December acceptance record](../data/reports/swb_core_20261207/summary.json)
+The [December 9 acceptance record](../data/reports/swb_core_20261209/acceptance.json)
 pins the Rust engine used for the next training experiments. The audit covers
 deck intake, exact private hand copies and 270 named card-effect scenarios.
+The [PPO throughput measurement](../data/reports/swb_core_20261209/ppo_throughput.json)
+uses paired before/after runs of a compact policy on seven fixed decks.
 The next training milestone is a fixed-deck PPO baseline with public
 observations and a reproducible evaluation on held-out seeds.
 
