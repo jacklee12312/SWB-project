@@ -27,6 +27,22 @@ measured 7,671 and 8,003 decisions/s on the merged engine, compared with 6,823
 and 7,154 on the old engine. The fork's README contains the build, test and
 benchmark commands.
 
+On a Colab Tesla T4, seed 41 reached **21,821 decisions/s** over 65,536 timed
+decisions and 256 optimizer updates. The same seed reached 7,115 decisions/s on
+the laptop. The T4 ran at 3.04 times the laptop's six-seed median. The successful
+allocation used 0.02716 compute units. Including the first attempt, which hit a
+Windows/Linux line-ending mismatch in the deck-file check, the two allocations
+used 0.06438 units. Both instances were released.
+[Comparison and metering](data/reports/swb_core_20261209/colab_t4/comparison.json) ·
+[Per-update timings](data/reports/swb_core_20261209/colab_t4/t4-ppo.json)
+
+For an interactive run, open the [Colab notebook](benchmarks/colab/SWB_Colab.ipynb).
+It uses the runtime's installed PyTorch. To reproduce the measured software
+versions, run [the T4 launcher](benchmarks/colab/run_and_release.py) from an
+authenticated Colab CLI Python environment. It sends the [pinned workload](benchmarks/colab/colab_workload.py)
+to a new T4, saves the results in a timestamped directory under the current
+working directory, and releases the instance.
+
 ## Python engine scope
 
 The database currently preserves 826 cards from `shadowverse_cards.json`,

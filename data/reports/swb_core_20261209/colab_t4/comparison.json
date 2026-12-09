@@ -1,0 +1,62 @@
+{
+  "engine": "02597ae86072df062090af6c24d1d3cdf8c92c11",
+  "seed": 41,
+  "config": {
+    "device": "cuda",
+    "envs": 128,
+    "env_threads": 8,
+    "torch_threads": 4,
+    "horizon": 32,
+    "epochs": 2,
+    "minibatch": 512,
+    "warmup": 2,
+    "updates": 16,
+    "seed": 41
+  },
+  "device": "Tesla T4",
+  "cloud_cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cpu_affinity": 2,
+  "cpu_quota": "max 100000",
+  "cloud_decisions_per_second": 21820.880127697383,
+  "local_six_seed_median": 7170.203645169524,
+  "difference_decisions_per_second": 14650.676482527859,
+  "percent_difference": 204.32720195329227,
+  "local_seed_41": 7115.170217056418,
+  "percent_difference_same_seed": 206.68106963047177,
+  "measured_decisions": 65536,
+  "optimizer_steps": 256,
+  "count_timed_updates": 16,
+  "parameter_delta_max": 0.020803183317184448,
+  "cloud_times_seconds": {
+    "total_s": 3.0033619000003,
+    "rollout_s": 1.823987250000073,
+    "env_s": 1.035973063000256,
+    "learner_s": 1.1793746500002271
+  },
+  "local_same_seed_times_seconds": {
+    "total_s": 9.21074239979498,
+    "rollout_s": 3.876883899793029,
+    "env_s": 0.6429248005151749,
+    "learner_s": 5.333858500001952
+  },
+  "account_before": {
+    "phase": "before",
+    "time_utc": "2026-12-09T11:27:30.249382+00:00",
+    "cu_per_hour": 0.0,
+    "active": 0
+  },
+  "account_after": {
+    "phase": "independent_release_recheck",
+    "time_utc": "2026-12-09T11:31:30.267091+00:00",
+    "cu_per_hour": 0.0,
+    "active": 0
+  },
+  "account_delta_cu": "0.02716160647017",
+  "billing": "Balance difference across entire allocation including setup",
+  "total_task_delta_cu": "0.06437547121794",
+  "delta_before_successful_retry_cu": "0.03721386474777",
+  "release_verified": true,
+  "first_attempt": "The first allocation finished PPO but the report validation compared raw Windows and Linux line endings. The retry checked canonical deck JSON before the measured updates.",
+  "allocation_rate_cu_per_hour": 1.32,
+  "both_instances_released": true
+}
