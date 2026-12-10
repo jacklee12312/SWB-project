@@ -1,0 +1,582 @@
+{
+  "original_archive": "deployment-small-10m-t0.json",
+  "archive_sha": "a386f8af0bfc8f3edf46ea91f9e9c35dc9d14e4e99e7f7a31cf0f671df863dfe",
+  "checkpoint_sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "binding": "07ded30f2ecd7aaf57d5d3c8fc9e7989549eb23f2ad31f0bc36cd51ec978a58a",
+  "archived_games": 224,
+  "archived_capped": 4,
+  "cases": [
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 9922705,
+      "agent_seat": 1,
+      "replay_steps": 2000,
+      "replay_score": 0.5,
+      "replay_truncated": true,
+      "match_archived_result": true,
+      "full_view_revisits": 1951,
+      "distinct_model_views": 41,
+      "counts": [
+        {
+          "seat": 1,
+          "action": "begin_fusion",
+          "n": 993
+        },
+        {
+          "seat": 1,
+          "action": "choose/fusion/cancel",
+          "n": 992
+        },
+        {
+          "seat": 1,
+          "action": "play",
+          "n": 3
+        },
+        {
+          "seat": 1,
+          "action": "end_turn",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "play",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "end_turn",
+          "n": 2
+        },
+        {
+          "seat": 1,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "use_extra_pp",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "choose/hand",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "attack",
+          "n": 1
+        },
+        {
+          "seat": 1,
+          "action": "choose/choose_one",
+          "n": 1
+        }
+      ],
+      "repeated_examples": [
+        {
+          "seat": 1,
+          "at": 51,
+          "turn": 5,
+          "cycle_length": 2,
+          "cycle_words": [
+            "begin_fusion",
+            "choose/fusion/cancel"
+          ],
+          "move": 88,
+          "legal": [
+            0,
+            88
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "09b4ac2f00e439665a9981c4a26235a517f544d273459910012f05008c9d89c1",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        },
+        {
+          "seat": 1,
+          "at": 52,
+          "turn": 5,
+          "cycle_length": 2,
+          "cycle_words": [
+            "choose/fusion/cancel",
+            "begin_fusion"
+          ],
+          "move": 46,
+          "legal": [
+            45,
+            46
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "f8014b5354c9ead69923e8988795e825951628a8deb6760d45dac985b0ae570a",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        }
+      ],
+      "tail": [
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion"
+      ]
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 9932518,
+      "agent_seat": 1,
+      "replay_steps": 2000,
+      "replay_score": 0.5,
+      "replay_truncated": true,
+      "match_archived_result": true,
+      "full_view_revisits": 1944,
+      "distinct_model_views": 45,
+      "counts": [
+        {
+          "seat": 1,
+          "action": "begin_fusion",
+          "n": 989
+        },
+        {
+          "seat": 1,
+          "action": "choose/fusion/cancel",
+          "n": 989
+        },
+        {
+          "seat": 1,
+          "action": "play",
+          "n": 5
+        },
+        {
+          "seat": 1,
+          "action": "end_turn",
+          "n": 3
+        },
+        {
+          "seat": 0,
+          "action": "play",
+          "n": 3
+        },
+        {
+          "seat": 0,
+          "action": "end_turn",
+          "n": 3
+        },
+        {
+          "seat": 0,
+          "action": "choose/choose_one",
+          "n": 2
+        },
+        {
+          "seat": 1,
+          "action": "attack",
+          "n": 2
+        },
+        {
+          "seat": 1,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "use_extra_pp",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "attack",
+          "n": 1
+        }
+      ],
+      "repeated_examples": [
+        {
+          "seat": 1,
+          "at": 58,
+          "turn": 7,
+          "cycle_length": 2,
+          "cycle_words": [
+            "begin_fusion",
+            "choose/fusion/cancel"
+          ],
+          "move": 85,
+          "legal": [
+            0,
+            85
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "6799a724875ab8f4f76757332f23576ccbbc48b6e4a0bc8081ff62d7c6b2b9d6",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        },
+        {
+          "seat": 1,
+          "at": 59,
+          "turn": 7,
+          "cycle_length": 2,
+          "cycle_words": [
+            "choose/fusion/cancel",
+            "begin_fusion"
+          ],
+          "move": 47,
+          "legal": [
+            45,
+            46,
+            47
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "b9280956fc05764a8d4ec86f9f804664d15aa9796ec02705af0aaf2f8d0a1381",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        }
+      ],
+      "tail": [
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel"
+      ]
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 9952435,
+      "agent_seat": 1,
+      "replay_steps": 2000,
+      "replay_score": 0.5,
+      "replay_truncated": true,
+      "match_archived_result": true,
+      "full_view_revisits": 1951,
+      "distinct_model_views": 42,
+      "counts": [
+        {
+          "seat": 1,
+          "action": "begin_fusion",
+          "n": 993
+        },
+        {
+          "seat": 1,
+          "action": "choose/fusion/cancel",
+          "n": 992
+        },
+        {
+          "seat": 1,
+          "action": "play",
+          "n": 4
+        },
+        {
+          "seat": 1,
+          "action": "end_turn",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "play",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "end_turn",
+          "n": 2
+        },
+        {
+          "seat": 1,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "use_extra_pp",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "attack",
+          "n": 1
+        },
+        {
+          "seat": 1,
+          "action": "choose/choose_one",
+          "n": 1
+        }
+      ],
+      "repeated_examples": [
+        {
+          "seat": 1,
+          "at": 51,
+          "turn": 5,
+          "cycle_length": 2,
+          "cycle_words": [
+            "begin_fusion",
+            "choose/fusion/cancel"
+          ],
+          "move": 88,
+          "legal": [
+            0,
+            17,
+            88
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "d5fbde3c93b79d7d9ae46b81c220a00458068195e10c9f370f36f3e3853d9806",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        },
+        {
+          "seat": 1,
+          "at": 52,
+          "turn": 5,
+          "cycle_length": 2,
+          "cycle_words": [
+            "choose/fusion/cancel",
+            "begin_fusion"
+          ],
+          "move": 46,
+          "legal": [
+            45,
+            46
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "7911bbb5366970a6e8982a0c64cd599a60e954109981d4e1e7687ad43b81676e",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        }
+      ],
+      "tail": [
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion"
+      ]
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 9952728,
+      "agent_seat": 0,
+      "replay_steps": 2000,
+      "replay_score": 0.5,
+      "replay_truncated": true,
+      "match_archived_result": true,
+      "full_view_revisits": 1899,
+      "distinct_model_views": 66,
+      "counts": [
+        {
+          "seat": 0,
+          "action": "begin_fusion",
+          "n": 967
+        },
+        {
+          "seat": 0,
+          "action": "choose/fusion/cancel",
+          "n": 966
+        },
+        {
+          "seat": 1,
+          "action": "attack",
+          "n": 12
+        },
+        {
+          "seat": 0,
+          "action": "attack",
+          "n": 10
+        },
+        {
+          "seat": 1,
+          "action": "play",
+          "n": 8
+        },
+        {
+          "seat": 0,
+          "action": "end_turn",
+          "n": 7
+        },
+        {
+          "seat": 1,
+          "action": "end_turn",
+          "n": 7
+        },
+        {
+          "seat": 0,
+          "action": "play",
+          "n": 7
+        },
+        {
+          "seat": 1,
+          "action": "use_extra_pp",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "play_special",
+          "n": 2
+        },
+        {
+          "seat": 1,
+          "action": "evolve",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "evolve",
+          "n": 2
+        },
+        {
+          "seat": 1,
+          "action": "super_evolve",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "super_evolve",
+          "n": 2
+        },
+        {
+          "seat": 0,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 1,
+          "action": "choose/mulligan",
+          "n": 1
+        },
+        {
+          "seat": 1,
+          "action": "choose/entity",
+          "n": 1
+        },
+        {
+          "seat": 0,
+          "action": "choose/choose_one",
+          "n": 1
+        }
+      ],
+      "repeated_examples": [
+        {
+          "seat": 0,
+          "at": 103,
+          "turn": 15,
+          "cycle_length": 2,
+          "cycle_words": [
+            "begin_fusion",
+            "choose/fusion/cancel"
+          ],
+          "move": 82,
+          "legal": [
+            0,
+            82
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "df98e5e5db80a5f87c5ee0044db980b43aa3c76835c8462909da09c027cbbe1f",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        },
+        {
+          "seat": 0,
+          "at": 104,
+          "turn": 15,
+          "cycle_length": 2,
+          "cycle_words": [
+            "choose/fusion/cancel",
+            "begin_fusion"
+          ],
+          "move": 46,
+          "legal": [
+            45,
+            46
+          ],
+          "exact_view_and_mask": true,
+          "view_sha": "db8d8fe388803892d596e2cb68620e68390ae8f4d01f866a09f0bc5bdfa51a3f",
+          "fingerprints_equal": {
+            "players": true,
+            "rng": true,
+            "state": false,
+            "internals": false
+          }
+        }
+      ],
+      "tail": [
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion",
+        "choose/fusion/cancel",
+        "begin_fusion"
+      ]
+    }
+  ],
+  "scope": "Replays every 2,000-command game in the already frozen greedy Small 10M versus board arena, using both policies and the same chance and board tie streams. Exact repeated full views include all 2,988 bytes plus legal masks. Physical/RNG fingerprints are offline evidence only. The four selected games represent long draws, not prevalence in ordinary self-play."
+}

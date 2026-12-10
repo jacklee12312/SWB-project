@@ -1,0 +1,157 @@
+test_portable_package_replays (test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays) ... ERROR
+test_image_lookup_rejects_traversal (test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal) ... skipped 'local simulator checkpoint and card images are required'
+test_checkpoint_and_profiler_artifacts_are_integrity_checked (test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked) ... ERROR
+setUpClass (test_card_bug_audit_baseline.CardBugAuditBaselineTests) ... ERROR
+test_report_records_engine_hash_compatibility_caveat (test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat) ... FAIL
+test_saved_reports_match_deterministic_generation (test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+setUpClass (test_full_pool_gate.FullPoolGateTests) ... ERROR
+test_saved_reports_match_deterministic_generation (test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_saved_reports_match_deterministic_generation (test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_saved_reports_match_deterministic_generation (test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_saved_sources_are_frozen_and_current (test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current) ... fatal: not a git repository (or any of the parent directories): .git
+ERROR
+test_saved_reports_match_deterministic_generation (test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+
+======================================================================
+ERROR: test_portable_package_replays (test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_card_bug_repro_package.py", line 57, in test_portable_package_replays
+    replay = replay_package(self.package, database=DATABASE_PATH)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\card_bug_repro_package.py", line 743, in replay_package
+    raise ValueError("rule hash differs from reproduction package")
+ValueError: rule hash differs from reproduction package
+
+======================================================================
+ERROR: test_checkpoint_and_profiler_artifacts_are_integrity_checked (test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_training_speed_stage_2_3.py", line 73, in test_checkpoint_and_profiler_artifacts_are_integrity_checked
+    self.assertEqual(self._sha256(path), checkpoint["sha256"])
+                     ^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_training_speed_stage_2_3.py", line 31, in _sha256
+    with path.open("rb") as source:
+         ^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\C_Migrated\\Temp\\swb-legacy-frozen-tbnvwd4r\\tree\\data\\checkpoints\\training_speed\\frozen_v4_1_seed_20260801_500k.pt'
+
+======================================================================
+ERROR: setUpClass (test_card_bug_audit_baseline.CardBugAuditBaselineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_card_bug_audit_baseline.py", line 161, in load_audit_start
+    _run_git(root, "cat-file", "-e", f"{commit}^{{commit}}")
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_card_bug_audit_baseline.py", line 84, in _run_git
+    raise RuntimeError(
+RuntimeError: git cat-file -e 845b3c99257b28e77e52db42d98e2e9de9f61f98^{commit} failed: fatal: not a git repository (or any of the parent directories): .git
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_card_bug_audit_baseline.py", line 50, in setUpClass
+    cls.baseline, cls.closure = _build()
+                                ^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_card_bug_audit_baseline.py", line 34, in _build
+    return build_reports(
+           ^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_card_bug_audit_baseline.py", line 630, in build_reports
+    baseline = build_baseline(
+               ^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_card_bug_audit_baseline.py", line 562, in build_baseline
+    "git_audit_start": load_audit_start(audit_start, root=root),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_card_bug_audit_baseline.py", line 163, in load_audit_start
+    raise ValueError(
+ValueError: D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\data\audits\card_bug_audit_start.json: frozen audit-start commit is not available
+
+======================================================================
+ERROR: setUpClass (test_full_pool_gate.FullPoolGateTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_full_pool_gate.py", line 21, in setUpClass
+    cls.report = build_report()
+                 ^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_full_pool_gate.py", line 243, in build_report
+    "rules_engine_commit": _git_commit_for(
+                           ^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\scripts\report_full_pool_gate.py", line 89, in _git_commit_for
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'log', '-1', '--format=%H', '--', 'swb/engine/state.py', 'swb/engine/resolution.py', 'data/rules']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_saved_sources_are_frozen_and_current (test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_training_speed_stage_2_9.py", line 143, in test_saved_sources_are_frozen_and_current
+    content = subprocess.check_output(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '83b2d16184ea0055fc73ddbca46aa94c89ab9733:data/reports/training_speed/candidate_registry.json']' returned non-zero exit status 128.
+
+======================================================================
+FAIL: test_report_records_engine_hash_compatibility_caveat (test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_card_bug_checkpoint_impact.py", line 66, in test_report_records_engine_hash_compatibility_caveat
+    self.assertEqual(
+AssertionError: '449230d69db016ff99fa27de963f89adc9ac9ac5b54e913991ffe3314e4f2017' != 'f0dc4fef5ca39e6996c966c7278191982091546ae609045df08f408c83b011db'
+- 449230d69db016ff99fa27de963f89adc9ac9ac5b54e913991ffe3314e4f2017
++ f0dc4fef5ca39e6996c966c7278191982091546ae609045df08f408c83b011db
+
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_combat_endgame_random_audit.py", line 269, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [777 chars]6": "e869ad66c078c26cb32591794421ca19f579f80ea[315665 chars]n}\n' != '{\n [777 chars]6": "84d29a9059c00440caa3533347ba8a00b76d1174f[315665 chars]n}\n'
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_play_mode_boundary_audit.py", line 183, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: {'sch[235 chars]6': '449230d69db016ff99fa27de963f89adc9ac9ac5b[815784 chars]ue}]} != {'sch[235 chars]6': 'f0dc4fef5ca39e6996c966c7278191982091546ae[815784 chars]ue}]}
+Diff is 2400340 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_rl_interface_privacy_audit.py", line 627, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: {'sch[304 chars]y': 'e85160513f99caa69d107b5a8f62559c31759844c[18054 chars]: []} != {'sch[304 chars]y': '58b7a1018cb6d80ef86e47756207670797832f04d[18054 chars]: []}
+Diff is 38327 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_training_deck_gate.py", line 28, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [2284 chars]": "28915bbaca5aa54d7592da62c237182b791c807a21[280905 chars]n}\n' != '{\n [2284 chars]": "2539598ce5532f668fb5383aa8dd6868ed001825f6[280905 chars]n}\n'
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-legacy-frozen-tbnvwd4r\tree\tests\test_trigger_timing_audit.py", line 259, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [764 chars]6": "cc7d6080de671a707da68103b8aacf112c4d673d3[495686 chars]n}\n' != '{\n [764 chars]6": "f01df189e3d5f3c70906ba9006e4ac67a09eacb90[495686 chars]n}\n'
+
+----------------------------------------------------------------------
+Ran 10 tests in 45.854s
+
+FAILED (failures=6, errors=5, skipped=1)

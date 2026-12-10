@@ -1,0 +1,167 @@
+{
+  "pairs": [
+    [
+      {
+        "version": 4,
+        "seed": 17033,
+        "games": 588,
+        "decisions": 55174,
+        "step_seconds": 0.700654799984477,
+        "decisions_per_step_second": 78746.33842688636,
+        "digest": "60b4f045d28b2181a71b313df72d6ef7ea002e1d9170a4784e91549243cc8d1d",
+        "stats": {},
+        "nonempty_directional": 0,
+        "max_distinct": [
+          0,
+          0
+        ]
+      },
+      {
+        "version": 5,
+        "seed": 17033,
+        "games": 588,
+        "decisions": 55174,
+        "step_seconds": 1.6648548999874038,
+        "decisions_per_step_second": 33140.42563133727,
+        "digest": "60b4f045d28b2181a71b313df72d6ef7ea002e1d9170a4784e91549243cc8d1d",
+        "stats": {
+          "directional_observations": 110348,
+          "omitted_identity": 52,
+          "unknown_or_saturated": 0
+        },
+        "nonempty_directional": 83116,
+        "max_distinct": [
+          18,
+          18
+        ]
+      }
+    ],
+    [
+      {
+        "version": 4,
+        "seed": 18491,
+        "games": 588,
+        "decisions": 55370,
+        "step_seconds": 1.6173834999772225,
+        "decisions_per_step_second": 34234.30497515263,
+        "digest": "06a8f7edccd078d6a5e6800008b584a682861d96f7b3db19d1d5daa8a9dca165",
+        "stats": {},
+        "nonempty_directional": 0,
+        "max_distinct": [
+          0,
+          0
+        ]
+      },
+      {
+        "version": 5,
+        "seed": 18491,
+        "games": 588,
+        "decisions": 55370,
+        "step_seconds": 1.6909941999965667,
+        "decisions_per_step_second": 32744.050807573687,
+        "digest": "06a8f7edccd078d6a5e6800008b584a682861d96f7b3db19d1d5daa8a9dca165",
+        "stats": {
+          "directional_observations": 110740,
+          "omitted_identity": 247,
+          "unknown_or_saturated": 0
+        },
+        "nonempty_directional": 83204,
+        "max_distinct": [
+          20,
+          20
+        ]
+      }
+    ],
+    [
+      {
+        "version": 4,
+        "seed": 19173,
+        "games": 589,
+        "decisions": 55958,
+        "step_seconds": 1.6237858999775199,
+        "decisions_per_step_second": 34461.439775265135,
+        "digest": "c809f09f19d9568631161fc5e826d37a6288a016fda9022ee14ab0fe4aefb688",
+        "stats": {},
+        "nonempty_directional": 0,
+        "max_distinct": [
+          0,
+          0
+        ]
+      },
+      {
+        "version": 5,
+        "seed": 19173,
+        "games": 589,
+        "decisions": 55958,
+        "step_seconds": 1.6945419999956357,
+        "decisions_per_step_second": 33022.49221332025,
+        "digest": "c809f09f19d9568631161fc5e826d37a6288a016fda9022ee14ab0fe4aefb688",
+        "stats": {
+          "directional_observations": 111916,
+          "omitted_identity": 82,
+          "unknown_or_saturated": 0
+        },
+        "nonempty_directional": 84915,
+        "max_distinct": [
+          20,
+          20
+        ]
+      }
+    ],
+    [
+      {
+        "version": 4,
+        "seed": 21657,
+        "games": 589,
+        "decisions": 54978,
+        "step_seconds": 1.5611976999807666,
+        "decisions_per_step_second": 35215.270942736664,
+        "digest": "c2f55a20b034909c0a52d04c48717ef04174ca02c09f75c3b79162963e8267e7",
+        "stats": {},
+        "nonempty_directional": 0,
+        "max_distinct": [
+          0,
+          0
+        ]
+      },
+      {
+        "version": 5,
+        "seed": 21657,
+        "games": 589,
+        "decisions": 54978,
+        "step_seconds": 1.605230000033771,
+        "decisions_per_step_second": 34249.29760772186,
+        "digest": "c2f55a20b034909c0a52d04c48717ef04174ca02c09f75c3b79162963e8267e7",
+        "stats": {
+          "directional_observations": 109956,
+          "omitted_identity": 123,
+          "unknown_or_saturated": 0
+        },
+        "nonempty_directional": 82404,
+        "max_distinct": [
+          19,
+          19
+        ]
+      }
+    ]
+  ],
+  "paired_step_time_ratios": [
+    2.3761414323063064,
+    1.0455122115567401,
+    1.0435747717843191,
+    1.0282041794281063
+  ],
+  "median_ratio": 1.0445434916705296,
+  "total_v5_games": 2354,
+  "total_v5_decisions": 221480,
+  "counts": {
+    "directional_observations": 442960,
+    "omitted_identity": 504,
+    "unknown_or_saturated": 0
+  },
+  "widths": [
+    2816,
+    2956
+  ],
+  "scope": "Rust BatchEnv step including Python dispatch; same loaded binary, paired seed, alternating order. All PPO compute excluded."
+}

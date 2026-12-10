@@ -1,0 +1,18 @@
+{
+  "registered": "2026-12-10T00:11:29.755804+00:00",
+  "orders": [
+    "647-vs-983",
+    "983-vs-prior1m",
+    "647-vs-prior1m"
+  ],
+  "seed": 70139567,
+  "n": 224,
+  "cpu_reference": "identical policy IDs, chance/decks and seats from replica-strength-design.json",
+  "native": "683fd255112734783ffbd567e6f126332eb219b0a27c672cbab4037baf8f13ac",
+  "seed_weights": {
+    "647": "fc202420834b2586539b4cd49f720f65a9d3f7030163fb7556dab01e84da389d",
+    "983": "8e447cac546dfd9104e0c2e4124c89be6a0c6cbd0599437b1da7ee5a233c8f4a"
+  },
+  "reference": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+  "protocol": "Deployment crosscheck on local CUDA FP32 policy evaluation. Same v9 binary, two frozen network roles, same greedy legal selection and same 224 paired-seat games as CPU reference. Batched GPU 224, CPU cached evaluation 56. Compare actual outcomes without assuming numerical parity. Independent of paid T4. Start only after the matched current-batch PPO trial is over, finish before 08:20:30 Beijing."
+}

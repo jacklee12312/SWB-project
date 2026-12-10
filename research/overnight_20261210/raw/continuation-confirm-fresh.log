@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\confirm_continuation_policies.py", line 106, in <module>
+    p=argparse.ArgumentParser();p.add_argument("tag",choices=("fresh","sampled"));run(p.parse_args().tag)
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\confirm_continuation_policies.py", line 62, in run
+    source[behavior]=sha(file);stats[behavior]=bank["stats"];rows.extend(c|dict(behavior=behavior) for c in bank["cases"])
+                                               ~~~~^^^^^^^^^
+KeyError: 'stats'

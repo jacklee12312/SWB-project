@@ -1,0 +1,39 @@
+{
+  "device": "cuda",
+  "precision": "fp16",
+  "half_updates": 24,
+  "decisions_per_update": 128,
+  "rows": [
+    {
+      "strict": false,
+      "max_weight_absdiff": 0.0,
+      "max_optimizer_tensor_absdiff": 0.0,
+      "env_digest_equal": true,
+      "cpu_rng_equal": true,
+      "cuda_rng_equal": true,
+      "optimizer_steps_equal": true,
+      "updates": [
+        48,
+        48
+      ],
+      "success": true,
+      "first_divergent_update": null
+    },
+    {
+      "strict": true,
+      "max_weight_absdiff": 0.0,
+      "max_optimizer_tensor_absdiff": 0.0,
+      "env_digest_equal": true,
+      "cpu_rng_equal": true,
+      "cuda_rng_equal": true,
+      "optimizer_steps_equal": true,
+      "updates": [
+        48,
+        48
+      ],
+      "success": true,
+      "first_divergent_update": null
+    }
+  ],
+  "scope": "Single host and unchanged software stack, separate processes."
+}

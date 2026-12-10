@@ -1,0 +1,9 @@
+{
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "original": "raw/swb-research-1209-170728/results/scale-learn/update-0001221.pt",
+  "registered_utc": "2026-12-09T23:21:19.740378+00:00",
+  "expected_decisions": 8192,
+  "expected_successful_adam_steps": 32,
+  "full_training_exposure": 10002432,
+  "protocol": "Restore original v4b T4 10M full checkpoint on local RTX 3050: same seed, optimizer, historical opponents, 512x16 rollout and two PPO epochs of minibatch 512. One true full update. Begin only after Tiny, both discount arms and earlier local profile have finished, by 08:13 (Beijing); stop by 08:20:30. Local only. CUDA numerics need not agree across GPU model/library."
+}

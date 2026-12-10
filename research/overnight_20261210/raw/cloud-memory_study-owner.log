@@ -1,0 +1,48 @@
+Verified release swb-research-1209-151715 {'utc': '2026-12-09T15:18:40.081211+00:00', 'balance': 197.0655524515863, 'rate': 0.0, 'active': 0} total CU 2.8700720771957435
+Traceback (most recent call last):
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 265, in <module>
+    else:owner(args)
+         ~~~~~^^^^^^
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 158, in owner
+    kernel(name,out,boot+f"\narm({end})\nfrom pathlib import Path\nPath('/content/swb-research-marker').write_text('ready')","SWB_GUARD_ARMED")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 82, in kernel
+    result=cli("exec","-s",name,"--timeout",str(timeout-8),"-f",str(scratch),timeout=timeout)
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 36, in cli
+    return subprocess.run([CLI,"--no-public-api",*argv],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          text=True,errors="replace",timeout=timeout,env={**os.environ,"NO_COLOR":"1","TERM":"dumb"})
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/home/lenovo/.local/bin/colab', '--no-public-api', 'exec', '-s', 'swb-research-1209-151715', '--timeout', '67', '-f', '/mnt/d/SWB project/research/overnight_20261210/raw/swb-research-1209-151715/cell.py']' timed out after 75 seconds
+Verified release swb-research-1209-163811 {'utc': '2026-12-09T17:07:03.897594+00:00', 'balance': 194.7328332632615, 'rate': 0.0, 'active': 0} total CU 5.2027912655205455
+Traceback (most recent call last):
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 267, in <module>
+    p.add_argument("--mode",choices=["profile","pilot","learn","precision","obsstudy","resume_pilot","memory_study","scale_small","scale_small_resume","board_study","leader_study"],default="pilot")
+         ^^^^^^^^^^^
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 236, in owner
+    retrieve(client,prefix,out,entry);known[key]=version
+                                                       ^
+ChildProcessError: See collected work.log
+Verified release swb-research-1209-183247 {'utc': '2026-12-09T18:34:45.995747+00:00', 'balance': 193.0544585301356, 'rate': 0.0, 'active': 0} total CU 6.881165998646452
+Traceback (most recent call last):
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 288, in <module>
+    else:owner(args)
+         ~~~~~^^^^^^
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 230, in owner
+    if not acknowledged:raise RuntimeError("Foreground computation did not start; see foreground.log")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Foreground computation did not start; see foreground.log
+Verified release swb-research-1209-183730 {'utc': '2026-12-09T19:44:25.207715+00:00', 'balance': 191.9519954297226, 'rate': 0.0, 'active': 0} total CU 7.9836290990594705

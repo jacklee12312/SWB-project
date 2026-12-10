@@ -1,0 +1,193 @@
+{
+  "prior": "Known original 40-card Dragon list, undeformed hand sampled uniformly; no action selection bias",
+  "enumerated_reference": 91390,
+  "exact_posterior_by_hand_size": {
+    "4": {
+      "high": {
+        "clear": {
+          "compatible_hands": 42055,
+          "with_tracked": 2844,
+          "probability": 0.06762572821305433
+        },
+        "survives": {
+          "compatible_hands": 49335,
+          "with_tracked": 22501,
+          "probability": 0.4560859430424648
+        },
+        "prior": {
+          "compatible_hands": 91390,
+          "with_tracked": 25345,
+          "probability": 0.2773279352226721
+        }
+      },
+      "zoe": {
+        "clear": {
+          "compatible_hands": 42055,
+          "with_tracked": 11175,
+          "probability": 0.26572345737724407
+        },
+        "survives": {
+          "compatible_hands": 49335,
+          "with_tracked": 14170,
+          "probability": 0.2872200263504611
+        },
+        "prior": {
+          "compatible_hands": 91390,
+          "with_tracked": 25345,
+          "probability": 0.2773279352226721
+        }
+      }
+    },
+    "5": {
+      "high": {
+        "clear": {
+          "compatible_hands": 194217,
+          "with_tracked": 10500,
+          "probability": 0.05406323854245509
+        },
+        "survives": {
+          "compatible_hands": 463791,
+          "with_tracked": 211611,
+          "probability": 0.456263704987807
+        },
+        "prior": {
+          "compatible_hands": 658008,
+          "with_tracked": 222111,
+          "probability": 0.3375506072874494
+        }
+      },
+      "zoe": {
+        "clear": {
+          "compatible_hands": 194217,
+          "with_tracked": 61230,
+          "probability": 0.31526591390043096
+        },
+        "survives": {
+          "compatible_hands": 463791,
+          "with_tracked": 160881,
+          "probability": 0.3468825397646785
+        },
+        "prior": {
+          "compatible_hands": 658008,
+          "with_tracked": 222111,
+          "probability": 0.3375506072874494
+        }
+      }
+    },
+    "7": {
+      "high": {
+        "clear": {
+          "compatible_hands": 1962318,
+          "with_tracked": 60444,
+          "probability": 0.030802347020207736
+        },
+        "survives": {
+          "compatible_hands": 16681242,
+          "with_tracked": 8287644,
+          "probability": 0.49682415733792484
+        },
+        "prior": {
+          "compatible_hands": 18643560,
+          "with_tracked": 8348088,
+          "probability": 0.4477732793522267
+        }
+      },
+      "zoe": {
+        "clear": {
+          "compatible_hands": 1962318,
+          "with_tracked": 812214,
+          "probability": 0.41390539148089145
+        },
+        "survives": {
+          "compatible_hands": 16681242,
+          "with_tracked": 7535874,
+          "probability": 0.4517573691455348
+        },
+        "prior": {
+          "compatible_hands": 18643560,
+          "with_tracked": 8348088,
+          "probability": 0.4477732793522267
+        }
+      }
+    },
+    "9": {
+      "high": {
+        "clear": {
+          "compatible_hands": 8887107,
+          "with_tracked": 136026,
+          "probability": 0.015305993277677427
+        },
+        "survives": {
+          "compatible_hands": 264551773,
+          "with_tracked": 148899234,
+          "probability": 0.5628358952634953
+        },
+        "prior": {
+          "compatible_hands": 273438880,
+          "with_tracked": 149035260,
+          "probability": 0.5450404858299596
+        }
+      },
+      "zoe": {
+        "clear": {
+          "compatible_hands": 8887107,
+          "with_tracked": 4603105,
+          "probability": 0.5179531426818649
+        },
+        "survives": {
+          "compatible_hands": 264551773,
+          "with_tracked": 144432155,
+          "probability": 0.5459504329233885
+        },
+        "prior": {
+          "compatible_hands": 273438880,
+          "with_tracked": 149035260,
+          "probability": 0.5450404858299596
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "remembered_at_first_evolution": {
+        "event_number": 1,
+        "k": 3,
+        "own_total": 19,
+        "owns_evolving_card": true,
+        "visibly_cleared": true
+      },
+      "observed_opposite_seat": {
+        "event_number": 1,
+        "k": 3,
+        "own_total": 6,
+        "owns_evolving_card": false,
+        "visibly_cleared": true
+      },
+      "subsequent_real_cost_sums": [
+        17,
+        6
+      ]
+    },
+    {
+      "remembered_at_first_evolution": {
+        "event_number": 1,
+        "k": 3,
+        "own_total": 19,
+        "owns_evolving_card": true,
+        "visibly_cleared": false
+      },
+      "observed_opposite_seat": {
+        "event_number": 1,
+        "k": 3,
+        "own_total": 29,
+        "owns_evolving_card": false,
+        "visibly_cleared": false
+      },
+      "subsequent_real_cost_sums": [
+        17,
+        29
+      ]
+    }
+  ],
+  "note": "The function consumes an already distinguishable public outcome or an unknown marker and a private threshold belonging to this observer. It does not examine the opposing hand. No prior or recognized clue is injected into the production actor or the engine's legal mask. Historical constraints refer to the hand at their recorded decision."
+}

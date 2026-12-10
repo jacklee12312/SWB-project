@@ -1,0 +1,4198 @@
+{
+  "utc": "2026-12-09T22:20:45.758974+00:00",
+  "update": 256,
+  "checkpoint_sha256": "b732173776e898fd03a9fdbfef080e989faa0617f14d452aaaf7a635eeeff513",
+  "opponent": "D:\\SWB project\\research\\overnight_20261210\\raw\\fusion-ppo-307-control\\update-0000256.pt",
+  "torch": "2.5.1+cu121",
+  "device": "cpu",
+  "agent_policy": "greedy legal argmax",
+  "opponent_sha256": "c25e146a19cf93ddd2211aed00495d2b750be700f839e70dee76e571086dc64b",
+  "seed": 28681193,
+  "paired_scenarios": 224,
+  "games": 448,
+  "score": 0.5424107142857143,
+  "paired_95_interval": [
+    0.5078125,
+    0.5747767857142857
+  ],
+  "wins": 237,
+  "draws_or_truncations": 12,
+  "losses": 199,
+  "seconds": 1323.938000000002,
+  "deck_names": [
+    "international_qr_dragon_20260728",
+    "international_qr_forest_20260728",
+    "international_qr_nightmare_20260728",
+    "international_qr_portal_lishenna_20260728",
+    "international_qr_portal_myuu_20260728",
+    "international_qr_runecraft_20260728",
+    "international_qr_sword_20260728"
+  ],
+  "matrix": [
+    [
+      0.5,
+      0.375,
+      0.625,
+      0.625,
+      0.125,
+      0.875,
+      0.25
+    ],
+    [
+      0.875,
+      0.4375,
+      0.75,
+      0.625,
+      0.5,
+      0.875,
+      0.375
+    ],
+    [
+      0.625,
+      0.5,
+      0.5625,
+      0.75,
+      0.5,
+      0.625,
+      0.25
+    ],
+    [
+      0.5,
+      0.5,
+      0.375,
+      0.5,
+      0.1875,
+      0.875,
+      0.125
+    ],
+    [
+      0.75,
+      0.375,
+      0.875,
+      1.0,
+      0.4375,
+      1.0,
+      0.5
+    ],
+    [
+      0.125,
+      0.0,
+      0.25,
+      0.5,
+      0.125,
+      0.3125,
+      0.125
+    ],
+    [
+      0.875,
+      0.625,
+      0.875,
+      1.0,
+      0.8125,
+      1.0,
+      0.6875
+    ]
+  ],
+  "tactical": [
+    {
+      "case": "direct lethal",
+      "legal": [
+        0,
+        10,
+        11
+      ],
+      "winning_first_actions": [
+        10
+      ],
+      "choice": 10,
+      "correct": true
+    },
+    {
+      "case": "second slot lethal",
+      "legal": [
+        0,
+        10,
+        16
+      ],
+      "winning_first_actions": [
+        10,
+        16
+      ],
+      "choice": 16,
+      "correct": true
+    },
+    {
+      "case": "select the surviving attacker",
+      "legal": [
+        0,
+        11,
+        17
+      ],
+      "winning_first_actions": [
+        17
+      ],
+      "choice": 17,
+      "correct": true
+    },
+    {
+      "case": "attack after ward falls",
+      "legal": [
+        0,
+        11,
+        17
+      ],
+      "winning_first_actions": [
+        17
+      ],
+      "choice": 17,
+      "correct": true
+    }
+  ],
+  "cases": [
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28681196,
+      "agent_seat": 0,
+      "steps": 43,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28681293,
+      "agent_seat": 0,
+      "steps": 45,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28681196,
+      "agent_seat": 1,
+      "steps": 49,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28681199,
+      "agent_seat": 0,
+      "steps": 50,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28681197,
+      "agent_seat": 1,
+      "steps": 51,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28681389,
+      "agent_seat": 1,
+      "steps": 51,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28681193,
+      "agent_seat": 1,
+      "steps": 52,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28681193,
+      "agent_seat": 0,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28681199,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28681490,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28681490,
+      "agent_seat": 0,
+      "steps": 57,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28681684,
+      "agent_seat": 1,
+      "steps": 57,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28681296,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28681488,
+      "agent_seat": 1,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28681295,
+      "agent_seat": 0,
+      "steps": 61,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28681295,
+      "agent_seat": 1,
+      "steps": 61,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28681198,
+      "agent_seat": 0,
+      "steps": 62,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28681194,
+      "agent_seat": 1,
+      "steps": 63,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28681487,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28681195,
+      "agent_seat": 0,
+      "steps": 65,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28681197,
+      "agent_seat": 0,
+      "steps": 65,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28681781,
+      "agent_seat": 0,
+      "steps": 65,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28681195,
+      "agent_seat": 1,
+      "steps": 68,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28681291,
+      "agent_seat": 0,
+      "steps": 68,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28681488,
+      "agent_seat": 0,
+      "steps": 68,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28681585,
+      "agent_seat": 1,
+      "steps": 68,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28681194,
+      "agent_seat": 0,
+      "steps": 69,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28681296,
+      "agent_seat": 1,
+      "steps": 69,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28681487,
+      "agent_seat": 0,
+      "steps": 70,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28681781,
+      "agent_seat": 1,
+      "steps": 70,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28681198,
+      "agent_seat": 1,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28681294,
+      "agent_seat": 1,
+      "steps": 71,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28681683,
+      "agent_seat": 0,
+      "steps": 72,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28681292,
+      "agent_seat": 0,
+      "steps": 74,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28681293,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28681393,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28681586,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28681389,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28681489,
+      "agent_seat": 1,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28681586,
+      "agent_seat": 0,
+      "steps": 78,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28681585,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28681292,
+      "agent_seat": 1,
+      "steps": 80,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28681392,
+      "agent_seat": 1,
+      "steps": 81,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28681587,
+      "agent_seat": 1,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28681391,
+      "agent_seat": 1,
+      "steps": 83,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28681392,
+      "agent_seat": 0,
+      "steps": 86,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28681390,
+      "agent_seat": 1,
+      "steps": 87,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28681393,
+      "agent_seat": 0,
+      "steps": 87,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28681587,
+      "agent_seat": 0,
+      "steps": 87,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28681684,
+      "agent_seat": 0,
+      "steps": 93,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28681291,
+      "agent_seat": 1,
+      "steps": 100,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28681390,
+      "agent_seat": 0,
+      "steps": 123,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28681683,
+      "agent_seat": 1,
+      "steps": 163,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28681489,
+      "agent_seat": 0,
+      "steps": 168,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28681294,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28681391,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28691200,
+      "agent_seat": 1,
+      "steps": 39,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28691593,
+      "agent_seat": 1,
+      "steps": 43,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28691300,
+      "agent_seat": 0,
+      "steps": 46,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28691201,
+      "agent_seat": 1,
+      "steps": 49,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28691302,
+      "agent_seat": 1,
+      "steps": 49,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28691788,
+      "agent_seat": 0,
+      "steps": 49,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28691201,
+      "agent_seat": 0,
+      "steps": 50,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28691200,
+      "agent_seat": 0,
+      "steps": 51,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28691202,
+      "agent_seat": 0,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28691205,
+      "agent_seat": 1,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28691204,
+      "agent_seat": 1,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28691204,
+      "agent_seat": 0,
+      "steps": 59,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28691206,
+      "agent_seat": 1,
+      "steps": 59,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28691302,
+      "agent_seat": 0,
+      "steps": 61,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28691592,
+      "agent_seat": 0,
+      "steps": 61,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28691495,
+      "agent_seat": 1,
+      "steps": 62,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28691206,
+      "agent_seat": 0,
+      "steps": 63,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28691691,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28691205,
+      "agent_seat": 0,
+      "steps": 67,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28691691,
+      "agent_seat": 0,
+      "steps": 67,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28691203,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28691301,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28691400,
+      "agent_seat": 0,
+      "steps": 74,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28691593,
+      "agent_seat": 0,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28691594,
+      "agent_seat": 1,
+      "steps": 76,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28691299,
+      "agent_seat": 1,
+      "steps": 77,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28691594,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28691299,
+      "agent_seat": 0,
+      "steps": 78,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28691592,
+      "agent_seat": 1,
+      "steps": 78,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28691300,
+      "agent_seat": 1,
+      "steps": 79,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28691396,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28691202,
+      "agent_seat": 1,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28691203,
+      "agent_seat": 1,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28691303,
+      "agent_seat": 1,
+      "steps": 82,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28691497,
+      "agent_seat": 0,
+      "steps": 82,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28691497,
+      "agent_seat": 1,
+      "steps": 82,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28691788,
+      "agent_seat": 1,
+      "steps": 82,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28691398,
+      "agent_seat": 0,
+      "steps": 83,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28691399,
+      "agent_seat": 1,
+      "steps": 83,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28691398,
+      "agent_seat": 1,
+      "steps": 85,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28691496,
+      "agent_seat": 0,
+      "steps": 85,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28691399,
+      "agent_seat": 0,
+      "steps": 91,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28691303,
+      "agent_seat": 0,
+      "steps": 92,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28691400,
+      "agent_seat": 1,
+      "steps": 95,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28691396,
+      "agent_seat": 1,
+      "steps": 101,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28691397,
+      "agent_seat": 1,
+      "steps": 101,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28691397,
+      "agent_seat": 0,
+      "steps": 108,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28691298,
+      "agent_seat": 0,
+      "steps": 109,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28691494,
+      "agent_seat": 0,
+      "steps": 111,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28691496,
+      "agent_seat": 1,
+      "steps": 114,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28691690,
+      "agent_seat": 1,
+      "steps": 115,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28691690,
+      "agent_seat": 0,
+      "steps": 116,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28691494,
+      "agent_seat": 1,
+      "steps": 117,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28691298,
+      "agent_seat": 1,
+      "steps": 121,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28691301,
+      "agent_seat": 1,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28691495,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28701502,
+      "agent_seat": 1,
+      "steps": 42,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28701213,
+      "agent_seat": 1,
+      "steps": 43,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28701207,
+      "agent_seat": 0,
+      "steps": 47,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28701306,
+      "agent_seat": 0,
+      "steps": 51,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28701795,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28701211,
+      "agent_seat": 0,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28701404,
+      "agent_seat": 1,
+      "steps": 56,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28701504,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28701211,
+      "agent_seat": 1,
+      "steps": 60,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28701209,
+      "agent_seat": 0,
+      "steps": 61,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28701407,
+      "agent_seat": 1,
+      "steps": 62,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28701308,
+      "agent_seat": 0,
+      "steps": 63,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28701697,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28701209,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28701405,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28701601,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28701210,
+      "agent_seat": 1,
+      "steps": 67,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28701310,
+      "agent_seat": 1,
+      "steps": 68,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28701599,
+      "agent_seat": 0,
+      "steps": 69,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28701305,
+      "agent_seat": 1,
+      "steps": 70,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28701504,
+      "agent_seat": 1,
+      "steps": 70,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28701212,
+      "agent_seat": 1,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28701306,
+      "agent_seat": 1,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28701503,
+      "agent_seat": 1,
+      "steps": 72,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28701601,
+      "agent_seat": 1,
+      "steps": 72,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28701208,
+      "agent_seat": 1,
+      "steps": 74,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28701405,
+      "agent_seat": 0,
+      "steps": 75,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28701503,
+      "agent_seat": 0,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28701697,
+      "agent_seat": 0,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28701213,
+      "agent_seat": 0,
+      "steps": 76,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28701698,
+      "agent_seat": 1,
+      "steps": 76,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28701208,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28701305,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28701698,
+      "agent_seat": 0,
+      "steps": 78,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28701212,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28701309,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28701599,
+      "agent_seat": 1,
+      "steps": 80,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28701407,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28701502,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28701207,
+      "agent_seat": 1,
+      "steps": 84,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28701403,
+      "agent_seat": 0,
+      "steps": 84,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28701600,
+      "agent_seat": 0,
+      "steps": 84,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28701310,
+      "agent_seat": 0,
+      "steps": 85,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28701308,
+      "agent_seat": 1,
+      "steps": 86,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28701795,
+      "agent_seat": 0,
+      "steps": 88,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28701210,
+      "agent_seat": 0,
+      "steps": 89,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28701404,
+      "agent_seat": 0,
+      "steps": 89,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28701309,
+      "agent_seat": 1,
+      "steps": 90,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28701307,
+      "agent_seat": 0,
+      "steps": 91,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28701307,
+      "agent_seat": 1,
+      "steps": 95,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28701600,
+      "agent_seat": 1,
+      "steps": 99,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28701406,
+      "agent_seat": 0,
+      "steps": 101,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28701403,
+      "agent_seat": 1,
+      "steps": 105,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28701501,
+      "agent_seat": 1,
+      "steps": 106,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28701501,
+      "agent_seat": 0,
+      "steps": 111,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28701406,
+      "agent_seat": 1,
+      "steps": 161,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28711219,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28711220,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28711316,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28711214,
+      "agent_seat": 0,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28711214,
+      "agent_seat": 1,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28711218,
+      "agent_seat": 0,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28711606,
+      "agent_seat": 0,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28711509,
+      "agent_seat": 0,
+      "steps": 57,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28711315,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28711410,
+      "agent_seat": 0,
+      "steps": 59,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28711510,
+      "agent_seat": 0,
+      "steps": 60,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28711316,
+      "agent_seat": 0,
+      "steps": 61,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28711216,
+      "agent_seat": 0,
+      "steps": 62,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28711217,
+      "agent_seat": 1,
+      "steps": 62,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28711510,
+      "agent_seat": 1,
+      "steps": 62,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28711606,
+      "agent_seat": 1,
+      "steps": 63,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28711216,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28711312,
+      "agent_seat": 0,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28711313,
+      "agent_seat": 0,
+      "steps": 64,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28711412,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28711414,
+      "agent_seat": 0,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28711219,
+      "agent_seat": 0,
+      "steps": 65,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28711705,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28711607,
+      "agent_seat": 1,
+      "steps": 67,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28711705,
+      "agent_seat": 1,
+      "steps": 67,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28711312,
+      "agent_seat": 1,
+      "steps": 68,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28711414,
+      "agent_seat": 1,
+      "steps": 68,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28711607,
+      "agent_seat": 0,
+      "steps": 68,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28711608,
+      "agent_seat": 1,
+      "steps": 69,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28711314,
+      "agent_seat": 1,
+      "steps": 70,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28711511,
+      "agent_seat": 0,
+      "steps": 72,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28711217,
+      "agent_seat": 0,
+      "steps": 73,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28711220,
+      "agent_seat": 0,
+      "steps": 73,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28711608,
+      "agent_seat": 0,
+      "steps": 74,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28711215,
+      "agent_seat": 0,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28711313,
+      "agent_seat": 1,
+      "steps": 78,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28711215,
+      "agent_seat": 1,
+      "steps": 79,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28711317,
+      "agent_seat": 0,
+      "steps": 80,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28711511,
+      "agent_seat": 1,
+      "steps": 82,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28711317,
+      "agent_seat": 1,
+      "steps": 83,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28711413,
+      "agent_seat": 1,
+      "steps": 84,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28711802,
+      "agent_seat": 1,
+      "steps": 84,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28711704,
+      "agent_seat": 1,
+      "steps": 85,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28711218,
+      "agent_seat": 1,
+      "steps": 89,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28711411,
+      "agent_seat": 0,
+      "steps": 89,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28711508,
+      "agent_seat": 0,
+      "steps": 93,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28711315,
+      "agent_seat": 1,
+      "steps": 94,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28711412,
+      "agent_seat": 0,
+      "steps": 98,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28711704,
+      "agent_seat": 0,
+      "steps": 99,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28711410,
+      "agent_seat": 1,
+      "steps": 103,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28711509,
+      "agent_seat": 1,
+      "steps": 105,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28711413,
+      "agent_seat": 0,
+      "steps": 107,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28711314,
+      "agent_seat": 0,
+      "steps": 108,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28711411,
+      "agent_seat": 1,
+      "steps": 108,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28711508,
+      "agent_seat": 1,
+      "steps": 117,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28711802,
+      "agent_seat": 0,
+      "steps": 118,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28721518,
+      "agent_seat": 0,
+      "steps": 28,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28721225,
+      "agent_seat": 0,
+      "steps": 34,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28721518,
+      "agent_seat": 1,
+      "steps": 40,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28721223,
+      "agent_seat": 1,
+      "steps": 44,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28721809,
+      "agent_seat": 0,
+      "steps": 48,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28721320,
+      "agent_seat": 1,
+      "steps": 50,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28721225,
+      "agent_seat": 1,
+      "steps": 51,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28721226,
+      "agent_seat": 0,
+      "steps": 52,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28721223,
+      "agent_seat": 0,
+      "steps": 53,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28721224,
+      "agent_seat": 1,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28721614,
+      "agent_seat": 1,
+      "steps": 55,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28721323,
+      "agent_seat": 0,
+      "steps": 57,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28721222,
+      "agent_seat": 1,
+      "steps": 59,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28721323,
+      "agent_seat": 1,
+      "steps": 59,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28721421,
+      "agent_seat": 0,
+      "steps": 59,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28721222,
+      "agent_seat": 0,
+      "steps": 60,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28721613,
+      "agent_seat": 0,
+      "steps": 60,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28721226,
+      "agent_seat": 1,
+      "steps": 61,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28721221,
+      "agent_seat": 1,
+      "steps": 63,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28721614,
+      "agent_seat": 0,
+      "steps": 64,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28721324,
+      "agent_seat": 0,
+      "steps": 65,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28721417,
+      "agent_seat": 1,
+      "steps": 65,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28721221,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28721517,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28721321,
+      "agent_seat": 1,
+      "steps": 69,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28721319,
+      "agent_seat": 1,
+      "steps": 72,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28721615,
+      "agent_seat": 1,
+      "steps": 72,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28721319,
+      "agent_seat": 0,
+      "steps": 73,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28721421,
+      "agent_seat": 1,
+      "steps": 73,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28721712,
+      "agent_seat": 1,
+      "steps": 73,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28721809,
+      "agent_seat": 1,
+      "steps": 73,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28721227,
+      "agent_seat": 1,
+      "steps": 74,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28721322,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28721324,
+      "agent_seat": 1,
+      "steps": 76,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28721227,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28721711,
+      "agent_seat": 1,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28721321,
+      "agent_seat": 0,
+      "steps": 78,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28721224,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28721419,
+      "agent_seat": 1,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28721711,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28721320,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28721417,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28721420,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28721615,
+      "agent_seat": 0,
+      "steps": 84,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28721712,
+      "agent_seat": 0,
+      "steps": 85,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28721418,
+      "agent_seat": 1,
+      "steps": 89,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28721515,
+      "agent_seat": 1,
+      "steps": 92,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28721516,
+      "agent_seat": 1,
+      "steps": 94,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28721419,
+      "agent_seat": 0,
+      "steps": 96,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28721517,
+      "agent_seat": 1,
+      "steps": 97,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28721420,
+      "agent_seat": 1,
+      "steps": 99,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28721418,
+      "agent_seat": 0,
+      "steps": 100,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28721515,
+      "agent_seat": 0,
+      "steps": 135,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28721322,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28721516,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28721613,
+      "agent_seat": 1,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28731428,
+      "agent_seat": 1,
+      "steps": 40,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28731234,
+      "agent_seat": 1,
+      "steps": 41,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28731328,
+      "agent_seat": 1,
+      "steps": 51,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28731232,
+      "agent_seat": 0,
+      "steps": 52,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28731232,
+      "agent_seat": 1,
+      "steps": 52,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28731228,
+      "agent_seat": 1,
+      "steps": 53,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28731816,
+      "agent_seat": 1,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28731622,
+      "agent_seat": 0,
+      "steps": 56,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28731719,
+      "agent_seat": 0,
+      "steps": 56,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28731425,
+      "agent_seat": 1,
+      "steps": 57,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28731330,
+      "agent_seat": 0,
+      "steps": 59,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28731229,
+      "agent_seat": 0,
+      "steps": 60,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28731229,
+      "agent_seat": 1,
+      "steps": 60,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28731234,
+      "agent_seat": 0,
+      "steps": 60,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28731428,
+      "agent_seat": 0,
+      "steps": 61,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28731233,
+      "agent_seat": 1,
+      "steps": 62,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28731621,
+      "agent_seat": 0,
+      "steps": 62,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28731426,
+      "agent_seat": 1,
+      "steps": 63,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28731327,
+      "agent_seat": 0,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28731426,
+      "agent_seat": 0,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28731719,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28731525,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28731718,
+      "agent_seat": 0,
+      "steps": 67,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28731327,
+      "agent_seat": 1,
+      "steps": 74,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28731329,
+      "agent_seat": 1,
+      "steps": 74,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28731424,
+      "agent_seat": 0,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28731620,
+      "agent_seat": 1,
+      "steps": 78,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28731233,
+      "agent_seat": 0,
+      "steps": 79,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28731621,
+      "agent_seat": 1,
+      "steps": 79,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28731622,
+      "agent_seat": 1,
+      "steps": 79,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28731231,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28731328,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28731329,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28731331,
+      "agent_seat": 0,
+      "steps": 82,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28731231,
+      "agent_seat": 1,
+      "steps": 83,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28731425,
+      "agent_seat": 0,
+      "steps": 84,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28731523,
+      "agent_seat": 0,
+      "steps": 86,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28731524,
+      "agent_seat": 0,
+      "steps": 87,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28731230,
+      "agent_seat": 0,
+      "steps": 88,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28731326,
+      "agent_seat": 1,
+      "steps": 88,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28731523,
+      "agent_seat": 1,
+      "steps": 88,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28731330,
+      "agent_seat": 1,
+      "steps": 89,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28731524,
+      "agent_seat": 1,
+      "steps": 91,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28731427,
+      "agent_seat": 0,
+      "steps": 94,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28731816,
+      "agent_seat": 0,
+      "steps": 95,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28731326,
+      "agent_seat": 0,
+      "steps": 97,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28731228,
+      "agent_seat": 0,
+      "steps": 102,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28731522,
+      "agent_seat": 1,
+      "steps": 106,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28731522,
+      "agent_seat": 0,
+      "steps": 108,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28731525,
+      "agent_seat": 1,
+      "steps": 110,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28731331,
+      "agent_seat": 1,
+      "steps": 121,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28731424,
+      "agent_seat": 1,
+      "steps": 125,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28731718,
+      "agent_seat": 1,
+      "steps": 126,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28731230,
+      "agent_seat": 1,
+      "steps": 143,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28731427,
+      "agent_seat": 1,
+      "steps": 149,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28731620,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28741237,
+      "agent_seat": 1,
+      "steps": 35,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28741628,
+      "agent_seat": 1,
+      "steps": 37,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28741236,
+      "agent_seat": 1,
+      "steps": 44,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28741333,
+      "agent_seat": 1,
+      "steps": 44,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28741238,
+      "agent_seat": 0,
+      "steps": 47,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28741241,
+      "agent_seat": 0,
+      "steps": 48,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28741337,
+      "agent_seat": 0,
+      "steps": 49,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28741628,
+      "agent_seat": 0,
+      "steps": 51,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28741239,
+      "agent_seat": 1,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28741433,
+      "agent_seat": 1,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28741725,
+      "agent_seat": 0,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28741235,
+      "agent_seat": 1,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28741240,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28741338,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28741627,
+      "agent_seat": 1,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28741235,
+      "agent_seat": 0,
+      "steps": 63,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28741435,
+      "agent_seat": 0,
+      "steps": 63,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28741238,
+      "agent_seat": 1,
+      "steps": 65,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28741241,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28741334,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28741337,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28741239,
+      "agent_seat": 0,
+      "steps": 67,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28741532,
+      "agent_seat": 0,
+      "steps": 67,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28741532,
+      "agent_seat": 1,
+      "steps": 67,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28741336,
+      "agent_seat": 1,
+      "steps": 69,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28741529,
+      "agent_seat": 0,
+      "steps": 69,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28741629,
+      "agent_seat": 0,
+      "steps": 70,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28741236,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28741333,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28741431,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28741434,
+      "agent_seat": 1,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28741726,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28741435,
+      "agent_seat": 1,
+      "steps": 72,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28741240,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28741726,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28741432,
+      "agent_seat": 1,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28741627,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28741336,
+      "agent_seat": 0,
+      "steps": 80,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28741338,
+      "agent_seat": 1,
+      "steps": 82,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28741237,
+      "agent_seat": 0,
+      "steps": 83,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28741335,
+      "agent_seat": 0,
+      "steps": 88,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28741823,
+      "agent_seat": 0,
+      "steps": 88,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28741823,
+      "agent_seat": 1,
+      "steps": 88,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28741529,
+      "agent_seat": 1,
+      "steps": 93,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28741531,
+      "agent_seat": 1,
+      "steps": 94,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28741432,
+      "agent_seat": 0,
+      "steps": 96,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28741434,
+      "agent_seat": 0,
+      "steps": 96,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28741530,
+      "agent_seat": 1,
+      "steps": 96,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28741531,
+      "agent_seat": 0,
+      "steps": 96,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28741725,
+      "agent_seat": 1,
+      "steps": 97,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28741334,
+      "agent_seat": 0,
+      "steps": 103,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28741335,
+      "agent_seat": 1,
+      "steps": 116,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28741431,
+      "agent_seat": 1,
+      "steps": 141,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28741433,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28741530,
+      "agent_seat": 0,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28741629,
+      "agent_seat": 1,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28751342,
+      "agent_seat": 0,
+      "steps": 41,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28751243,
+      "agent_seat": 1,
+      "steps": 42,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28751244,
+      "agent_seat": 0,
+      "steps": 46,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28751830,
+      "agent_seat": 1,
+      "steps": 48,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28751245,
+      "agent_seat": 0,
+      "steps": 49,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28751441,
+      "agent_seat": 0,
+      "steps": 49,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28751248,
+      "agent_seat": 1,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28751634,
+      "agent_seat": 0,
+      "steps": 53,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28751246,
+      "agent_seat": 0,
+      "steps": 54,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28751343,
+      "agent_seat": 0,
+      "steps": 54,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 3,
+      "seed": 28751342,
+      "agent_seat": 1,
+      "steps": 56,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28751439,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 6,
+      "deck_b": 6,
+      "seed": 28751830,
+      "agent_seat": 0,
+      "steps": 58,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28751242,
+      "agent_seat": 1,
+      "steps": 59,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28751340,
+      "agent_seat": 0,
+      "steps": 59,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 1,
+      "seed": 28751243,
+      "agent_seat": 0,
+      "steps": 60,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28751537,
+      "agent_seat": 0,
+      "steps": 62,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28751442,
+      "agent_seat": 1,
+      "steps": 63,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 4,
+      "seed": 28751634,
+      "agent_seat": 1,
+      "steps": 63,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 1,
+      "seed": 28751340,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28751636,
+      "agent_seat": 1,
+      "steps": 64,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 6,
+      "seed": 28751248,
+      "agent_seat": 0,
+      "steps": 65,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28751341,
+      "agent_seat": 1,
+      "steps": 65,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28751344,
+      "agent_seat": 1,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28751345,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28751539,
+      "agent_seat": 0,
+      "steps": 66,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 4,
+      "seed": 28751246,
+      "agent_seat": 1,
+      "steps": 67,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 2,
+      "seed": 28751341,
+      "agent_seat": 0,
+      "steps": 67,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 2,
+      "seed": 28751244,
+      "agent_seat": 1,
+      "steps": 69,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 6,
+      "seed": 28751539,
+      "agent_seat": 1,
+      "steps": 70,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 3,
+      "seed": 28751439,
+      "agent_seat": 1,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 6,
+      "seed": 28751442,
+      "agent_seat": 0,
+      "steps": 71,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28751440,
+      "agent_seat": 0,
+      "steps": 72,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 6,
+      "seed": 28751636,
+      "agent_seat": 0,
+      "steps": 73,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28751536,
+      "agent_seat": 1,
+      "steps": 74,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 4,
+      "seed": 28751537,
+      "agent_seat": 1,
+      "steps": 74,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28751247,
+      "agent_seat": 1,
+      "steps": 75,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 5,
+      "seed": 28751247,
+      "agent_seat": 0,
+      "steps": 77,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 5,
+      "seed": 28751344,
+      "agent_seat": 0,
+      "steps": 80,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28751538,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28751733,
+      "agent_seat": 0,
+      "steps": 81,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 4,
+      "seed": 28751440,
+      "agent_seat": 1,
+      "steps": 82,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 3,
+      "seed": 28751245,
+      "agent_seat": 1,
+      "steps": 83,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 6,
+      "seed": 28751345,
+      "agent_seat": 1,
+      "steps": 83,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 3,
+      "seed": 28751536,
+      "agent_seat": 0,
+      "steps": 83,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28751635,
+      "agent_seat": 1,
+      "steps": 86,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 3,
+      "deck_b": 5,
+      "seed": 28751538,
+      "agent_seat": 1,
+      "steps": 89,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28751438,
+      "agent_seat": 1,
+      "steps": 91,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 0,
+      "deck_b": 0,
+      "seed": 28751242,
+      "agent_seat": 0,
+      "steps": 94,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 2,
+      "seed": 28751438,
+      "agent_seat": 0,
+      "steps": 103,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 6,
+      "seed": 28751733,
+      "agent_seat": 1,
+      "steps": 122,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 4,
+      "deck_b": 5,
+      "seed": 28751635,
+      "agent_seat": 0,
+      "steps": 126,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28751732,
+      "agent_seat": 0,
+      "steps": 128,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 5,
+      "deck_b": 5,
+      "seed": 28751732,
+      "agent_seat": 1,
+      "steps": 132,
+      "score": 1.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 2,
+      "deck_b": 5,
+      "seed": 28751441,
+      "agent_seat": 1,
+      "steps": 181,
+      "score": 0.0,
+      "zero_reward_end": false
+    },
+    {
+      "deck_a": 1,
+      "deck_b": 4,
+      "seed": 28751343,
+      "agent_seat": 1,
+      "steps": 2000,
+      "score": 0.5,
+      "zero_reward_end": true
+    }
+  ],
+  "anti_loop": false,
+  "exact_cpu_cache": {
+    "True": {
+      "hits": 3722,
+      "misses": 1046,
+      "capacity": 24
+    },
+    "False": {
+      "hits": 9328,
+      "misses": 1081,
+      "capacity": 24
+    }
+  }
+}

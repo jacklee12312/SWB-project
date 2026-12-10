@@ -1,0 +1,18 @@
+{
+  "task": "At a real legal Reanimate(2) card-play opportunity, estimate its normalized next revived identity law under the printed cost rule.",
+  "evidence": "Independent public-event labels and previously frozen whole-game/seed 60/20/20 split. Test uncontrolled ordinary action generation, held until fitting finishes.",
+  "arms": [
+    "recent24_GRU: window of 24 full events then filter own public deaths",
+    "full_GRU: all own public deaths in exact order with identical parameter count and training seed",
+    "native_register_DeepSets: independently decoded public counts by identity, pooled commutatively",
+    "native_register_exact: no learned parameters, execute printed rule on the disclosed sufficient counts"
+  ],
+  "training_seeds": [
+    217,
+    607,
+    907
+  ],
+  "max_epochs": 36,
+  "selection": "Lowest complete development mean cross entropy per seed and arm. Primary held test mean cross entropy, total variation, and within-game paired bootstrap across held opportunity seeds. Report nonempty/old-evidence subset; analysis does not imply policy win rate or equivalence of recurrence and feedforward in the complete game.",
+  "eligibility": "Do not read private physical RNG or hidden cards, all rule queries come from the player's own legal cards and public events."
+}

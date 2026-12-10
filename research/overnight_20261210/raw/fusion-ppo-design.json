@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    191,
+    307
+  ],
+  "order": [
+    [
+      "control",
+      "guarded"
+    ],
+    [
+      "guarded",
+      "control"
+    ]
+  ],
+  "base_sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+  "decisions_per_arm": 262144,
+  "primary": "448 greedy head-to-head games per training seed, raw legal masks for both, evaluation seed 28681193",
+  "secondary": "224 games against the fixed board policy for each checkpoint, same opportunity seeds. Signed sparse rewards and two PPO epochs. Report game return, command budget, repeated starts and truncations. Training-seed uncertainty is larger than the within-seed arena interval.",
+  "optimizer": "new AdamW for both, lr 1e-4. Full v6 return and raw mask gate the sampling support; both models consume the same v4b field projection. Value head has no extra filter-state input.",
+  "rules": "rules64-runtime"
+}

@@ -1,0 +1,183 @@
+{
+  "seeds_attempted": 50000,
+  "first_seed": 31106431,
+  "eligible_games": 25157,
+  "actor_deck": "international_qr_runecraft_20260728",
+  "opponent_deck": "international_qr_dragon_20260728",
+  "opponent_deck_size": 40,
+  "copies": 3,
+  "opponent_opening_hand": 4,
+  "unique_information_keys": 19652,
+  "keys_with_both_labels": 1969,
+  "games_in_keys_with_both_labels": 4682,
+  "positive": 7035,
+  "empirical_rate": 0.27964383670548953,
+  "ideal_uniform_known_list_probability": 0.2773279352226721,
+  "finite_bank_conditional_minimum_mse": 0.044135827006399814,
+  "finite_bank_conditional_minimum_error": 0.08049449457407482,
+  "examples": [
+    {
+      "information_sha256": "5d0ca16c06619bd7853910ed992c43c9c08cb291faf45441fc72e4874eb86f2c",
+      "absent_seed": 31106694,
+      "present_seed": 31106855,
+      "own_opening_cards": [
+        10531310,
+        10031310,
+        10634110,
+        10633310
+      ],
+      "active_seat": 0,
+      "opponent_hand_absent": [
+        10644110,
+        10744110,
+        10304120,
+        10744110
+      ],
+      "opponent_hand_present": [
+        10644120,
+        10042310,
+        10444120,
+        10544110
+      ],
+      "complete_audit_bytes": 4418,
+      "training_bytes": 2988,
+      "mask_bytes": 112
+    },
+    {
+      "information_sha256": "314a3c7eecc4221774f3e1d289f9e67c5e23c5018013b77cd99fe6586470f5e1",
+      "absent_seed": 31107795,
+      "present_seed": 31107167,
+      "own_opening_cards": [
+        10632310,
+        10634110,
+        10131320,
+        10603210
+      ],
+      "active_seat": 0,
+      "opponent_hand_absent": [
+        10741110,
+        10403120,
+        10644120,
+        10542310
+      ],
+      "opponent_hand_present": [
+        10543310,
+        10543310,
+        10444120,
+        10042310
+      ],
+      "complete_audit_bytes": 4407,
+      "training_bytes": 2988,
+      "mask_bytes": 112
+    },
+    {
+      "information_sha256": "20b5efa1cb42e34d52ffd55c202d6b327ed8d2da584d757ca3ac5ffbc67cfe9d",
+      "absent_seed": 31108442,
+      "present_seed": 31108226,
+      "own_opening_cards": [
+        10833310,
+        10634120,
+        10603210,
+        10833310
+      ],
+      "active_seat": 0,
+      "opponent_hand_absent": [
+        10344120,
+        10542310,
+        10844120,
+        10304120
+      ],
+      "opponent_hand_present": [
+        10042310,
+        10444120,
+        10542310,
+        10444120
+      ],
+      "complete_audit_bytes": 4411,
+      "training_bytes": 2988,
+      "mask_bytes": 112
+    },
+    {
+      "information_sha256": "4d8bfa418fa09e0dd6615c5d0087bfe7fae1194c8e579561bd4fe140fc353013",
+      "absent_seed": 31108725,
+      "present_seed": 31107946,
+      "own_opening_cards": [
+        10632310,
+        10603210,
+        10131320,
+        10031310
+      ],
+      "active_seat": 0,
+      "opponent_hand_absent": [
+        10042310,
+        10741110,
+        10644120,
+        10543310
+      ],
+      "opponent_hand_present": [
+        10304120,
+        10344120,
+        10644120,
+        10444120
+      ],
+      "complete_audit_bytes": 4354,
+      "training_bytes": 2988,
+      "mask_bytes": 112
+    },
+    {
+      "information_sha256": "b377f13cb1d7dc97799933a9e2cc1f40ff1d0bc6ebf1c807835f7d7abd594756",
+      "absent_seed": 31108417,
+      "present_seed": 31108914,
+      "own_opening_cards": [
+        10031310,
+        10803310,
+        10131320,
+        10803310
+      ],
+      "active_seat": 0,
+      "opponent_hand_absent": [
+        10444110,
+        10304120,
+        10544110,
+        10741110
+      ],
+      "opponent_hand_present": [
+        10543310,
+        10503310,
+        10644110,
+        10444120
+      ],
+      "complete_audit_bytes": 4378,
+      "training_bytes": 2988,
+      "mask_bytes": 112
+    },
+    {
+      "information_sha256": "3dd8d26e6edf2eeccd1c419c3df5f3e93cc2c025c6d19e22eac33297c17a5c17",
+      "absent_seed": 31108994,
+      "present_seed": 31108346,
+      "own_opening_cards": [
+        10833310,
+        10803310,
+        10803310,
+        10531310
+      ],
+      "active_seat": 0,
+      "opponent_hand_absent": [
+        10042310,
+        10741110,
+        10741110,
+        10543310
+      ],
+      "opponent_hand_present": [
+        10444120,
+        10744110,
+        10644110,
+        10644120
+      ],
+      "complete_audit_bytes": 4378,
+      "training_bytes": 2988,
+      "mask_bytes": 112
+    }
+  ],
+  "scope": "Normal constructed openings. Key is entire current recorded player-information JSON, full v6 and legal mask at the first decision. Exact API bytes are rechecked for each witness. Known-list probability presumes the specified deck and a uniform without-replacement opening draw. These labels are never PPO inputs."
+}

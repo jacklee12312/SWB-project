@@ -1,0 +1,144 @@
+{
+  "results": {
+    "uniform-1": {
+      "command": {
+        "turn_minus_command_critic_mse": 0.020171780632427316,
+        "paired_95": [
+          0.010852783641339698,
+          0.029952352327456213
+        ]
+      },
+      "turn": {
+        "turn_minus_command_critic_mse": -0.02633229107751013,
+        "paired_95": [
+          -0.042693501275257555,
+          -0.009407216055957164
+        ]
+      },
+      "terminal": {
+        "turn_minus_command_critic_mse": -0.047297374093693494,
+        "paired_95": [
+          -0.0675521017280756,
+          -0.026270819896676206
+        ]
+      }
+    },
+    "uniform-4": {
+      "command": {
+        "turn_minus_command_critic_mse": 0.04681956169512863,
+        "paired_95": [
+          0.029398542146575266,
+          0.06500698637409112
+        ]
+      },
+      "turn": {
+        "turn_minus_command_critic_mse": -0.012872699988862497,
+        "paired_95": [
+          -0.042396533431063886,
+          0.0174502982703083
+        ]
+      },
+      "terminal": {
+        "turn_minus_command_critic_mse": -0.032600110464880795,
+        "paired_95": [
+          -0.06674596773019993,
+          0.001925164900549277
+        ]
+      }
+    },
+    "uniform-8": {
+      "command": {
+        "turn_minus_command_critic_mse": 0.0926974793458385,
+        "paired_95": [
+          0.0673071832794338,
+          0.11878359572065605
+        ]
+      },
+      "turn": {
+        "turn_minus_command_critic_mse": 0.059167631736738203,
+        "paired_95": [
+          0.02450743293141892,
+          0.09454678967471368
+        ]
+      },
+      "terminal": {
+        "turn_minus_command_critic_mse": 0.052046885593813035,
+        "paired_95": [
+          0.014755691113103936,
+          0.09072504408087355
+        ]
+      }
+    },
+    "board-1": {
+      "command": {
+        "turn_minus_command_critic_mse": 0.009016334167652205,
+        "paired_95": [
+          0.00142953189656436,
+          0.017085389572071962
+        ]
+      },
+      "turn": {
+        "turn_minus_command_critic_mse": -0.05503483555157332,
+        "paired_95": [
+          -0.06959885045772334,
+          -0.03992175504176151
+        ]
+      },
+      "terminal": {
+        "turn_minus_command_critic_mse": -0.07884084595234918,
+        "paired_95": [
+          -0.09626884743822245,
+          -0.06111698282865403
+        ]
+      }
+    },
+    "board-4": {
+      "command": {
+        "turn_minus_command_critic_mse": 0.02068132274031573,
+        "paired_95": [
+          0.005113832463054602,
+          0.03741973251577666
+        ]
+      },
+      "turn": {
+        "turn_minus_command_critic_mse": -0.07561002720530172,
+        "paired_95": [
+          -0.10117059156731964,
+          -0.048513850776656174
+        ]
+      },
+      "terminal": {
+        "turn_minus_command_critic_mse": -0.1023398139553758,
+        "paired_95": [
+          -0.13146709827464234,
+          -0.07175431359483676
+        ]
+      }
+    },
+    "board-8": {
+      "command": {
+        "turn_minus_command_critic_mse": 0.024925364282574986,
+        "paired_95": [
+          0.0018817400823027204,
+          0.04950369632229848
+        ]
+      },
+      "turn": {
+        "turn_minus_command_critic_mse": -0.02195062353500332,
+        "paired_95": [
+          -0.0535338166502783,
+          0.011634014734193314
+        ]
+      },
+      "terminal": {
+        "turn_minus_command_critic_mse": -0.03220302811834122,
+        "paired_95": [
+          -0.06590898924609323,
+          0.004204484869873714
+        ]
+      }
+    }
+  },
+  "bank": "51e70888a3293b3f98a99a17181d9209faf8b9cfdfaa1a8ad2ddb11070499342",
+  "scope": "Identical samples, future policies and labels for both critic predictions. Tally squared error per observer opportunity; bootstrap whole games within ordered deck strata. Conditional on these checkpoints and the fixed behavioral distributions."
+}

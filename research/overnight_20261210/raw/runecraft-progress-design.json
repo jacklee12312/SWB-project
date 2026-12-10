@@ -1,0 +1,27 @@
+{
+  "registered": "2026-12-09T23:42:58.959437+00:00",
+  "focus_deck": "international_qr_runecraft_20260728",
+  "selected_from": "exploratory seven-deck sensitivity of already completed arenas",
+  "seed": 93186273,
+  "seeds_per_opponent": 12,
+  "pilot_seats": [
+    0,
+    1
+  ],
+  "opponents": [
+    "international_qr_dragon_20260728",
+    "international_qr_forest_20260728",
+    "international_qr_nightmare_20260728",
+    "international_qr_portal_lishenna_20260728",
+    "international_qr_portal_myuu_20260728",
+    "international_qr_runecraft_20260728",
+    "international_qr_sword_20260728"
+  ],
+  "pilots": {
+    "1m": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+    "10m": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118"
+  },
+  "frozen_opponent": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+  "native": "683fd255112734783ffbd567e6f126332eb219b0a27c672cbab4037baf8f13ac",
+  "primary": "Difference of Runecraft scores after replacing only the pilot on the same chance, cards, physical seat, and frozen Small 1M opponent. Seven opposing lists have equal weights. Bootstrap each opponent's chance seed together with its two pilot seats and both arms. Freeze the analysis before generating games; selection was exploratory. All policies use greedy legal actions, fresh openings disjoint from prior arenas."
+}

@@ -1,0 +1,182 @@
+{
+  "design": {
+    "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+    "source": "a209fa24915759ecf34388f7ddf969c3fcb197dbad249fc3781897dd7227c8c6",
+    "requested": 4,
+    "max_proposals": 48,
+    "target": 2,
+    "kind": "own_draw",
+    "behavior": "uniform"
+  },
+  "complete": true,
+  "cases": [
+    {
+      "index": 0,
+      "seed": 14389276,
+      "actor": 0,
+      "trial": 0,
+      "own": 0,
+      "opponent": 5,
+      "witness": [
+        91,
+        16
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          91,
+          16
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "8cb864cc654d27a07afd9b3d90baefdb692a2b4d34c1f300655f719da02a3ff3",
+      "proposals": 48,
+      "equal_final": 14,
+      "variants": [],
+      "diagnostic_original": []
+    },
+    {
+      "index": 1,
+      "seed": 14389466,
+      "actor": 0,
+      "trial": 0,
+      "own": 1,
+      "opponent": 2,
+      "witness": [
+        4,
+        10
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          4,
+          10
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "d4e1d5f1ecf99dc46170fd49c559641edea03f9acbf3e31108b39afa6ee3b065",
+      "proposals": 48,
+      "equal_final": 14,
+      "variants": [],
+      "diagnostic_original": [
+        10513110
+      ]
+    },
+    {
+      "index": 2,
+      "seed": 14389659,
+      "actor": 0,
+      "trial": 0,
+      "own": 2,
+      "opponent": 2,
+      "witness": [
+        5,
+        45,
+        22
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          5,
+          45,
+          22
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "3125eb55f8e79d02de7065193714c86df6af6faecc62b54e50c52a18b3ac94e1",
+      "proposals": 48,
+      "equal_final": 7,
+      "variants": [
+        {
+          "swap": [
+            3,
+            13
+          ],
+          "changed_seat": 0,
+          "diagnostic": [
+            10353310,
+            10803310
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              5,
+              45,
+              22
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 72
+        }
+      ],
+      "diagnostic_original": [
+        10353310,
+        10352210
+      ]
+    },
+    {
+      "index": 3,
+      "seed": 14389660,
+      "actor": 0,
+      "trial": 0,
+      "own": 2,
+      "opponent": 3,
+      "witness": [
+        28,
+        1,
+        45
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          28,
+          1,
+          45
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "0ffb571ddc115d1e7613c1c016fb5546bab422b15eeee6261f141165328605af",
+      "proposals": 48,
+      "equal_final": 8,
+      "variants": [
+        {
+          "swap": [
+            7,
+            30
+          ],
+          "changed_seat": 0,
+          "diagnostic": [
+            10352110,
+            10353110
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              28,
+              1,
+              45
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 122
+        }
+      ],
+      "diagnostic_original": [
+        10352110,
+        10354110
+      ]
+    }
+  ],
+  "summary": {
+    "roots": 4,
+    "roots_with_variant": 2,
+    "variants": 2,
+    "wins": 2,
+    "failed_roots": 0,
+    "old_witness_survives_rule_upgrade": 4
+  }
+}

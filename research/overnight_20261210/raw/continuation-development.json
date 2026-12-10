@@ -1,0 +1,1532 @@
+{
+  "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "dataset": "b54ded43131450df3126a9931f9806cf6dd0a1e51e75aaaa31154b52f92b956f",
+  "stats": {
+    "teacher_edges": 111193,
+    "policy_edges": 5490,
+    "roots": 119,
+    "nominal_parent_wins": 96,
+    "one_move_ceiling": 116,
+    "recoverable": 20,
+    "no_one_move_recovery": 3,
+    "stable_behavior_options": 98,
+    "stable_search_options": 100
+  },
+  "cases": [
+    {
+      "trial": 32,
+      "own": 0,
+      "opponent": 2,
+      "seed": 14742137,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        16,
+        7
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 0,
+      "opponent": 4,
+      "seed": 14742139,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        16,
+        6
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 1,
+      "opponent": 2,
+      "seed": 14742330,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        3,
+        45,
+        10
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 2,
+      "opponent": 0,
+      "seed": 14742521,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 2,
+      "opponent": 4,
+      "seed": 14742525,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        28,
+        1,
+        34
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 2,
+      "opponent": 5,
+      "seed": 14742526,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        79,
+        22
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 3,
+      "opponent": 0,
+      "seed": 14742714,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        106,
+        10
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 3,
+      "opponent": 3,
+      "seed": 14742717,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        16,
+        3
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 3,
+      "opponent": 6,
+      "seed": 14742720,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        16,
+        5
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 4,
+      "opponent": 0,
+      "seed": 14742907,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        82,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 4,
+      "opponent": 2,
+      "seed": 14742909,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        11,
+        82,
+        28
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 5,
+      "opponent": 0,
+      "seed": 14743100,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        85,
+        16
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 5,
+      "opponent": 1,
+      "seed": 14743101,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        4
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 5,
+      "opponent": 4,
+      "seed": 14743104,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        5,
+        28
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 6,
+      "opponent": 6,
+      "seed": 14743299,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        5,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 0,
+      "seed": 14753162,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        85,
+        106,
+        10
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 3,
+      "seed": 14753165,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        82,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 4,
+      "seed": 14753166,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        28,
+        23,
+        1,
+        34
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 1,
+      "opponent": 3,
+      "seed": 14753358,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 1,
+      "opponent": 6,
+      "seed": 14753361,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 2,
+      "opponent": 0,
+      "seed": 14753548,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        79,
+        10
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 3,
+      "opponent": 0,
+      "seed": 14753741,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        88,
+        28
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 3,
+      "opponent": 3,
+      "seed": 14753744,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        18,
+        1,
+        34
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 3,
+      "opponent": 4,
+      "seed": 14753745,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        110,
+        34
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 0,
+      "seed": 14753934,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        79
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 1,
+      "seed": 14753935,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        16,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 2,
+      "seed": 14753936,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        85,
+        5,
+        45
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 3,
+      "seed": 14753937,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        22,
+        5,
+        34
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 6,
+      "seed": 14753940,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 5,
+      "opponent": 0,
+      "seed": 14754127,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        79,
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 5,
+      "opponent": 3,
+      "seed": 14754130,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        4,
+        22
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 6,
+      "opponent": 0,
+      "seed": 14754320,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 2,
+      "seed": 14764191,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        4
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 3,
+      "seed": 14764192,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        1,
+        91,
+        45,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 4,
+      "seed": 14764193,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 6,
+      "seed": 14764195,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        22,
+        109,
+        28
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 1,
+      "opponent": 1,
+      "seed": 14764383,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        106,
+        10
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 1,
+      "opponent": 2,
+      "seed": 14764384,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        2,
+        10
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 1,
+      "opponent": 3,
+      "seed": 14764385,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        28,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 1,
+      "opponent": 4,
+      "seed": 14764386,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        3,
+        106,
+        10
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 1,
+      "opponent": 6,
+      "seed": 14764388,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        5,
+        6
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 2,
+      "opponent": 2,
+      "seed": 14764577,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        3,
+        45
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 2,
+      "opponent": 3,
+      "seed": 14764578,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        5,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 2,
+      "opponent": 4,
+      "seed": 14764579,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        1,
+        45
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 3,
+      "opponent": 1,
+      "seed": 14764769,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        34,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 3,
+      "opponent": 2,
+      "seed": 14764770,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        85,
+        45,
+        28
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 4,
+      "opponent": 0,
+      "seed": 14764961,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        3,
+        10
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 4,
+      "opponent": 4,
+      "seed": 14764965,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        2,
+        10
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 5,
+      "opponent": 2,
+      "seed": 14765156,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        16,
+        1,
+        45
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 5,
+      "opponent": 3,
+      "seed": 14765157,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        16,
+        107
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 6,
+      "opponent": 3,
+      "seed": 14765350,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        16,
+        108,
+        23
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 0,
+      "opponent": 2,
+      "seed": 14775218,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        2,
+        45
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 0,
+      "opponent": 4,
+      "seed": 14775220,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        91,
+        45,
+        10
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 1,
+      "opponent": 2,
+      "seed": 14775411,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        1,
+        45
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 2,
+      "opponent": 1,
+      "seed": 14775603,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        22,
+        1,
+        28
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 2,
+      "opponent": 3,
+      "seed": 14775605,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        22,
+        1,
+        45
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 2,
+      "opponent": 6,
+      "seed": 14775608,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        42,
+        22
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 0,
+      "seed": 14775795,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        91,
+        45,
+        34
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 2,
+      "seed": 14775797,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        5,
+        45
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 3,
+      "seed": 14775798,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        3,
+        110
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 4,
+      "seed": 14775799,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        94,
+        45,
+        28
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 4,
+      "opponent": 2,
+      "seed": 14775990,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        3,
+        45
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 5,
+      "opponent": 5,
+      "seed": 14776186,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        85,
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 5,
+      "opponent": 6,
+      "seed": 14776187,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        3
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 6,
+      "opponent": 0,
+      "seed": 14776374,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        6,
+        10
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 6,
+      "opponent": 2,
+      "seed": 14776376,
+      "actor": 1,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        1,
+        45
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 6,
+      "opponent": 4,
+      "seed": 14776378,
+      "actor": 0,
+      "behavior": "uniform",
+      "witness": [
+        10,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 0,
+      "opponent": 1,
+      "seed": 14742136,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 0,
+      "opponent": 3,
+      "seed": 14742138,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        82,
+        16
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 0,
+      "opponent": 5,
+      "seed": 14742140,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        82,
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 1,
+      "opponent": 0,
+      "seed": 14742328,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        2,
+        10
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 1,
+      "opponent": 6,
+      "seed": 14742334,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 3,
+      "opponent": 5,
+      "seed": 14742719,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        2,
+        45,
+        2
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 4,
+      "opponent": 0,
+      "seed": 14742907,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        1
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 4,
+      "opponent": 4,
+      "seed": 14742911,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        1,
+        10
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 4,
+      "opponent": 6,
+      "seed": 14742913,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        16,
+        7
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 5,
+      "opponent": 0,
+      "seed": 14743100,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        3,
+        45,
+        41,
+        16
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 5,
+      "opponent": 5,
+      "seed": 14743105,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        16,
+        8
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 6,
+      "opponent": 0,
+      "seed": 14743293,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        4,
+        4,
+        10
+      ]
+    },
+    {
+      "trial": 32,
+      "own": 6,
+      "opponent": 6,
+      "seed": 14743299,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        2,
+        45,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 2,
+      "seed": 14753164,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        2,
+        45,
+        46,
+        28
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 3,
+      "seed": 14753165,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        88,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 4,
+      "seed": 14753166,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        45,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 0,
+      "opponent": 6,
+      "seed": 14753168,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        5,
+        106,
+        10
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 1,
+      "opponent": 0,
+      "seed": 14753355,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        82,
+        18,
+        10
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 1,
+      "opponent": 4,
+      "seed": 14753359,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        10,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 3,
+      "opponent": 0,
+      "seed": 14753741,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        2,
+        45,
+        10,
+        3
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 3,
+      "opponent": 2,
+      "seed": 14753743,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        1,
+        45,
+        45
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 3,
+      "opponent": 3,
+      "seed": 14753744,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        5
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 0,
+      "seed": 14753934,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        82,
+        16
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 4,
+      "opponent": 2,
+      "seed": 14753936,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        10,
+        3,
+        107
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 5,
+      "opponent": 2,
+      "seed": 14754129,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        5,
+        45,
+        28
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 5,
+      "opponent": 4,
+      "seed": 14754131,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        16,
+        2,
+        22
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 6,
+      "opponent": 3,
+      "seed": 14754323,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        3
+      ]
+    },
+    {
+      "trial": 33,
+      "own": 6,
+      "opponent": 4,
+      "seed": 14754324,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        5,
+        45,
+        6
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 1,
+      "seed": 14764190,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        45,
+        3
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 3,
+      "seed": 14764192,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        4,
+        45,
+        45
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 0,
+      "opponent": 6,
+      "seed": 14764195,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        88,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 2,
+      "opponent": 0,
+      "seed": 14764575,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        85,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 2,
+      "opponent": 6,
+      "seed": 14764581,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 3,
+      "opponent": 1,
+      "seed": 14764769,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 3,
+      "opponent": 2,
+      "seed": 14764770,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        2,
+        47,
+        10,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 3,
+      "opponent": 5,
+      "seed": 14764773,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        45,
+        94,
+        22
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 4,
+      "opponent": 6,
+      "seed": 14764967,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        7,
+        22
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 5,
+      "opponent": 0,
+      "seed": 14765154,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        1,
+        45,
+        41,
+        16
+      ]
+    },
+    {
+      "trial": 34,
+      "own": 6,
+      "opponent": 3,
+      "seed": 14765350,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        10,
+        108,
+        22
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 0,
+      "opponent": 3,
+      "seed": 14775219,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        6,
+        10
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 0,
+      "opponent": 5,
+      "seed": 14775221,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        107,
+        16
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 1,
+      "opponent": 6,
+      "seed": 14775415,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        4,
+        23,
+        10
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 2,
+      "opponent": 6,
+      "seed": 14775608,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        85,
+        16
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 3,
+      "seed": 14775798,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        2,
+        45,
+        2
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 4,
+      "seed": 14775799,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        106,
+        10
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 3,
+      "opponent": 5,
+      "seed": 14775800,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        6
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 4,
+      "opponent": 0,
+      "seed": 14775988,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        4,
+        16
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 4,
+      "opponent": 1,
+      "seed": 14775989,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        16,
+        2,
+        22
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 4,
+      "opponent": 6,
+      "seed": 14775994,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        1,
+        19,
+        10
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 6,
+      "opponent": 0,
+      "seed": 14776374,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        1,
+        10,
+        16
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 6,
+      "opponent": 4,
+      "seed": 14776378,
+      "actor": 0,
+      "behavior": "board",
+      "witness": [
+        7
+      ]
+    },
+    {
+      "trial": 35,
+      "own": 6,
+      "opponent": 6,
+      "seed": 14776380,
+      "actor": 1,
+      "behavior": "board",
+      "witness": [
+        10,
+        16,
+        1
+      ]
+    }
+  ],
+  "scope": "Q(a) forces each legal first action in its original normally reachable world, then runs the same frozen, view-only greedy parent for up to seven more own commands, stopping at END, handoff or terminal. A label of one means the branch actually won. Existence labels independently search depth four per candidate. Stability filter checks no RNG consumption or recorded private draw / selected deck-change events on the witness. Conditional outcomes are offline labels, not observable card identities. Both fitting variants use identical source positions and uncertainty rules."
+}

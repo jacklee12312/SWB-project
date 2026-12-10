@@ -1,0 +1,362 @@
+{
+  "constructed": {
+    "native_pairs": 128,
+    "native_evolutions": 256,
+    "prior": "four physical cards uniformly without replacement from the fixed 40-card Dragon list; one generated Fairy or an empty opposing board",
+    "own_hand": [
+      10634120,
+      10632110,
+      10803310,
+      10031310
+    ],
+    "own_threshold": 17,
+    "exact": {
+      "prior": {
+        "worlds": 91390,
+        "probability": 1.0,
+        "high": 0.2773279352226721,
+        "zoe": 0.2773279352226721
+      },
+      "survives": {
+        "worlds": 49335,
+        "probability": 0.5398293029871978,
+        "high": 0.4560859430424648,
+        "zoe": 0.2872200263504611
+      },
+      "clear": {
+        "worlds": 42055,
+        "probability": 0.4601706970128023,
+        "high": 0.06762572821305433,
+        "zoe": 0.26572345737724407
+      },
+      "threshold_ties": 7700,
+      "information_bits_in_signal": 0.9954178407869797,
+      "high_mutual_information_bits": 0.15068165438408687,
+      "zoe_mutual_information_bits": 0.00041376996426145674
+    },
+    "distinct_owner_views": 254,
+    "positive_and_negative_controls": {
+      "(False, False)": {
+        "trial": 0,
+        "enemy_hand": [
+          10644110,
+          10644120,
+          10444110,
+          10503310
+        ],
+        "enemy_total": 19,
+        "visible_before": "2ad30bca64ee9d7dca088b45620efa49a4839824e302478245a040d3308d7f15",
+        "visible_after": "8d569e8dbd1b834815e7aa430c4e21dcfdcd393835d51e97758fd91bd68e9d1a"
+      },
+      "(True, False)": {
+        "trial": 0,
+        "enemy_hand": [
+          10644110,
+          10644120,
+          10444110,
+          10503310
+        ],
+        "enemy_total": 19,
+        "visible_before": "ca9a2afe6f09f8e7a4b5493a0442551b57089bf66872b2bc724e95cad5b1328f",
+        "visible_after": "dba97e077a39e97cdffbbf9e398ab16b016877259e2918e0bb5844edb0fbd40a"
+      },
+      "(False, True)": {
+        "trial": 3,
+        "enemy_hand": [
+          10304120,
+          10444110,
+          10403120,
+          10444120
+        ],
+        "enemy_total": 15,
+        "visible_before": "2ad30bca64ee9d7dca088b45620efa49a4839824e302478245a040d3308d7f15",
+        "visible_after": "8d569e8dbd1b834815e7aa430c4e21dcfdcd393835d51e97758fd91bd68e9d1a"
+      },
+      "(True, True)": {
+        "trial": 3,
+        "enemy_hand": [
+          10304120,
+          10444110,
+          10403120,
+          10444120
+        ],
+        "enemy_total": 15,
+        "visible_before": "ca9a2afe6f09f8e7a4b5493a0442551b57089bf66872b2bc724e95cad5b1328f",
+        "visible_after": "81926d567155ae5210c0f73c287729158f2d086473db4b2e7a97c5773a2475ac"
+      }
+    },
+    "sample": [
+      {
+        "clear": false,
+        "high": false,
+        "zoe": false,
+        "n": 28
+      },
+      {
+        "clear": false,
+        "high": false,
+        "zoe": true,
+        "n": 14
+      },
+      {
+        "clear": false,
+        "high": true,
+        "zoe": false,
+        "n": 17
+      },
+      {
+        "clear": false,
+        "high": true,
+        "zoe": true,
+        "n": 6
+      },
+      {
+        "clear": true,
+        "high": false,
+        "zoe": false,
+        "n": 38
+      },
+      {
+        "clear": true,
+        "high": false,
+        "zoe": true,
+        "n": 19
+      },
+      {
+        "clear": true,
+        "high": true,
+        "zoe": false,
+        "n": 6
+      }
+    ]
+  },
+  "normal": {
+    "normal_resets": 64,
+    "reached": 10,
+    "cleared": 1,
+    "ties": 1,
+    "scope": "Original 40-card Runecraft and Dragon lists, no imports. Actors use a prescribed keep/play/pass policy to seek an evolvable source opposite an eligible unprotected body. Rates are conditional on this policy and do not estimate PPO prevalence.",
+    "cases": [
+      {
+        "seed": 31893050,
+        "when": 12,
+        "own": 18,
+        "opponent": 22,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          40
+        ]
+      },
+      {
+        "seed": 31893062,
+        "when": 11,
+        "own": 14,
+        "opponent": 24,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          40
+        ]
+      },
+      {
+        "seed": 31893063,
+        "when": 12,
+        "own": 18,
+        "opponent": 18,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          40
+        ]
+      },
+      {
+        "seed": 31893070,
+        "when": 12,
+        "own": 15,
+        "opponent": 22,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          40
+        ]
+      },
+      {
+        "seed": 31893072,
+        "when": 11,
+        "own": 12,
+        "opponent": 24,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          40
+        ]
+      },
+      {
+        "seed": 31893075,
+        "when": 11,
+        "own": 19,
+        "opponent": 14,
+        "cleared": true,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          40
+        ]
+      },
+      {
+        "seed": 31893079,
+        "when": 13,
+        "own": 15,
+        "opponent": 25,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          40
+        ]
+      },
+      {
+        "seed": 31893080,
+        "when": 12,
+        "own": 18,
+        "opponent": 20,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          40
+        ]
+      },
+      {
+        "seed": 31893084,
+        "when": 12,
+        "own": 15,
+        "opponent": 24,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          40
+        ]
+      },
+      {
+        "seed": 31893091,
+        "when": 11,
+        "own": 13,
+        "opponent": 24,
+        "cleared": false,
+        "commands": [
+          45,
+          45,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          40
+        ]
+      }
+    ]
+  },
+  "binding": "c9b45bc06e39a0d16e497e6d60c2fe1a8c57475792a463f17d62bd6b4a73ca66",
+  "source": "https://shadowverse-wb.com/ja/deck/cardslist/card/?card_id=10502120",
+  "scope": "The decision to evolve is precommitted in the uncertain-hand experiment. Hidden labels are read only by the auditor. An observable conditional outcome can reveal an inequality on printed costs, and it does not disclose which cards satisfy it. An empty enemy board provides no such result under this engine's event contract."
+}

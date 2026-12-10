@@ -1,0 +1,49 @@
+1 532.0 0.0301
+16 681.3 -0.0057
+32 647.8 0.0142
+48 631.5 0.0076
+64 662.1 0.0294
+80 676.9 0.0131
+96 678.0 0.0153
+112 677.5 0.0139
+128 678.6 0.0107
+144 675.3 0.0103
+160 647.6 0.0142
+176 628.3 0.0164
+192 661.4 0.0213
+208 678.4 0.0053
+224 677.7 0.0143
+240 673.1 0.0147
+256 672.3 0.0217
+272 631.1 0.0156
+288 614.0 0.0091
+304 574.0 0.0044
+320 617.2 0.0061
+336 627.2 0.0162
+352 631.6 0.0069
+368 622.8 0.0064
+384 584.2 0.0154
+400 590.2 0.0165
+416 615.9 0.0113
+432 623.3 0.0198
+448 602.1 0.0234
+Traceback (most recent call last):
+  File "/content/swb-overnight/suite/train.py", line 356, in <module>
+    main()
+    ~~~~^^
+  File "/content/swb-overnight/suite/train.py", line 352, in main
+    run(args)
+    ~~~^^^^^^
+  File "/content/swb-overnight/suite/train.py", line 291, in run
+    grad=torch.nn.utils.clip_grad_norm_(model.parameters(),.5,error_if_nonfinite=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/utils/clip_grad.py", line 41, in _no_grad_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/utils/clip_grad.py", line 230, in clip_grad_norm_
+    total_norm = _get_total_norm(grads, norm_type, error_if_nonfinite, foreach)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/utils/clip_grad.py", line 41, in _no_grad_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/utils/clip_grad.py", line 110, in _get_total_norm
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`

@@ -1,0 +1,120 @@
+{
+  "variant_count": 120,
+  "checkpoint_sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+  "binding_sha": "f5fe4b43856c75d90fbd5238704ef18d9c6935e142c39900b8d0c20d25a32e88",
+  "tests": {
+    "source": {
+      "pairs": 120,
+      "heldout_pairs": 40,
+      "packed_differing_event_column": 10,
+      "frozen_network": {
+        "H0": {
+          "max_policy_tv": 0.0,
+          "mean_policy_tv": 0.0,
+          "greedy_action_changed": 0,
+          "max_abs_value_difference": 0.0,
+          "mean_abs_value_difference": 0.0
+        },
+        "H24": {
+          "max_policy_tv": 2.023491106228903e-06,
+          "mean_policy_tv": 4.626790541806258e-07,
+          "greedy_action_changed": 0,
+          "max_abs_value_difference": 0.0003189593553543091,
+          "mean_abs_value_difference": 5.2017468988196924e-05
+        }
+      },
+      "directed_least_squares": {
+        "no_order": {
+          "heldout_correct": 40,
+          "heldout_n": 80,
+          "weights": [
+            0.0,
+            0.0
+          ]
+        },
+        "source_only": {
+          "heldout_correct": 80,
+          "heldout_n": 80,
+          "weights": [
+            0.0,
+            0.4045801526717559
+          ]
+        },
+        "target_only": {
+          "heldout_correct": 40,
+          "heldout_n": 80,
+          "weights": [
+            0.0,
+            0.0
+          ]
+        },
+        "directed_both": {
+          "heldout_correct": 80,
+          "heldout_n": 80,
+          "weights": [
+            2.8408270814437445e-17,
+            0.4045801526717559,
+            0.0
+          ]
+        }
+      }
+    },
+    "target": {
+      "pairs": 120,
+      "heldout_pairs": 40,
+      "packed_differing_event_column": 11,
+      "frozen_network": {
+        "H0": {
+          "max_policy_tv": 0.0,
+          "mean_policy_tv": 0.0,
+          "greedy_action_changed": 0,
+          "max_abs_value_difference": 0.0,
+          "mean_abs_value_difference": 0.0
+        },
+        "H24": {
+          "max_policy_tv": 0.0,
+          "mean_policy_tv": 0.0,
+          "greedy_action_changed": 0,
+          "max_abs_value_difference": 0.0,
+          "mean_abs_value_difference": 0.0
+        }
+      },
+      "directed_least_squares": {
+        "no_order": {
+          "heldout_correct": 40,
+          "heldout_n": 80,
+          "weights": [
+            0.0,
+            0.0
+          ]
+        },
+        "source_only": {
+          "heldout_correct": 40,
+          "heldout_n": 80,
+          "weights": [
+            1.0669486325443916e-16,
+            -5.3682950065126634e-17
+          ]
+        },
+        "target_only": {
+          "heldout_correct": 80,
+          "heldout_n": 80,
+          "weights": [
+            0.0,
+            0.4080000000000003
+          ]
+        },
+        "directed_both": {
+          "heldout_correct": 80,
+          "heldout_n": 80,
+          "weights": [
+            -2.6225620286779166e-15,
+            1.0816922819968539e-15,
+            0.4079999999999999
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Matched imported positions with two opposite attack orders, variable target/source slots, HP, hand order and deck length. Each pair differs in exactly two slot bytes for one role. Held-out split is by base position. Least-squares predicts chronological ascending or descending order; this is a supervised representability check, not policy success or a natural correlation with hidden cards."
+}

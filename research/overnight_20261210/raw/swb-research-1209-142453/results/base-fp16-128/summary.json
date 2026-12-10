@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-09T14:29:24.007434+00:00",
+  "parameters": 20928322,
+  "timed": {
+    "seconds": 17.776552417999937,
+    "rollout_s": 2.8223204919999603,
+    "env_s": 0.21778462599979775,
+    "update_s": 14.954231925999977,
+    "policy_sample_transfer_sync_s": 2.443379743000037,
+    "decisions": 8192,
+    "episodes": 85,
+    "optimizer_steps": 128,
+    "learner_decisions": 8192,
+    "zero_reward_ends": 0
+  },
+  "warmup": 2,
+  "all_updates": 6,
+  "full_ppo_decisions_per_s": 460.83176351478915,
+  "rollout_decisions_per_s": 2902.576097654651,
+  "episodes_per_s": 4.781579577484995,
+  "optimizer_steps_per_s": 7.20049630491858,
+  "actor_max_weight_change": 0.0046799443662166595,
+  "peak_allocated_bytes": 1858194944,
+  "wall_including_io_s": 27.71169413900003
+}

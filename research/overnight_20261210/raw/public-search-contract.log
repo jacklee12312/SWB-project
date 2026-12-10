@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\public_search_contract.py", line 58, in <module>
+    run(p.parse_args().out)
+  File "D:\SWB project\research\overnight_20261210\public_search_contract.py", line 47, in run
+    a,kind=bot.move(p,o,g.legal_actions(),rng)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\public_search.py", line 68, in move
+    pos=self.core.live_position(json.dumps(self.projection(audit,search_seed)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unknown keyword 骸骨士兵

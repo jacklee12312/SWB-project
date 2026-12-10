@@ -1,0 +1,437 @@
+{
+  "binding": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "cases": [
+    {
+      "name": "natural-alpha-beta",
+      "initial": [
+        90073110,
+        90073120
+      ],
+      "points": [
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "natural-alpha-gamma",
+      "initial": [
+        90073110,
+        90073130
+      ],
+      "points": [
+        {
+          "materials": [
+            90073130
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "natural-alpha-identical",
+      "initial": [
+        90073110,
+        90073120,
+        90073120
+      ],
+      "points": [
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            79,
+            45,
+            46
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            0,
+            0,
+            79,
+            45,
+            45
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "natural-alpha-both",
+      "initial": [
+        90073110,
+        90073120,
+        90073130
+      ],
+      "points": [
+        {
+          "materials": [
+            90073120,
+            90073130
+          ],
+          "commands": [
+            79,
+            45,
+            45,
+            45
+          ],
+          "expected": 90074110,
+          "actual": 90074110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "natural-alpha-split",
+      "initial": [
+        90073110,
+        90073130,
+        90073120
+      ],
+      "points": [
+        {
+          "materials": [
+            90073130
+          ],
+          "commands": [
+            79,
+            45,
+            46
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            0,
+            0,
+            79,
+            45,
+            45
+          ],
+          "expected": 90074110,
+          "actual": 90074110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "striker-alpha-beta",
+      "initial": [
+        90072110,
+        90071130,
+        90073120
+      ],
+      "points": [
+        {
+          "materials": [
+            90071130
+          ],
+          "commands": [
+            79,
+            45,
+            46
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "fortifier-alpha-gamma",
+      "initial": [
+        90072120,
+        90071130,
+        90073130
+      ],
+      "points": [
+        {
+          "materials": [
+            90071130
+          ],
+          "commands": [
+            79,
+            45,
+            46
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073130
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "striker-alpha-both",
+      "initial": [
+        90072110,
+        90071130,
+        90073120,
+        90073130
+      ],
+      "points": [
+        {
+          "materials": [
+            90071130
+          ],
+          "commands": [
+            79,
+            45,
+            47
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073120,
+            90073130
+          ],
+          "commands": [
+            79,
+            45,
+            45,
+            45
+          ],
+          "expected": 90074110,
+          "actual": 90074110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "striker-alpha-repeated-then-other",
+      "initial": [
+        90072110,
+        90071130,
+        90073120,
+        90073120,
+        90073130
+      ],
+      "points": [
+        {
+          "materials": [
+            90071130
+          ],
+          "commands": [
+            79,
+            45,
+            48
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            79,
+            45,
+            47
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073120
+          ],
+          "commands": [
+            0,
+            0,
+            79,
+            45,
+            46
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        },
+        {
+          "materials": [
+            90073130
+          ],
+          "commands": [
+            0,
+            0,
+            79,
+            45,
+            45
+          ],
+          "expected": 90074110,
+          "actual": 90074110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "future-gear-one",
+      "initial": [
+        90071210,
+        90071220,
+        90071130
+      ],
+      "points": [
+        {
+          "materials": [
+            90071220
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90072110,
+          "actual": 90072110
+        },
+        {
+          "materials": [
+            90071130
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90073110,
+          "actual": 90073110
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "past-gear-two",
+      "initial": [
+        90071220,
+        90071210,
+        90071130,
+        90071220
+      ],
+      "points": [
+        {
+          "materials": [
+            90071210
+          ],
+          "commands": [
+            79,
+            45,
+            46
+          ],
+          "expected": 90072120,
+          "actual": 90072120
+        },
+        {
+          "materials": [
+            90071130,
+            90071220
+          ],
+          "commands": [
+            79,
+            45,
+            45,
+            45
+          ],
+          "expected": 90073120,
+          "actual": 90073120
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "future-gear-three",
+      "initial": [
+        90071210,
+        90071220,
+        90072110
+      ],
+      "points": [
+        {
+          "materials": [
+            90071220
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90072110,
+          "actual": 90072110
+        },
+        {
+          "materials": [
+            90072110
+          ],
+          "commands": [
+            79,
+            45,
+            45
+          ],
+          "expected": 90073130,
+          "actual": 90073130
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "passed": 12,
+  "scope": "Imported positions. Each hand slot is advanced exclusively via legal Game commands. A transform starts a new printed fusion recipe. A recipe may retain contributions from prior turns of that same form.",
+  "references": [
+    "https://shadowverse-wb.com/ja/deck/cardslist/card/?card_id=90073110",
+    "https://game8.jp/shadowverse-beyond/698843",
+    "https://gamewith.net/shadowverse-wb/68993"
+  ]
+}

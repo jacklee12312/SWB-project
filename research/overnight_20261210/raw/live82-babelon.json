@@ -1,0 +1,601 @@
+{
+  "binding": "a496857aca56cb52ebbe2a91c6f1dbbd61feaf5c154734a944ec9ea7a18aa10c",
+  "spec": {
+    "turn": 13,
+    "seed": 738503,
+    "me": {
+      "class_id": 3,
+      "hp": 12,
+      "pp": 10,
+      "max_pp": 10,
+      "turns_started": 7,
+      "hand": [
+        10703210,
+        10703210,
+        10002120,
+        10002120,
+        10933110
+      ],
+      "deck": [
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120
+      ]
+    },
+    "opp": {
+      "class_id": 4,
+      "hp": 2,
+      "pp": 10,
+      "max_pp": 10,
+      "turns_started": 6,
+      "deck": [
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120,
+        10002120
+      ]
+    }
+  },
+  "prefix": [
+    1,
+    40,
+    46,
+    0,
+    0,
+    1
+  ],
+  "branches": [
+    [
+      40,
+      45
+    ],
+    [
+      41,
+      45
+    ]
+  ],
+  "common_after": [
+    0,
+    0,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49,
+    85,
+    49
+  ],
+  "next_action": 0,
+  "immediate": {
+    "0": {
+      "full_view_differences": [
+        "legal",
+        "observed_events",
+        "self"
+      ],
+      "v8_differences": [
+        107,
+        114,
+        119,
+        126,
+        1440,
+        2128,
+        2129,
+        2136,
+        2137,
+        3141
+      ],
+      "identical_events": false,
+      "packed_differences": [
+        107,
+        114,
+        119,
+        126,
+        1440,
+        2128,
+        2129,
+        2136,
+        2137
+      ],
+      "packed_sha": [
+        "0e985563e4b968fa37a69ddba829c9e5f5dd7fa7ff31182ce3e949c3db68b0c7",
+        "90dc1423d91bb97845dc09318002f7f3bf3ea4cb36a6dcdeddbb728f1c696db5"
+      ],
+      "same_mask": false,
+      "boards": [
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 2,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          },
+          {
+            "activated_turn": null,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ],
+        [
+          {
+            "activated_turn": 13,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          },
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 2,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ]
+      ]
+    },
+    "1": {
+      "full_view_differences": [
+        "observed_events",
+        "opponent"
+      ],
+      "v8_differences": [
+        167,
+        174,
+        179,
+        186,
+        3140
+      ],
+      "identical_events": false,
+      "packed_differences": [
+        167,
+        174,
+        179,
+        186
+      ],
+      "packed_sha": [
+        "ed597beca2901affd3a180cb45688ec7bf7a92715b156bc8b66a1e96e2c110fe",
+        "d9cbac3c3db723fb3b71b5d116809a4c78c721340c8f572991e898fb03bdbc6f"
+      ],
+      "same_mask": false,
+      "boards": [
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 2,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          },
+          {
+            "activated_turn": null,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ],
+        [
+          {
+            "activated_turn": 13,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          },
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 2,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ]
+      ]
+    }
+  },
+  "after_owner_turn_starts": {
+    "0": {
+      "full_view_differences": [
+        "observed_events",
+        "self"
+      ],
+      "v8_differences": [
+        1548,
+        3060,
+        3062,
+        3142,
+        3150
+      ],
+      "identical_events": false,
+      "packed_differences": [
+        1548
+      ],
+      "packed_sha": [
+        "d37ee3e6d73ebd80c0d67f6632b2881e5c9ec4b46893bc68cdfd03958e641330",
+        "b6e7cd799f83680c6f02bf91933dda9a0bbca8d102572d5a4af972ff27000cfa"
+      ],
+      "same_mask": true,
+      "boards": [
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ],
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ]
+      ]
+    },
+    "1": {
+      "full_view_differences": [
+        "observed_events",
+        "opponent"
+      ],
+      "v8_differences": [
+        3100,
+        3102,
+        3142,
+        3149
+      ],
+      "identical_events": false,
+      "packed_differences": [],
+      "packed_sha": [
+        "b0b3e8366ecd6720892bbb794165bdde7f38360bb146ff2f20e6ab796c23668f",
+        "b0b3e8366ecd6720892bbb794165bdde7f38360bb146ff2f20e6ab796c23668f"
+      ],
+      "same_mask": true,
+      "boards": [
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ],
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ]
+      ]
+    }
+  },
+  "before_decision": {
+    "0": {
+      "full_view_differences": [
+        "observed_events",
+        "self"
+      ],
+      "v8_differences": [
+        3060,
+        3062
+      ],
+      "identical_events": false,
+      "packed_differences": [],
+      "packed_sha": [
+        "a2c0b13d8bc08384b3f1e8ee4ea768467146e9d878fd2b73102675253f90bada",
+        "a2c0b13d8bc08384b3f1e8ee4ea768467146e9d878fd2b73102675253f90bada"
+      ],
+      "same_mask": true,
+      "boards": [
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ],
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ]
+      ]
+    },
+    "1": {
+      "full_view_differences": [
+        "observed_events",
+        "opponent"
+      ],
+      "v8_differences": [
+        3100,
+        3102,
+        3142,
+        3149
+      ],
+      "identical_events": false,
+      "packed_differences": [],
+      "packed_sha": [
+        "b0b3e8366ecd6720892bbb794165bdde7f38360bb146ff2f20e6ab796c23668f",
+        "b0b3e8366ecd6720892bbb794165bdde7f38360bb146ff2f20e6ab796c23668f"
+      ],
+      "same_mask": true,
+      "boards": [
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 13,
+              "public_periods": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ],
+        [
+          {
+            "activated_turn": 15,
+            "card": 10703210,
+            "clues": 0,
+            "countdown": 1,
+            "kind": "amulet",
+            "public_form_history": {
+              "entry_turn": 15,
+              "public_periods": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "sigils": 0
+          }
+        ]
+      ]
+    }
+  },
+  "results": [
+    {
+      "hp_before": [
+        14,
+        2
+      ],
+      "hp_after": [
+        14,
+        0
+      ],
+      "terminal": true,
+      "winner": 0,
+      "board_after": []
+    },
+    {
+      "hp_before": [
+        14,
+        2
+      ],
+      "hp_after": [
+        16,
+        2
+      ],
+      "terminal": false,
+      "winner": null,
+      "board_after": [
+        10703210
+      ]
+    }
+  ],
+  "references": [
+    "https://shadowverse-wb.com/en/deck/cardslist/card/?card_id=10703210"
+  ],
+  "scope": "Imported Runecraft hand with two copies of neutral City of Babelon and a Runecraft fuser. Both cities enter by playing their printed cards, without injecting counters. Branches activate the older/younger physical city and discard the same follower. One city expires on the next own turn. Same END_TURN visits the third ability (2 damage to enemy leader) or the second (heal owner 2). The original Nightmare list uses one copy."
+}

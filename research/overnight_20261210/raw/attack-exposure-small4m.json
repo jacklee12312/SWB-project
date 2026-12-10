@@ -1,0 +1,805 @@
+{
+  "behavior": "raw/swb-research-1209-151913/results/scale-learn/update-0000512.pt",
+  "trace_sha": "d73db5861d2d4f1edf9f022afbf5773706f1d3545b16fcf57a0467dcf2e6955d",
+  "binding_sha": "f5fe4b43856c75d90fbd5238704ef18d9c6935e142c39900b8d0c20d25a32e88",
+  "counts": {
+    "decisions": 36040,
+    "attacks": 7899,
+    "unit_target_attacks": 4418,
+    "ambiguous_attacks": 1891,
+    "games": 392,
+    "games_with_ambiguous_attack": 352,
+    "both_roles": 188
+  },
+  "source_ambiguity": {
+    "same_name_present": 2230,
+    "same_name_legal_same_target": 1392,
+    "same_board_bytes_legal": 921
+  },
+  "target_ambiguity": {
+    "same_name_present": 694,
+    "same_name_legal_same_source": 687,
+    "same_board_bytes_legal": 370
+  },
+  "retention": {
+    "source_to_choice": 1264,
+    "source_in_last_4_enemy_attacks": 1225,
+    "source_in_last_8_enemy_attacks": 1264,
+    "source_in_H16_plus_4_enemy_attacks": 1227,
+    "source_in_H24": 1231,
+    "source_in_H32": 1260,
+    "any_to_choice": 1750,
+    "any_in_last_4_enemy_attacks": 1690,
+    "any_in_last_8_enemy_attacks": 1750,
+    "any_in_H16_plus_4_enemy_attacks": 1692,
+    "any_in_H24": 1695,
+    "any_in_H32": 1741,
+    "source_in_last_2_enemy_attacks": 756,
+    "source_in_H16": 1005,
+    "any_in_last_2_enemy_attacks": 1131,
+    "any_in_H16": 1398,
+    "source_in_H8": 248,
+    "any_in_H8": 394,
+    "ended_before_next_opposing_choice": 141,
+    "target_to_choice": 663,
+    "target_in_last_1_enemy_attacks": 248,
+    "target_in_last_2_enemy_attacks": 457,
+    "target_in_last_4_enemy_attacks": 622,
+    "target_in_last_8_enemy_attacks": 663,
+    "target_in_H16_plus_4_enemy_attacks": 622,
+    "target_in_H8": 150,
+    "target_in_H16": 491,
+    "target_in_H24": 622,
+    "target_in_H32": 655,
+    "any_in_last_1_enemy_attacks": 393,
+    "source_in_last_1_enemy_attacks": 149,
+    "source_in_H4": 1,
+    "any_in_H4": 1
+  },
+  "inclusive_event_age_histogram": {
+    "4": 1,
+    "6": 9,
+    "7": 250,
+    "8": 134,
+    "9": 112,
+    "10": 105,
+    "11": 156,
+    "12": 196,
+    "13": 122,
+    "14": 118,
+    "15": 104,
+    "16": 91,
+    "17": 67,
+    "18": 58,
+    "19": 49,
+    "20": 43,
+    "21": 24,
+    "22": 16,
+    "23": 25,
+    "24": 15,
+    "25": 8,
+    "26": 6,
+    "27": 10,
+    "28": 9,
+    "29": 7,
+    "30": 1,
+    "31": 3,
+    "32": 2,
+    "33": 1,
+    "34": 2,
+    "35": 2,
+    "37": 1,
+    "38": 3
+  },
+  "by_pair": [
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "attacks": 108,
+      "ambiguous_attacks": 24
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "attacks": 117,
+      "ambiguous_attacks": 20
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "attacks": 111,
+      "ambiguous_attacks": 21
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "attacks": 118,
+      "ambiguous_attacks": 10
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "attacks": 115,
+      "ambiguous_attacks": 11
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "attacks": 157,
+      "ambiguous_attacks": 55
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "attacks": 117,
+      "ambiguous_attacks": 28
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "attacks": 139,
+      "ambiguous_attacks": 30
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "attacks": 224,
+      "ambiguous_attacks": 78
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "attacks": 151,
+      "ambiguous_attacks": 32
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "attacks": 165,
+      "ambiguous_attacks": 36
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "attacks": 189,
+      "ambiguous_attacks": 40
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "attacks": 176,
+      "ambiguous_attacks": 57
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "attacks": 215,
+      "ambiguous_attacks": 65
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "attacks": 94,
+      "ambiguous_attacks": 11
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "attacks": 181,
+      "ambiguous_attacks": 37
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "attacks": 149,
+      "ambiguous_attacks": 30
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "attacks": 111,
+      "ambiguous_attacks": 19
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "attacks": 164,
+      "ambiguous_attacks": 20
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "attacks": 156,
+      "ambiguous_attacks": 46
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "attacks": 196,
+      "ambiguous_attacks": 43
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "attacks": 107,
+      "ambiguous_attacks": 14
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "attacks": 179,
+      "ambiguous_attacks": 33
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "attacks": 158,
+      "ambiguous_attacks": 21
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "attacks": 159,
+      "ambiguous_attacks": 13
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "attacks": 146,
+      "ambiguous_attacks": 11
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "attacks": 195,
+      "ambiguous_attacks": 75
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "attacks": 173,
+      "ambiguous_attacks": 38
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "attacks": 123,
+      "ambiguous_attacks": 11
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "attacks": 194,
+      "ambiguous_attacks": 33
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "attacks": 140,
+      "ambiguous_attacks": 12
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "attacks": 157,
+      "ambiguous_attacks": 11
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "attacks": 167,
+      "ambiguous_attacks": 14
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "attacks": 148,
+      "ambiguous_attacks": 39
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "attacks": 195,
+      "ambiguous_attacks": 48
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "attacks": 150,
+      "ambiguous_attacks": 54
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "attacks": 153,
+      "ambiguous_attacks": 49
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "attacks": 165,
+      "ambiguous_attacks": 63
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "attacks": 209,
+      "ambiguous_attacks": 74
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "attacks": 114,
+      "ambiguous_attacks": 33
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "attacks": 216,
+      "ambiguous_attacks": 98
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "attacks": 160,
+      "ambiguous_attacks": 58
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "attacks": 151,
+      "ambiguous_attacks": 31
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "attacks": 225,
+      "ambiguous_attacks": 82
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "attacks": 204,
+      "ambiguous_attacks": 53
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "attacks": 183,
+      "ambiguous_attacks": 29
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "attacks": 193,
+      "ambiguous_attacks": 49
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "attacks": 174,
+      "ambiguous_attacks": 76
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "attacks": 208,
+      "ambiguous_attacks": 56
+    }
+  ],
+  "examples": [
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194413,
+      "step": 38,
+      "action": 10,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 0,
+        "target_board_slot": null,
+        "target_card": null,
+        "target_owner": 0,
+        "target_zone": "leader",
+        "turn": 11
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194413,
+      "step": 40,
+      "action": 22,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 2,
+        "target_board_slot": null,
+        "target_card": null,
+        "target_owner": 0,
+        "target_zone": "leader",
+        "turn": 11
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194413,
+      "step": 65,
+      "action": 29,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 3,
+        "target_board_slot": 0,
+        "target_card": 10644110,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 15
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194413,
+      "step": 66,
+      "action": 17,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 1,
+        "target_board_slot": 0,
+        "target_card": 10644110,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 15
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194413,
+      "step": 82,
+      "action": 16,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 1,
+        "target_board_slot": null,
+        "target_card": null,
+        "target_owner": 0,
+        "target_zone": "leader",
+        "turn": 18
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194462,
+      "step": 117,
+      "action": 18,
+      "roles": [
+        "target"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10444120,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 1,
+        "target_board_slot": 1,
+        "target_card": 10403120,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 8
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194462,
+      "step": 122,
+      "action": 12,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10403120,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 0,
+        "target_board_slot": 1,
+        "target_card": 10444120,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 9
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194462,
+      "step": 128,
+      "action": 23,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10444120,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 2,
+        "target_board_slot": 0,
+        "target_card": 10644110,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 10
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194511,
+      "step": 174,
+      "action": 16,
+      "roles": [
+        "source"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10304120,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 1,
+        "target_board_slot": null,
+        "target_card": null,
+        "target_owner": 0,
+        "target_zone": "leader",
+        "turn": 8
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194511,
+      "step": 178,
+      "action": 19,
+      "roles": [
+        "source",
+        "target"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 1,
+        "target_board_slot": 2,
+        "target_card": 10304120,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 9
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194511,
+      "step": 179,
+      "action": 24,
+      "roles": [
+        "source",
+        "target"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 2,
+        "target_board_slot": 1,
+        "target_card": 10304120,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 9
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194511,
+      "step": 180,
+      "action": 31,
+      "roles": [
+        "target"
+      ],
+      "attack_event": {
+        "amount": null,
+        "card": 10741110,
+        "cause": null,
+        "kind": "attack_declared",
+        "mode": null,
+        "owner": 1,
+        "source_board_slot": 3,
+        "target_board_slot": 2,
+        "target_card": 10304120,
+        "target_owner": 0,
+        "target_zone": "board",
+        "turn": 9
+      }
+    }
+  ],
+  "scope": "One fixed policy action trace on seven ordinary 40-card decks. An alternative is another copy of the same printed identity capable of the same legal attack with the other endpoint held fixed. This measures available choices, not hidden-card signaling, causal value, or the probability of a full observation collision. Event age includes the declared attack; retention is evaluated at the observer's next decision with at least two legal actions."
+}

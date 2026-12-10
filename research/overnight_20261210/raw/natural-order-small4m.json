@@ -1,0 +1,769 @@
+{
+  "behavior": "raw/swb-research-1209-151913/results/scale-learn/update-0000512.pt",
+  "source_trace": "hand-exposure-small4m.npz",
+  "trace_sha": "d73db5861d2d4f1edf9f022afbf5773706f1d3545b16fcf57a0467dcf2e6955d",
+  "binding": "f5fe4b43856c75d90fbd5238704ef18d9c6935e142c39900b8d0c20d25a32e88",
+  "continuation_cap": 48,
+  "counts": {
+    "printed_identity_candidates": 517,
+    "reverse_illegal": 153,
+    "slot_only_twins": 253,
+    "first_opportunity": 243,
+    "first_equal_H24": 211,
+    "first_equal_full32": 199,
+    "games": 392,
+    "ends_on_attack": 28,
+    "other_disclosures_differ": 82,
+    "other_input_or_already_expired": 1
+  },
+  "games_with_full32_collision": 121,
+  "decisions_until_full32_collision": {
+    "5": 1,
+    "6": 6,
+    "7": 8,
+    "8": 9,
+    "9": 15,
+    "10": 13,
+    "11": 16,
+    "12": 23,
+    "13": 21,
+    "14": 20,
+    "15": 20,
+    "16": 19,
+    "17": 13,
+    "18": 5,
+    "19": 3,
+    "20": 5,
+    "21": 1,
+    "22": 1
+  },
+  "examples": [
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194413,
+      "actor": 0,
+      "game_prefix": [
+        52,
+        56,
+        0,
+        111,
+        1,
+        0,
+        1,
+        0,
+        10,
+        0,
+        82,
+        0,
+        6,
+        10,
+        0,
+        2,
+        10,
+        0,
+        4,
+        40,
+        12,
+        10,
+        0,
+        91,
+        40,
+        1,
+        49,
+        10,
+        0,
+        1,
+        45,
+        40,
+        50,
+        11,
+        6,
+        14,
+        0,
+        41,
+        10,
+        4,
+        22,
+        1,
+        3,
+        16,
+        0,
+        111,
+        1,
+        48,
+        48,
+        106,
+        0,
+        2,
+        106,
+        0,
+        2,
+        46,
+        7,
+        46,
+        45,
+        106,
+        10,
+        0,
+        88,
+        85,
+        108,
+        29,
+        17,
+        17,
+        2,
+        45,
+        0,
+        6,
+        47,
+        82,
+        3,
+        45,
+        46,
+        1,
+        0,
+        2,
+        0,
+        2
+      ],
+      "order": [
+        16,
+        10
+      ],
+      "alternative": [
+        10,
+        16
+      ],
+      "shared_followup": [
+        0,
+        3,
+        0,
+        79,
+        1,
+        11,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 1,
+        "first_equal_H24": 7,
+        "first_equal_full32": 7,
+        "checked": 2,
+        "packed_sha_when_equal": "b8c05585d89536a5efeb9027ee5ba3237b1e9e3773900a0e6ced1773cefa7abc",
+        "common_mask_sha": "1c218cb54bb8aace0cc5c2b4faca3760931568f6febfcf5b144a5c8ac7be88e8",
+        "retained_original_slots": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194511,
+      "actor": 1,
+      "game_prefix": [
+        52,
+        56,
+        0,
+        111,
+        0,
+        1,
+        0,
+        111,
+        2,
+        45,
+        0,
+        6,
+        0,
+        4,
+        45,
+        10,
+        0,
+        2,
+        0,
+        40,
+        47,
+        4,
+        47,
+        16,
+        0,
+        79,
+        40,
+        19,
+        24,
+        31,
+        12,
+        0,
+        2,
+        41,
+        17,
+        10,
+        0,
+        85,
+        1,
+        48,
+        43,
+        49
+      ],
+      "order": [
+        22,
+        10
+      ],
+      "alternative": [
+        10,
+        22
+      ],
+      "shared_followup": [
+        16,
+        0,
+        111,
+        82,
+        106,
+        14,
+        0,
+        2,
+        48,
+        46,
+        109,
+        22,
+        16,
+        10,
+        29,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 2,
+        "first_equal_H24": 16,
+        "first_equal_full32": 16,
+        "checked": 5,
+        "packed_sha_when_equal": "6c6ae87c1b2e84da82d437c6b1268c4aacb2384ebcea16bcd02eaefb27cd1349",
+        "common_mask_sha": "ad3a14bbc28370cae8247696d30025e3525b4d798ebc77bc6cd528ab7f645159",
+        "retained_original_slots": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194511,
+      "actor": 1,
+      "game_prefix": [
+        52,
+        56,
+        0,
+        111,
+        0,
+        1,
+        0,
+        111,
+        2,
+        45,
+        0,
+        6,
+        0,
+        4,
+        45,
+        10,
+        0,
+        2,
+        0,
+        40,
+        47,
+        4,
+        47,
+        16,
+        0,
+        79,
+        40,
+        19,
+        24,
+        31,
+        12,
+        0,
+        2,
+        41,
+        17,
+        10,
+        0,
+        85,
+        1,
+        48,
+        43,
+        49,
+        22
+      ],
+      "order": [
+        10,
+        16
+      ],
+      "alternative": [
+        16,
+        10
+      ],
+      "shared_followup": [
+        0,
+        111,
+        82,
+        106,
+        14,
+        0,
+        2,
+        48,
+        46,
+        109,
+        22,
+        16,
+        10,
+        29,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 1,
+        "first_equal_H24": 15,
+        "first_equal_full32": 15,
+        "checked": 5,
+        "packed_sha_when_equal": "6c6ae87c1b2e84da82d437c6b1268c4aacb2384ebcea16bcd02eaefb27cd1349",
+        "common_mask_sha": "ad3a14bbc28370cae8247696d30025e3525b4d798ebc77bc6cd528ab7f645159",
+        "retained_original_slots": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        0
+      ],
+      "seed": 3147194658,
+      "actor": 1,
+      "game_prefix": [
+        60,
+        60,
+        0,
+        111,
+        0,
+        1,
+        0,
+        111,
+        6,
+        45,
+        0,
+        3,
+        0,
+        6,
+        47,
+        10,
+        0,
+        82,
+        18
+      ],
+      "order": [
+        23,
+        17
+      ],
+      "alternative": [
+        17,
+        23
+      ],
+      "shared_followup": [
+        10,
+        0,
+        4,
+        45,
+        40,
+        47,
+        11,
+        0,
+        1,
+        40,
+        11,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 2,
+        "first_equal_H24": 12,
+        "first_equal_full32": 12,
+        "checked": 6,
+        "packed_sha_when_equal": "4a13d97232ff42cc8638899dc6f51344600dddbf865d8faa5de0ffca1dfdcb64",
+        "common_mask_sha": "d1d41d5fd339e7ab2065231a3357fa9ee124b401d8bcaff959359741f25d3670",
+        "retained_original_slots": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        1
+      ],
+      "seed": 3147194561,
+      "actor": 1,
+      "game_prefix": [
+        55,
+        52,
+        0,
+        111,
+        4,
+        48,
+        0,
+        2,
+        0,
+        1,
+        10,
+        0,
+        1,
+        23,
+        0,
+        5,
+        0,
+        7,
+        5,
+        10,
+        16,
+        0,
+        4,
+        46,
+        41,
+        47,
+        17,
+        10,
+        0,
+        4,
+        41,
+        18,
+        10,
+        0,
+        5,
+        41,
+        18,
+        11,
+        0,
+        6,
+        41
+      ],
+      "order": [
+        10,
+        22
+      ],
+      "alternative": [
+        22,
+        10
+      ],
+      "shared_followup": [
+        5,
+        16,
+        0,
+        111,
+        2,
+        47,
+        45,
+        106,
+        0,
+        6,
+        45,
+        106,
+        10,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 3,
+        "first_equal_H24": 7,
+        "first_equal_full32": 14,
+        "checked": 6,
+        "packed_sha_when_equal": "51dc0d6c2db9d91688c7bbde9072387a662822b2bcf81ace6fca9ee19e9a2f63",
+        "common_mask_sha": "032d8e9a2e6e38caa99dde1dc5450d7a1459e079ccc518ef40778907b28968e3",
+        "retained_original_slots": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        1
+      ],
+      "seed": 3147194757,
+      "actor": 1,
+      "game_prefix": [
+        50,
+        56,
+        0,
+        111,
+        2,
+        0,
+        2,
+        0,
+        4,
+        10,
+        0,
+        1,
+        10,
+        0,
+        2,
+        35
+      ],
+      "order": [
+        16,
+        10
+      ],
+      "alternative": [
+        10,
+        16
+      ],
+      "shared_followup": [
+        0,
+        94,
+        11,
+        19,
+        12,
+        0,
+        42,
+        2,
+        22,
+        16,
+        10,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 1,
+        "first_equal_H24": 12,
+        "first_equal_full32": 12,
+        "checked": 5,
+        "packed_sha_when_equal": "03d3d173cd2e10fd1c30fb7539d3a45217bc261ff6503781d0943af833057866",
+        "common_mask_sha": "d80cc26dd4903001af062811b3e3d2836bfb46fee5a8ccdb7b34c06dda0ba0a9",
+        "retained_original_slots": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        1
+      ],
+      "seed": 3147194757,
+      "actor": 1,
+      "game_prefix": [
+        50,
+        56,
+        0,
+        111,
+        2,
+        0,
+        2,
+        0,
+        4,
+        10,
+        0,
+        1,
+        10,
+        0,
+        2,
+        35,
+        16,
+        10,
+        0,
+        94,
+        11,
+        19,
+        12,
+        0,
+        42,
+        2,
+        22
+      ],
+      "order": [
+        16,
+        10
+      ],
+      "alternative": [
+        10,
+        16
+      ],
+      "shared_followup": [
+        0,
+        4,
+        3,
+        45,
+        40,
+        46,
+        11,
+        0,
+        3,
+        41,
+        17,
+        10,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 1,
+        "first_equal_H24": 13,
+        "first_equal_full32": 13,
+        "checked": 7,
+        "packed_sha_when_equal": "bec39b31a9086b006ed96b1ba492bbfb7395bc3eb19aec7f6ac3d9f6d0290bed",
+        "common_mask_sha": "c8f5c428fb57dc29fd3a7deb6cf5805990491578870f9a3e734e1c960a736481",
+        "retained_original_slots": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "deck_pair": [
+        0,
+        3
+      ],
+      "seed": 3147194563,
+      "actor": 1,
+      "game_prefix": [
+        57,
+        52,
+        3,
+        45,
+        0,
+        111,
+        3,
+        0,
+        5,
+        0,
+        2,
+        17,
+        10,
+        0,
+        7,
+        7,
+        0,
+        5,
+        47,
+        10,
+        0,
+        1,
+        10,
+        0,
+        3,
+        41,
+        48,
+        10,
+        16,
+        0,
+        1,
+        41,
+        7,
+        47,
+        10,
+        17,
+        0,
+        88,
+        40,
+        10,
+        0,
+        9,
+        4,
+        47,
+        40
+      ],
+      "order": [
+        10,
+        16
+      ],
+      "alternative": [
+        16,
+        10
+      ],
+      "shared_followup": [
+        0,
+        111,
+        3,
+        48,
+        45,
+        107,
+        17,
+        10,
+        0,
+        7,
+        46,
+        7,
+        45,
+        4,
+        109,
+        29,
+        10,
+        0
+      ],
+      "evidence": {
+        "first_opportunity": 1,
+        "first_equal_H24": 6,
+        "first_equal_full32": 18,
+        "checked": 8,
+        "packed_sha_when_equal": "3c9be327944e88f64b54a85f5dc8c14cba7fab5b8ca686212a41414ee21bc601",
+        "common_mask_sha": "8eb31747dcf12d5cb7ab946165d78e87064f303ce80c4d3da9c5b4368f32822d",
+        "retained_original_slots": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "scope": "Select adjacent distinct attackers with the same printed identity and same original target, both initially legal. Retain pairs with identical current audit and public event sequence after removing only attack slots. Follow the original actions for at most the declared bound. A collision requires the observer to have an actionable choice with exactly equal entire packed inputs, legal masks and snapshots, while the older public attack slots remain different in the historical audit. No outcome advantage is inferred from ordinary-play collisions."
+}

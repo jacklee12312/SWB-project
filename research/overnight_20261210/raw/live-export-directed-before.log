@@ -1,0 +1,74 @@
+test_certain_uniform_hand_preserves_every_provable_slot (test_live_information.LiveInformation.test_certain_uniform_hand_preserves_every_provable_slot) ... FAIL
+test_explicit_reveals_and_public_plays_survive_reload_without_double_counting (test_live_information.LiveInformation.test_explicit_reveals_and_public_plays_survive_reload_without_double_counting) ... ok
+test_hidden_fusion_keeps_guaranteed_counts_without_identifying_slots (test_live_information.LiveInformation.test_hidden_fusion_keeps_guaranteed_counts_without_identifying_slots) ... FAIL
+test_known_deck_lists_are_multisets_and_incomplete_imports_hide_actual_cards (test_live_information.LiveInformation.test_known_deck_lists_are_multisets_and_incomplete_imports_hide_actual_cards) ... ERROR
+test_private_overdraw_masks_identity_and_preserves_grave_order_on_reimport (test_live_information.LiveInformation.test_private_overdraw_masks_identity_and_preserves_grave_order_on_reimport) ... FAIL
+test_reconstructed_partial_deck_retains_guarantees_and_propagates_known_draws (test_live_information.LiveInformation.test_reconstructed_partial_deck_retains_guarantees_and_propagates_known_draws) ... ERROR
+
+======================================================================
+ERROR: test_known_deck_lists_are_multisets_and_incomplete_imports_hide_actual_cards (test_live_information.LiveInformation.test_known_deck_lists_are_multisets_and_incomplete_imports_hide_actual_cards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/Lenovo/.codex/worktrees/overnight-20261210/swb-core/tests\test_live_information.py", line 57, in test_known_deck_lists_are_multisets_and_incomplete_imports_hide_actual_cards
+    self.assertEqual((me["deck"],me["deck_unknown"],me["deck_count"]),([],3,3))
+                                 ~~^^^^^^^^^^^^^^^^
+KeyError: 'deck_unknown'
+
+======================================================================
+ERROR: test_reconstructed_partial_deck_retains_guarantees_and_propagates_known_draws (test_live_information.LiveInformation.test_reconstructed_partial_deck_retains_guarantees_and_propagates_known_draws)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/Lenovo/.codex/worktrees/overnight-20261210/swb-core/tests\test_live_information.py", line 68, in test_reconstructed_partial_deck_retains_guarantees_and_propagates_known_draws
+    side=v[key];self.assertEqual((side["deck"],side["deck_unknown"],side["deck_count"]),([card],n-1,n))
+                                               ~~~~^^^^^^^^^^^^^^^^
+KeyError: 'deck_unknown'
+
+======================================================================
+FAIL: test_certain_uniform_hand_preserves_every_provable_slot (test_live_information.LiveInformation.test_certain_uniform_hand_preserves_every_provable_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/Lenovo/.codex/worktrees/overnight-20261210/swb-core/tests\test_live_information.py", line 47, in test_certain_uniform_hand_preserves_every_provable_slot
+    self.assertEqual(export(mixed,1)["opp"]["hand"],sorted([FAIRY,MAMMOTH]))
+AssertionError: Lists differ: [90011110, 10002120] != [10002120, 90011110]
+
+First differing element 0:
+90011110
+10002120
+
+- [90011110, 10002120]
++ [10002120, 90011110]
+
+======================================================================
+FAIL: test_hidden_fusion_keeps_guaranteed_counts_without_identifying_slots (test_live_information.LiveInformation.test_hidden_fusion_keeps_guaranteed_counts_without_identifying_slots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/Lenovo/.codex/worktrees/overnight-20261210/swb-core/tests\test_live_information.py", line 34, in test_hidden_fusion_keeps_guaranteed_counts_without_identifying_slots
+    self.assertEqual(side["hand"],sorted([FUSER,FAIRY,MAMMOTH]))
+AssertionError: Lists differ: [10213310, 90011110, 10002120] != [10002120, 10213310, 90011110]
+
+First differing element 0:
+10213310
+10002120
+
+- [10213310, 90011110, 10002120]
++ [10002120, 10213310, 90011110]
+
+======================================================================
+FAIL: test_private_overdraw_masks_identity_and_preserves_grave_order_on_reimport (test_live_information.LiveInformation.test_private_overdraw_masks_identity_and_preserves_grave_order_on_reimport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/Lenovo/.codex/worktrees/overnight-20261210/swb-core/tests\test_live_information.py", line 82, in test_private_overdraw_masks_identity_and_preserves_grave_order_on_reimport
+    self.assertEqual(opponent["opp"]["graveyard"],[None])
+AssertionError: Lists differ: [10001110] != [None]
+
+First differing element 0:
+10001110
+None
+
+- [10001110]
++ [None]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+FAILED (failures=3, errors=2)

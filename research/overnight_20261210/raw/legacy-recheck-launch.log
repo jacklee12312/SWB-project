@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\legacy_recheck.py", line 54, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\SWB project\research\overnight_20261210\legacy_recheck.py", line 46, in main
+    assert any("... ok" in s for s in lines),(identity,lines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays.test_portable_package_replays', [])

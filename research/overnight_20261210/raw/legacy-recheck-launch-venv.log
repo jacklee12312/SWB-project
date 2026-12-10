@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\legacy_recheck.py", line 55, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\SWB project\research\overnight_20261210\legacy_recheck.py", line 47, in main
+    assert any("... ok" in s for s in lines),(identity,lines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal', ["test_image_lookup_rejects_traversal (test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal) ... skipped 'local simulator checkpoint and card images are required'"])

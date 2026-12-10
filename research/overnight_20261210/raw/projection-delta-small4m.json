@@ -1,0 +1,30 @@
+{
+  "behavior": "raw/swb-research-1209-151913/results/scale-learn/update-0000512.pt",
+  "policy": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-151913\\results\\scale-learn\\update-0000512.pt",
+  "policy_sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+  "policy_width": 2816,
+  "games": 392,
+  "decisions": 36040,
+  "changed_inputs": 33,
+  "games_with_changes": 3,
+  "changed_by_section": {
+    "globals_entities_options": 0,
+    "graveyard_and_legacy_history": 0,
+    "leader_areas_starting_list_choice": 0,
+    "guaranteed_enemy_hand": 24,
+    "rule_counts_and_modifiers": 0,
+    "newest_24_events": 7,
+    "last_8_events_and_padding": 9,
+    "action_semantics": 0,
+    "current_deck_knowledge": 0,
+    "death_summary": 0,
+    "leader_deltas": 0
+  },
+  "changed_greedy_actions": 0,
+  "mean_tv_on_changed": 0.004788689089543892,
+  "max_tv": 0.02708069235086441,
+  "mean_abs_value_change_on_changed": 0.00445672869682312,
+  "matched_legal_actors_terminals_rewards": "3c4db6fb39c95cf52c243f072e2169aa249766b4964923b7f2220e3437cd04ce",
+  "trace_sha": "d73db5861d2d4f1edf9f022afbf5773706f1d3545b16fcf57a0467dcf2e6955d",
+  "scope": "Both engines replay every action; 128-bit BLAKE2b identifies candidate differences; changed observations are retrieved and compared byte-for-byte. Fixed-policy outputs are local counterfactuals with the legal mask held fixed; downstream wins are unmeasured."
+}

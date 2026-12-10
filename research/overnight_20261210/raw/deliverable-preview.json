@@ -1,0 +1,193 @@
+{
+  "checked_utc": "2026-12-10T00:08:21.218021+00:00",
+  "phase": "preview",
+  "documents": {
+    "PLAN.md": {
+      "bytes": 17344,
+      "sha256": "a98894fc68938dec5e23ca85501dfd3777c5199774bb4f0cae5386fd3260ac71"
+    },
+    "RESEARCH_LOG.md": {
+      "bytes": 35485,
+      "sha256": "994fc31d3f6feefe98c63189a05d8bdd15d581e6af1cf31a1b2a3f8d12f7a193"
+    },
+    "OBSERVATION_SPEC.md": {
+      "bytes": 47029,
+      "sha256": "b7bbef17474f4a2eeeb95e16679545491b6fa59ce2823faad35c680a7239b62b"
+    },
+    "ARCHITECTURE.md": {
+      "bytes": 20416,
+      "sha256": "a9361ee45ad7ada6ade73ea51cc41a1451bce085096462b588e7ad2e8ed6c090"
+    },
+    "BENCHMARKS.json": {
+      "bytes": 2057420,
+      "sha256": "347cecd0135abbc26ccd3c457c88bb00b90e5fd617cbdf4abf04cf6b9dcdc317"
+    },
+    "CU_LEDGER.json": {
+      "bytes": 16133,
+      "sha256": "7a1dca4422d836853da0551c24fd0ee7e12ebf08578670500b3e3a659bf0f57f"
+    },
+    "EXPERIMENTS.md": {
+      "bytes": 21998,
+      "sha256": "41f18b4730928349974aff89928b9b204f5b7f5b9c40201aa13b34759a0dbabf"
+    },
+    "FINAL_REPORT.md": {
+      "bytes": 161486,
+      "sha256": "4e40d5742d25c84808f38cff17e19479dcd288ee493b345d931fc0362e658fe5"
+    },
+    "NEXT_STEPS.md": {
+      "bytes": 9764,
+      "sha256": "3cbc7b06cf05ea0aa3b4ab08de48638525da2380f11beaa9ccff4be0032fae2c"
+    }
+  },
+  "links": {
+    "local_references": 1083,
+    "distinct_existing_targets": 628,
+    "remote_references_listed": 38
+  },
+  "cleanly_applicable_patch_hashes": {
+    "live-v82": "16c0ce3f9dcbc331679fe568ee265ca8e2cb9e07b6186f342e45e226752a1157",
+    "oracle-v81": "ce73693a324893d289a15270c88bd960fe439b0becc14738095c529a4499a564",
+    "pov-v4b": "ca33d638c03bb409ec731a5635a695a23b06536b4f634009fa273c9313bcb2a3",
+    "pov-v5": "0e93f9276c2aea1f9fa470adaacde14e63487836b422b494971febd7b265e567",
+    "pov-v6": "ec63e37111f59ff493f34c18467b81ca615d9314313166fc80ea00eaaf0e3d77",
+    "pov-v61": "f718398f2cb9171b0ffea6bc02e785e74af968217e3aba135194e61f22485208",
+    "pov-v62": "283fb6c53390bd7a0761252db71cb6991c563c0b1147ffdd5322b4c0fbbffab1",
+    "pov-v63": "dc1172e25fd498d1774c293f02ea6b26f9ac52a32d21fd62e87c54d4ef4be483",
+    "pov-v7": "734cf5f851163a829dcd2a2fe9e731a3efb42909d00ca9c331c8f7f5ce69ab36",
+    "pov-v8": "a4bee232f93af2e05fe8b6539665909ff8169cfaeb2fa0b229ee86f1bb1cbaf8",
+    "pov-v9": "d100fead69e3a5b0f9dc86d0fadd876292586095720e3203f4b8a24cab79994e",
+    "pov-v91": "3e1222cdbd78692d1554ecdfade6e29ed8dea8b2b2fa50c796988defcbd11238",
+    "ppo-v4a": "9c02b36df2302650a2bc76dff88e730c8d1d4a243cd18d110fbf8dc266868351",
+    "rules-v64": "4fef4a782b6530e8345f9522275f6cb7efc5b18a057696bedd5541da6d427376",
+    "rules-v65": "24e83a2003774e51d10960a28a6a560a5ed5129fa8e34963a1af70f05d115b68"
+  },
+  "validated_native_sha256": "14793ce8d240b6acb30b7957acd653ce495a081c2c8b21dcaed3d0697ff847b5",
+  "worktree_binding_sha256": "14793ce8d240b6acb30b7957acd653ce495a081c2c8b21dcaed3d0697ff847b5",
+  "main_checkpoint": {
+    "path": "raw/swb-research-1209-170728/results/scale-learn/update-0001221.pt",
+    "bytes": 175497884,
+    "sha256": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+    "zip_integrity": true,
+    "decisions": 10002432
+  },
+  "local_suite": [
+    "Ran 63 tests in 21.055s",
+    "OK"
+  ],
+  "migrated_checkpoint": {
+    "path": "raw/migration-10m-v91-resumed/update-0000003.pt",
+    "sha256": "74c6da94f78bfc9954966351e1fe4149f82218a2f4ca16e1b18354b17e8574e1",
+    "verified": true
+  },
+  "legacy_closeout_suite": [
+    "Ran 2938 tests in 2087.598s",
+    "FAILED (failures=11, errors=7, skipped=2)"
+  ],
+  "selfplay": "games=1000 wins=[519, 481] draws=0 truncations=0 mean_turns=23.1 first_players=[499, 501] mulligans=2000 replaced=3982 extra_pp_uses=1890 mask_mismatches=0 acceptance=pass",
+  "compile": true,
+  "mixed_completed": true,
+  "last_account_event": {
+    "phase": "independent_after_final_release",
+    "account": {
+      "utc": "2026-12-10T00:01:50.532529+00:00",
+      "balance": 186.47786251502149,
+      "rate": 0.0,
+      "active": 0,
+      "cli_sessions_status": 0,
+      "local_session_count": 0
+    }
+  },
+  "actual_account_cu": 13.457762013760572,
+  "owned_instance_release_records": {
+    "swb-research-1209-124425": {
+      "utc": "2026-12-09T12:44:48.291478+00:00",
+      "balance": 199.93562452878206,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-124559": {
+      "utc": "2026-12-09T13:16:13.402705+00:00",
+      "balance": 199.54409922909494,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-131759": {
+      "utc": "2026-12-09T14:24:49.842837+00:00",
+      "balance": 198.2256861592115,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-142453": {
+      "utc": "2026-12-09T14:35:00.296433+00:00",
+      "balance": 197.91750207704877,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-143502": {
+      "utc": "2026-12-09T15:16:38.904880+00:00",
+      "balance": 197.0655524515863,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-151715": {
+      "utc": "2026-12-09T15:18:40.081211+00:00",
+      "balance": 197.0655524515863,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-151913": {
+      "utc": "2026-12-09T16:38:07.180021+00:00",
+      "balance": 195.38767050083104,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-163811": {
+      "utc": "2026-12-09T17:07:03.897594+00:00",
+      "balance": 194.7328332632615,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-170728": {
+      "utc": "2026-12-09T18:32:25.335691+00:00",
+      "balance": 193.0544585301356,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-183247": {
+      "utc": "2026-12-09T18:34:45.995747+00:00",
+      "balance": 193.0544585301356,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-183730": {
+      "utc": "2026-12-09T19:44:25.207715+00:00",
+      "balance": 191.9519954297226,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-194509": {
+      "utc": "2026-12-09T21:00:41.025945+00:00",
+      "balance": 190.30750057627057,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-210120": {
+      "utc": "2026-12-09T22:40:03.164051+00:00",
+      "balance": 188.25083986459205,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-224030": {
+      "utc": "2026-12-09T23:23:36.886850+00:00",
+      "balance": 187.27250375201808,
+      "rate": 0.0,
+      "active": 0
+    },
+    "swb-research-1209-232350": {
+      "utc": "2026-12-10T00:00:39.796301+00:00",
+      "balance": 186.47786251502149,
+      "rate": 0.0,
+      "active": 0
+    }
+  }
+}

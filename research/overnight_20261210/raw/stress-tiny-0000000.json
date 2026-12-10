@@ -1,0 +1,2771 @@
+{
+  "suite_sha256": "3ffadb9d43d1b7d1f0e7121eae437f45650ee967a5758dbc38c3c9abb1370f3b",
+  "checkpoint_sha256": "be090339663cce1aa4caab0ceaae41c2e30882a4cffd65292f24c8cec0725fe8",
+  "update": 0,
+  "checkpoint": "research\\overnight_20261210\\raw\\tiny-1m-local\\update-0000000.pt",
+  "summary_equal_family": {
+    "first": 0.5041666666666667,
+    "mass": 0.409669695670406,
+    "complete": 0.23750000000000002
+  },
+  "puzzles": 240,
+  "by_family": {
+    "spell through ward": {
+      "first": 1.0,
+      "mass": 0.5306144177913665,
+      "complete": 0.0,
+      "n": 20
+    },
+    "separate spell target choice": {
+      "first": 0.0,
+      "mass": 0.27528331279754636,
+      "complete": 0.0,
+      "n": 20
+    },
+    "remove ward before attacking": {
+      "first": 0.0,
+      "mass": 0.3411628156900406,
+      "complete": 0.0,
+      "n": 20
+    },
+    "choose the ward among two targets": {
+      "first": 0.1,
+      "mass": 0.4996825933456421,
+      "complete": 0.0,
+      "n": 20
+    },
+    "preserve fragile attacker": {
+      "first": 0.0,
+      "mass": 0.34300509840250015,
+      "complete": 0.0,
+      "n": 20
+    },
+    "two face spells": {
+      "first": 1.0,
+      "mass": 0.7053956001996994,
+      "complete": 0.0,
+      "n": 20
+    },
+    "avoid wasting scarce play points": {
+      "first": 0.0,
+      "mass": 0.3446388989686966,
+      "complete": 0.0,
+      "n": 20
+    },
+    "evolve the ready follower": {
+      "first": 1.0,
+      "mass": 0.447303032875061,
+      "complete": 1.0,
+      "n": 20
+    },
+    "trade smallest attacker first": {
+      "first": 0.95,
+      "mass": 0.3563360318541527,
+      "complete": 0.95,
+      "n": 20
+    },
+    "choose safe damage source": {
+      "first": 1.0,
+      "mass": 0.3485840454697609,
+      "complete": 0.0,
+      "n": 20
+    },
+    "mass removal preserves tall attacker": {
+      "first": 0.0,
+      "mass": 0.19634615182876586,
+      "complete": 0.0,
+      "n": 20
+    },
+    "play or trade with barrier-free ward": {
+      "first": 1.0,
+      "mass": 0.5276843488216401,
+      "complete": 0.9,
+      "n": 20
+    }
+  },
+  "cases": [
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5305464863777161,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5303954482078552,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5304388999938965,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5306668281555176,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5303530693054199,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5306399464607239,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5306293964385986,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5307751297950745,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5304882526397705,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5309624075889587,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.530692458152771,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5303636193275452,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5308302044868469,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.530857264995575,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.530535876750946,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5308843851089478,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5305253267288208,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5307481288909912,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5305202603340149,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "spell through ward",
+      "first": true,
+      "mass": 0.5304349660873413,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2748159170150757,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2755999267101288,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27486589550971985,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2754800617694855,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27586790919303894,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27558016777038574,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27473416924476624,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27529221773147583,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2761078178882599,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27491849660873413,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2752523422241211,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27552226185798645,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2753724157810211,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2752341330051422,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27530086040496826,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.275524765253067,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2752847671508789,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.2753678560256958,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27468326687812805,
+      "complete": false,
+      "actions": [
+        46,
+        0
+      ]
+    },
+    {
+      "family": "separate spell target choice",
+      "first": false,
+      "mass": 0.27486100792884827,
+      "complete": false,
+      "actions": [
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.341135174036026,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34099438786506653,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3409788906574249,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34097838401794434,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34110352396965027,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3411811888217926,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3410470187664032,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34121793508529663,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3411610424518585,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34127897024154663,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3411446213722229,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3410562574863434,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34124553203582764,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34122148156166077,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34128350019454956,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.34121981263160706,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3411737084388733,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3412216007709503,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3413066565990448,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "remove ward before attacking",
+      "first": false,
+      "mass": 0.3413066267967224,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49948635697364807,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4999223053455353,
+      "complete": false,
+      "actions": [
+        46,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4999234974384308,
+      "complete": false,
+      "actions": [
+        46,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": true,
+      "mass": 0.5000433325767517,
+      "complete": false,
+      "actions": [
+        45,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49944281578063965,
+      "complete": false,
+      "actions": [
+        45,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49996474385261536,
+      "complete": false,
+      "actions": [
+        46,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49945247173309326,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49960753321647644,
+      "complete": false,
+      "actions": [
+        45,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49959656596183777,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4995337724685669,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49943238496780396,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4994819462299347,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": true,
+      "mass": 0.5000264644622803,
+      "complete": false,
+      "actions": [
+        45,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49988341331481934,
+      "complete": false,
+      "actions": [
+        46,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49958565831184387,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4995531439781189,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4995447099208832,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4999261200428009,
+      "complete": false,
+      "actions": [
+        46,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.4998246133327484,
+      "complete": false,
+      "actions": [
+        46,
+        11,
+        0
+      ]
+    },
+    {
+      "family": "choose the ward among two targets",
+      "first": false,
+      "mass": 0.49942001700401306,
+      "complete": false,
+      "actions": [
+        45,
+        12,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2562703490257263,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564709484577179,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564893960952759,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.25648483633995056,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564997673034668,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5039211511611938,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564387321472168,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.25625306367874146,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564280033111572,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2563450038433075,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.25640609860420227,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564777433872223,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5037686824798584,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5035039186477661,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5040106773376465,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.2564162611961365,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5039172172546387,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5039346218109131,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.5036646723747253,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        0
+      ]
+    },
+    {
+      "family": "preserve fragile attacker",
+      "first": false,
+      "mass": 0.25640082359313965,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7055617570877075,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.705502986907959,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052274942398071,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7055791616439819,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7051662802696228,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7055978775024414,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7054157257080078,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052009105682373,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7056291103363037,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052420377731323,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7054263353347778,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7054669260978699,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7056480050086975,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7054076194763184,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052953243255615,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052339315414429,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7051764726638794,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052236199378967,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7052542567253113,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "two face spells",
+      "first": true,
+      "mass": 0.7056561708450317,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446405529975891,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34461939334869385,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.344600111246109,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34465453028678894,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34468817710876465,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446405827999115,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34460628032684326,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446534276008606,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446277379989624,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34466540813446045,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446595370769501,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446417450904846,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446424603462219,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34468817710876465,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446713387966156,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34461304545402527,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34458979964256287,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.3446483612060547,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.34462428092956543,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "avoid wasting scarce play points",
+      "first": false,
+      "mass": 0.344603031873703,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.7259837985038757,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4319561719894409,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43219128251075745,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4335572421550751,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4324892461299896,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4332452416419983,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43261951208114624,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43190503120422363,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4331735372543335,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4321480989456177,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43218356370925903,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43351590633392334,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4325246810913086,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4329002797603607,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43193820118904114,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43250635266304016,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43357235193252563,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43286460638046265,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.43220874667167664,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "evolve the ready follower",
+      "first": true,
+      "mass": 0.4325768053531647,
+      "complete": true,
+      "actions": [
+        40,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3565969169139862,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3562903106212616,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3565044701099396,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3562958538532257,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3562052547931671,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3563046157360077,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3562203347682953,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3566248416900635,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.35616302490234375,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.35660070180892944,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3562978506088257,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": false,
+      "mass": 0.3559620678424835,
+      "complete": false,
+      "actions": [
+        11,
+        16,
+        0
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.35649627447128296,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.35666316747665405,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3560625910758972,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.35616591572761536,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3564232587814331,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.35618147253990173,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.356241375207901,
+      "complete": true,
+      "actions": [
+        11,
+        16
+      ]
+    },
+    {
+      "family": "trade smallest attacker first",
+      "first": true,
+      "mass": 0.3564203381538391,
+      "complete": true,
+      "actions": [
+        17,
+        10
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34856879711151123,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34855160117149353,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34857580065727234,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485974967479706,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3486096262931824,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3486096262931824,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34856879711151123,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34855160117149353,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34860262274742126,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34862184524536133,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3486044704914093,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485809564590454,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485809862613678,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34861665964126587,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34856370091438293,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485618531703949,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485566973686218,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485739827156067,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.34862709045410156,
+      "complete": false,
+      "actions": [
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "choose safe damage source",
+      "first": true,
+      "mass": 0.3485566973686218,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1962672919034958,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19642013311386108,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19637010991573334,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19637088477611542,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19637103378772736,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19627328217029572,
+      "complete": false,
+      "actions": [
+        12,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1964256465435028,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19629544019699097,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1963881552219391,
+      "complete": false,
+      "actions": [
+        12,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19633108377456665,
+      "complete": false,
+      "actions": [
+        12,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.196305051445961,
+      "complete": false,
+      "actions": [
+        12,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1963118314743042,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19640670716762543,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19633734226226807,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1964292824268341,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1962815672159195,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19632717967033386,
+      "complete": false,
+      "actions": [
+        12,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.1962784081697464,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19643516838550568,
+      "complete": false,
+      "actions": [
+        11,
+        2,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "mass removal preserves tall attacker",
+      "first": false,
+      "mass": 0.19629743695259094,
+      "complete": false,
+      "actions": [
+        11,
+        1,
+        45,
+        0
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277891159057617,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5275043249130249,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        11,
+        16,
+        0
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.527642011642456,
+      "complete": false,
+      "actions": [
+        1,
+        45,
+        17,
+        10,
+        0
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277627110481262,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        17,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277517437934875,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        17,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277913808822632,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5276817083358765,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        16,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.527719259262085,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277125835418701,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        16,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277978181838989,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        10,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5275576710700989,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        16,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5276342034339905,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277280807495117,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        10,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5276086330413818,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        16,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5276322364807129,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5275152325630188,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        16,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.527577817440033,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        17,
+        10
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5277622938156128,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.527716875076294,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        11,
+        16
+      ]
+    },
+    {
+      "family": "play or trade with barrier-free ward",
+      "first": true,
+      "mass": 0.5278012752532959,
+      "complete": true,
+      "actions": [
+        1,
+        45,
+        16,
+        10
+      ]
+    }
+  ]
+}

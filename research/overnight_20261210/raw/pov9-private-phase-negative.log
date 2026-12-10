@@ -1,0 +1,21 @@
+test_opponent_cannot_see_open_select_or_cancel (test_private_fusion_phase.PrivateFusionPhase.test_opponent_cannot_see_open_select_or_cancel) ... FAIL
+test_public_hand_count_updates_on_confirmation (test_private_fusion_phase.PrivateFusionPhase.test_public_hand_count_updates_on_confirmation) ... ok
+
+======================================================================
+FAIL: test_opponent_cannot_see_open_select_or_cancel (test_private_fusion_phase.PrivateFusionPhase.test_opponent_cannot_see_open_select_or_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\.codex\worktrees\overnight-20261210\swb-core\tests\test_private_fusion_phase.py", line 38, in test_opponent_cannot_see_open_select_or_cancel
+    self.assertEqual(self.visible(game,1),initial)
+AssertionError: Tuples differ: (b'\x0f\x02\x00\x00\x14\x14\x00\x00\n\x00\x00\x00\x[80312 chars]x00') != (b'\x0f\x01\x00\x00\x14\x14\x00\x00\n\x00\x00\x00\x[80312 chars]x00')
+
+First differing element 0:
+b'\x0f\x02\x00\x00\x14\x14\x00\x00\n\x00\x00\x00\x[3530 chars]\x00'
+b'\x0f\x01\x00\x00\x14\x14\x00\x00\n\x00\x00\x00\x[3530 chars]\x00'
+
+Diff is 89934 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.043s
+
+FAILED (failures=1)

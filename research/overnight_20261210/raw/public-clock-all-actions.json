@@ -1,0 +1,587 @@
+{
+  "binding": "cf3465d2bb2734d5e0ab340754147eb5926dbc8c0e3c0e3671ee464846f12eab",
+  "cases": [
+    {
+      "ward_first": true,
+      "setup": {
+        "spec": {
+          "seed": 738500,
+          "turn": 13,
+          "me": {
+            "class_id": 7,
+            "hp": 1,
+            "pp": 10,
+            "max_pp": 10,
+            "turns_started": 7,
+            "evo": 0,
+            "super_evo": 0,
+            "hand": [
+              10703210,
+              10703210,
+              10002120,
+              11074110,
+              90074310,
+              10903210,
+              10102310,
+              10102310,
+              10102310
+            ],
+            "deck": [
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120
+            ],
+            "board": [
+              {
+                "card": 10001110,
+                "atk": 2,
+                "hp": 1,
+                "can_attack": true
+              }
+            ]
+          },
+          "opp": {
+            "class_id": 4,
+            "hp": 2,
+            "pp": 10,
+            "max_pp": 10,
+            "turns_started": 6,
+            "deck": [
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120
+            ],
+            "board": [
+              {
+                "card": 10002120,
+                "atk": 8,
+                "hp": 6,
+                "kw": [
+                  "守护"
+                ]
+              },
+              {
+                "card": 10001110,
+                "atk": 8,
+                "hp": 6
+              }
+            ]
+          }
+        },
+        "prefix": [
+          1,
+          41,
+          46,
+          0,
+          0,
+          1
+        ],
+        "branches": [
+          [
+            41,
+            45,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46
+          ],
+          [
+            42,
+            45,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46
+          ]
+        ],
+        "common_between_activation_and_navigation": [
+          0,
+          0
+        ],
+        "packed_v7": "71ae4f6dfa27ec9127e7efa50eaa61b47af05502465b24cfda1e74987d5feec3",
+        "differences": [
+          3068,
+          3070
+        ],
+        "own_hp": 3,
+        "target_hp": 2,
+        "spent_before_root": [
+          5,
+          5,
+          5
+        ]
+      },
+      "legal_descriptions": {
+        "0": {
+          "type": "end_turn"
+        },
+        "3": {
+          "card": 90074310,
+          "hand_slot": 2,
+          "mode": "normal",
+          "type": "play"
+        },
+        "11": {
+          "attacker": 10001110,
+          "attacker_slot": 0,
+          "target": {
+            "card": 10002120,
+            "owner": "opponent",
+            "slot": 0,
+            "zone": "board"
+          },
+          "type": "attack"
+        },
+        "41": {
+          "board_slot": 1,
+          "card": 10703210,
+          "type": "activate"
+        },
+        "82": {
+          "card": 11074110,
+          "hand_slot": 1,
+          "mode": "fusion",
+          "mode_type": "fusion",
+          "special_index": 0,
+          "type": "begin_fusion"
+        }
+      },
+      "results": {
+        "v7": {
+          "groups": [
+            {
+              "mass": 128,
+              "best": 80,
+              "action_wins": {
+                "0": 64,
+                "3": 80,
+                "11": 64,
+                "41": 64,
+                "82": 64
+              }
+            }
+          ],
+          "transitions": 21024,
+          "winning_weight": 80,
+          "weighted_probability": 0.625
+        },
+        "v8": {
+          "groups": [
+            {
+              "mass": 64,
+              "best": 64,
+              "action_wins": {
+                "0": 64,
+                "3": 64,
+                "11": 64,
+                "41": 64,
+                "82": 64
+              }
+            },
+            {
+              "mass": 64,
+              "best": 40,
+              "action_wins": {
+                "0": 0,
+                "3": 40,
+                "11": 0,
+                "41": 0,
+                "82": 0
+              }
+            }
+          ],
+          "transitions": 11344,
+          "winning_weight": 104,
+          "weighted_probability": 0.8125
+        }
+      }
+    },
+    {
+      "ward_first": false,
+      "setup": {
+        "spec": {
+          "seed": 738501,
+          "turn": 13,
+          "me": {
+            "class_id": 7,
+            "hp": 1,
+            "pp": 10,
+            "max_pp": 10,
+            "turns_started": 7,
+            "evo": 0,
+            "super_evo": 0,
+            "hand": [
+              10703210,
+              10703210,
+              10002120,
+              11074110,
+              90074310,
+              10903210,
+              10102310,
+              10102310,
+              10102310
+            ],
+            "deck": [
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120
+            ],
+            "board": [
+              {
+                "card": 10001110,
+                "atk": 2,
+                "hp": 1,
+                "can_attack": true
+              }
+            ]
+          },
+          "opp": {
+            "class_id": 4,
+            "hp": 2,
+            "pp": 10,
+            "max_pp": 10,
+            "turns_started": 6,
+            "deck": [
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120,
+              10002120
+            ],
+            "board": [
+              {
+                "card": 10001110,
+                "atk": 8,
+                "hp": 6
+              },
+              {
+                "card": 10002120,
+                "atk": 8,
+                "hp": 6,
+                "kw": [
+                  "守护"
+                ]
+              }
+            ]
+          }
+        },
+        "prefix": [
+          1,
+          41,
+          46,
+          0,
+          0,
+          1
+        ],
+        "branches": [
+          [
+            41,
+            45,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46
+          ],
+          [
+            42,
+            45,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46,
+            82,
+            46
+          ]
+        ],
+        "common_between_activation_and_navigation": [
+          0,
+          0
+        ],
+        "packed_v7": "95f4ec0d287ab5e547373a494901d528fbbf1c6f3187b69063559b719eaf36a0",
+        "differences": [
+          3068,
+          3070
+        ],
+        "own_hp": 3,
+        "target_hp": 4,
+        "spent_before_root": [
+          5,
+          5,
+          5
+        ]
+      },
+      "legal_descriptions": {
+        "0": {
+          "type": "end_turn"
+        },
+        "3": {
+          "card": 90074310,
+          "hand_slot": 2,
+          "mode": "normal",
+          "type": "play"
+        },
+        "12": {
+          "attacker": 10001110,
+          "attacker_slot": 0,
+          "target": {
+            "card": 10002120,
+            "owner": "opponent",
+            "slot": 1,
+            "zone": "board"
+          },
+          "type": "attack"
+        },
+        "41": {
+          "board_slot": 1,
+          "card": 10703210,
+          "type": "activate"
+        },
+        "82": {
+          "card": 11074110,
+          "hand_slot": 1,
+          "mode": "fusion",
+          "mode_type": "fusion",
+          "special_index": 0,
+          "type": "begin_fusion"
+        }
+      },
+      "results": {
+        "v7": {
+          "groups": [
+            {
+              "mass": 128,
+              "best": 64,
+              "action_wins": {
+                "0": 64,
+                "3": 64,
+                "12": 64,
+                "41": 64,
+                "82": 64
+              }
+            }
+          ],
+          "transitions": 21216,
+          "winning_weight": 64,
+          "weighted_probability": 0.5
+        },
+        "v8": {
+          "groups": [
+            {
+              "mass": 64,
+              "best": 64,
+              "action_wins": {
+                "0": 64,
+                "3": 64,
+                "12": 64,
+                "41": 64,
+                "82": 64
+              }
+            },
+            {
+              "mass": 64,
+              "best": 24,
+              "action_wins": {
+                "0": 0,
+                "3": 24,
+                "12": 0,
+                "41": 0,
+                "82": 0
+              }
+            }
+          ],
+          "transitions": 11440,
+          "winning_weight": 88,
+          "weighted_probability": 0.6875
+        }
+      }
+    }
+  ],
+  "future_tapes_per_board_order": 64,
+  "horizon": 4,
+  "mean": {
+    "v7": 0.5625,
+    "v8": 0.75
+  },
+  "value_of_published_clock": 0.1875,
+  "scope": "After three legal 3-PP draws the owner has one PP. Enumerate every legal own command including END, stop at loss, handoff or four commands; count a native win before handoff. From the shared root onwards, each policy retains its successive observations, masks and chosen actions. The initial v7 policy cannot consult earlier truncated history. v8 sees the public clock. Probabilities are exact on the finite study prior, with two stages, two ward placements and identical 64 future chance tapes in each cell. Full-game scores against a legal immediate-finishing opponent for two explicit plans are reported separately."
+}

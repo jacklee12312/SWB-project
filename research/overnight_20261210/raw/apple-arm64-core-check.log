@@ -1,0 +1,26 @@
+   Compiling crossbeam-utils v0.8.23
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling crossbeam-epoch v0.9.21
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+    Checking itoa v1.0.18
+    Checking memchr v2.8.3
+    Checking either v1.19.0
+error[E0583]: file not found for module `aarch64`
+  --> D:\C_Migrated\Temp\swb-accept-4tfprd8\cargo-home\registry\src\index.crates.io-1949cf8c6b5b557f\memchr-2.8.3\src\arch\mod.rs:12:1
+   |
+12 | pub mod aarch64;
+   | ^^^^^^^^^^^^^^^^
+   |
+   = help: to create the module `aarch64`, create file "D:\C_Migrated\Temp\swb-accept-4tfprd8\cargo-home\registry\src\index.crates.io-1949cf8c6b5b557f\memchr-2.8.3\src\arch\aarch64.rs" or "D:\C_Migrated\Temp\swb-accept-4tfprd8\cargo-home\registry\src\index.crates.io-1949cf8c6b5b557f\memchr-2.8.3\src\arch\aarch64\mod.rs"
+   = note: if there is a `mod aarch64` elsewhere in the crate already, import it with `use crate::...` instead
+
+For more information about this error, try `rustc --explain E0583`.
+error: could not compile `memchr` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,16 @@
+uniform {'commands': 35946, 'striker_or_fortifier_held': 682, 'fusion_opportunity': 318, 'fusion_opened': 47, 'alpha_held': 105}
+board {'commands': 40955, 'striker_or_fortifier_held': 429, 'fusion_opportunity': 141, 'fusion_opened': 49, 'alpha_held': 139}
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\recipe_exposure.py", line 72, in <module>
+    if __name__=="__main__":run()
+                            ^^^^^
+  File "D:\SWB project\research\overnight_20261210\recipe_exposure.py", line 64, in run
+    e.step(acts.astype(np.int64));sig.update(e.done.tobytes());sig.update(e.reward.tobytes());ends+=e.done
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\runtime.py", line 96, in step
+    self._advance(actions,0,self.n)
+  File "D:\SWB project\research\overnight_20261210\runtime.py", line 93, in _advance
+    self.check()
+  File "D:\SWB project\research\overnight_20261210\runtime.py", line 80, in check
+    raise RuntimeError(f"Invalid batch state, errors={errors}")
+RuntimeError: Invalid batch state, errors=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'

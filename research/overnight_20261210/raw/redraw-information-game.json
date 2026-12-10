@@ -1,0 +1,2623 @@
+{
+  "binding": "cf3465d2bb2734d5e0ab340754147eb5926dbc8c0e3c0e3671ee464846f12eab",
+  "heldout_bank": "dbebe31d725b04856594312a3400330973169041d82296e93174965406506982",
+  "screened": 128,
+  "counts": {
+    "proposed": 9298,
+    "same_old_information": 8606,
+    "different_redraw_count": 320,
+    "disjoint_best_in_original_continuation": 26
+  },
+  "roots_found": 26,
+  "confirmed": 6,
+  "tested_cases": [
+    {
+      "seed": 52118759,
+      "viewer": 0,
+      "own": 0,
+      "enemy": 2,
+      "swap": [
+        1,
+        25
+      ],
+      "counts": [
+        2,
+        3
+      ],
+      "actions": [
+        1,
+        2
+      ],
+      "discovery": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_boundaries": 7,
+      "action_meanings": [
+        [
+          0,
+          "{\"type\":\"end_turn\"}"
+        ],
+        [
+          1,
+          "{\"card\":10403120,\"hand_slot\":0,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          2,
+          "{\"card\":10741110,\"hand_slot\":1,\"mode\":\"normal\",\"type\":\"play\"}"
+        ]
+      ],
+      "old_root_sha": "4f0335e9a4e5d28420672ca84ee51b51f5588c02435cc9b5a4aa38cad1f31e51",
+      "original_index": 4,
+      "fit_q": [
+        [
+          0.75,
+          0.59375
+        ],
+        [
+          0.5,
+          0.34375
+        ]
+      ],
+      "test_q": [
+        [
+          0.6015625,
+          0.6015625
+        ],
+        [
+          0.5703125,
+          0.5
+        ]
+      ],
+      "public_plan": [
+        1,
+        1
+      ],
+      "blind_plan": [
+        1,
+        1
+      ],
+      "test_with": 0.5859375,
+      "test_without": 0.5859375,
+      "delta": 0.0,
+      "paired_chance_95": [
+        0.0,
+        0.0
+      ],
+      "held_tape_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_terminals": 128,
+      "held_terminals": 512,
+      "commands": 74225,
+      "truncations": 0
+    },
+    {
+      "seed": 52119590,
+      "viewer": 1,
+      "own": 3,
+      "enemy": 2,
+      "swap": [
+        1,
+        35
+      ],
+      "counts": [
+        3,
+        4
+      ],
+      "actions": [
+        1,
+        3
+      ],
+      "discovery": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "matched_boundaries": 5,
+      "action_meanings": [
+        [
+          0,
+          "{\"type\":\"end_turn\"}"
+        ],
+        [
+          1,
+          "{\"card\":10503210,\"hand_slot\":0,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          3,
+          "{\"card\":10573310,\"hand_slot\":2,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          4,
+          "{\"card\":10503210,\"hand_slot\":3,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          111,
+          "{\"type\":\"use_extra_pp\"}"
+        ]
+      ],
+      "old_root_sha": "02fc5bd8c73af20c0e3d8ffcb0a275a45dd17548bc7e55690abddc91a4b60efa",
+      "original_index": 43,
+      "fit_q": [
+        [
+          0.28125,
+          0.125
+        ],
+        [
+          0.5,
+          0.6875
+        ]
+      ],
+      "test_q": [
+        [
+          0.21875,
+          0.2265625
+        ],
+        [
+          0.484375,
+          0.65625
+        ]
+      ],
+      "public_plan": [
+        1,
+        3
+      ],
+      "blind_plan": [
+        3,
+        3
+      ],
+      "test_with": 0.4375,
+      "test_without": 0.44140625,
+      "delta": -0.00390625,
+      "paired_chance_95": [
+        -0.05078125,
+        0.04296875
+      ],
+      "held_tape_differences": [
+        0.0,
+        -0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.5,
+        -0.5,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        -0.5,
+        -0.5,
+        0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.5,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "fit_terminals": 128,
+      "held_terminals": 512,
+      "commands": 87034,
+      "truncations": 0
+    },
+    {
+      "seed": 52119603,
+      "viewer": 0,
+      "own": 3,
+      "enemy": 3,
+      "swap": [
+        11,
+        22
+      ],
+      "counts": [
+        3,
+        2
+      ],
+      "actions": [
+        1,
+        2
+      ],
+      "discovery": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_boundaries": 8,
+      "action_meanings": [
+        [
+          0,
+          "{\"type\":\"end_turn\"}"
+        ],
+        [
+          1,
+          "{\"card\":10503210,\"hand_slot\":0,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          2,
+          "{\"card\":10372210,\"hand_slot\":1,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          4,
+          "{\"card\":10372210,\"hand_slot\":3,\"mode\":\"normal\",\"type\":\"play\"}"
+        ]
+      ],
+      "old_root_sha": "c4275c339d49c1350a40f7b096f5dcc8905636e51057502f4a563be4c14c52f1",
+      "original_index": 44,
+      "fit_q": [
+        [
+          0.9375,
+          0.59375
+        ],
+        [
+          1.0,
+          0.71875
+        ]
+      ],
+      "test_q": [
+        [
+          0.9140625,
+          0.6875
+        ],
+        [
+          0.984375,
+          0.703125
+        ]
+      ],
+      "public_plan": [
+        1,
+        1
+      ],
+      "blind_plan": [
+        1,
+        1
+      ],
+      "test_with": 0.94921875,
+      "test_without": 0.94921875,
+      "delta": 0.0,
+      "paired_chance_95": [
+        0.0,
+        0.0
+      ],
+      "held_tape_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_terminals": 128,
+      "held_terminals": 512,
+      "commands": 86312,
+      "truncations": 0
+    },
+    {
+      "seed": 52119603,
+      "viewer": 1,
+      "own": 3,
+      "enemy": 3,
+      "swap": [
+        8,
+        33
+      ],
+      "counts": [
+        4,
+        3
+      ],
+      "actions": [
+        2,
+        3,
+        4
+      ],
+      "discovery": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_boundaries": 6,
+      "action_meanings": [
+        [
+          0,
+          "{\"type\":\"end_turn\"}"
+        ],
+        [
+          2,
+          "{\"card\":10874120,\"hand_slot\":1,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          3,
+          "{\"card\":10372210,\"hand_slot\":2,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          4,
+          "{\"card\":10503210,\"hand_slot\":3,\"mode\":\"normal\",\"type\":\"play\"}"
+        ]
+      ],
+      "old_root_sha": "f0690a66d43ed62bbbf9be9edf186593825e50210bee33a5fb90719a94b8cfd2",
+      "original_index": 45,
+      "fit_q": [
+        [
+          0.65625,
+          0.71875,
+          0.4375
+        ],
+        [
+          0.625,
+          0.65625,
+          0.71875
+        ]
+      ],
+      "test_q": [
+        [
+          0.6953125,
+          0.6875,
+          0.4921875
+        ],
+        [
+          0.6640625,
+          0.6640625,
+          0.640625
+        ]
+      ],
+      "public_plan": [
+        3,
+        4
+      ],
+      "blind_plan": [
+        3,
+        3
+      ],
+      "test_with": 0.6640625,
+      "test_without": 0.67578125,
+      "delta": -0.01171875,
+      "paired_chance_95": [
+        -0.0703125,
+        0.046875
+      ],
+      "held_tape_differences": [
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.5,
+        0.5,
+        0.5,
+        -0.5,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.5,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        -0.5,
+        0.5,
+        0.5,
+        0.5,
+        -0.5,
+        0.0,
+        0.5,
+        -0.5,
+        0.5,
+        -0.5,
+        -0.5,
+        0.0,
+        -0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "fit_terminals": 192,
+      "held_terminals": 768,
+      "commands": 138263,
+      "truncations": 0
+    },
+    {
+      "seed": 52119867,
+      "viewer": 0,
+      "own": 4,
+      "enemy": 2,
+      "swap": [
+        8,
+        18
+      ],
+      "counts": [
+        4,
+        3
+      ],
+      "actions": [
+        1,
+        2,
+        4
+      ],
+      "discovery": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_boundaries": 7,
+      "action_meanings": [
+        [
+          0,
+          "{\"type\":\"end_turn\"}"
+        ],
+        [
+          1,
+          "{\"card\":10574120,\"hand_slot\":0,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          2,
+          "{\"card\":10772110,\"hand_slot\":1,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          4,
+          "{\"card\":10573310,\"hand_slot\":3,\"mode\":\"normal\",\"type\":\"play\"}"
+        ]
+      ],
+      "old_root_sha": "27fc2489e3648136ab220868f89a983b8825b3274c13054b98b125c75a482964",
+      "original_index": 56,
+      "fit_q": [
+        [
+          0.4375,
+          0.71875,
+          0.375
+        ],
+        [
+          0.4375,
+          0.84375,
+          0.53125
+        ]
+      ],
+      "test_q": [
+        [
+          0.484375,
+          0.6640625,
+          0.4765625
+        ],
+        [
+          0.453125,
+          0.625,
+          0.3203125
+        ]
+      ],
+      "public_plan": [
+        2,
+        2
+      ],
+      "blind_plan": [
+        2,
+        2
+      ],
+      "test_with": 0.64453125,
+      "test_without": 0.64453125,
+      "delta": 0.0,
+      "paired_chance_95": [
+        0.0,
+        0.0
+      ],
+      "held_tape_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit_terminals": 192,
+      "held_terminals": 768,
+      "commands": 126064,
+      "truncations": 0
+    },
+    {
+      "seed": 52138035,
+      "viewer": 1,
+      "own": 0,
+      "enemy": 1,
+      "swap": [
+        4,
+        33
+      ],
+      "counts": [
+        3,
+        4
+      ],
+      "actions": [
+        2,
+        3,
+        5
+      ],
+      "discovery": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "matched_boundaries": 5,
+      "action_meanings": [
+        [
+          0,
+          "{\"type\":\"end_turn\"}"
+        ],
+        [
+          2,
+          "{\"card\":10543310,\"hand_slot\":1,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          3,
+          "{\"card\":10403120,\"hand_slot\":2,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          4,
+          "{\"card\":10543310,\"hand_slot\":3,\"mode\":\"normal\",\"type\":\"play\"}"
+        ],
+        [
+          5,
+          "{\"card\":10741110,\"hand_slot\":4,\"mode\":\"normal\",\"type\":\"play\"}"
+        ]
+      ],
+      "old_root_sha": "4f6c61b0e3ae3662a69c921a7287b82a853e08b66620ce7cc06c451fba893f25",
+      "original_index": 94,
+      "fit_q": [
+        [
+          0.78125,
+          0.625,
+          0.78125
+        ],
+        [
+          0.375,
+          0.78125,
+          0.78125
+        ]
+      ],
+      "test_q": [
+        [
+          0.640625,
+          0.546875,
+          0.640625
+        ],
+        [
+          0.453125,
+          0.6796875,
+          0.6796875
+        ]
+      ],
+      "public_plan": [
+        2,
+        3
+      ],
+      "blind_plan": [
+        5,
+        5
+      ],
+      "test_with": 0.66015625,
+      "test_without": 0.66015625,
+      "delta": 0.0,
+      "paired_chance_95": [
+        -0.05078125,
+        0.046875
+      ],
+      "held_tape_differences": [
+        0.5,
+        0.0,
+        -0.5,
+        0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        0.5,
+        0.5,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        -0.5,
+        0.5,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.0,
+        -0.5,
+        0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "fit_terminals": 192,
+      "held_terminals": 768,
+      "commands": 119125,
+      "truncations": 0
+    }
+  ],
+  "screening": [
+    {
+      "index": 4,
+      "seed": 52118759,
+      "stats": {
+        "proposed": 7,
+        "same_old_information": 7,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 18,
+      "seed": 52119049,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 25,
+      "seed": 52119287,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 6
+      },
+      "found": false
+    },
+    {
+      "index": 26,
+      "seed": 52119300,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 74,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 28,
+      "seed": 52119313,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75
+      },
+      "found": false
+    },
+    {
+      "index": 29,
+      "seed": 52119313,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 74
+      },
+      "found": false
+    },
+    {
+      "index": 33,
+      "seed": 52119339,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 69
+      },
+      "found": false
+    },
+    {
+      "index": 39,
+      "seed": 52119564,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 6
+      },
+      "found": false
+    },
+    {
+      "index": 43,
+      "seed": 52119590,
+      "stats": {
+        "proposed": 7,
+        "same_old_information": 7,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 44,
+      "seed": 52119603,
+      "stats": {
+        "proposed": 18,
+        "same_old_information": 16,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 45,
+      "seed": 52119603,
+      "stats": {
+        "proposed": 52,
+        "same_old_information": 50,
+        "different_redraw_count": 3,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 48,
+      "seed": 52119629,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73
+      },
+      "found": false
+    },
+    {
+      "index": 54,
+      "seed": 52119854,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 65,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 55,
+      "seed": 52119854,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 70,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 56,
+      "seed": 52119867,
+      "stats": {
+        "proposed": 50,
+        "same_old_information": 49,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 58,
+      "seed": 52119880,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 61,
+      "seed": 52119893,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 8
+      },
+      "found": false
+    },
+    {
+      "index": 65,
+      "seed": 52119919,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 72
+      },
+      "found": false
+    },
+    {
+      "index": 72,
+      "seed": 52120157,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 66
+      },
+      "found": false
+    },
+    {
+      "index": 76,
+      "seed": 52120183,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78
+      },
+      "found": false
+    },
+    {
+      "index": 79,
+      "seed": 52120196,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 85,
+      "seed": 52120434,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 72
+      },
+      "found": false
+    },
+    {
+      "index": 94,
+      "seed": 52138035,
+      "stats": {
+        "proposed": 50,
+        "same_old_information": 50,
+        "different_redraw_count": 3,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 96,
+      "seed": 52138048,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 99,
+      "seed": 52138074,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 70,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 100,
+      "seed": 52138074,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 7
+      },
+      "found": false
+    },
+    {
+      "index": 109,
+      "seed": 52138325,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 6
+      },
+      "found": false
+    },
+    {
+      "index": 114,
+      "seed": 52138351,
+      "stats": {
+        "proposed": 71,
+        "same_old_information": 69,
+        "different_redraw_count": 9,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 120,
+      "seed": 52138576,
+      "stats": {
+        "proposed": 79,
+        "same_old_information": 79,
+        "different_redraw_count": 3,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 123,
+      "seed": 52138602,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 127,
+      "seed": 52138628,
+      "stats": {
+        "proposed": 72,
+        "same_old_information": 69,
+        "different_redraw_count": 5,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 128,
+      "seed": 52138628,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 61,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 133,
+      "seed": 52138853,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 137,
+      "seed": 52138879,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 141,
+      "seed": 52138905,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 142,
+      "seed": 52138905,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 5
+      },
+      "found": false
+    },
+    {
+      "index": 144,
+      "seed": 52138918,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80
+      },
+      "found": false
+    },
+    {
+      "index": 145,
+      "seed": 52138931,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 153,
+      "seed": 52139169,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73,
+        "different_redraw_count": 6
+      },
+      "found": false
+    },
+    {
+      "index": 156,
+      "seed": 52139182,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 5
+      },
+      "found": false
+    },
+    {
+      "index": 159,
+      "seed": 52139208,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77,
+        "different_redraw_count": 14
+      },
+      "found": false
+    },
+    {
+      "index": 165,
+      "seed": 52139433,
+      "stats": {
+        "proposed": 59,
+        "same_old_information": 58,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 166,
+      "seed": 52139446,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 168,
+      "seed": 52139459,
+      "stats": {
+        "proposed": 45,
+        "same_old_information": 32,
+        "different_redraw_count": 3,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 169,
+      "seed": 52139459,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73,
+        "different_redraw_count": 6
+      },
+      "found": false
+    },
+    {
+      "index": 170,
+      "seed": 52139472,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 76
+      },
+      "found": false
+    },
+    {
+      "index": 171,
+      "seed": 52139472,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 65
+      },
+      "found": false
+    },
+    {
+      "index": 186,
+      "seed": 52157311,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 206,
+      "seed": 52157640,
+      "stats": {
+        "proposed": 18,
+        "same_old_information": 17,
+        "different_redraw_count": 3,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 212,
+      "seed": 52157865,
+      "stats": {
+        "proposed": 32,
+        "same_old_information": 32,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 217,
+      "seed": 52157904,
+      "stats": {
+        "proposed": 20,
+        "same_old_information": 19,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 219,
+      "seed": 52157917,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 8
+      },
+      "found": false
+    },
+    {
+      "index": 221,
+      "seed": 52157930,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71
+      },
+      "found": false
+    },
+    {
+      "index": 226,
+      "seed": 52158142,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 231,
+      "seed": 52158181,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 232,
+      "seed": 52158181,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 237,
+      "seed": 52158220,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71
+      },
+      "found": false
+    },
+    {
+      "index": 239,
+      "seed": 52158419,
+      "stats": {
+        "proposed": 47,
+        "same_old_information": 40,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 241,
+      "seed": 52158432,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 242,
+      "seed": 52158432,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 9
+      },
+      "found": false
+    },
+    {
+      "index": 244,
+      "seed": 52158445,
+      "stats": {
+        "proposed": 17,
+        "same_old_information": 17,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 252,
+      "seed": 52158497,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 259,
+      "seed": 52158735,
+      "stats": {
+        "proposed": 61,
+        "same_old_information": 61,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 263,
+      "seed": 52158761,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 76
+      },
+      "found": false
+    },
+    {
+      "index": 264,
+      "seed": 52158761,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75
+      },
+      "found": false
+    },
+    {
+      "index": 284,
+      "seed": 52176639,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 64,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 291,
+      "seed": 52176903,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 296,
+      "seed": 52176929,
+      "stats": {
+        "proposed": 66,
+        "same_old_information": 66,
+        "different_redraw_count": 5,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 304,
+      "seed": 52177167,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 308,
+      "seed": 52177193,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 5
+      },
+      "found": false
+    },
+    {
+      "index": 310,
+      "seed": 52177206,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 72,
+        "different_redraw_count": 7
+      },
+      "found": false
+    },
+    {
+      "index": 311,
+      "seed": 52177219,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73
+      },
+      "found": false
+    },
+    {
+      "index": 315,
+      "seed": 52177431,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 9
+      },
+      "found": false
+    },
+    {
+      "index": 321,
+      "seed": 52177470,
+      "stats": {
+        "proposed": 62,
+        "same_old_information": 59,
+        "different_redraw_count": 4,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 325,
+      "seed": 52177496,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75
+      },
+      "found": false
+    },
+    {
+      "index": 326,
+      "seed": 52177496,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77
+      },
+      "found": false
+    },
+    {
+      "index": 333,
+      "seed": 52177734,
+      "stats": {
+        "proposed": 63,
+        "same_old_information": 61,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 334,
+      "seed": 52177734,
+      "stats": {
+        "proposed": 62,
+        "same_old_information": 62,
+        "different_redraw_count": 4,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 337,
+      "seed": 52177760,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 342,
+      "seed": 52177786,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 74
+      },
+      "found": false
+    },
+    {
+      "index": 347,
+      "seed": 52178011,
+      "stats": {
+        "proposed": 25,
+        "same_old_information": 25,
+        "different_redraw_count": 3,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 353,
+      "seed": 52178050,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78
+      },
+      "found": false
+    },
+    {
+      "index": 371,
+      "seed": 52195902,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 70,
+        "different_redraw_count": 5
+      },
+      "found": false
+    },
+    {
+      "index": 372,
+      "seed": 52195915,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73
+      },
+      "found": false
+    },
+    {
+      "index": 373,
+      "seed": 52195915,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 5
+      },
+      "found": false
+    },
+    {
+      "index": 377,
+      "seed": 52195954,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 64
+      },
+      "found": false
+    },
+    {
+      "index": 382,
+      "seed": 52196179,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 68
+      },
+      "found": false
+    },
+    {
+      "index": 387,
+      "seed": 52196218,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 72,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 395,
+      "seed": 52196456,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 397,
+      "seed": 52196469,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 70
+      },
+      "found": false
+    },
+    {
+      "index": 399,
+      "seed": 52196482,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 66
+      },
+      "found": false
+    },
+    {
+      "index": 400,
+      "seed": 52196495,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 5
+      },
+      "found": false
+    },
+    {
+      "index": 404,
+      "seed": 52196521,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 69,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 407,
+      "seed": 52196720,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 413,
+      "seed": 52196759,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 74,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 420,
+      "seed": 52196997,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 8
+      },
+      "found": false
+    },
+    {
+      "index": 425,
+      "seed": 52197023,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71
+      },
+      "found": false
+    },
+    {
+      "index": 429,
+      "seed": 52197049,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 78,
+        "different_redraw_count": 10
+      },
+      "found": false
+    },
+    {
+      "index": 432,
+      "seed": 52197075,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 443,
+      "seed": 52197339,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 68
+      },
+      "found": false
+    },
+    {
+      "index": 444,
+      "seed": 52197339,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 66
+      },
+      "found": false
+    },
+    {
+      "index": 455,
+      "seed": 52197603,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 67,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 463,
+      "seed": 52215191,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 9
+      },
+      "found": false
+    },
+    {
+      "index": 467,
+      "seed": 52215217,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 472,
+      "seed": 52215256,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 66
+      },
+      "found": false
+    },
+    {
+      "index": 478,
+      "seed": 52215494,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 61
+      },
+      "found": false
+    },
+    {
+      "index": 484,
+      "seed": 52215533,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 69,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 487,
+      "seed": 52215732,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 76,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 492,
+      "seed": 52215771,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 493,
+      "seed": 52215771,
+      "stats": {
+        "proposed": 4,
+        "same_old_information": 4,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 499,
+      "seed": 52216009,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 503,
+      "seed": 52216035,
+      "stats": {
+        "proposed": 13,
+        "same_old_information": 13,
+        "different_redraw_count": 1,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 511,
+      "seed": 52216087,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 73,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 512,
+      "seed": 52216087,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 513,
+      "seed": 52216286,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 61,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 515,
+      "seed": 52216299,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 62
+      },
+      "found": false
+    },
+    {
+      "index": 516,
+      "seed": 52216299,
+      "stats": {
+        "proposed": 77,
+        "same_old_information": 71,
+        "different_redraw_count": 5,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 518,
+      "seed": 52216312,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 2
+      },
+      "found": false
+    },
+    {
+      "index": 525,
+      "seed": 52216364,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 75,
+        "different_redraw_count": 8
+      },
+      "found": false
+    },
+    {
+      "index": 532,
+      "seed": 52216589,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 77,
+        "different_redraw_count": 3
+      },
+      "found": false
+    },
+    {
+      "index": 533,
+      "seed": 52216602,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71,
+        "different_redraw_count": 4
+      },
+      "found": false
+    },
+    {
+      "index": 542,
+      "seed": 52216840,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 80,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 544,
+      "seed": 52216866,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 71
+      },
+      "found": false
+    },
+    {
+      "index": 548,
+      "seed": 52216892,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 76,
+        "different_redraw_count": 1
+      },
+      "found": false
+    },
+    {
+      "index": 562,
+      "seed": 52234532,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 65
+      },
+      "found": false
+    },
+    {
+      "index": 563,
+      "seed": 52234545,
+      "stats": {
+        "proposed": 61,
+        "same_old_information": 61,
+        "different_redraw_count": 2,
+        "disjoint_best_in_original_continuation": 1
+      },
+      "found": true
+    },
+    {
+      "index": 569,
+      "seed": 52234770,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 68
+      },
+      "found": false
+    },
+    {
+      "index": 572,
+      "seed": 52234796,
+      "stats": {
+        "proposed": 80,
+        "same_old_information": 64
+      },
+      "found": false
+    }
+  ],
+  "scope": "Matched old full observation histories in ordinary games with a count-informative scripted opponent. Equal mass on the two selected hidden worlds, fixed legal first play and fixed board-policy continuation after it. Engine chance and policy tie-breaking are freshly sampled after the root; same chance flows across worlds and actions. Selected examples cannot estimate population prevalence.",
+  "design": "raw/redraw-information-game-design.json"
+}

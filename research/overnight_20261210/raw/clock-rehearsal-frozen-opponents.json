@@ -1,0 +1,42 @@
+{
+  "changes": {
+    "Small-1M": {
+      "games": 224,
+      "opportunity_pairs": 112,
+      "score_parent": 0.6294642857142857,
+      "score_later": 0.6339285714285714,
+      "delta": 0.004464285714285698,
+      "paired_95": [
+        -0.029017857142857144,
+        0.033482142857142856
+      ],
+      "improved": 9,
+      "declined": 7
+    },
+    "Small-10M": {
+      "games": 224,
+      "opportunity_pairs": 112,
+      "score_parent": 0.5,
+      "score_later": 0.49776785714285715,
+      "delta": -0.002232142857142849,
+      "paired_95": [
+        -0.026785714285714284,
+        0.022321428571428572
+      ],
+      "improved": 10,
+      "declined": 10
+    }
+  },
+  "files": {
+    "Small-1M": {
+      "parent": "clock-rehearsal-neural-parent-Small-1M.json",
+      "visible": "clock-rehearsal-neural-visible-Small-1M.json"
+    },
+    "Small-10M": {
+      "parent": "clock-rehearsal-neural-parent-Small-10M.json",
+      "visible": "clock-rehearsal-neural-visible-Small-10M.json"
+    }
+  },
+  "complete": true,
+  "design": "clock-rehearsal-frozen-design.json"
+}

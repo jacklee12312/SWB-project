@@ -1,0 +1,19 @@
+    Checking swb-core v0.1.0 (C:\Users\Lenovo\.codex\worktrees\overnight-20261210\swb-core)
+error[E0658]: use of unstable library feature `str_as_str`
+  --> src\leader_observation.rs:15:47
+   |
+15 |         let bucket = match (modifier.duration.as_str(), modifier.expires_for_player) {
+   |                                               ^^^^^^
+   |
+   = note: see issue #130366 <https://github.com/rust-lang/rust/issues/130366> for more information
+
+error[E0658]: use of unstable library feature `str_as_str`
+  --> src\leader_observation.rs:26:29
+   |
+26 |         match modifier.mode.as_str() {
+   |                             ^^^^^^
+   |
+   = note: see issue #130366 <https://github.com/rust-lang/rust/issues/130366> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `swb-core` (lib) due to 2 previous errors

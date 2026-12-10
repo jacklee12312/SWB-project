@@ -1,0 +1,190 @@
+{
+  "policy": "uniform legal",
+  "trials": 12,
+  "seed": 9104,
+  "stats": {
+    "games": 588,
+    "decisions": 54384,
+    "games_with_eligible_decision": 265,
+    "decisions_with_playable_card": 3775,
+    "threshold_queries": 3775,
+    "dedicated_statistic_matches": 3775,
+    "nonempty_full_pool": 2546,
+    "verified_real_summons": 180,
+    "last_24_events_different": 1542,
+    "last_32_events_different": 1353,
+    "last_32_graveyard_with_cause_different": 9,
+    "last_32_graveyard_all_followers_different": 49
+  },
+  "examples": [
+    {
+      "seed": 573021,
+      "turn": 10,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 10,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 10,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 10,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 12,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_32_events",
+      "full": {
+        "10751120": 1.0
+      },
+      "limited": {}
+    },
+    {
+      "seed": 573021,
+      "turn": 14,
+      "seat": 1,
+      "ceiling": 2,
+      "summary": "last_24_events",
+      "full": {
+        "10751120": 0.5,
+        "10354110": 0.5
+      },
+      "limited": {
+        "10354110": 1.0
+      }
+    }
+  ],
+  "meaning": "A decision is counted if it can play a card containing a reanimate operation. This is an optional effect; no assumption is made about optimal play."
+}

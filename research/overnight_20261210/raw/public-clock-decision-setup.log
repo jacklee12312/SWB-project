@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\public_clock_decision.py", line 116, in <module>
+    if __name__=="__main__":run()
+                            ^^^^^
+  File "D:\SWB project\research\overnight_20261210\public_clock_decision.py", line 90, in run
+    found=build(core,seed,order)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\public_clock_decision.py", line 51, in build
+    if moves[0] is None or moves[1]!=moves[0]:raise ValueError(("navigation",moves,actions(core,worlds[0])))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('navigation', [None, None], [(0, {'type': 'end_turn'}), (1, {'card': 10002120, 'hand_slot': 0, 'mode': 'normal', 'type': 'play'}), (2, {'card': 10002120, 'hand_slot': 1, 'mode': 'normal', 'type': 'play'}), (3, {'card': 11074110, 'hand_slot': 2, 'mode': 'normal', 'type': 'play'}), (4, {'card': 90074310, 'hand_slot': 3, 'mode': 'normal', 'type': 'play'}), (5, {'card': 10002120, 'hand_slot': 4, 'mode': 'normal', 'type': 'play'}), (6, {'card': 10002120, 'hand_slot': 5, 'mode': 'normal', 'type': 'play'}), (11, {'attacker': 10001110, 'attacker_slot': 0, 'target': {'card': 10002120, 'owner': 'opponent', 'slot': 0, 'zone': 'board'}, 'type': 'attack'}), (41, {'board_slot': 1, 'card': 10703210, 'type': 'activate'})])

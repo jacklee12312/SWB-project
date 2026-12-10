@@ -1,0 +1,16 @@
+{
+  "registered_utc": "2026-12-10T06:47:09.099632+08:00",
+  "fixture_seeds": 4,
+  "games_per_arm": 224,
+  "seed": 83373961,
+  "policies": {
+    "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+    "visible": "56aed5d81dee946bc7f6ce2ddfcc81ede5ed296022b3e25fd7816a888233389b"
+  },
+  "opponents": {
+    "Small-1M": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+    "Small-10M": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118"
+  },
+  "native": "683fd255112734783ffbd567e6f126332eb219b0a27c672cbab4037baf8f13ac",
+  "estimand": "Per named frozen opponent, normal whole-game greedy seat-swapped score of fixed rehearsal visible policy minus frozen 10M parent, 28 class matchups times four independent opportunity seeds. Identical legal action protocol, chance, engine and no fusion guard. Estimate paired interval stratified by fixture; draw or truncation counts as one half. Both groups must finish."
+}

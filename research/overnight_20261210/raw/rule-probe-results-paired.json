@@ -1,0 +1,210 @@
+{
+  "frozen_checkpoint": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+  "dataset": "a3ba482e03798af6016e7353838a230bccc669408538f922f886c376195822f1",
+  "examples": [
+    5360,
+    1807,
+    1735
+  ],
+  "paired_log_loss_difference": [
+    {
+      "comparator": "current_grave",
+      "mean_delta": -0.004124177619814873,
+      "games": 132,
+      "cluster_bootstrap_interval": [
+        -0.008577052187086667,
+        -0.0009944288766112657
+      ]
+    },
+    {
+      "comparator": "blind",
+      "mean_delta": -0.734600305557251,
+      "games": 132,
+      "cluster_bootstrap_interval": [
+        -0.8400033593835698,
+        -0.6304058385941246
+      ]
+    }
+  ],
+  "decision_bearing_games": [
+    400,
+    136,
+    132
+  ],
+  "output_size": 176,
+  "rows": [
+    {
+      "input": "blind",
+      "seed": 41,
+      "epoch": 8,
+      "validation_log_loss": 0.836682915687561,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.3992409408092499,
+        "brier": 0.3983302414417267,
+        "log_loss": 0.8973791003227234,
+        "expected_top1": 0.6386029720306396
+      },
+      "nonempty_test": {
+        "total_variation": 0.4494192600250244,
+        "brier": 0.45907390117645264,
+        "log_loss": 1.0518583059310913,
+        "expected_top1": 0.5465590953826904
+      }
+    },
+    {
+      "input": "blind",
+      "seed": 73,
+      "epoch": 15,
+      "validation_log_loss": 0.8275561928749084,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.38700070977211,
+        "brier": 0.39470911026000977,
+        "log_loss": 0.8800735473632812,
+        "expected_top1": 0.6344723701477051
+      },
+      "nonempty_test": {
+        "total_variation": 0.426971971988678,
+        "brier": 0.4454629421234131,
+        "log_loss": 1.0056895017623901,
+        "expected_top1": 0.5513681769371033
+      }
+    },
+    {
+      "input": "blind",
+      "seed": 107,
+      "epoch": 11,
+      "validation_log_loss": 0.8308448791503906,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.39914238452911377,
+        "brier": 0.4117758870124817,
+        "log_loss": 0.9130809903144836,
+        "expected_top1": 0.6210910677909851
+      },
+      "nonempty_test": {
+        "total_variation": 0.4464683532714844,
+        "brier": 0.4754676818847656,
+        "log_loss": 1.068787932395935,
+        "expected_top1": 0.5289306640625
+      }
+    },
+    {
+      "input": "current_grave",
+      "seed": 41,
+      "epoch": 46,
+      "validation_log_loss": 0.11932871490716934,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.027906062081456184,
+        "brier": 0.015899619087576866,
+        "log_loss": 0.1745704561471939,
+        "expected_top1": 0.9359421730041504
+      },
+      "nonempty_test": {
+        "total_variation": 0.039854466915130615,
+        "brier": 0.022741131484508514,
+        "log_loss": 0.24963390827178955,
+        "expected_top1": 0.9083755016326904
+      }
+    },
+    {
+      "input": "current_grave",
+      "seed": 73,
+      "epoch": 50,
+      "validation_log_loss": 0.11666275560855865,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.022659290581941605,
+        "brier": 0.01123818475753069,
+        "log_loss": 0.165235698223114,
+        "expected_top1": 0.9369714260101318
+      },
+      "nonempty_test": {
+        "total_variation": 0.03232080861926079,
+        "brier": 0.016071317717432976,
+        "log_loss": 0.2362523227930069,
+        "expected_top1": 0.9098476767539978
+      }
+    },
+    {
+      "input": "current_grave",
+      "seed": 107,
+      "epoch": 50,
+      "validation_log_loss": 0.11675611883401871,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.020769163966178894,
+        "brier": 0.00935544352978468,
+        "log_loss": 0.15929922461509705,
+        "expected_top1": 0.9371634721755981
+      },
+      "nonempty_test": {
+        "total_variation": 0.029646309092640877,
+        "brier": 0.013380610384047031,
+        "log_loss": 0.22779087722301483,
+        "expected_top1": 0.9101225137710571
+      }
+    },
+    {
+      "input": "public_deaths",
+      "seed": 41,
+      "epoch": 46,
+      "validation_log_loss": 0.11966462433338165,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.025755468755960464,
+        "brier": 0.013918879441916943,
+        "log_loss": 0.1696152538061142,
+        "expected_top1": 0.9357979893684387
+      },
+      "nonempty_test": {
+        "total_variation": 0.03677482157945633,
+        "brier": 0.019907886162400246,
+        "log_loss": 0.24254268407821655,
+        "expected_top1": 0.9081693887710571
+      }
+    },
+    {
+      "input": "public_deaths",
+      "seed": 73,
+      "epoch": 49,
+      "validation_log_loss": 0.11694299429655075,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.02023288980126381,
+        "brier": 0.008906875737011433,
+        "log_loss": 0.16094879806041718,
+        "expected_top1": 0.9375477433204651
+      },
+      "nonempty_test": {
+        "total_variation": 0.028846535831689835,
+        "brier": 0.012736828997731209,
+        "log_loss": 0.23011694848537445,
+        "expected_top1": 0.910672128200531
+      }
+    },
+    {
+      "input": "public_deaths",
+      "seed": 107,
+      "epoch": 50,
+      "validation_log_loss": 0.11576305329799652,
+      "parameters": 35696,
+      "test": {
+        "total_variation": 0.019439468160271645,
+        "brier": 0.00789734534919262,
+        "log_loss": 0.15616878867149353,
+        "expected_top1": 0.9377398490905762
+      },
+      "nonempty_test": {
+        "total_variation": 0.02773565985262394,
+        "brier": 0.011294533498585224,
+        "log_loss": 0.22330442070960999,
+        "expected_top1": 0.9109469652175903
+      }
+    }
+  ],
+  "split": "By whole chance seeds / games, 60/20/20 across seven-by-seven matchups; development validation selected epoch.",
+  "aim": "Supervised counterfactual rule forecast. The frozen PPO network is never updated; these are not game win rates."
+}

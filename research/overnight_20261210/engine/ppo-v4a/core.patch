@@ -1,0 +1,754 @@
+diff --git a/data/observation_queries.json b/data/observation_queries.json
+new file mode 100644
+index 0000000..8706c01
+--- /dev/null
++++ b/data/observation_queries.json
+@@ -0,0 +1,15 @@
++[
++  {
++    "distinct_names": false,
++    "filter": {
++      "card_id": 10844110
++    }
++  },
++  {
++    "distinct_names": true,
++    "filter": {
++      "card_type": "随从",
++      "tribe_name": "创造物"
++    }
++  }
++]
+diff --git a/src/batch.rs b/src/batch.rs
+index 70914af..7147ab9 100644
+--- a/src/batch.rs
++++ b/src/batch.rs
+@@ -183,7 +183,10 @@ fn write_obs_mask(s: &mut Slot, obs_out: &mut [u8], oracle_out: Option<&mut [u8]
+                 legal_cnt += v as usize;
+             }
+             let dp = s.env.decision_player();
+-            if obs_out.len() >= OBS_V3_SIZE {
++            if obs_out.len() == crate::knowledge::SIZE {
++                if !s.env.core.track_pov {return 3;}
++                crate::knowledge::encode(&mut s.env,dp,&m,obs_out);
++            } else if obs_out.len() >= OBS_V3_SIZE {
+                 obs::encode_v3(&s.env.core, dp, obs_out);
+             } else {
+                 obs::encode(&s.env.core, dp, obs_out);
+@@ -258,6 +261,7 @@ fn run_worker(chunk: Arc<Mutex<Vec<Slot>>>, offset: usize, stride: u64, rx: Rece
+                     let seed = s.seed;
+                     s.clear_turn_mem();
+                     let (o, or, m) = unsafe { slices(&b, offset + k) };
++                    s.env.core.track_pov = b.obs_stride == crate::knowledge::SIZE;
+                     s.error = match s.env.reset(seed) {
+                         Ok(()) => write_obs_mask(s, o, or, m, b.anti_loop),
+                         Err(e) => err_code(&e),
+diff --git a/src/engine/core.rs b/src/engine/core.rs
+index 698a095..2a8a410 100644
+--- a/src/engine/core.rs
++++ b/src/engine/core.rs
+@@ -65,13 +65,16 @@ impl Engine {
+         self.departed.clear();
+         self.public_log = Default::default();
+         self.recorded_events.clear();
++        self.pov_events.clear();
+         self.next_event_seq = 0;
+         self.turn_end_invocation_turn = None;
+         self.initialize_faiths();
+         for pi in 0..2i64 {
+             for _ in 0..self.cfg.starting_hand {
+                 let card = self.pm(pi).deck.pop().unwrap();
++                let def=card.card;
+                 self.append_hand_card(pi, card, CardOrigin::Deck, None);
++                if self.track_pov {self.pov_events.push(crate::knowledge::private_card(self.turn(),pi,"opening_card",self.p(pi).hand.len()-1,def));}
+             }
+         }
+         if self.cfg.enable_mulligan {
+@@ -140,6 +143,7 @@ impl Engine {
+             let p = self.pm(player_index);
+             let rep = p.hand.pop().unwrap();
+             p.hand_entity_ids.pop();
++            if self.track_pov {self.pov_events.push(crate::knowledge::private_card(self.turn(),player_index,"mulligan_draw",index,rep.definition));}
+             replacements.push((index, rep));
+             returned.push(card.definition);
+         }
+diff --git a/src/engine/exec4.rs b/src/engine/exec4.rs
+index 4ff9cea..78bcfef 100644
+--- a/src/engine/exec4.rs
++++ b/src/engine/exec4.rs
+@@ -222,7 +222,7 @@ impl Engine {
+             self.pm(controller).deck.insert(pos, DeckEntry::from_hand_card(&hc));
+             let mut ev = GameEvent::new(EventType::CardReturnedToDeck, controller);
+             ev.source_id = Some(tid);
+-            ev.metadata = dict! {"source" => Val::Card(hc.definition)};
++            ev.metadata = dict! {"source" => Val::Card(hc.definition),"previously_revealed"=>hc.public_known};
+             self.emit(ev);
+             return;
+         }
+diff --git a/src/engine/mod.rs b/src/engine/mod.rs
+index 6ddb29b..617477f 100644
+--- a/src/engine/mod.rs
++++ b/src/engine/mod.rs
+@@ -208,6 +208,8 @@ pub struct Engine {
+     /// Opt-in structured event recording for protocol / replay consumers.
+     /// Off by default so RL training pays zero allocation overhead.
+     pub record_events: bool,
++    pub track_pov: bool,
++    pub pov_events: Vec<RecordedEvent>,
+     pub next_event_seq: u64,
+     pub recorded_events: Vec<RecordedEvent>,
+ }
+@@ -258,6 +260,8 @@ impl Engine {
+             public_log: Default::default(),
+             turn_end_invocation_turn: None,
+             record_events: false,
++            track_pov: false,
++            pov_events: Vec::new(),
+             next_event_seq: 0,
+             recorded_events: vec![],
+         }
+diff --git a/src/engine/zones.rs b/src/engine/zones.rs
+index f440554..41878f6 100644
+--- a/src/engine/zones.rs
++++ b/src/engine/zones.rs
+@@ -505,7 +505,7 @@ impl Engine {
+             }
+             EventType::AttackDeclared => {
+                 let mut r = rec("attack_declared");
+-                r.card_id = Self::event_card_id(ev);
++                r.card_id = Self::event_card_id(ev).or_else(|| ev.source_id.and_then(|id|self.try_find_board_entity(id)).map(|b|b.definition().card_id));
+                 r.target_seat = Some(1 - seat);
+                 match md.get("target") {
+                     Some(Val::Board(b)) => {
+@@ -620,6 +620,27 @@ impl Engine {
+                 r.cause = cause.map(str::to_string);
+                 r
+             }
++            EventType::HandCardTransformed => {
++                let mut r = rec("hand_transformed");
++                r.card_id = md.get("to_card_id").and_then(|v|v.as_int());
++                r.card_public = false;
++                r
++            }
++            EventType::BoardCardTransformed => {
++                let mut r = rec("board_transformed");
++                r.card_id = md.get("new_card_id").and_then(|v|v.as_int());
++                r
++            }
++            EventType::CardReturnedToDeck => {
++                let mut r=rec("card_returned_to_deck");
++                r.card_id=Self::event_card_id(ev);
++                r.card_public=match md.get("source"){
++                    Some(Val::Board(_)) => true,
++                    Some(Val::Hand(h)) => h.public_known,
++                    _ => md.get("previously_revealed").and_then(|v|v.as_bool())==Some(true),
++                };
++                r
++            }
+             EventType::AmuletActivated => {
+                 let mut r = rec("amulet_activated");
+                 r.card_id = Self::event_card_id(ev);
+@@ -636,7 +657,8 @@ impl Engine {
+             }
+             _ => return,
+         };
+-        self.recorded_events.push(out);
++        if self.track_pov { self.pov_events.push(out.clone()); }
++        if self.record_events { self.recorded_events.push(out); }
+     }
+ 
+     pub fn emit(&mut self, mut ev: GameEvent) {
+@@ -653,7 +675,7 @@ impl Engine {
+             }
+         }
+         self.log_public(&ev);
+-        if self.record_events {
++        if self.record_events || self.track_pov {
+             self.record_event(&ev);
+         }
+         if ev.listener_sources.is_none() {
+diff --git a/src/env.rs b/src/env.rs
+index c0611b9..5d3b134 100644
+--- a/src/env.rs
++++ b/src/env.rs
+@@ -405,8 +405,10 @@ impl Env {
+             return Err(EngineError::Illegal(format!("Illegal action: {action}")));
+         }
+         let acting = self.decision_player();
++        let observation_action = self.core.track_pov.then(|| crate::knowledge::own_action(self,action));
+         let cmd = match self.decode(action)? {
+             None => {
++                if let Some(event)=observation_action {self.core.pov_events.push(event);}
+                 self.agent_steps += 1;
+                 self.update_truncation();
+                 self.mask_cache = None;
+@@ -416,7 +418,9 @@ impl Env {
+         };
+         self.mask_cache = None;
+         let core = &mut self.core;
++        let before = core.pov_events.len();
+         guard(|| core.apply(&cmd))?;
++        if let Some(event)=observation_action {core.pov_events.insert(before,event);}
+         self.core.detached.clear();
+         self.agent_steps += 1;
+         self.update_truncation();
+diff --git a/src/knowledge.rs b/src/knowledge.rs
+new file mode 100644
+index 0000000..4a46bba
+--- /dev/null
++++ b/src/knowledge.rs
+@@ -0,0 +1,227 @@
++//! Perspective-dependent training projection. No RNG, opponent deck or arbitrary engine ids.
++use crate::bundle::{bundle, Card};
++use crate::engine::RecordedEvent;
++use crate::env::*;
++use crate::eval::hand_filter_matches_card;
++use crate::obs;
++use crate::state::{BoardCard, ChoiceOption, Command, StatModifier};
++use crate::state::ChoiceKind;
++use crate::types::HandFilter;
++use serde::Deserialize;
++use serde_json::{json, Value};
++use std::collections::{BTreeMap, HashSet};
++use std::sync::LazyLock;
++
++pub const SIZE: usize = 2816;
++pub const KNOWN_HAND: usize = 1024;
++pub const COUNTERS: usize = 1056;
++pub const MODIFIERS: usize = 1152;
++pub const EVENTS: usize = 1408;
++pub const EVENT_COUNT: usize = 32;
++pub const ACTIONS: usize = 1808;
++
++#[derive(Deserialize)]
++struct Query { distinct_names: bool, filter: HandFilter }
++static QUERIES: LazyLock<Vec<Query>> = LazyLock::new(|| {
++    let queries: Vec<Query> = serde_json::from_str(include_str!("../data/observation_queries.json")).expect("valid rule-history queries");
++    assert!(queries.len() <= 24);
++    queries
++});
++
++fn u8c(n:i64) -> u8 { n.clamp(0,255) as u8 }
++fn put(b:&mut [u8], x:usize, n:u16) { b[x..x+2].copy_from_slice(&n.to_le_bytes()); }
++fn index(cid:Option<i64>) -> u16 { cid.and_then(|c|bundle().card(c)).map_or(0, |c|(c.index+1) as u16) }
++fn code(c:Card)->u16 { (c.index+1) as u16 }
++fn stats(env:&Env, viewer:i64)->[Vec<usize>;2] {
++    [viewer,1-viewer].map(|owner| QUERIES.iter().map(|q|{
++        let matches=env.core.state.follower_entries.iter().filter(|r|r.owner==owner && hand_filter_matches_card(&q.filter,r.definition));
++        if q.distinct_names { matches.map(|r|r.definition.name.as_str()).collect::<HashSet<_>>().len() }
++        else { matches.count() }
++    }).collect())
++}
++
++pub const EVENT_TYPES: &[&str]=&["turn_started","turn_ended","card_drawn","card_played","follower_summoned","amulet_entered","spell_resolved","follower_evolved","follower_super_evolved","attack_declared","damage_applied","barrier_consumed","follower_destroyed","amulet_destroyed","card_banished","card_discarded","card_returned_to_hand","card_added_to_hand","card_fused","card_burned","amulet_activated","extra_pp_used","game_ended","own_action","hand_transformed","board_transformed","card_returned_to_deck"];
++fn visible(r:&RecordedEvent,p:i64)->bool {
++    !matches!(r.kind,"own_action"|"opening_card"|"mulligan_draw") || r.seat==p
++}
++fn visible_card(r:&RecordedEvent,p:i64)->Option<i64> {
++    if r.card_public || r.seat==p {r.card_id} else {None}
++}
++fn event_json(r:&RecordedEvent,p:i64)->Value {
++    json!({"kind":r.kind,"turn":r.turn,"owner":if r.seat==p{0}else{1},"card":visible_card(r,p),
++           "target_owner":r.target_seat.map(|s|if s==p{0}else{1}),"target_zone":r.target_zone,
++           "target_card":r.target_card_id,"amount":r.amount,"mode":r.mode,"cause":r.cause})
++}
++
++// Resolve only identities that the observing player is entitled to know.
++fn option(env:&Env,p:i64,o:&ChoiceOption)->(u8,u16) {
++    if let Some(owner)=o.leader_player_index {return ((if owner==p{1}else{2}),0)}
++    let Some(id)=o.entity_id else {return (0,0)};
++    let me=env.core.p(p);
++    if let Some(i)=me.hand.iter().position(|c|c.entity_id==id){return ((3+i) as u8,code(me.hand[i].definition))}
++    for (side,owner) in [p,1-p].into_iter().enumerate(){
++        let player=env.core.p(owner);
++        if let Some(i)=player.board.iter().position(|c|c.entity_id()==id){return ((12+side*5+i) as u8,code(player.board[i].definition()))}
++        if let Some(g)=player.graveyard.iter().find(|g|g.entity_id==id){
++            if side==0 || !matches!(g.entry_cause,"overdraw"|"hand_full"){return (0,code(g.definition))}
++        }
++    }
++    if let Some(c)=env.core.p(1-p).hand.iter().find(|c|c.entity_id==id && c.public_known){return (0,code(c.definition))}
++    (0,0)
++}
++
++fn candidate(env:&mut Env,p:i64,a:usize)->[u8;8]{
++    let mut f=[0;8];
++    let mut card=0;
++    if let Some(r)=env.core.state.pending_choice.as_ref(){
++        if a==GRAVEYARD_PREV_PAGE || a==GRAVEYARD_NEXT_PAGE {f[0]=if a==GRAVEYARD_PREV_PAGE{10}else{11};}
++        else {
++            let i=if (GRAVEYARD_SLOT_OFFSET..MODE_PLAY_OFFSET).contains(&a){env.graveyard_page*GRAVEYARD_PAGE_SIZE+a-GRAVEYARD_SLOT_OFFSET}
++                else if (CHOICE_OFFSET..GRAVEYARD_CHOICE_OFFSET).contains(&a){a-CHOICE_OFFSET}else{return f};
++            f[0]=8; f[3]=u8c(i as i64); f[6]=1+r.choice_kind as u8;
++            if let Some(o)=r.options.get(i){
++                (f[2],card)=option(env,p,o);
++                f[7]=r.selected_options.iter().any(|s|s.option_id==o.option_id) as u8;
++            }
++        }
++    }else if a==END_TURN{f[0]=1;}
++    else if a==USE_EXTRA_PP{f[0]=9;}
++    else if a<ATTACK_OFFSET{f[0]=2;f[1]=(3+a-PLAY_OFFSET) as u8;}
++    else if a<EVOLVE_OFFSET{
++        let k=a-ATTACK_OFFSET;f[0]=3;f[1]=(12+k/TARGETS_PER_ATTACKER) as u8;
++        f[2]=match k%TARGETS_PER_ATTACKER{0=>2,n=>(16+n) as u8};
++    }else if a<CHOICE_OFFSET{
++        let i=a-EVOLVE_OFFSET;f[1]=(12+i) as u8;f[0]=if matches!(env.core.p(p).board.get(i),Some(BoardCard::Amulet(_))){5}else{4};
++    }else if (MODE_PLAY_OFFSET..SUPER_EVOLVE_OFFSET).contains(&a){
++        let k=a-MODE_PLAY_OFFSET; let i=k/MAX_SPECIAL_MODES; f[1]=(3+i) as u8; f[3]=(k%MAX_SPECIAL_MODES) as u8;
++        f[0]=match env.special_command_at(i,k%MAX_SPECIAL_MODES){Some(Command::BeginFusion{..})=>12,_=>6};
++    }else if (SUPER_EVOLVE_OFFSET..USE_EXTRA_PP).contains(&a){f[0]=7;f[1]=(12+a-SUPER_EVOLVE_OFFSET) as u8;}
++    put(&mut f,4,card); f
++}
++
++pub fn private_card(turn:i64,owner:i64,kind:&'static str,slot:usize,c:Card)->RecordedEvent{
++    RecordedEvent{seq:0,turn,kind,seat:owner,card_id:Some(c.card_id),card_public:false,target_card_id:None,
++        target_seat:None,target_zone:None,amount:Some(slot as i64),mode:None,cause:None}
++}
++
++pub fn own_action(env:&mut Env,a:usize)->RecordedEvent{
++    let p=env.decision_player();
++    let f=candidate(env,p,a);
++    let cid=u16::from_le_bytes([f[4],f[5]]);
++    let slot=f[1] as usize;
++    let source=if (3..12).contains(&slot){env.core.p(p).hand.get(slot-3).map(|h|h.card_id())}
++        else if (12..17).contains(&slot){env.core.p(p).board.get(slot-12).map(|b|b.definition().card_id)}else{None};
++    RecordedEvent{seq:0,turn:env.core.turn(),kind:"own_action",seat:p,card_id:source,card_public:false,
++        target_card_id:if cid>0{Some(bundle().cards[(cid-1) as usize].card_id)}else{None},
++        target_seat:None,target_zone:None,amount:Some(a as i64),mode:None,cause:None}
++}
++
++fn write_mods(buf:&mut [u8],stats:&[StatModifier]){
++    for m in stats{
++        let j=if m.duration=="permanent"{0}else{2};
++        buf[j]=((buf[j] as i8 as i64+m.attack_delta).clamp(-127,127) as i8) as u8;
++        buf[j+1]=((buf[j+1] as i8 as i64+m.health_delta).clamp(-127,127) as i8) as u8;
++        if m.duration!="permanent"{buf[4]=buf[4].saturating_add(1);}
++    }
++}
++
++fn sorted_initial(env:&Env,p:i64)->Vec<u16> {
++    let mut cards:Vec<_>=env.core.deck_lists[p as usize].iter().copied().map(code).collect();
++    cards.sort_unstable();cards
++}
++
++pub fn encode(env:&mut Env,p:i64,mask:&Mask,out:&mut [u8]){
++    assert_eq!(out.len(),SIZE);
++    out.fill(0);
++    obs::encode_v3(&env.core,p,&mut out[..1024]);
++    // Input semantics of this field in V4: known STARTING list, not the true current hidden deck.
++    out[896..976].fill(0);
++    for (i,c) in sorted_initial(env,p).iter().take(40).enumerate(){put(out,896+2*i,*c);}
++    // An opaque burn counts as entering the graveyard, but not as a known identity or type.
++    for (i,g) in env.core.p(1-p).graveyard.iter().rev().take(32).enumerate(){
++        if matches!(g.entry_cause,"overdraw"|"hand_full"){out[400+3*i..403+3*i].fill(0);}
++    }
++    // Rebuild choice slots (including current graveyard page) from view-safe references.
++    out[224..288].fill(0);
++    if let Some(r)=env.core.state.pending_choice.as_ref().filter(|r|r.player_index==p){
++        let page=if r.choice_kind==ChoiceKind::Graveyard {env.graveyard_page*GRAVEYARD_PAGE_SIZE} else {0};
++        for (i,o) in r.options.iter().skip(page).take(16).enumerate(){
++            let (slot,card)=option(env,p,o);let b=224+i*4;
++            out[b]=1;out[b+1]=slot;put(out,b+2,card);
++        }
++    }else{out[979]=0;}
++    let mut known:Vec<_>=env.core.p(1-p).hand.iter().filter(|c|c.public_known).map(|c|code(c.definition)).collect();
++    known.sort_unstable();
++    for (i,c) in known.iter().take(9).enumerate(){put(out,KNOWN_HAND+2*i,*c);}
++    for (side,counts) in stats(env,p).iter().enumerate(){for (i,&n) in counts.iter().enumerate(){put(out,COUNTERS+48*side+2*i,n.min(65535) as u16);}}
++    for (i,h) in env.core.p(p).hand.iter().take(9).enumerate(){
++        let b=MODIFIERS+12*i;write_mods(&mut out[b..b+12],&h.stat_modifiers);
++        out[b+5]=u8c(h.cost_modifiers.iter().filter(|m|m.duration!="permanent").count() as i64);
++        out[b+6]=u8c(h.cost_modifiers.iter().filter(|m|m.duration=="permanent").count() as i64);
++        out[b+7]=u8c(h.temporary_keywords.len() as i64);out[b+8]=u8c(h.fused_material_ids.len() as i64);
++        out[b+9]=(h.fusion_used_turn==Some(env.core.turn())) as u8;
++    }
++    for (s,owner) in [p,1-p].into_iter().enumerate(){for (i,c) in env.core.p(owner).board.iter().take(5).enumerate(){
++        if let BoardCard::Unit(u)=c{let b=MODIFIERS+(9+s*5+i)*12;write_mods(&mut out[b..b+12],&u.stat_modifiers);out[b+7]=u8c(u.temporary_keywords.len() as i64);}
++    }}
++    for (i,r) in env.core.pov_events.iter().rev().filter(|r|visible(r,p)).take(EVENT_COUNT).enumerate(){
++        let b=EVENTS+12*i;
++        out[b]=match r.kind {"opening_card"=>28,"mulligan_draw"=>29,_=>EVENT_TYPES.iter().position(|&s|s==r.kind).map_or(0,|j|j as u8+1)};
++        out[b+1]=(r.seat!=p) as u8;out[b+2]=u8c(r.turn);out[b+3]=r.target_seat.map_or(0,|s|if s==p{1}else{2});
++        put(out,b+4,index(visible_card(r,p)));put(out,b+6,index(r.target_card_id));
++        out[b+8]=r.amount.map_or(0,u8c);out[b+9]=match r.target_zone{Some("leader")=>1,Some("board")=>2,_=>0};
++    }
++    if p==env.decision_player(){for (a,&enabled) in mask.iter().enumerate(){if enabled{let b=ACTIONS+a*8;out[b..b+8].copy_from_slice(&candidate(env,p,a));}}}
++}
++
++fn exact_modifiers(stats:&[StatModifier])->Vec<Value> {
++    stats.iter().map(|m|json!({"attack":m.attack_delta,"life":m.health_delta,"duration":m.duration,"expires_for":m.expires_for_player})).collect()
++}
++fn side_snapshot(env:&Env,viewer:i64,owner:i64)->Value {
++    let p=env.core.p(owner);
++    let me=owner==viewer;
++    let board:Vec<_>=p.board.iter().map(|cell|match cell{
++        BoardCard::Unit(u)=>json!({"card":u.definition.card_id,"kind":"follower","attack":u.attack,"hp":u.health,
++            "max_hp":u.max_health,"evolved":u.evolved,"super_evolved":u.super_evolved,"can_attack":u.can_attack,
++            "leader_attack":u.can_attack_leader(),"attacks":u.attacks_remaining,"barrier":u.barrier_charges,"keywords":u.effective_keywords(),
++            "stats":exact_modifiers(&u.stat_modifiers),"timed_keywords":u.temporary_keywords.iter().map(|m|(format!("{:?}",m.keyword),m.duration,m.expires_for_player)).collect::<Vec<_>>(),
++            "attack_restrictions":u.attack_restrictions.iter().map(|m|(format!("{:?}",m.restriction),m.duration,m.expires_for_player)).collect::<Vec<_>>(),
++            "effect_destroy_immunity":u.effect_destroy_immunity}),
++        BoardCard::Amulet(a)=>json!({"card":a.definition.card_id,"kind":"amulet","countdown":a.countdown,"clues":a.clue_count,
++            "sigils":a.earth_sigil_count,"activated_turn":a.activated_turn})
++    }).collect();
++    let hand:Vec<_>=if me {p.hand.iter().map(|h|json!({"card":h.card_id(),"cost":h.current_cost(),"attack":h.attack(),"life":h.life(),
++        "keywords":h.effective_keywords(),"stats":exact_modifiers(&h.stat_modifiers),
++        "cost_modifiers":h.cost_modifiers.iter().map(|m|(m.mode,m.amount,m.duration,m.expires_for_player)).collect::<Vec<_>>(),
++        "spellboost":h.spellboost_count,"fusion_used_turn":h.fusion_used_turn,"union_burst":h.union_burst_gauge(p.turns_started)})).collect()}else{vec![]};
++    let grave:Vec<_>=p.graveyard.iter().map(|g|if me || !matches!(g.entry_cause,"overdraw"|"hand_full"){Some(g.definition.card_id)}else{None}).collect();
++    let leader_mods:Vec<_>=p.leader_damage_modifiers.iter().map(|m|json!({"amount":m.amount,"duration":m.duration,"expires_for":m.expires_for_player,"mode":m.mode})).collect();
++    json!({"owner":owner,"class":p.class_id,"hp":p.health,"max_hp":p.max_health,"pp":p.mana,"max_pp":p.max_mana,
++        "ep":p.evolution_points,"sep":p.super_evolution_points,"extra_pp":p.extra_pp_available,
++        "shadows":p.shadows,"cooperation":p.cooperation,"turns_started":p.turns_started,
++        "cards_played_this_turn":p.cards_played_this_turn,"followers_evolved":p.followers_evolved_this_match,
++        "hand_count":p.hand.len(),"hand":hand,"deck_count":p.deck.len(),"graveyard":grave,"banished_count":p.banished.len(),
++        "board":board,"leader_damage_modifiers":leader_mods,"leader_barrier":p.leader_barrier_charges,
++        "emblems":p.emblems.iter().map(|e|json!({"source":e.source_card_id(),"countdown":e.countdown,"activation_counts":e.activation_counts,"turn_uses":e.once_per_turn_used})).collect::<Vec<_>>(),
++        "faiths":p.faiths.iter().map(|f|json!({"source":f.source_card_id(),"value":f.value,"mode_bonus":f.mode_selection_bonus})).collect::<Vec<_>>()})
++}
++pub fn audit(env:&mut Env,p:i64,mask:&Mask)->Value{
++    let mut packed=vec![0;SIZE];encode(env,p,mask,&mut packed);
++    let mut entries=[BTreeMap::new(),BTreeMap::new()];
++    for r in env.core.state.follower_entries.iter(){*entries[(r.owner!=p) as usize].entry(r.definition.card_id).or_insert(0u32)+=1;}
++    let legal:Vec<_>=mask.iter().enumerate().filter(|(_,v)|**v && env.decision_player()==p).map(|(a,_)|{
++        let b=ACTIONS+8*a;json!({"action":a,"features":&packed[b..b+8]})
++    }).collect();
++    let events:Vec<_>=env.core.pov_events.iter().filter(|r|visible(r,p)).map(|r|event_json(r,p)).collect();
++    let known:Vec<_>=env.core.p(1-p).hand.iter().filter(|h|h.public_known).map(|h|h.card_id()).collect();
++    let mut known=known;known.sort_unstable();
++    let pending=env.core.state.pending_choice.as_ref().filter(|r|r.player_index==p).map(|r|json!({
++        "kind":format!("{:?}",r.choice_kind),"target_count":r.target_count,"duplicates":r.allow_duplicate_targets,
++        "options":r.options.iter().enumerate().map(|(i,o)|json!({"ordinal":i,"ref":option(env,p,o),"selected":r.selected_options.iter().any(|sel|sel.option_id==o.option_id)})).collect::<Vec<_>>(),
++        "page":env.graveyard_page}));
++    json!({"observer":p,"turn":env.core.turn(),"first_player":env.core.state.first_player,"active_player":env.core.state.active_player,"pending":pending,
++           "self":side_snapshot(env,p,p),"opponent":side_snapshot(env,p,1-p),
++           "known_enemy_hand":known,"own_initial_card_indices":sorted_initial(env,p),
++           "entry_counts_by_public_card":entries,"entry_queries":stats(env,p),"observed_events":events,
++           "legal":legal,"recording_enabled":env.core.track_pov})
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index 5104e0a..32464b7 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -14,6 +14,7 @@ pub mod engine;
+ pub mod fingerprint;
+ pub mod env;
+ pub mod obs;
++pub mod knowledge;
+ pub mod batch;
+ pub mod search;
+ pub mod talloc;
+diff --git a/src/obs.rs b/src/obs.rs
+index 8fea90a..e7db3b1 100644
+--- a/src/obs.rs
++++ b/src/obs.rs
+@@ -322,10 +322,17 @@ fn encode_hand_slots(hand: &[HandCard], out: &mut [u8], turns_started: i64) {
+ fn encode_sorted_deck_bag(deck: &[DeckEntry], out: &mut [u8]) {
+     let mut ids: [u16; V3_DECK_SLOTS] = [0; V3_DECK_SLOTS];
+     let n = deck.len().min(V3_DECK_SLOTS);
+-    for (i, d) in deck.iter().take(n).enumerate() {
+-        ids[i] = (d.card.index + 1).min(u16::MAX as u32) as u16;
++    if deck.len() > V3_DECK_SLOTS {
++        // Canonicalize the entire multiset before projecting to the legacy width.
++        let mut all: Vec<u16> = deck.iter().map(|d| (d.card.index + 1) as u16).collect();
++        all.sort_unstable();
++        ids.copy_from_slice(&all[..n]);
++    } else {
++        for (i, d) in deck.iter().enumerate() {
++            ids[i] = (d.card.index + 1) as u16;
++        }
++        ids[..n].sort_unstable();
+     }
+-    ids[..n].sort_unstable();
+     for (i, &v) in ids[..n].iter().enumerate() {
+         let b = i * 2;
+         out[b] = (v & 0xff) as u8;
+diff --git a/src/py.rs b/src/py.rs
+index 8e86ae1..84b2375 100644
+--- a/src/py.rs
++++ b/src/py.rs
+@@ -125,6 +125,28 @@ impl Game {
+         self.env.core.ensure_fixes
+     }
+ 
++    /// Enable before reset for a full match history. Live scenarios begin at the imported position.
++    fn set_pov_recording(&mut self, enabled:bool) {
++        self.env.core.track_pov=enabled;
++        if !enabled {self.env.core.pov_events.clear();}
++    }
++
++    #[pyo3(signature = (perspective=None))]
++    fn observation_v4<'py>(&mut self,py:Python<'py>,perspective:Option<i64>)->PyResult<Bound<'py,PyBytes>>{
++        let p=perspective.unwrap_or(self.env.decision_player());
++        if !(0..=1).contains(&p) || !self.env.core.track_pov {return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));}
++        let mask=self.env.action_mask().map_err(to_py)?;
++        let mut out=vec![0;crate::knowledge::SIZE];
++        crate::knowledge::encode(&mut self.env,p,&mask,&mut out);
++        Ok(PyBytes::new(py,&out))
++    }
++
++    fn player_information(&mut self,perspective:i64)->PyResult<String>{
++        if !(0..=1).contains(&perspective) || !self.env.core.track_pov {return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));}
++        let mask=self.env.action_mask().map_err(to_py)?;
++        Ok(crate::knowledge::audit(&mut self.env,perspective,&mask).to_string())
++    }
++
+     /// Enable or disable structured event recording on this Game (off by default).
+     fn set_record_events(&mut self, enabled: bool) {
+         self.env.core.record_events = enabled;
+@@ -249,7 +271,7 @@ impl BatchEnv {
+     /// Reset slice `[start..end)` into caller buffers with obs_v3 (1024 B),
+     /// oracle_obs (256 B), mask (112 B), and decision_player (1 B).
+     #[allow(clippy::too_many_arguments)]
+-    #[pyo3(signature = (obs_v3, oracle, mask, decision_player, start=0, end=None, anti_loop=true))]
++    #[pyo3(signature = (obs_v3, oracle, mask, decision_player, start=0, end=None, anti_loop=true, *, observation_version=3))]
+     fn reset_rl_into(
+         &self,
+         py: Python<'_>,
+@@ -260,7 +282,9 @@ impl BatchEnv {
+         start: usize,
+         end: Option<usize>,
+         anti_loop: bool,
++        observation_version: u8,
+     ) -> PyResult<()> {
++        let width = match observation_version { 3=>OBS_V3_SIZE, 4=>crate::knowledge::SIZE, _=>return Err(PyValueError::new_err("supported observation versions are 3 and 4")) };
+         let end = end.unwrap_or(self.pool.n);
+         if start > end || end > self.pool.n {
+             return Err(PyValueError::new_err("invalid slice [start..end)"));
+@@ -270,7 +294,7 @@ impl BatchEnv {
+         let or = oracle.as_slice_mut()?;
+         let m = mask.as_slice_mut()?;
+         let p = decision_player.as_slice_mut()?;
+-        check_len::<u8>("obs_v3", o.len(), n * OBS_V3_SIZE)?;
++        check_len::<u8>("obs_v3", o.len(), n * width)?;
+         check_len::<u8>("oracle", or.len(), n * ORACLE_OBS_SIZE)?;
+         check_len::<u8>("mask", m.len(), n * ACTION_SIZE)?;
+         check_len::<u8>("decision_player", p.len(), n)?;
+@@ -282,7 +306,7 @@ impl BatchEnv {
+             done: 0,
+             dp: p.as_mut_ptr() as usize,
+             acts: 0,
+-            obs_stride: OBS_V3_SIZE,
++            obs_stride: width,
+             start,
+             end,
+             anti_loop,
+@@ -347,7 +371,7 @@ impl BatchEnv {
+     /// High-throughput RL step over slice `[start..end)`: writes obs_v3 (1024 B),
+     /// oracle_obs (256 B), anti-loop mask (112 B), reward, done, and decision_player.
+     #[allow(clippy::too_many_arguments)]
+-    #[pyo3(signature = (actions, obs_v3, oracle, mask, reward, done, decision_player, start=0, end=None, anti_loop=true))]
++    #[pyo3(signature = (actions, obs_v3, oracle, mask, reward, done, decision_player, start=0, end=None, anti_loop=true, *, observation_version=3))]
+     fn step_rl_into(
+         &self,
+         py: Python<'_>,
+@@ -361,7 +385,9 @@ impl BatchEnv {
+         start: usize,
+         end: Option<usize>,
+         anti_loop: bool,
++        observation_version: u8,
+     ) -> PyResult<()> {
++        let width = match observation_version { 3=>OBS_V3_SIZE, 4=>crate::knowledge::SIZE, _=>return Err(PyValueError::new_err("supported observation versions are 3 and 4")) };
+         let end = end.unwrap_or(self.pool.n);
+         if start > end || end > self.pool.n {
+             return Err(PyValueError::new_err("invalid slice [start..end)"));
+@@ -375,7 +401,7 @@ impl BatchEnv {
+         let d = done.as_slice_mut()?;
+         let p = decision_player.as_slice_mut()?;
+         check_len::<i64>("actions", a.len(), n)?;
+-        check_len::<u8>("obs_v3", o.len(), n * OBS_V3_SIZE)?;
++        check_len::<u8>("obs_v3", o.len(), n * width)?;
+         check_len::<u8>("oracle", or.len(), n * ORACLE_OBS_SIZE)?;
+         check_len::<u8>("mask", m.len(), n * ACTION_SIZE)?;
+         check_len::<f32>("reward", r.len(), n)?;
+@@ -389,7 +415,7 @@ impl BatchEnv {
+             done: d.as_mut_ptr() as usize,
+             dp: p.as_mut_ptr() as usize,
+             acts: a.as_ptr() as usize,
+-            obs_stride: OBS_V3_SIZE,
++            obs_stride: width,
+             start,
+             end,
+             anti_loop,
+@@ -472,6 +498,7 @@ fn swb_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+     m.add_class::<BatchEnv>()?;
+     m.add("OBS_SIZE", OBS_SIZE)?;
+     m.add("OBS_V3_SIZE", OBS_V3_SIZE)?;
++    m.add("OBS_V4_SIZE",crate::knowledge::SIZE)?;
+     m.add("ORACLE_OBS_SIZE", ORACLE_OBS_SIZE)?;
+     m.add("OBS_VERSION", obs::OBS_VERSION)?;
+     m.add("OBS_V3_VERSION", obs::OBS_V3_VERSION)?;
+diff --git a/tests/observation_knowledge.rs b/tests/observation_knowledge.rs
+new file mode 100644
+index 0000000..8f226f4
+--- /dev/null
++++ b/tests/observation_knowledge.rs
+@@ -0,0 +1,23 @@
++use serde_json::json;
++use swb_core::{bundle::load_bundle,knowledge,obs,search::live,state::{BoardCard,StatModifier}};
++
++#[test]
++fn equal_current_stats_with_different_expiry_differ_in_pov() {
++    load_bundle(concat!(env!("CARGO_MANIFEST_DIR"),"/data/bundle.json")).unwrap();
++    let spec=serde_json::from_value(json!({"seed":41,"turn":11,"me":{"class_id":2,"turns_started":6,
++        "board":[{"kind":"unit","card":10001110,"atk":4,"hp":4}]},"opp":{"class_id":1,"turns_started":5}})).unwrap();
++    let start=live::build(&spec).unwrap();
++    let mut old=vec![]; let mut new=vec![];
++    for duration in ["permanent","until_end_of_turn"] {
++        let mut env=start.clone();
++        if let BoardCard::Unit(u)=&mut env.core.pm(0).board[0] {
++            u.stat_modifiers.push(StatModifier{modifier_id:1,attack_delta:2,health_delta:2,duration,
++                expires_for_player:if duration=="permanent"{None}else{Some(0)}});
++        }
++        let mask=env.action_mask().unwrap();
++        let mut v3=vec![0;obs::OBS_V3_SIZE];obs::encode_v3(&env.core,0,&mut v3);old.push(v3);
++        let mut v4=vec![0;knowledge::SIZE];knowledge::encode(&mut env,0,&mask,&mut v4);new.push(v4);
++    }
++    assert_eq!(old[0],old[1]);
++    assert_ne!(new[0],new[1]);
++}
+diff --git a/tests/test_observation_v4.py b/tests/test_observation_v4.py
+new file mode 100644
+index 0000000..142bd25
+--- /dev/null
++++ b/tests/test_observation_v4.py
+@@ -0,0 +1,140 @@
++"""Paired information-set tests on the native game API, including negative controls."""
++import json
++from pathlib import Path
++import sys
++import unittest
++import numpy as np
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++
++def setUpModule():
++    core.load_bundle(str(ROOT/"data/bundle.json"))
++
++
++def live(me,other=None):
++    game=core.live_position(json.dumps({"seed":41,"turn":15,"me":{"class_id":7,"pp":10,"max_pp":10,"turns_started":8,**me},
++                                  "opp":{"class_id":4,"turns_started":7,**(other or {})}}))
++    game.set_pov_recording(True)
++    return game
++
++
++def view(game,p=0):
++    return json.loads(game.player_information(p))
++
++
++class PerspectiveTests(unittest.TestCase):
++    def test_rule_query_preserves_distinct_names_and_outcomes(self):
++        board=[{"kind":"unit","card":10001110,"atk":1,"hp":3}]
++        g=[live({"hand":[10774110],"entered":h},{"board":board}) for h in ([90071130]*3,[90071130,90071140,90071150])]
++        self.assertEqual(g[0].observation_v3(),g[1].observation_v3())
++        self.assertEqual(g[0].mask(),g[1].mask())
++        self.assertNotEqual(g[0].observation_v4(),g[1].observation_v4())
++        for game in g: game.step(1)
++        self.assertEqual([[(x["hp"]) for x in json.loads(core.live_view(game,0))["opp"]["board"]] for game in g],[[2],[]])
++
++    def test_deck_order_and_oversize_multiset(self):
++        f=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())[0]
++        for n in (1,40,41,57):
++            deck=(f["card_ids"]*2)[:n]
++            a,b=[live({"deck":cards,"deck_list":f["card_ids"]}) for cards in (deck,list(reversed(deck)))]
++            self.assertEqual(a.observation_v3(),b.observation_v3())
++            self.assertEqual(a.observation_v4(),b.observation_v4())
++            self.assertEqual(view(a),view(b))
++
++    def test_private_copy_not_in_observer_candidate_or_history(self):
++        variants=set()
++        opponent=set()
++        for seed in range(16):
++            spec={"turn":15,"seed":seed,"me":{"class_id":1,"pp":10,"max_pp":10,"hand":[10912120,10942310,90021120,90011310]},
++                  "opp":{"class_id":4,"hand":[10002120,10001110],"board":[{"atk":1,"hp":12,"card":90021120}]}}
++            g=core.scenario(json.dumps(spec));g.set_pov_recording(True)
++            for cid in (10912120,10942310):
++                action=next(a for a in g.legal_actions() if json.loads(core.describe_action(g,a)).get("card")==cid)
++                g.step(action)
++            variants.add(tuple(e["card"] for e in view(g)["observed_events"] if e["kind"]=="card_added_to_hand"))
++            opponent.add((g.observation_v4(1),g.player_information(1)))
++        self.assertEqual(len(variants),2)
++        self.assertEqual(len(opponent),1)
++
++    def test_known_opponent_hand_versus_unknown(self):
++        seen=[];hidden=[]
++        for cid in (10001110,10002120):
++            for known,dst in ((True,seen),(False,hidden)):
++                g=live({},{"hand":[cid],"hand_info":[{"public_known":known}]})
++                self.assertEqual(view(g)["known_enemy_hand"],[cid] if known else [])
++                dst.append(g.observation_v4(0))
++        self.assertNotEqual(*seen)
++        self.assertEqual(*hidden)
++
++    def test_known_card_lifecycle_on_play_bounce_shuffle_transform(self):
++        card=90021120
++        # Bounce from the public board into hand, then play the known card.
++        g=live({"hand":[10012310],"board":[{"kind":"unit","card":card,"atk":2,"hp":2}]})
++        g.step(1); g.step(45)
++        self.assertEqual(view(g,1)["known_enemy_hand"],[card])
++        self.assertIn("card_returned_to_hand",[r["kind"] for r in view(g,1)["observed_events"]])
++        g.step(1)
++        self.assertNotIn(card,view(g,1)["known_enemy_hand"])
++        # Shuffle away a known hand card. Previously seen remains in historical knowledge.
++        g=live({"hand":[10021310,card],"hand_info":[{},{"public_known":True}],"deck":[10002120]*4})
++        self.assertEqual(view(g,1)["known_enemy_hand"],[card])
++        g.step(1);g.step(45)
++        self.assertEqual(view(g,1)["known_enemy_hand"],[])
++        self.assertTrue(any(e["kind"]=="card_returned_to_deck" and e["card"]==card for e in view(g,1)["observed_events"]))
++        # Transformation from an unseen opposing deck revokes knowledge of the prior identity.
++        g=live({"hand":[card],"hand_info":[{"public_known":True}],"board":[{"kind":"amulet","card":10602210}]},{"deck_count":8})
++        g.step(40);g.step(45)
++        self.assertEqual(view(g,1)["known_enemy_hand"],[])
++        changes=[r for r in view(g,1)["observed_events"] if r["kind"]=="hand_transformed"]
++        self.assertEqual([r["card"] for r in changes],[None])
++
++    def test_summon_and_selected_target_are_observable_in_order(self):
++        g=live({"hand":[90021120,10012310]})
++        g.step(1);g.step(1);g.step(45)
++        events=view(g)["observed_events"]
++        kinds=[e["kind"] for e in events]
++        self.assertIn("follower_summoned",kinds)
++        self.assertTrue(any(e["kind"]=="own_action" and e["target_card"]==90021120 for e in events))
++        self.assertLess(kinds.index("follower_summoned"),kinds.index("card_returned_to_hand"))
++        self.assertFalse(any(e["kind"]=="own_action" for e in view(g,1)["observed_events"]))
++
++    def test_global_event_order_and_attack_targets(self):
++        board=[{"kind":"unit","card":10001110,"atk":1,"hp":10,"can_attack":True},
++               {"kind":"unit","card":10002120,"atk":1,"hp":10,"can_attack":True}]
++        def perform(sequence):
++            g=live({"board":board},{"board":[{"kind":"unit","card":90021120,"atk":0,"hp":9}]})
++            for a in sequence: g.step(a)
++            rows=[e for e in view(g)["observed_events"] if e["kind"]=="attack_declared"]
++            return rows,g.observation_v4()
++        x,ox=perform([11,17]);y,oy=perform([17,11])
++        self.assertEqual([e["card"] for e in x],[10001110,10002120])
++        self.assertEqual([e["card"] for e in y],[10002120,10001110])
++        self.assertTrue(all(e["target_card"]==90021120 for e in x+y))
++        self.assertNotEqual(ox,oy)
++
++    def test_batch_and_game_agree_including_terminal_reset_and_private_choices(self):
++        decks=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())
++        a,b=decks[:2]
++        pair=(a["card_ids"],a["class_id"],b["card_ids"],b["class_id"])
++        game=core.Game(*pair,2026);game.set_pov_recording(True);game.reset(2026)
++        batch=core.BatchEnv([pair],[2026],1)
++        obs=np.zeros(2816,np.uint8);oracle=np.zeros(256,np.uint8);mask=np.zeros(112,np.uint8)
++        seat=np.zeros(1,np.uint8);reward=np.zeros(1,np.float32);done=np.zeros(1,np.uint8)
++        batch.reset_rl_into(obs,oracle,mask,seat,anti_loop=False,observation_version=4)
++        rng=np.random.default_rng(41);ends=0
++        for _ in range(3000):
++            self.assertEqual(obs.tobytes(),game.observation_v4())
++            self.assertEqual(mask.tobytes(),game.mask())
++            self.assertEqual(seat[0],game.decision_player)
++            action=int(rng.choice(game.legal_actions()))
++            rew,term,trunc=game.step(action)
++            batch.step_rl_into(np.array([action],np.int64),obs,oracle,mask,reward,done,seat,anti_loop=False,observation_version=4)
++            self.assertEqual(list(batch.errors()),[0])
++            self.assertEqual((float(reward[0]),bool(done[0])),(rew,term or trunc))
++            if term or trunc:
++                ends+=1;game.reset(2026+ends)
++                if ends>=2: break
++        self.assertEqual(ends,2)

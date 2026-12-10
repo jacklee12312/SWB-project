@@ -1,0 +1,215 @@
+{
+  "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+  "runs": {
+    "uniform": {
+      "games": 392,
+      "commands": 35946,
+      "counts": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 432,
+        "own_stage0_slot_decisions": 144,
+        "stage0_engage_possible": 57,
+        "stage0_engage_chosen": 14,
+        "stage0_pass_chosen": 40,
+        "opp_stage1_slot_decisions": 160,
+        "own_stage1_slot_decisions": 66,
+        "stage1_engage_possible": 34,
+        "stage1_engage_chosen": 3,
+        "stage1_pass_chosen": 13,
+        "opp_stage2_slot_decisions": 65,
+        "own_stage2_slot_decisions": 13,
+        "stage2_engage_possible": 6,
+        "stage2_pass_chosen": 2,
+        "stage2_engage_chosen": 1
+      },
+      "affected_games": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 53,
+        "own_stage0_slot_decisions": 40,
+        "stage0_engage_possible": 29,
+        "stage0_engage_chosen": 14,
+        "stage0_pass_chosen": 39,
+        "opp_stage1_slot_decisions": 39,
+        "own_stage1_slot_decisions": 13,
+        "stage1_engage_possible": 13,
+        "stage1_engage_chosen": 3,
+        "stage1_pass_chosen": 13,
+        "opp_stage2_slot_decisions": 13,
+        "own_stage2_slot_decisions": 2,
+        "stage2_engage_possible": 2,
+        "stage2_pass_chosen": 2,
+        "stage2_engage_chosen": 1
+      },
+      "examples": [
+        {
+          "seed": 30009521,
+          "index": 60,
+          "own": 3,
+          "opp": 2,
+          "actor": 1,
+          "slot": 0
+        },
+        {
+          "seed": 30049444,
+          "index": 152,
+          "own": 2,
+          "opp": 6,
+          "actor": 0,
+          "slot": 0
+        }
+      ],
+      "source": "barrier-rules64-uniform.npz",
+      "source_sha": "069a1610dd52ad6a5c3c874c779abbd0668e25e39ae8a3589532c71c2b79fbe0"
+    },
+    "board": {
+      "games": 392,
+      "commands": 40955,
+      "counts": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 724,
+        "own_stage0_slot_decisions": 125,
+        "stage0_pass_chosen": 50,
+        "opp_stage1_slot_decisions": 259,
+        "stage0_engage_possible": 11,
+        "stage0_engage_chosen": 6,
+        "own_stage1_slot_decisions": 17,
+        "stage1_engage_possible": 5,
+        "stage1_pass_chosen": 4,
+        "opp_stage2_slot_decisions": 21
+      },
+      "affected_games": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 55,
+        "own_stage0_slot_decisions": 47,
+        "stage0_pass_chosen": 47,
+        "opp_stage1_slot_decisions": 47,
+        "stage0_engage_possible": 9,
+        "stage0_engage_chosen": 6,
+        "own_stage1_slot_decisions": 5,
+        "stage1_engage_possible": 5,
+        "stage1_pass_chosen": 4,
+        "opp_stage2_slot_decisions": 4
+      },
+      "examples": [],
+      "source": "barrier-rules64-board.npz",
+      "source_sha": "8e9ccf3f34da66e9ca094b9b0a9fb77cd1b1a8db68050902b535a1d027443ab1"
+    },
+    "small4m": {
+      "games": 392,
+      "commands": 42969,
+      "counts": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 277,
+        "own_stage0_slot_decisions": 87,
+        "stage0_engage_possible": 32,
+        "stage0_engage_chosen": 7,
+        "stage0_pass_chosen": 28,
+        "opp_stage1_slot_decisions": 140,
+        "own_stage1_slot_decisions": 41,
+        "stage1_engage_possible": 15,
+        "stage1_pass_chosen": 6,
+        "opp_stage2_slot_decisions": 37,
+        "stage1_engage_chosen": 2,
+        "own_stage2_slot_decisions": 16,
+        "stage2_engage_possible": 5,
+        "stage2_pass_chosen": 2
+      },
+      "affected_games": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 35,
+        "own_stage0_slot_decisions": 27,
+        "stage0_engage_possible": 16,
+        "stage0_engage_chosen": 7,
+        "stage0_pass_chosen": 27,
+        "opp_stage1_slot_decisions": 26,
+        "own_stage1_slot_decisions": 6,
+        "stage1_engage_possible": 6,
+        "stage1_pass_chosen": 6,
+        "opp_stage2_slot_decisions": 6,
+        "stage1_engage_chosen": 2,
+        "own_stage2_slot_decisions": 2,
+        "stage2_engage_possible": 2,
+        "stage2_pass_chosen": 2
+      },
+      "examples": [
+        {
+          "seed": 3147194660,
+          "index": 176,
+          "own": 0,
+          "opp": 2,
+          "actor": 1,
+          "slot": 0
+        },
+        {
+          "seed": 3147194751,
+          "index": 92,
+          "own": 6,
+          "opp": 2,
+          "actor": 1,
+          "slot": 0
+        }
+      ],
+      "source": "recipe-small4m-exposure.json",
+      "source_sha": "e2b1ac993e39262d14d90ceb633c2fc2195177859d6196a0983bcd865007396f"
+    },
+    "small10m": {
+      "games": 392,
+      "commands": 70832,
+      "counts": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 476,
+        "own_stage0_slot_decisions": 98,
+        "stage0_engage_possible": 38,
+        "stage0_pass_chosen": 28,
+        "opp_stage1_slot_decisions": 136,
+        "stage0_engage_chosen": 10,
+        "own_stage1_slot_decisions": 55,
+        "stage1_engage_possible": 26,
+        "stage1_engage_chosen": 3,
+        "stage1_pass_chosen": 7,
+        "opp_stage2_slot_decisions": 43,
+        "own_stage2_slot_decisions": 18,
+        "stage2_engage_possible": 6,
+        "stage2_pass_chosen": 2
+      },
+      "affected_games": {
+        "either_deck_includes_city": 104,
+        "owner_holds_city": 33,
+        "own_stage0_slot_decisions": 25,
+        "stage0_engage_possible": 18,
+        "stage0_pass_chosen": 25,
+        "opp_stage1_slot_decisions": 25,
+        "stage0_engage_chosen": 9,
+        "own_stage1_slot_decisions": 7,
+        "stage1_engage_possible": 7,
+        "stage1_engage_chosen": 3,
+        "stage1_pass_chosen": 6,
+        "opp_stage2_slot_decisions": 6,
+        "own_stage2_slot_decisions": 2,
+        "stage2_engage_possible": 2,
+        "stage2_pass_chosen": 2
+      },
+      "examples": [
+        {
+          "seed": 3147194429,
+          "index": 224,
+          "own": 2,
+          "opp": 2,
+          "actor": 1,
+          "slot": 1
+        },
+        {
+          "seed": 3147194737,
+          "index": 28,
+          "own": 4,
+          "opp": 2,
+          "actor": 1,
+          "slot": 0
+        }
+      ],
+      "source": "recipe-small10m-exposure.json",
+      "source_sha": "cd73156df8635b1202e8c3b507b12470d9a105de41fc7aa26de276e4d82322b6"
+    }
+  },
+  "scope": "Per physical public City slot at each decision, previous observed activations are stage 0/1/2. Each end-turn denotes the elected command with this City still present. Another earlier trigger can end play; this prevalence is a count of opportunities, not guaranteed marginal damage. Both players may independently bring their one-copy Nightmare deck. No ladder-population weights."
+}

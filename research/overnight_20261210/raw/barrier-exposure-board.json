@@ -1,0 +1,57 @@
+{
+  "games": 392,
+  "old_decisions": 40955,
+  "new_decisions": 40955,
+  "compared": {
+    "any_body_or_hp_difference": 1,
+    "body_or_hp_difference_with_matching_prior_actions": 1,
+    "action_sequence_diverges": 1,
+    "legal_mask_diverges": 1
+  },
+  "old_stacked": {
+    "decisions": 10,
+    "games": 2
+  },
+  "new_stacked": {
+    "decisions": 0,
+    "games": 0
+  },
+  "old_spent_keyword_still_displayed": {
+    "decisions": 2116,
+    "games": 147
+  },
+  "new_spent_keyword_still_displayed": {
+    "decisions": 0,
+    "games": 0
+  },
+  "old_capped": 0,
+  "new_capped": 0,
+  "behavior": "board",
+  "bindings": [
+    "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36",
+    "c9b45bc06e39a0d16e497e6d60c2fe1a8c57475792a463f17d62bd6b4a73ca66"
+  ],
+  "sources": [
+    {
+      "name": "barrier-v63-board.npz",
+      "sha": "1d5e68d998cac2a55bb739d007db2d256ece8a29f815ff146fc278240a5b8069"
+    },
+    {
+      "name": "barrier-rules64-board.npz",
+      "sha": "8e9ccf3f34da66e9ca094b9b0a9fb77cd1b1a8db68050902b535a1d027443ab1"
+    }
+  ],
+  "examples": [
+    {
+      "seed": 29989288,
+      "own": 1,
+      "opponent": 1,
+      "first_public_body_or_hp": 93,
+      "first_action": 93,
+      "first_mask": 93,
+      "old_score": 0.0,
+      "new_score": 0.0
+    }
+  ],
+  "scope": "Normal game reset, seven deck fixtures and all ordered pairs. Same separate per-seat decision RNG on both builds. No anti-loop mask. The stale marker identifies a visible Barrier keyword on a follower with zero ready charges. Physical differences cover leader life and body identity, attack and health, and are counted separately from keyword/charge display changes."
+}

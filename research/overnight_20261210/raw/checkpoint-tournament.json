@@ -1,0 +1,209 @@
+{
+  "seed": 9827039,
+  "chance_seeds_per_matchup": 4,
+  "order": [
+    "tiny-init",
+    "tiny-h24-1m",
+    "tiny-h0-1m",
+    "small-h24-1m",
+    "tiny-h24-4m"
+  ],
+  "available": {
+    "tiny-init": "update-0000000.pt",
+    "tiny-h24-1m": "update-0001024.pt",
+    "tiny-h0-1m": "update-0001024.pt",
+    "tiny-h24-4m": "update-0003968.pt",
+    "small-h24-1m": "update-0000512.pt"
+  },
+  "matrix": {
+    "tiny-init": {
+      "tiny-init": 0.5,
+      "tiny-h24-1m": 0.125,
+      "tiny-h0-1m": 0.12053571428571429,
+      "small-h24-1m": 0.12946428571428573,
+      "tiny-h24-4m": 0.11830357142857142
+    },
+    "tiny-h24-1m": {
+      "tiny-init": 0.875,
+      "tiny-h24-1m": 0.5,
+      "tiny-h0-1m": 0.4642857142857143,
+      "small-h24-1m": 0.5290178571428571,
+      "tiny-h24-4m": 0.43526785714285715
+    },
+    "tiny-h0-1m": {
+      "tiny-init": 0.8794642857142857,
+      "tiny-h24-1m": 0.5357142857142857,
+      "tiny-h0-1m": 0.5,
+      "small-h24-1m": 0.5669642857142857,
+      "tiny-h24-4m": 0.45089285714285715
+    },
+    "small-h24-1m": {
+      "tiny-init": 0.8705357142857143,
+      "tiny-h24-1m": 0.4709821428571429,
+      "tiny-h0-1m": 0.4330357142857143,
+      "small-h24-1m": 0.5,
+      "tiny-h24-4m": 0.4263392857142857
+    },
+    "tiny-h24-4m": {
+      "tiny-init": 0.8816964285714286,
+      "tiny-h24-1m": 0.5647321428571428,
+      "tiny-h0-1m": 0.5491071428571428,
+      "small-h24-1m": 0.5736607142857143,
+      "tiny-h24-4m": 0.5
+    }
+  },
+  "edges": [
+    {
+      "row": "tiny-init",
+      "col": "tiny-h24-1m",
+      "games": 224,
+      "score": 0.125,
+      "interval": [
+        0.09821428571428571,
+        0.15178571428571427
+      ],
+      "hashes": [
+        "be090339663cce1aa4caab0ceaae41c2e30882a4cffd65292f24c8cec0725fe8",
+        "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6"
+      ],
+      "source": "tournament-tiny-init-vs-tiny-h24-1m.json"
+    },
+    {
+      "row": "tiny-init",
+      "col": "tiny-h0-1m",
+      "games": 224,
+      "score": 0.12053571428571429,
+      "interval": [
+        0.08928571428571429,
+        0.15178571428571427
+      ],
+      "hashes": [
+        "be090339663cce1aa4caab0ceaae41c2e30882a4cffd65292f24c8cec0725fe8",
+        "a844ca9db595fa0758137bd77321e471198101e9598f35dd7d71690aa46afd6b"
+      ],
+      "source": "tournament-tiny-init-vs-tiny-h0-1m.json"
+    },
+    {
+      "row": "tiny-init",
+      "col": "small-h24-1m",
+      "games": 224,
+      "score": 0.12946428571428573,
+      "interval": [
+        0.09821428571428571,
+        0.16517857142857142
+      ],
+      "hashes": [
+        "be090339663cce1aa4caab0ceaae41c2e30882a4cffd65292f24c8cec0725fe8",
+        "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c"
+      ],
+      "source": "tournament-tiny-init-vs-small-h24-1m.json"
+    },
+    {
+      "row": "tiny-init",
+      "col": "tiny-h24-4m",
+      "games": 224,
+      "score": 0.11830357142857142,
+      "interval": [
+        0.08928571428571429,
+        0.14732142857142858
+      ],
+      "hashes": [
+        "be090339663cce1aa4caab0ceaae41c2e30882a4cffd65292f24c8cec0725fe8",
+        "306547655ee94f7b7da36441afd9ecb8a3c308be22868c477db2d4b095567f12"
+      ],
+      "source": "tournament-tiny-init-vs-tiny-h24-4m.json"
+    },
+    {
+      "row": "tiny-h24-1m",
+      "col": "tiny-h0-1m",
+      "games": 224,
+      "score": 0.4642857142857143,
+      "interval": [
+        0.4239955357142857,
+        0.5089285714285714
+      ],
+      "hashes": [
+        "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+        "a844ca9db595fa0758137bd77321e471198101e9598f35dd7d71690aa46afd6b"
+      ],
+      "source": "tournament-tiny-h24-1m-vs-tiny-h0-1m.json"
+    },
+    {
+      "row": "tiny-h24-1m",
+      "col": "small-h24-1m",
+      "games": 224,
+      "score": 0.5290178571428571,
+      "interval": [
+        0.4799107142857143,
+        0.5759486607142854
+      ],
+      "hashes": [
+        "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+        "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c"
+      ],
+      "source": "tournament-tiny-h24-1m-vs-small-h24-1m.json"
+    },
+    {
+      "row": "tiny-h24-1m",
+      "col": "tiny-h24-4m",
+      "games": 224,
+      "score": 0.43526785714285715,
+      "interval": [
+        0.3950892857142857,
+        0.4799107142857143
+      ],
+      "hashes": [
+        "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+        "306547655ee94f7b7da36441afd9ecb8a3c308be22868c477db2d4b095567f12"
+      ],
+      "source": "tournament-tiny-h24-1m-vs-tiny-h24-4m.json"
+    },
+    {
+      "row": "tiny-h0-1m",
+      "col": "small-h24-1m",
+      "games": 224,
+      "score": 0.5669642857142857,
+      "interval": [
+        0.5223214285714286,
+        0.6071428571428571
+      ],
+      "hashes": [
+        "a844ca9db595fa0758137bd77321e471198101e9598f35dd7d71690aa46afd6b",
+        "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c"
+      ],
+      "source": "tournament-tiny-h0-1m-vs-small-h24-1m.json"
+    },
+    {
+      "row": "tiny-h0-1m",
+      "col": "tiny-h24-4m",
+      "games": 224,
+      "score": 0.45089285714285715,
+      "interval": [
+        0.4061941964285714,
+        0.4955357142857143
+      ],
+      "hashes": [
+        "a844ca9db595fa0758137bd77321e471198101e9598f35dd7d71690aa46afd6b",
+        "306547655ee94f7b7da36441afd9ecb8a3c308be22868c477db2d4b095567f12"
+      ],
+      "source": "tournament-tiny-h0-1m-vs-tiny-h24-4m.json"
+    },
+    {
+      "row": "small-h24-1m",
+      "col": "tiny-h24-4m",
+      "games": 224,
+      "score": 0.4263392857142857,
+      "interval": [
+        0.3794642857142857,
+        0.4732142857142857
+      ],
+      "hashes": [
+        "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c",
+        "306547655ee94f7b7da36441afd9ecb8a3c308be22868c477db2d4b095567f12"
+      ],
+      "source": "tournament-small-h24-1m-vs-tiny-h24-4m.json"
+    }
+  ],
+  "diagonal": "By symmetry; reverse cells are complements of the measured paired edge.",
+  "environment": "Frozen PPO v4a; same seven decks, greedy policies and two assignments per seed."
+}

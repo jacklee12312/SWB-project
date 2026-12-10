@@ -1,0 +1,34 @@
+{
+  "original_run": "swb-research-1209-124559\\results\\learn\\updates.jsonl",
+  "resumed_run": "swb-research-1209-131759\\results\\learn\\updates.jsonl",
+  "from_update": 65,
+  "through_update": 107,
+  "overlap_updates": 43,
+  "overlap_decisions": 88064,
+  "maximum_absolute_differences": {
+    "decisions": 0,
+    "learner_decisions": 0,
+    "episodes": 6,
+    "zero_reward_ends": 0,
+    "optimizer_steps": 0,
+    "loss": 0.006766428239643574,
+    "entropy": 0.06025928258895874,
+    "approx_kl": 0.007518533617258072,
+    "grad_norm": 0.1816655397415161
+  },
+  "exact_all_recorded_fields": false,
+  "scope": "Diagnostic and action-count parity; weights were not saved on the lost VM at the last overlapping update.",
+  "first_difference_by_field": {
+    "decisions": null,
+    "learner_decisions": null,
+    "episodes": 102,
+    "zero_reward_ends": null,
+    "optimizer_steps": null,
+    "loss": 100,
+    "entropy": 100,
+    "approx_kl": 100,
+    "grad_norm": 100
+  },
+  "first_any_difference": 100,
+  "exact_prefix_decisions": 71680
+}

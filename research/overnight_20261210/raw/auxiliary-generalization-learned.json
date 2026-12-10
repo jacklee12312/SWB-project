@@ -1,0 +1,103 @@
+{
+  "checkpoint_sha": "9f19f3afb1b698e8bad0450c96e62c5bcdf676a0782c03c323a6118217df685f",
+  "update": 128,
+  "policies": {
+    "uniform": {
+      "all_after_opening": {
+        "n": 1100,
+        "log_loss": 0.5660802993763516,
+        "brier": 0.187710963392558,
+        "accuracy": 0.7081818181818181,
+        "calibration_error_10_bins": 0.14022983493222538
+      },
+      "by_turn": {
+        "0": {
+          "n": 280,
+          "log_loss": 0.7398169962990181,
+          "brier": 0.2713059472835214,
+          "accuracy": 0.5,
+          "calibration_error_10_bins": 0.12654278022902352
+        },
+        "1": {
+          "n": 264,
+          "log_loss": 0.7284810191265545,
+          "brier": 0.2596922477343666,
+          "accuracy": 0.5492424242424242,
+          "calibration_error_10_bins": 0.13240846594668587
+        },
+        "2": {
+          "n": 276,
+          "log_loss": 0.6782627928882551,
+          "brier": 0.23508576464499623,
+          "accuracy": 0.6231884057971014,
+          "calibration_error_10_bins": 0.19135461396207035
+        },
+        "3": {
+          "n": 280,
+          "log_loss": 0.5643540852764694,
+          "brier": 0.1728466230873956,
+          "accuracy": 0.7714285714285715,
+          "calibration_error_10_bins": 0.15331348454388458
+        },
+        "4": {
+          "n": 280,
+          "log_loss": 0.3041059483928805,
+          "brier": 0.0880092172266118,
+          "accuracy": 0.8785714285714286,
+          "calibration_error_10_bins": 0.08944385888971737
+        }
+      },
+      "test_source": "archetype-uniform.npz",
+      "source_sha": "a7867daa0130478142b91eab24a0a1359c38265b0f4a1805a96838640a50da7e"
+    },
+    "board": {
+      "all_after_opening": {
+        "n": 1110,
+        "log_loss": 0.35390880631482813,
+        "brier": 0.11068286421727655,
+        "accuracy": 0.8450450450450451,
+        "calibration_error_10_bins": 0.09033071315760288
+      },
+      "by_turn": {
+        "0": {
+          "n": 280,
+          "log_loss": 0.73981699670335,
+          "brier": 0.27130594748512027,
+          "accuracy": 0.5,
+          "calibration_error_10_bins": 0.1265427800161498
+        },
+        "1": {
+          "n": 276,
+          "log_loss": 0.6119561502887558,
+          "brier": 0.2109993638840562,
+          "accuracy": 0.6666666666666666,
+          "calibration_error_10_bins": 0.13619849785733834
+        },
+        "2": {
+          "n": 276,
+          "log_loss": 0.5277939295684487,
+          "brier": 0.16138521600650899,
+          "accuracy": 0.7934782608695652,
+          "calibration_error_10_bins": 0.15035713130888273
+        },
+        "3": {
+          "n": 280,
+          "log_loss": 0.24308320930439428,
+          "brier": 0.061491115878186314,
+          "accuracy": 0.9285714285714286,
+          "calibration_error_10_bins": 0.06485412813365526
+        },
+        "4": {
+          "n": 278,
+          "log_loss": 0.03670667037280678,
+          "brier": 0.01029612512765754,
+          "accuracy": 0.9892086330935251,
+          "calibration_error_10_bins": 0.017674122253397696
+        }
+      },
+      "test_source": "archetype-board.npz",
+      "source_sha": "86bd28d978e9d4a28b596925eef3dc63353ec890c0dd7ecbfbceb927fb80bd4e"
+    }
+  },
+  "scope": "Evaluation of the actual PPO auxiliary scalar on the held-out opportunity seeds. Policy and value deployed without that head were checked for exact equality with the supervised forward. Labels are never supplied to the model."
+}

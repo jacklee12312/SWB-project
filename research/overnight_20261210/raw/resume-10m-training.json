@@ -1,0 +1,29 @@
+{
+  "checkpoint": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "native": "907a83ba7c021e801b080e322e893a88baf84f566a90a93cf97958734f88e7eb",
+  "slot_total": 512,
+  "coordinate": 10002432,
+  "stored_actions": 97687,
+  "training_batch_digest": "0035b4f8cd227a085db427f9ea880e2e262d2495b28ac705112301a32849b540",
+  "results": {
+    "replayed_commands": 97687,
+    "completed_action_prefix": 512,
+    "exact_endpoint_observation_mask_and_seat": 512,
+    "slots": 512
+  },
+  "optimizer_steps": 39072,
+  "optimizer_moments": {
+    "exp_avg": 6204930,
+    "exp_avg_sq": 6204930
+  },
+  "min_per_parameter_step": 39072,
+  "max_per_parameter_step": 39072,
+  "opponents": 4,
+  "assigned_frozen_slots": 112,
+  "amp_scale": 131072.0,
+  "torch_cuda_rng_bytes": 16,
+  "cpu_inference_check": 32,
+  "archived_boundaries": 98199,
+  "frames": "b332509d27b5826aab07397e3318eafdff0cc1adab9c053ed2e75acf15bede40",
+  "scope": "Loaded actual CPU model and Adam moments from full latest CUDA training checkpoint. Independently reproduced saved batch root digest and all 512 scalar roots, including per-slot legal prefix. GPU RNG and scaler are present, no new CUDA update was claimed in this check."
+}

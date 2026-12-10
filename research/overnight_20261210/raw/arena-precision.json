@@ -1,0 +1,169 @@
+{
+  "results": {
+    "late-small-10m-vs-8m": {
+      "source": "late-small-10m-vs-8m.json",
+      "source_sha256": "cbd66e68fe2ae4a3fe62940edb3402b3a61a282b9d73d7ca56a1e26a1c7a8b5e",
+      "games": 448,
+      "score": 0.5066964285714286,
+      "strata": 28,
+      "chances_per_stratum": 8,
+      "within_pair_variance": 0.0628188775510204,
+      "standard_error": 0.016746385211098065,
+      "empirical_normal_half_width": 0.03282231188498639,
+      "observed_bootstrap_interval": [
+        0.47544642857142855,
+        0.5379464285714286
+      ],
+      "options": [
+        {
+          "difference": 0.02,
+          "ci_precision_games": 1232,
+          "detection_chances_per_matchup": 45,
+          "detection_games": 2520,
+          "max_variance_detection_games": 9856,
+          "estimated_cpu_hours": 6.4653312499999975
+        },
+        {
+          "difference": 0.03,
+          "ci_precision_games": 560,
+          "detection_chances_per_matchup": 20,
+          "detection_games": 1120,
+          "max_variance_detection_games": 4368,
+          "estimated_cpu_hours": 2.8734805555555543
+        },
+        {
+          "difference": 0.05,
+          "ci_precision_games": 224,
+          "detection_chances_per_matchup": 8,
+          "detection_games": 448,
+          "max_variance_detection_games": 1624,
+          "estimated_cpu_hours": 1.1493922222222217
+        }
+      ]
+    },
+    "late-small-10m-vs-6m": {
+      "source": "late-small-10m-vs-6m.json",
+      "source_sha256": "4a65849e16527f96ee903f4164c07509afd7c42aed8f6c7b5f7069b1033ada6b",
+      "games": 448,
+      "score": 0.5457589285714286,
+      "strata": 28,
+      "chances_per_stratum": 8,
+      "within_pair_variance": 0.06764190051020408,
+      "standard_error": 0.017377363727989342,
+      "empirical_normal_half_width": 0.03405900705311179,
+      "observed_bootstrap_interval": [
+        0.5122767857142857,
+        0.5792410714285714
+      ],
+      "options": [
+        {
+          "difference": 0.02,
+          "ci_precision_games": 1344,
+          "detection_chances_per_matchup": 48,
+          "detection_games": 2688,
+          "max_variance_detection_games": 9856,
+          "estimated_cpu_hours": 2.383073333333341
+        },
+        {
+          "difference": 0.03,
+          "ci_precision_games": 616,
+          "detection_chances_per_matchup": 22,
+          "detection_games": 1232,
+          "max_variance_detection_games": 4368,
+          "estimated_cpu_hours": 1.092241944444448
+        },
+        {
+          "difference": 0.05,
+          "ci_precision_games": 224,
+          "detection_chances_per_matchup": 8,
+          "detection_games": 448,
+          "max_variance_detection_games": 1624,
+          "estimated_cpu_hours": 0.3971788888888902
+        }
+      ]
+    },
+    "scale-10m-vs-parent": {
+      "source": "scale-10m-vs-parent.json",
+      "source_sha256": "b16ea9899ca00bbd4c0979cd13596769581aba58a7da5962b5a54e20edc5e1a7",
+      "games": 224,
+      "score": 0.65625,
+      "strata": 28,
+      "chances_per_stratum": 4,
+      "within_pair_variance": 0.060639880952380945,
+      "standard_error": 0.02326859489748793,
+      "empirical_normal_half_width": 0.0456056079699288,
+      "observed_bootstrap_interval": [
+        0.6160714285714286,
+        0.6964285714285714
+      ],
+      "options": [
+        {
+          "difference": 0.02,
+          "ci_precision_games": 1176,
+          "detection_chances_per_matchup": 43,
+          "detection_games": 2408,
+          "max_variance_detection_games": 9856,
+          "estimated_cpu_hours": 5.714484999999995
+        },
+        {
+          "difference": 0.03,
+          "ci_precision_games": 560,
+          "detection_chances_per_matchup": 19,
+          "detection_games": 1064,
+          "max_variance_detection_games": 4368,
+          "estimated_cpu_hours": 2.525004999999998
+        },
+        {
+          "difference": 0.05,
+          "ci_precision_games": 224,
+          "detection_chances_per_matchup": 7,
+          "detection_games": 392,
+          "max_variance_detection_games": 1624,
+          "estimated_cpu_hours": 0.9302649999999991
+        }
+      ]
+    },
+    "deployment-small-10m-vs-1m-t1": {
+      "source": "deployment-small-10m-vs-1m-t1.json",
+      "source_sha256": "2f95bc262a969e4102e15a4b2fb7e10b2df39bb8d99073acc5ee0c644b30634b",
+      "games": 224,
+      "score": 0.6160714285714286,
+      "strata": 28,
+      "chances_per_stratum": 4,
+      "within_pair_variance": 0.0740327380952381,
+      "standard_error": 0.02571004842733779,
+      "empirical_normal_half_width": 0.05039076895836271,
+      "observed_bootstrap_interval": [
+        0.5736049107142858,
+        0.6585379464285712
+      ],
+      "options": [
+        {
+          "difference": 0.02,
+          "ci_precision_games": 1456,
+          "detection_chances_per_matchup": 52,
+          "detection_games": 2912,
+          "max_variance_detection_games": 9856,
+          "estimated_cpu_hours": 4.021535555555552
+        },
+        {
+          "difference": 0.03,
+          "ci_precision_games": 672,
+          "detection_chances_per_matchup": 24,
+          "detection_games": 1344,
+          "max_variance_detection_games": 4368,
+          "estimated_cpu_hours": 1.8560933333333318
+        },
+        {
+          "difference": 0.05,
+          "ci_precision_games": 280,
+          "detection_chances_per_matchup": 9,
+          "detection_games": 504,
+          "max_variance_detection_games": 1624,
+          "estimated_cpu_hours": 0.6960349999999994
+        }
+      ]
+    }
+  },
+  "scope": "Planning approximation for the equal-weight 28 unordered matchups and these fixed checkpoints. A single opportunity is the mean of two sides from the same chance; independent sampling occurs across seeds within each matchup. Two-sided normal critical value, 5% type-I and 80% target power. Values are total game counts for a new schedule, rounded to complete blocks of 56. Maximum variance is 1/4 for a paired score bounded in [0,1]. This bound applied to a normal approximation is not a finite-sample guarantee. Does not model new training seeds, decks, participant selection or multiple testing. Estimated local evaluation time scales the archived CPU wall time and can vary with concurrent jobs."
+}

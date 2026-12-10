@@ -1,0 +1,11 @@
+{
+  "question": "Can a learned first-move score turn a search witness into a win when the actual frozen policy must play the continuation?",
+  "fixed_parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "new_normal_mixed_sources": {"train_trials": [16,31], "development_trials":[32,35], "heldout_trials":[36,43], "both_behaviors":["uniform","board"], "ordered_deck_pairs":49},
+  "additional_regularization": "Use only the new matched mixed roots. KL anchoring uses the parent's complete legal distribution on these same roots. Previous generic and original 246-case datasets are excluded from fitting, development and primary tests. A source root's separately verified winning line counts as positive even if a fresh capped search ends unknown.",
+  "teacher_comparison": "Fit two 256-coefficient candidate readouts on the identical new mixed training positions. One labels first moves that admit a native four-command witness with local budget 320. The other executes every legal first move and lets the fixed Small 10M select up to seven subsequent commands. Parent/actor never reads the true hidden hand, deck or future RNG. The trainer records these conditional seeded outcomes.",
+  "estimation": "For each root, compute the reachable-by-one-alternative ceiling under the same parent continuation. Distinguish uncorrectable failures under any first move from recoverable ones. Preserve roots with only losing options to anchor the policy.",
+  "fitting": "Use identical zero-initialized 256-weight bounded residuals, AdamW 0.003, seed 9631, maximum 32 epochs, select by earliest minimum development loss including the zero baseline. Equal training data, rooted supervision and KL anchor; cap weights for recoverable errors at four. Do not use new test rolls for tuning.",
+  "primary": "All new held-out mixed roots. Each candidate selects one first legal action from visible input, after which the frozen parent acts. Compare actual 8-command/no-handoff wins against the parent and between the two teachers. Paired intervals cluster both behaviors with their normal-game seed / ordered pairing. Distinguish this from full-game win rate.",
+  "promotion": "No paid PPO, no default-deployment change. Only recommend a later full-game trial if held-out aggregate and recoverable failures justify it."
+}

@@ -1,0 +1,80 @@
+{
+  "complete": true,
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "results": {
+    "command": {
+      "parameters_equal": 115,
+      "optimizer_steps": 6,
+      "restored_env": "7b6e4c6c2a57afcf1a72c8c96126e9f097309c69ef72ada81b4db34948a43644",
+      "contract": {
+        "model": {
+          "width": 256,
+          "layers": 7,
+          "heads": 4,
+          "history": 24
+        },
+        "seed": 491,
+        "envs": 4,
+        "horizon": 4,
+        "epochs": 2,
+        "minibatch": 16,
+        "precision": "fp32",
+        "lr": 0.0001,
+        "opponent_fraction": 0.0,
+        "history_pool": 3,
+        "snapshot_every": 128,
+        "anti_loop": false,
+        "bundle": "83f0b58f53ef8d2ea687d19cbf344eb96dc1407c48b9d67df3fe91a5e53fb7db",
+        "decks": "3e03e00f4cd4a025fd5f65d6f09677f23ca1e0bdd3290589be884af09dfe3642",
+        "rule_queries": "5addeae0ccda22d4b9cc0fd3fb87a5442ba934d779dbb50401cf1a5542271a0f",
+        "model_source": "a445fd36457843329545b59d8552b06aa30179d2ce5384a96d66f053b27b2a4f",
+        "observation_source": "6dec57f7483bbce9cba8195d9656beaac186c1b917535a45dc9226b21f48c6c4",
+        "deck_view": "remaining",
+        "input_adapter": "e17a935451c8f4a727fa2d201eabbd4541d5a9d676dda8534e7de8d44b6d16f4",
+        "discount_clock": "command",
+        "gamma": 0.99,
+        "lambda_per_command": 0.95,
+        "clock_source": "6c883537cf5cd082af403238a18538515a662483ff7d5e8ffa19907c3b620c2a",
+        "native_rules": "e0a02ea0505b0d2d8f9dd2cd0303d63a887ca208e298877914eac4cbbd160a89",
+        "weights_only_parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118"
+      }
+    },
+    "turn": {
+      "parameters_equal": 115,
+      "optimizer_steps": 6,
+      "restored_env": "7b6e4c6c2a57afcf1a72c8c96126e9f097309c69ef72ada81b4db34948a43644",
+      "contract": {
+        "model": {
+          "width": 256,
+          "layers": 7,
+          "heads": 4,
+          "history": 24
+        },
+        "seed": 491,
+        "envs": 4,
+        "horizon": 4,
+        "epochs": 2,
+        "minibatch": 16,
+        "precision": "fp32",
+        "lr": 0.0001,
+        "opponent_fraction": 0.0,
+        "history_pool": 3,
+        "snapshot_every": 128,
+        "anti_loop": false,
+        "bundle": "83f0b58f53ef8d2ea687d19cbf344eb96dc1407c48b9d67df3fe91a5e53fb7db",
+        "decks": "3e03e00f4cd4a025fd5f65d6f09677f23ca1e0bdd3290589be884af09dfe3642",
+        "rule_queries": "5addeae0ccda22d4b9cc0fd3fb87a5442ba934d779dbb50401cf1a5542271a0f",
+        "model_source": "a445fd36457843329545b59d8552b06aa30179d2ce5384a96d66f053b27b2a4f",
+        "observation_source": "6dec57f7483bbce9cba8195d9656beaac186c1b917535a45dc9226b21f48c6c4",
+        "deck_view": "remaining",
+        "input_adapter": "e17a935451c8f4a727fa2d201eabbd4541d5a9d676dda8534e7de8d44b6d16f4",
+        "discount_clock": "turn",
+        "gamma": 0.99,
+        "lambda_per_command": 0.95,
+        "clock_source": "6c883537cf5cd082af403238a18538515a662483ff7d5e8ffa19907c3b620c2a",
+        "native_rules": "e0a02ea0505b0d2d8f9dd2cd0303d63a887ca208e298877914eac4cbbd160a89",
+        "weights_only_parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118"
+      }
+    }
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "equal_full_view_encoding_mask": true,
+  "owner_positive": true,
+  "payoffs": {
+    "0": [
+      0.0,
+      0.0
+    ],
+    "1": [
+      1.0,
+      0.0
+    ],
+    "2": [
+      0.0,
+      1.0
+    ]
+  },
+  "priors": [
+    {
+      "prior_targeted_banish": 0.0,
+      "win_by_action": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 1.0
+      },
+      "optimal_actions": [
+        2
+      ],
+      "attainable_win": 1.0,
+      "clairvoyant_win": 1.0,
+      "value_of_perfect_information": 0.0
+    },
+    {
+      "prior_targeted_banish": 0.2,
+      "win_by_action": {
+        "0": 0.0,
+        "1": 0.2,
+        "2": 0.8
+      },
+      "optimal_actions": [
+        2
+      ],
+      "attainable_win": 0.8,
+      "clairvoyant_win": 1.0,
+      "value_of_perfect_information": 0.19999999999999996
+    },
+    {
+      "prior_targeted_banish": 0.5,
+      "win_by_action": {
+        "0": 0.0,
+        "1": 0.5,
+        "2": 0.5
+      },
+      "optimal_actions": [
+        1,
+        2
+      ],
+      "attainable_win": 0.5,
+      "clairvoyant_win": 1.0,
+      "value_of_perfect_information": 0.5
+    },
+    {
+      "prior_targeted_banish": 0.8,
+      "win_by_action": {
+        "0": 0.0,
+        "1": 0.8,
+        "2": 0.19999999999999996
+      },
+      "optimal_actions": [
+        1
+      ],
+      "attainable_win": 0.8,
+      "clairvoyant_win": 1.0,
+      "value_of_perfect_information": 0.19999999999999996
+    },
+    {
+      "prior_targeted_banish": 1.0,
+      "win_by_action": {
+        "0": 0.0,
+        "1": 1.0,
+        "2": 0.0
+      },
+      "optimal_actions": [
+        1
+      ],
+      "attainable_win": 1.0,
+      "clairvoyant_win": 1.0,
+      "value_of_perfect_information": 0.0
+    }
+  ],
+  "worlds": {
+    "targeted_banish": {
+      "spec": {
+        "seed": 114739,
+        "turn": 7,
+        "me": {
+          "class_id": 1,
+          "hp": 10,
+          "pp": 4,
+          "max_pp": 4,
+          "evo": 0,
+          "super_evo": 0,
+          "turns_started": 4,
+          "hand": [
+            10511110,
+            10001130
+          ],
+          "deck": [
+            10002120
+          ],
+          "extra_pp_available": false
+        },
+        "opp": {
+          "class_id": 6,
+          "hp": 1,
+          "pp": 3,
+          "max_pp": 3,
+          "evo": 0,
+          "super_evo": 0,
+          "turns_started": 3,
+          "hand": [
+            10701310
+          ],
+          "deck": [
+            10002120,
+            10002120,
+            10002120
+          ],
+          "extra_pp_available": false
+        }
+      },
+      "actions": {
+        "0": {
+          "description": {
+            "type": "end_turn"
+          },
+          "policies": {
+            "oracle": {
+              "win": 0.0,
+              "line": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "nodes": 48,
+              "max_depth": 8,
+              "terminals": 18
+            },
+            "visible": {
+              "win": 0.0,
+              "line": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "nodes": 12,
+              "max_depth": 5,
+              "terminals": 4
+            }
+          }
+        },
+        "1": {
+          "description": {
+            "card": 10511110,
+            "hand_slot": 0,
+            "mode": "normal",
+            "type": "play"
+          },
+          "policies": {
+            "oracle": {
+              "win": 1.0,
+              "line": [
+                1,
+                0,
+                0,
+                1,
+                10
+              ],
+              "nodes": 43,
+              "max_depth": 9,
+              "terminals": 18
+            },
+            "visible": {
+              "win": 1.0,
+              "line": [
+                1,
+                0,
+                0,
+                10
+              ],
+              "nodes": 7,
+              "max_depth": 4,
+              "terminals": 2
+            }
+          }
+        },
+        "2": {
+          "description": {
+            "card": 10001130,
+            "hand_slot": 1,
+            "mode": "normal",
+            "type": "play"
+          },
+          "policies": {
+            "oracle": {
+              "win": 0.0,
+              "line": [
+                2,
+                0,
+                1,
+                45,
+                0,
+                0,
+                0
+              ],
+              "nodes": 94,
+              "max_depth": 9,
+              "terminals": 36
+            },
+            "visible": {
+              "win": 0.0,
+              "line": [
+                2,
+                0,
+                1,
+                45,
+                0,
+                0,
+                0
+              ],
+              "nodes": 27,
+              "max_depth": 8,
+              "terminals": 8
+            }
+          }
+        }
+      }
+    },
+    "area_damage": {
+      "spec": {
+        "seed": 114739,
+        "turn": 7,
+        "me": {
+          "class_id": 1,
+          "hp": 10,
+          "pp": 4,
+          "max_pp": 4,
+          "evo": 0,
+          "super_evo": 0,
+          "turns_started": 4,
+          "hand": [
+            10511110,
+            10001130
+          ],
+          "deck": [
+            10002120
+          ],
+          "extra_pp_available": false
+        },
+        "opp": {
+          "class_id": 6,
+          "hp": 1,
+          "pp": 3,
+          "max_pp": 3,
+          "evo": 0,
+          "super_evo": 0,
+          "turns_started": 3,
+          "hand": [
+            10361310
+          ],
+          "deck": [
+            10002120,
+            10002120,
+            10002120
+          ],
+          "extra_pp_available": false
+        }
+      },
+      "actions": {
+        "0": {
+          "description": {
+            "type": "end_turn"
+          },
+          "policies": {
+            "oracle": {
+              "win": 0.0,
+              "line": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "nodes": 116,
+              "max_depth": 7,
+              "terminals": 48
+            },
+            "visible": {
+              "win": 0.0,
+              "line": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "nodes": 42,
+              "max_depth": 6,
+              "terminals": 16
+            }
+          }
+        },
+        "1": {
+          "description": {
+            "card": 10511110,
+            "hand_slot": 0,
+            "mode": "normal",
+            "type": "play"
+          },
+          "policies": {
+            "oracle": {
+              "win": 0.0,
+              "line": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "nodes": 84,
+              "max_depth": 8,
+              "terminals": 36
+            },
+            "visible": {
+              "win": 0.0,
+              "line": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "nodes": 25,
+              "max_depth": 7,
+              "terminals": 8
+            }
+          }
+        },
+        "2": {
+          "description": {
+            "card": 10001130,
+            "hand_slot": 1,
+            "mode": "normal",
+            "type": "play"
+          },
+          "policies": {
+            "oracle": {
+              "win": 1.0,
+              "line": [
+                2,
+                0,
+                0,
+                1,
+                10
+              ],
+              "nodes": 90,
+              "max_depth": 8,
+              "terminals": 42
+            },
+            "visible": {
+              "win": 1.0,
+              "line": [
+                2,
+                0,
+                0,
+                10
+              ],
+              "nodes": 16,
+              "max_depth": 5,
+              "terminals": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Imported endgames with a stipulated two-card prior, from first choice to actual terminal winner. A single continuation using legal face attacks or passing attains every perfect-state upper bound against all opponent replies. No hidden card identity or world selection enters that continuation."
+}

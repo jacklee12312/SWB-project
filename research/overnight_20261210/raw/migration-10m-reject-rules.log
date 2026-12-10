@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\train.py", line 479, in <module>
+    main()
+  File "D:\SWB project\research\overnight_20261210\train.py", line 475, in main
+    run(args)
+  File "D:\SWB project\research\overnight_20261210\train.py", line 218, in run
+    raise ValueError("In-flight checkpoint was saved under different engine rules")
+ValueError: In-flight checkpoint was saved under different engine rules

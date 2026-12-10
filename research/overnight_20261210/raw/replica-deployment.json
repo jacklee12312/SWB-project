@@ -1,0 +1,72 @@
+{
+  "local_gpu": "RTX 3050",
+  "rows": {
+    "647-vs-983": {
+      "source": "replica-cuda-647-vs-983.json",
+      "checkpoint": "fc202420834b2586539b4cd49f720f65a9d3f7030163fb7556dab01e84da389d",
+      "opponent": "8e447cac546dfd9104e0c2e4124c89be6a0c6cbd0599437b1da7ee5a233c8f4a",
+      "games": 224,
+      "score": 0.46651785714285715,
+      "ci": [
+        0.4262834821428571,
+        0.5111607142857143
+      ],
+      "seconds": 115.375
+    },
+    "983": {
+      "source": "replica-cuda-983.json",
+      "checkpoint": "8e447cac546dfd9104e0c2e4124c89be6a0c6cbd0599437b1da7ee5a233c8f4a",
+      "opponent": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+      "games": 224,
+      "score": 0.5,
+      "ci": [
+        0.45982142857142855,
+        0.5424107142857143
+      ],
+      "seconds": 114.68699999999808,
+      "cpu": "independent-strength-983.json",
+      "cpu_seconds": 626.5619999999981,
+      "gpu_minus_cpu": {
+        "games": 224,
+        "opportunity_pairs": 112,
+        "score_parent": 0.5,
+        "score_later": 0.5,
+        "delta": 0.0,
+        "paired_95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0,
+        "declined": 0
+      }
+    },
+    "647": {
+      "source": "replica-cuda-647.json",
+      "checkpoint": "fc202420834b2586539b4cd49f720f65a9d3f7030163fb7556dab01e84da389d",
+      "opponent": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+      "games": 224,
+      "score": 0.5,
+      "ci": [
+        0.4575892857142857,
+        0.546875
+      ],
+      "seconds": 199.82800000000134,
+      "cpu": "independent-strength-647.json",
+      "cpu_seconds": 645.8129999999946,
+      "gpu_minus_cpu": {
+        "games": 224,
+        "opportunity_pairs": 112,
+        "score_parent": 0.5,
+        "score_later": 0.5,
+        "delta": 0.0,
+        "paired_95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0,
+        "declined": 0
+      }
+    }
+  },
+  "design": "9e06afa509f122292bc7ba2c45c0e91184a7882d402933065549b4df42f92342"
+}

@@ -1,0 +1,2353 @@
+{
+  "bundle_sha256": "83f0b58f53ef8d2ea687d19cbf344eb96dc1407c48b9d67df3fe91a5e53fb7db",
+  "fixture_names": [
+    "international_qr_dragon_20260728",
+    "international_qr_forest_20260728",
+    "international_qr_nightmare_20260728",
+    "international_qr_portal_lishenna_20260728",
+    "international_qr_portal_myuu_20260728",
+    "international_qr_runecraft_20260728",
+    "international_qr_sword_20260728"
+  ],
+  "initial_count": 98,
+  "explicit_reference_closure_count": 132,
+  "caveat": "The closure covers literal rule card_id/card_ids references, not every possible generated, stolen, transformed or dynamically selected card.",
+  "entry_queries": [
+    {
+      "distinct_names": false,
+      "filter": {
+        "card_id": 10844110
+      }
+    },
+    {
+      "distinct_names": true,
+      "filter": {
+        "card_type": "随从",
+        "tribe_name": "创造物"
+      }
+    },
+    {
+      "distinct_names": false,
+      "filter": {
+        "card_id": 10931110
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": 10021110,
+      "name": "须臾剑士",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10031310,
+      "name": "智慧光辉",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10042310,
+      "name": "龙之启示",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "change_max_mana",
+        "conditional",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10051310,
+      "name": "混沌诅咒",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "choose_one",
+        "draw_filtered",
+        "reanimate"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10072210,
+      "name": "人偶剧场",
+      "initial": true,
+      "sections": [
+        "countdowns",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10131320,
+      "name": "暴风破",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10304120,
+      "name": "涸绝的显现·吉尔内莉莎",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "buff_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10314110,
+      "name": "不弑的继承者·库露露",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "listener_defs",
+        "named_leader_effect",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "gain_emblem",
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_stats_decreased"
+      ],
+      "named_effects": [
+        "krulle_heir_to_unkilling"
+      ]
+    },
+    {
+      "id": 10333310,
+      "name": "虚假的术式",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "change_cost",
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10344120,
+      "name": "烈绝的显现·嘉尔缪",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "listener_defs",
+        "named_leader_effect",
+        "passives",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "add_keyword",
+        "damage_unit",
+        "gain_emblem",
+        "non_intrinsic_keyword"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_damaged_survived"
+      ],
+      "named_effects": [
+        "manifestation_of_ardent_destruction_galmieux"
+      ]
+    },
+    {
+      "id": 10351110,
+      "name": "混融的肯定者",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "choose_one",
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10352110,
+      "name": "混融的祈祷者",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "choose_one",
+        "damage_unit",
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10352210,
+      "name": "混融之城",
+      "initial": true,
+      "sections": [
+        "activation_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "choose_one",
+        "destroy",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10353110,
+      "name": "混融的团结者",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "buff_unit",
+        "choose_one",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10353310,
+      "name": "叫唤与憎恶",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "choose_one",
+        "damage_unit",
+        "draw_filtered",
+        "restore_mana"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10354110,
+      "name": "混融的继承者·莎木·纳克雅",
+      "initial": true,
+      "sections": [
+        "faith_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "consume_faith",
+        "copy_to_hand",
+        "destroy",
+        "grant_faith_mode_selection_bonus",
+        "select_targets"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10354120,
+      "name": "绝叫与爱绝的显现·鲁鲁纳伊&巴娜蕾卡",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "choose_one"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10372210,
+      "name": "破坏的荒野",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10373110,
+      "name": "破坏的团结者",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10373310,
+      "name": "歼灭的歌声",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10374110,
+      "name": "破坏的继承者·阿克西娅",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "cannot_be_destroyed_by_effects",
+        "damage_leader",
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10374120,
+      "name": "奏绝的显现·莉洁纳",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "cannot_be_destroyed_by_effects",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10403110,
+      "name": "征服苍空的骑空士·古兰&姬塔",
+      "initial": true,
+      "sections": [
+        "rules",
+        "union_burst_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "choose_one",
+        "damage_unit",
+        "draw_filtered",
+        "evolve_unit",
+        "union_burst"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10403120,
+      "name": "掌握天空命运的少女·露莉亚",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw_filtered",
+        "restore_mana"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10404110,
+      "name": "天司长的继承者·圣德芬",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "invocation_defs",
+        "named_leader_effect",
+        "rules",
+        "union_burst_defs"
+      ],
+      "rule_history_reads": [
+        "controller_evolutions_this_match_at_least"
+      ],
+      "operations_or_passives": [
+        "damage_unit",
+        "gain_emblem",
+        "heal_leader",
+        "heal_unit",
+        "return_to_hand",
+        "super_skybound_art"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": [
+        "sandalphon_primarch_successor"
+      ]
+    },
+    {
+      "id": 10413110,
+      "name": "幻彩弓手·丘比丹",
+      "initial": true,
+      "sections": [
+        "rules",
+        "union_burst_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "damage_unit",
+        "evolve_unit",
+        "repeat",
+        "super_skybound_art",
+        "union_burst"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10414120,
+      "name": "调和的舞者·尤艾尔&苏丝雅",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "listener_defs",
+        "named_leader_effect",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "evolve_unit",
+        "gain_emblem",
+        "repeat"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "card_played"
+      ],
+      "named_effects": [
+        "yuel_societte_dancing_duo"
+      ]
+    },
+    {
+      "id": 10424110,
+      "name": "真红与群青·塞达&贝阿朵丽丝",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "passives",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10424120,
+      "name": "十天众统领·希耶提",
+      "initial": true,
+      "sections": [
+        "union_burst_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "evolve_unit",
+        "super_evolve_unit",
+        "super_skybound_art",
+        "union_burst"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10431310,
+      "name": "符文秘术",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10444110,
+      "name": "炎之法则·威尔纳斯",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10444120,
+      "name": "世界的伙伴·佐伊",
+      "initial": true,
+      "sections": [
+        "passives",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "add_leader_damage_modifier",
+        "change_max_mana",
+        "non_intrinsic_keyword",
+        "set_leader_max_health"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10452130,
+      "name": "元素共鸣·巴尔",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "choose_one",
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10471130,
+      "name": "报恩工匠·艾萨克",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10474120,
+      "name": "唯一王者·别西卜",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_leader_damage_modifier",
+        "damage_unit",
+        "remove_all_abilities",
+        "select_targets"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10502120,
+      "name": "手持军配团扇的伟丈夫",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10503210,
+      "name": "大游戏世界",
+      "initial": true,
+      "sections": [
+        "countdowns",
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "conditional",
+        "draw",
+        "reduce_countdown"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "card_played"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10503310,
+      "name": "《世界》的呈现",
+      "initial": true,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "damage_unit",
+        "destroy",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10511110,
+      "name": "熟虑的狸猫",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10513110,
+      "name": "引路船工",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10514120,
+      "name": "虫风花·魅禄",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "choose_one",
+        "distribute_damage",
+        "restore_mana"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10531310,
+      "name": "明越花的转变",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "discard",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10542310,
+      "name": "日珥咆哮",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10543310,
+      "name": "懒惰的波摇花",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10544110,
+      "name": "约束的《正义》·伊兰翠",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "source_evolved"
+      ],
+      "operations_or_passives": [
+        "add_keyword",
+        "conditional",
+        "damage_leader",
+        "damage_unit",
+        "heal_leader",
+        "non_intrinsic_keyword",
+        "remove_keyword"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10571120,
+      "name": "繁花技师",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "draw_filtered"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "card_played"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10573310,
+      "name": "诚心的尽小花",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "transform"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10574120,
+      "name": "尽小花·伊鞠",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "source_evolved"
+      ],
+      "operations_or_passives": [
+        "discard",
+        "draw_filtered",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "card_played"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10603210,
+      "name": "黑暗次元",
+      "initial": true,
+      "sections": [
+        "countdowns",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10614110,
+      "name": "慈爱的凛华·奥尔提雅",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "attacks_per_turn",
+        "destroy",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10624120,
+      "name": "古旧天剑·伊德梅塔",
+      "initial": true,
+      "sections": [
+        "faith_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "buff_unit",
+        "consume_faith",
+        "grant_faith_ability"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10631110,
+      "name": "天晶魔手",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10631310,
+      "name": "天晶授予",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10632110,
+      "name": "魔境的学生",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "heal_leader",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10632310,
+      "name": "正常的侵蚀",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10633310,
+      "name": "魔恋的天晶",
+      "initial": true,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "buff_unit",
+        "choose_one",
+        "repeat",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10634110,
+      "name": "魔恋的爱慕·希姆",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "intrinsic_keyword_defs",
+        "named_leader_effect",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "gain_emblem",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": [
+        "shymm_love_bewitched"
+      ]
+    },
+    {
+      "id": 10634120,
+      "name": "古旧天晶·卡卢基典瑟拉",
+      "initial": true,
+      "sections": [
+        "faith_defs",
+        "listener_defs",
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "add_keyword",
+        "change_cost",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10642310,
+      "name": "赤流",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy",
+        "discard"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10644110,
+      "name": "断头的斩姬·相枛津",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "discard"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10644120,
+      "name": "古旧天刀·波菈莱",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "source_super_evolved"
+      ],
+      "operations_or_passives": [
+        "add_card",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10653310,
+      "name": "枯渴的天眼",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "choose_one",
+        "damage_unit",
+        "restore_evolution_points"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10671110,
+      "name": "低劣的玩具",
+      "initial": false,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10672110,
+      "name": "拙劣的人偶",
+      "initial": false,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "evolve_unit",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10673110,
+      "name": "愚劣的兵器",
+      "initial": true,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "distribute_damage",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10674110,
+      "name": "恶劣的纯心·卡密希拉",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "evolve_unit",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10702110,
+      "name": "神话记者",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10703210,
+      "name": "巴别隆城",
+      "initial": true,
+      "sections": [
+        "activation_defs",
+        "countdowns",
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "conditional",
+        "damage_leader",
+        "damage_unit",
+        "destroy",
+        "discard",
+        "heal_leader",
+        "increase_countdown",
+        "select_targets"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "turn_ended"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10721120,
+      "name": "传调联络兵",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10722110,
+      "name": "听略谍报兵",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10722120,
+      "name": "斩奏医护兵",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "draw",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10722310,
+      "name": "无音的包围",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "controller_cooperation_at_least"
+      ],
+      "operations_or_passives": [
+        "add_card",
+        "add_keyword",
+        "conditional",
+        "non_intrinsic_keyword"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10723110,
+      "name": "响爪分队长",
+      "initial": true,
+      "sections": [
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "buff_unit",
+        "choose_one",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10724110,
+      "name": "统音的安纳提玛·吉尔达利娅",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "listener_defs",
+        "named_leader_effect",
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "controller_cooperation_at_least"
+      ],
+      "operations_or_passives": [
+        "add_keyword",
+        "conditional",
+        "damage_leader",
+        "evolve_unit",
+        "gain_emblem",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": [
+        "gildaria_anathema_attunement"
+      ]
+    },
+    {
+      "id": 10724120,
+      "name": "宽严的音帅·塞扎尔",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "buff_unit",
+        "destroy",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10741110,
+      "name": "宣扬的龙人",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10744110,
+      "name": "焦灰的安纳提玛·班德奈特",
+      "initial": true,
+      "sections": [
+        "emblem_defs",
+        "named_leader_effect",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "damage_unit",
+        "gain_emblem"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": [
+        "burnite_anathema_of_ash"
+      ]
+    },
+    {
+      "id": 10751120,
+      "name": "恶魔鼓手·拉兹",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10771310,
+      "name": "跑酷",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [
+        "controller_entered_follower_distinct_count_at_least"
+      ],
+      "operations_or_passives": [
+        "add_card",
+        "choose_one",
+        "conditional"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10772110,
+      "name": "悠然的滑手",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10773110,
+      "name": "狂野播报员",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "passives",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10774110,
+      "name": "虚刻的安纳提玛·斯卡雷特",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [
+        "controller_entered_follower_distinct_count"
+      ],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10774120,
+      "name": "奋厉追赶·米乌",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "controller_entered_follower_distinct_count_at_least"
+      ],
+      "operations_or_passives": [
+        "add_keyword",
+        "conditional",
+        "damage_unit",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10803310,
+      "name": "传承的意志",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "choose_one",
+        "damage_unit",
+        "reanimate"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10804110,
+      "name": "阿尔比昂巴哈姆特",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "banish",
+        "choose_one",
+        "remove_all_emblems"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10811120,
+      "name": "异端隐士·西特拉斯",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10812110,
+      "name": "太古的妖精·露芙蕾",
+      "initial": true,
+      "sections": [
+        "listener_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_stats_increased"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10812120,
+      "name": "情念的毒荆·莉柯瑞丝",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10813110,
+      "name": "温柔读心者·米榭儿",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10813310,
+      "name": "水镜的信赖",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "summon_from_deck"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10814110,
+      "name": "离合有终·赛德斯&梅希亚",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10814120,
+      "name": "永恒冰晶·蒂亚",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "listener_defs",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "buff_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_stats_increased"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10821110,
+      "name": "武力与治安·娜哈特·娜哈特&宾森特",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10824110,
+      "name": "天命的子弹·巴妮&巴隆",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [
+        "controller_cooperation_at_least"
+      ],
+      "operations_or_passives": [
+        "add_card",
+        "damage_leader",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10824120,
+      "name": "焦灼炎将·玛尔斯",
+      "initial": true,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "listener_defs",
+        "passives",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "buff_unit",
+        "non_intrinsic_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 10833310,
+      "name": "钢铁的小憩",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw",
+        "heal_leader",
+        "restore_mana"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10842120,
+      "name": "满面笑容的烹饪·琪米卡",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "discard",
+        "draw",
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10844120,
+      "name": "金银绚烂·璐米欧儿&雅尔贞特",
+      "initial": true,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "change_max_mana",
+        "damage_leader",
+        "damage_unit",
+        "discard",
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10854110,
+      "name": "出发的憧憬·苇剑&武津御",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "choose_one",
+        "damage_leader",
+        "damage_unit",
+        "draw",
+        "heal_leader",
+        "restore_evolution_points",
+        "restore_mana"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10854120,
+      "name": "日月的蔷薇·赛蕾丝",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "change_cost",
+        "damage_unit",
+        "heal_leader",
+        "necromancy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10872120,
+      "name": "门扉接续者·拉姿莉",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10874110,
+      "name": "决断的交错·亚修雷&莉缇雅",
+      "initial": true,
+      "sections": [
+        "passives",
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "destroy",
+        "evolve_unit",
+        "non_intrinsic_keyword"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 10874120,
+      "name": "你的前辈·欧丝",
+      "initial": true,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_card",
+        "evolve_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90004330,
+      "name": "涸绝的甘露",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90011110,
+      "name": "妖精",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90011120,
+      "name": "新绿的妖精",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "evolve_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90014110,
+      "name": "冰晶剑士·伊芙",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90021110,
+      "name": "骑士",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90021120,
+      "name": "铁甲骑士",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90021130,
+      "name": "娜哈特的私兵",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90024320,
+      "name": "天剑深渊",
+      "initial": false,
+      "sections": [
+        "play_modes",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90024330,
+      "name": "亡命者的枪击",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90034330,
+      "name": "天晶深渊",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "buff_unit",
+        "damage_leader",
+        "heal_leader",
+        "random_distribute",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90044320,
+      "name": "烈绝的灭牙",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90044330,
+      "name": "天刀深渊",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90051110,
+      "name": "骸骨士兵",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90054310,
+      "name": "绝叫的扩散",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90054320,
+      "name": "爱绝的飞翔",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "add_keyword"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90071110,
+      "name": "悬丝傀儡",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "listener_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "turn_ended"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 90071130,
+      "name": "解析的创造物",
+      "initial": false,
+      "sections": [
+        "listener_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "draw"
+      ],
+      "amount_sources": [],
+      "listener_events": [
+        "follower_summoned"
+      ],
+      "named_effects": []
+    },
+    {
+      "id": 90071140,
+      "name": "古老的创造物",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90071150,
+      "name": "神秘的创造物",
+      "initial": false,
+      "sections": [],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90071160,
+      "name": "绚烂的创造物",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90072110,
+      "name": "攻击创造物",
+      "initial": false,
+      "sections": [
+        "fusion_defs",
+        "intrinsic_keyword_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90073110,
+      "name": "毁灭创造物α",
+      "initial": false,
+      "sections": [
+        "fusion_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90073120,
+      "name": "毁灭创造物β",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90073130,
+      "name": "毁灭创造物γ",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90074110,
+      "name": "卓越创造物Ω",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "heal_leader"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90074140,
+      "name": "伊鞠的小鬼",
+      "initial": false,
+      "sections": [
+        "intrinsic_keyword_defs"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90074210,
+      "name": "新约·白之章",
+      "initial": false,
+      "sections": [
+        "countdowns",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "heal_leader",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90074220,
+      "name": "新约·黑之章",
+      "initial": false,
+      "sections": [
+        "countdowns",
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_leader",
+        "summon"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    },
+    {
+      "id": 90074310,
+      "name": "奏绝的独唱",
+      "initial": false,
+      "sections": [
+        "rules"
+      ],
+      "rule_history_reads": [],
+      "operations_or_passives": [
+        "damage_unit",
+        "destroy"
+      ],
+      "amount_sources": [],
+      "listener_events": [],
+      "named_effects": []
+    }
+  ]
+}

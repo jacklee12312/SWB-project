@@ -1,0 +1,9 @@
+FP16 recovery devices: ['cpu', 'cuda']
+test_intrinsically_invalid_gradient_is_bounded (__main__.TestAmpRecovery.test_intrinsically_invalid_gradient_is_bounded) ... ok
+test_invalid_loss_with_finite_derivative_is_fatal (__main__.TestAmpRecovery.test_invalid_loss_with_finite_derivative_is_fatal) ... ok
+test_recovers_without_skipping_or_duplicating_adam_update (__main__.TestAmpRecovery.test_recovers_without_skipping_or_duplicating_adam_update) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.944s
+
+OK

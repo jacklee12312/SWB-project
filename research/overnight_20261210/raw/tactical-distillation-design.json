@@ -1,0 +1,16 @@
+{
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "core": "pov8-runtime",
+  "new_training_games": 784,
+  "new_development_games": 196,
+  "new_heldout_games": 392,
+  "unfiltered_board_arena_seed": 41973811,
+  "unfiltered_board_arena_repetitions": 8,
+  "split_unit": "normal game chance seed, stratified by all 49 ordered decks",
+  "sampling": "At most two publicly selected low-enemy-health main decisions per normal constructed game. Alternate uniform/legal and fixed board behavior by trial and decks.",
+  "teacher": "Four commands, no further steps once END is chosen, no opponent handoff. All first actions searched independently up to 320 native transitions. Unknown and illegal actions excluded from the supervised denominator; at least one draw-free and future-RNG-free winning witness required for supervision. Proven nonlethal or unresolved roots use parent distribution anchoring.",
+  "model": "Frozen Small 10M. Train a single zero-initialized 256-weight linear residual on its penultimate candidate activation, normalized per candidate and capped at three logits by tanh. Gate only at the same public low-health main decisions with multiple actions.",
+  "selection": "Fixed seed 9631, AdamW 0.003, mini-batches of 64 classified roots, up to 32 epochs; choose the earliest epoch with the lowest development objective. An unchanged zero residual is eligible.",
+  "primary": "On held-out normal roots with at least one proven four-command winning option, compare actual greedy full-turn wins over at most eight commands; reevaluate parent and trained overlay in the native game even if they disagree with the witness. Report paired root and game-seed uncertainty.",
+  "secondary": "Fresh normal held-out roots without a demonstrated win, prior 246 independently seeded mixed-action roots, and an unfiltered deterministic arena of 448 games per policy against the same fixed board opponent. Report activations, runtime and truncations. Secondary endpoints are descriptive. A tactical gain alone is insufficient to recommend a new default."
+}

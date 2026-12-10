@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "observer_hands": 20450,
+    "with_known": 7421,
+    "guaranteed_cards": 12852,
+    "exact_multiset": 662,
+    "decisions": 38743,
+    "games": 392
+  },
+  "sample_period": 4,
+  "seven_constructed": true,
+  "negative_lower_bound_violations": 0,
+  "packed_audit_mismatches": 0,
+  "scope": "Both observers every fourth decision and at terminal; true private hands queried only after sampling for verification. Exact_multiset includes empty hands."
+}

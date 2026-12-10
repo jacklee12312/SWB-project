@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\comparison_memory.py", line 83, in <module>
+    p=argparse.ArgumentParser();p.add_argument("--out",required=True,type=Path);a=p.parse_args();run(a.out)
+                                                                                                 ^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\comparison_memory.py", line 65, in run
+    common(1);common(0)
+    ^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\comparison_memory.py", line 29, in common
+    assert act in g.legal_actions(),(act,g.legal_actions())
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1, [0, 2, 3, 4, 5, 79, 111])

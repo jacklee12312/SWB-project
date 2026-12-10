@@ -1,0 +1,6343 @@
+{
+  "behavior": "uniform",
+  "trace_sha": "b320955ad9ff942445676fd36435391b69769915f219a96396d75cd352417b3a",
+  "binding": "1f6876d7e40f78adab31116dcc3c9601e12b9dbfcb986dc722226f82a64fb842",
+  "games": 392,
+  "truncated": 0,
+  "counts": {
+    "commands": 36685,
+    "multi_legal": 33349,
+    "begin": 32,
+    "cancel": 26,
+    "immediate_begin_cancel_pairs": 16
+  },
+  "fraction_of_commands_immediate": 0.0008722911271636909,
+  "fraction_of_commands_exact_repeat": 0.0,
+  "games_with_exact_repeat": 0,
+  "episodes_with_immediate_cancel": 12,
+  "command_quantiles": [
+    35.0,
+    88.5,
+    141.0,
+    155.34999999999997,
+    190.08999999999997,
+    243.0
+  ],
+  "cases": [
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194413,
+      "trial": 0,
+      "flags": {
+        "commands": 68,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194462,
+      "trial": 1,
+      "flags": {
+        "commands": 63,
+        "multi_legal": 54
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194511,
+      "trial": 2,
+      "flags": {
+        "commands": 52,
+        "multi_legal": 47
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194560,
+      "trial": 3,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194609,
+      "trial": 4,
+      "flags": {
+        "commands": 43,
+        "multi_legal": 35
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194658,
+      "trial": 5,
+      "flags": {
+        "commands": 63,
+        "multi_legal": 53
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194707,
+      "trial": 6,
+      "flags": {
+        "commands": 83,
+        "multi_legal": 76
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "seed": 3147194756,
+      "trial": 7,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 47
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194414,
+      "trial": 0,
+      "flags": {
+        "commands": 52,
+        "multi_legal": 49
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194463,
+      "trial": 1,
+      "flags": {
+        "commands": 64,
+        "multi_legal": 56
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194512,
+      "trial": 2,
+      "flags": {
+        "commands": 53,
+        "multi_legal": 45
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194561,
+      "trial": 3,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194610,
+      "trial": 4,
+      "flags": {
+        "commands": 76,
+        "multi_legal": 67
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194659,
+      "trial": 5,
+      "flags": {
+        "commands": 76,
+        "multi_legal": 68
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194708,
+      "trial": 6,
+      "flags": {
+        "commands": 55,
+        "multi_legal": 50
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "seed": 3147194757,
+      "trial": 7,
+      "flags": {
+        "commands": 98,
+        "multi_legal": 89
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194415,
+      "trial": 0,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 56
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194464,
+      "trial": 1,
+      "flags": {
+        "commands": 117,
+        "multi_legal": 107
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194513,
+      "trial": 2,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 73
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194562,
+      "trial": 3,
+      "flags": {
+        "commands": 65,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194611,
+      "trial": 4,
+      "flags": {
+        "commands": 104,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194660,
+      "trial": 5,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194709,
+      "trial": 6,
+      "flags": {
+        "commands": 65,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "seed": 3147194758,
+      "trial": 7,
+      "flags": {
+        "commands": 112,
+        "multi_legal": 103
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194416,
+      "trial": 0,
+      "flags": {
+        "commands": 41,
+        "multi_legal": 32
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194465,
+      "trial": 1,
+      "flags": {
+        "commands": 88,
+        "multi_legal": 82
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194514,
+      "trial": 2,
+      "flags": {
+        "commands": 116,
+        "multi_legal": 106
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194563,
+      "trial": 3,
+      "flags": {
+        "commands": 114,
+        "multi_legal": 101
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194612,
+      "trial": 4,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194661,
+      "trial": 5,
+      "flags": {
+        "commands": 38,
+        "multi_legal": 33
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194710,
+      "trial": 6,
+      "flags": {
+        "commands": 111,
+        "multi_legal": 99
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "seed": 3147194759,
+      "trial": 7,
+      "flags": {
+        "commands": 106,
+        "multi_legal": 96
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194417,
+      "trial": 0,
+      "flags": {
+        "commands": 179,
+        "multi_legal": 161
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194466,
+      "trial": 1,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194515,
+      "trial": 2,
+      "flags": {
+        "commands": 37,
+        "multi_legal": 33
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194564,
+      "trial": 3,
+      "flags": {
+        "commands": 70,
+        "multi_legal": 62
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194613,
+      "trial": 4,
+      "flags": {
+        "commands": 80,
+        "multi_legal": 74
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194662,
+      "trial": 5,
+      "flags": {
+        "commands": 52,
+        "multi_legal": 44
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194711,
+      "trial": 6,
+      "flags": {
+        "commands": 44,
+        "multi_legal": 38
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "seed": 3147194760,
+      "trial": 7,
+      "flags": {
+        "commands": 66,
+        "multi_legal": 58
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194418,
+      "trial": 0,
+      "flags": {
+        "commands": 145,
+        "multi_legal": 132
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194467,
+      "trial": 1,
+      "flags": {
+        "commands": 119,
+        "multi_legal": 108
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194516,
+      "trial": 2,
+      "flags": {
+        "commands": 86,
+        "multi_legal": 79
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194565,
+      "trial": 3,
+      "flags": {
+        "commands": 104,
+        "multi_legal": 97
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194614,
+      "trial": 4,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194663,
+      "trial": 5,
+      "flags": {
+        "commands": 92,
+        "multi_legal": 82
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194712,
+      "trial": 6,
+      "flags": {
+        "commands": 86,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "seed": 3147194761,
+      "trial": 7,
+      "flags": {
+        "commands": 57,
+        "multi_legal": 48
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194419,
+      "trial": 0,
+      "flags": {
+        "commands": 50,
+        "multi_legal": 42
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194468,
+      "trial": 1,
+      "flags": {
+        "commands": 57,
+        "multi_legal": 52
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194517,
+      "trial": 2,
+      "flags": {
+        "commands": 46,
+        "multi_legal": 42
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194566,
+      "trial": 3,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194615,
+      "trial": 4,
+      "flags": {
+        "commands": 98,
+        "multi_legal": 85
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194664,
+      "trial": 5,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 72
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194713,
+      "trial": 6,
+      "flags": {
+        "commands": 49,
+        "multi_legal": 44
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 0,
+      "b": 6,
+      "seed": 3147194762,
+      "trial": 7,
+      "flags": {
+        "commands": 45,
+        "multi_legal": 38
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194420,
+      "trial": 0,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 97
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194469,
+      "trial": 1,
+      "flags": {
+        "commands": 43,
+        "multi_legal": 38
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194518,
+      "trial": 2,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194567,
+      "trial": 3,
+      "flags": {
+        "commands": 53,
+        "multi_legal": 44
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194616,
+      "trial": 4,
+      "flags": {
+        "commands": 79,
+        "multi_legal": 66
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194665,
+      "trial": 5,
+      "flags": {
+        "commands": 82,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194714,
+      "trial": 6,
+      "flags": {
+        "commands": 51,
+        "multi_legal": 48
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "seed": 3147194763,
+      "trial": 7,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 46
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194421,
+      "trial": 0,
+      "flags": {
+        "commands": 75,
+        "multi_legal": 68
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194470,
+      "trial": 1,
+      "flags": {
+        "commands": 43,
+        "multi_legal": 36
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194519,
+      "trial": 2,
+      "flags": {
+        "commands": 98,
+        "multi_legal": 91
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194568,
+      "trial": 3,
+      "flags": {
+        "commands": 74,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194617,
+      "trial": 4,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 73
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194666,
+      "trial": 5,
+      "flags": {
+        "commands": 90,
+        "multi_legal": 80
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194715,
+      "trial": 6,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 90
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "seed": 3147194764,
+      "trial": 7,
+      "flags": {
+        "commands": 75,
+        "multi_legal": 62
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194422,
+      "trial": 0,
+      "flags": {
+        "commands": 76,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194471,
+      "trial": 1,
+      "flags": {
+        "commands": 42,
+        "multi_legal": 35
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194520,
+      "trial": 2,
+      "flags": {
+        "commands": 111,
+        "multi_legal": 101
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194569,
+      "trial": 3,
+      "flags": {
+        "commands": 243,
+        "multi_legal": 215
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194618,
+      "trial": 4,
+      "flags": {
+        "commands": 132,
+        "multi_legal": 122
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194667,
+      "trial": 5,
+      "flags": {
+        "commands": 58,
+        "multi_legal": 56
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194716,
+      "trial": 6,
+      "flags": {
+        "commands": 75,
+        "multi_legal": 68
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "seed": 3147194765,
+      "trial": 7,
+      "flags": {
+        "commands": 193,
+        "multi_legal": 180
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194423,
+      "trial": 0,
+      "flags": {
+        "commands": 88,
+        "multi_legal": 80
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194472,
+      "trial": 1,
+      "flags": {
+        "commands": 66,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194521,
+      "trial": 2,
+      "flags": {
+        "commands": 82,
+        "multi_legal": 74
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194570,
+      "trial": 3,
+      "flags": {
+        "commands": 55,
+        "multi_legal": 50
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194619,
+      "trial": 4,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 89
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194668,
+      "trial": 5,
+      "flags": {
+        "commands": 48,
+        "multi_legal": 41
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194717,
+      "trial": 6,
+      "flags": {
+        "commands": 107,
+        "multi_legal": 96
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "seed": 3147194766,
+      "trial": 7,
+      "flags": {
+        "commands": 87,
+        "multi_legal": 81
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194424,
+      "trial": 0,
+      "flags": {
+        "commands": 59,
+        "multi_legal": 52
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194473,
+      "trial": 1,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194522,
+      "trial": 2,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 99,
+        "begin": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194571,
+      "trial": 3,
+      "flags": {
+        "commands": 106,
+        "multi_legal": 98
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194620,
+      "trial": 4,
+      "flags": {
+        "commands": 55,
+        "multi_legal": 48
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194669,
+      "trial": 5,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 96
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194718,
+      "trial": 6,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 99,
+        "begin": 2,
+        "cancel": 2,
+        "immediate_begin_cancel_pairs": 2
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "seed": 3147194767,
+      "trial": 7,
+      "flags": {
+        "commands": 90,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194425,
+      "trial": 0,
+      "flags": {
+        "commands": 87,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194474,
+      "trial": 1,
+      "flags": {
+        "commands": 86,
+        "multi_legal": 72
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194523,
+      "trial": 2,
+      "flags": {
+        "commands": 71,
+        "multi_legal": 59
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194572,
+      "trial": 3,
+      "flags": {
+        "commands": 58,
+        "multi_legal": 50
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194621,
+      "trial": 4,
+      "flags": {
+        "commands": 89,
+        "multi_legal": 84
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194670,
+      "trial": 5,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 76
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194719,
+      "trial": 6,
+      "flags": {
+        "commands": 127,
+        "multi_legal": 112
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "seed": 3147194768,
+      "trial": 7,
+      "flags": {
+        "commands": 151,
+        "multi_legal": 133
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194426,
+      "trial": 0,
+      "flags": {
+        "commands": 75,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194475,
+      "trial": 1,
+      "flags": {
+        "commands": 100,
+        "multi_legal": 95
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194524,
+      "trial": 2,
+      "flags": {
+        "commands": 121,
+        "multi_legal": 110
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194573,
+      "trial": 3,
+      "flags": {
+        "commands": 43,
+        "multi_legal": 37
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194622,
+      "trial": 4,
+      "flags": {
+        "commands": 55,
+        "multi_legal": 49
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194671,
+      "trial": 5,
+      "flags": {
+        "commands": 121,
+        "multi_legal": 111
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194720,
+      "trial": 6,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 65
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "seed": 3147194769,
+      "trial": 7,
+      "flags": {
+        "commands": 118,
+        "multi_legal": 108
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194427,
+      "trial": 0,
+      "flags": {
+        "commands": 80,
+        "multi_legal": 70
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194476,
+      "trial": 1,
+      "flags": {
+        "commands": 114,
+        "multi_legal": 104
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194525,
+      "trial": 2,
+      "flags": {
+        "commands": 111,
+        "multi_legal": 95
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194574,
+      "trial": 3,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 47
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194623,
+      "trial": 4,
+      "flags": {
+        "commands": 97,
+        "multi_legal": 88
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194672,
+      "trial": 5,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 49
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194721,
+      "trial": 6,
+      "flags": {
+        "commands": 141,
+        "multi_legal": 121
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "seed": 3147194770,
+      "trial": 7,
+      "flags": {
+        "commands": 98,
+        "multi_legal": 89
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194428,
+      "trial": 0,
+      "flags": {
+        "commands": 130,
+        "multi_legal": 115
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194477,
+      "trial": 1,
+      "flags": {
+        "commands": 85,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194526,
+      "trial": 2,
+      "flags": {
+        "commands": 151,
+        "multi_legal": 135
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194575,
+      "trial": 3,
+      "flags": {
+        "commands": 69,
+        "multi_legal": 62
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194624,
+      "trial": 4,
+      "flags": {
+        "commands": 99,
+        "multi_legal": 90
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194673,
+      "trial": 5,
+      "flags": {
+        "commands": 85,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194722,
+      "trial": 6,
+      "flags": {
+        "commands": 63,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "seed": 3147194771,
+      "trial": 7,
+      "flags": {
+        "commands": 66,
+        "multi_legal": 60
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194429,
+      "trial": 0,
+      "flags": {
+        "commands": 79,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194478,
+      "trial": 1,
+      "flags": {
+        "commands": 82,
+        "multi_legal": 76
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194527,
+      "trial": 2,
+      "flags": {
+        "commands": 110,
+        "multi_legal": 101
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194576,
+      "trial": 3,
+      "flags": {
+        "commands": 80,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194625,
+      "trial": 4,
+      "flags": {
+        "commands": 72,
+        "multi_legal": 63
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194674,
+      "trial": 5,
+      "flags": {
+        "commands": 111,
+        "multi_legal": 105
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194723,
+      "trial": 6,
+      "flags": {
+        "commands": 93,
+        "multi_legal": 87
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "seed": 3147194772,
+      "trial": 7,
+      "flags": {
+        "commands": 151,
+        "multi_legal": 140
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194430,
+      "trial": 0,
+      "flags": {
+        "commands": 113,
+        "multi_legal": 105
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194479,
+      "trial": 1,
+      "flags": {
+        "commands": 113,
+        "multi_legal": 102
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194528,
+      "trial": 2,
+      "flags": {
+        "commands": 132,
+        "multi_legal": 121
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194577,
+      "trial": 3,
+      "flags": {
+        "commands": 159,
+        "multi_legal": 146
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194626,
+      "trial": 4,
+      "flags": {
+        "commands": 132,
+        "multi_legal": 122
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194675,
+      "trial": 5,
+      "flags": {
+        "commands": 47,
+        "multi_legal": 43
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194724,
+      "trial": 6,
+      "flags": {
+        "commands": 62,
+        "multi_legal": 53
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "seed": 3147194773,
+      "trial": 7,
+      "flags": {
+        "commands": 106,
+        "multi_legal": 99
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194431,
+      "trial": 0,
+      "flags": {
+        "commands": 102,
+        "multi_legal": 96
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194480,
+      "trial": 1,
+      "flags": {
+        "commands": 111,
+        "multi_legal": 103
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194529,
+      "trial": 2,
+      "flags": {
+        "commands": 44,
+        "multi_legal": 39
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194578,
+      "trial": 3,
+      "flags": {
+        "commands": 91,
+        "multi_legal": 85
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194627,
+      "trial": 4,
+      "flags": {
+        "commands": 154,
+        "multi_legal": 145
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194676,
+      "trial": 5,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 99
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194725,
+      "trial": 6,
+      "flags": {
+        "commands": 163,
+        "multi_legal": 154,
+        "begin": 6,
+        "cancel": 6,
+        "immediate_begin_cancel_pairs": 2
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "seed": 3147194774,
+      "trial": 7,
+      "flags": {
+        "commands": 68,
+        "multi_legal": 63
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194432,
+      "trial": 0,
+      "flags": {
+        "commands": 126,
+        "multi_legal": 116
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194481,
+      "trial": 1,
+      "flags": {
+        "commands": 157,
+        "multi_legal": 142
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194530,
+      "trial": 2,
+      "flags": {
+        "commands": 71,
+        "multi_legal": 60
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194579,
+      "trial": 3,
+      "flags": {
+        "commands": 143,
+        "multi_legal": 126
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194628,
+      "trial": 4,
+      "flags": {
+        "commands": 139,
+        "multi_legal": 129
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194677,
+      "trial": 5,
+      "flags": {
+        "commands": 160,
+        "multi_legal": 141
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194726,
+      "trial": 6,
+      "flags": {
+        "commands": 204,
+        "multi_legal": 192
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "seed": 3147194775,
+      "trial": 7,
+      "flags": {
+        "commands": 66,
+        "multi_legal": 55
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194433,
+      "trial": 0,
+      "flags": {
+        "commands": 131,
+        "multi_legal": 114
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194482,
+      "trial": 1,
+      "flags": {
+        "commands": 65,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194531,
+      "trial": 2,
+      "flags": {
+        "commands": 121,
+        "multi_legal": 106
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194580,
+      "trial": 3,
+      "flags": {
+        "commands": 51,
+        "multi_legal": 45
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194629,
+      "trial": 4,
+      "flags": {
+        "commands": 176,
+        "multi_legal": 156
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194678,
+      "trial": 5,
+      "flags": {
+        "commands": 110,
+        "multi_legal": 105
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194727,
+      "trial": 6,
+      "flags": {
+        "commands": 127,
+        "multi_legal": 118
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "seed": 3147194776,
+      "trial": 7,
+      "flags": {
+        "commands": 64,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194434,
+      "trial": 0,
+      "flags": {
+        "commands": 148,
+        "multi_legal": 129
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194483,
+      "trial": 1,
+      "flags": {
+        "commands": 145,
+        "multi_legal": 133
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194532,
+      "trial": 2,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194581,
+      "trial": 3,
+      "flags": {
+        "commands": 84,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194630,
+      "trial": 4,
+      "flags": {
+        "commands": 131,
+        "multi_legal": 116
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194679,
+      "trial": 5,
+      "flags": {
+        "commands": 87,
+        "multi_legal": 80
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194728,
+      "trial": 6,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 99
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "seed": 3147194777,
+      "trial": 7,
+      "flags": {
+        "commands": 91,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194435,
+      "trial": 0,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 88
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194484,
+      "trial": 1,
+      "flags": {
+        "commands": 91,
+        "multi_legal": 80
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194533,
+      "trial": 2,
+      "flags": {
+        "commands": 95,
+        "multi_legal": 87
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194582,
+      "trial": 3,
+      "flags": {
+        "commands": 48,
+        "multi_legal": 43
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194631,
+      "trial": 4,
+      "flags": {
+        "commands": 95,
+        "multi_legal": 89
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194680,
+      "trial": 5,
+      "flags": {
+        "commands": 68,
+        "multi_legal": 60
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194729,
+      "trial": 6,
+      "flags": {
+        "commands": 124,
+        "multi_legal": 119
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "seed": 3147194778,
+      "trial": 7,
+      "flags": {
+        "commands": 121,
+        "multi_legal": 109
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194436,
+      "trial": 0,
+      "flags": {
+        "commands": 104,
+        "multi_legal": 97
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194485,
+      "trial": 1,
+      "flags": {
+        "commands": 63,
+        "multi_legal": 59
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194534,
+      "trial": 2,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194583,
+      "trial": 3,
+      "flags": {
+        "commands": 148,
+        "multi_legal": 137
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194632,
+      "trial": 4,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 90
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194681,
+      "trial": 5,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194730,
+      "trial": 6,
+      "flags": {
+        "commands": 151,
+        "multi_legal": 145
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "seed": 3147194779,
+      "trial": 7,
+      "flags": {
+        "commands": 178,
+        "multi_legal": 154
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194437,
+      "trial": 0,
+      "flags": {
+        "commands": 69,
+        "multi_legal": 65
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194486,
+      "trial": 1,
+      "flags": {
+        "commands": 182,
+        "multi_legal": 167
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194535,
+      "trial": 2,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 101
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194584,
+      "trial": 3,
+      "flags": {
+        "commands": 106,
+        "multi_legal": 94
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194633,
+      "trial": 4,
+      "flags": {
+        "commands": 122,
+        "multi_legal": 114
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194682,
+      "trial": 5,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 66
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194731,
+      "trial": 6,
+      "flags": {
+        "commands": 71,
+        "multi_legal": 68
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "seed": 3147194780,
+      "trial": 7,
+      "flags": {
+        "commands": 125,
+        "multi_legal": 118
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194438,
+      "trial": 0,
+      "flags": {
+        "commands": 110,
+        "multi_legal": 100
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194487,
+      "trial": 1,
+      "flags": {
+        "commands": 138,
+        "multi_legal": 130,
+        "begin": 2,
+        "cancel": 2,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194536,
+      "trial": 2,
+      "flags": {
+        "commands": 158,
+        "multi_legal": 149
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194585,
+      "trial": 3,
+      "flags": {
+        "commands": 142,
+        "multi_legal": 127
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194634,
+      "trial": 4,
+      "flags": {
+        "commands": 190,
+        "multi_legal": 178,
+        "begin": 3,
+        "cancel": 3,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194683,
+      "trial": 5,
+      "flags": {
+        "commands": 103,
+        "multi_legal": 97
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194732,
+      "trial": 6,
+      "flags": {
+        "commands": 115,
+        "multi_legal": 109
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "seed": 3147194781,
+      "trial": 7,
+      "flags": {
+        "commands": 114,
+        "multi_legal": 107
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194439,
+      "trial": 0,
+      "flags": {
+        "commands": 168,
+        "multi_legal": 155
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194488,
+      "trial": 1,
+      "flags": {
+        "commands": 104,
+        "multi_legal": 94
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194537,
+      "trial": 2,
+      "flags": {
+        "commands": 102,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194586,
+      "trial": 3,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 92
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194635,
+      "trial": 4,
+      "flags": {
+        "commands": 139,
+        "multi_legal": 130
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194684,
+      "trial": 5,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 86
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194733,
+      "trial": 6,
+      "flags": {
+        "commands": 175,
+        "multi_legal": 157
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "seed": 3147194782,
+      "trial": 7,
+      "flags": {
+        "commands": 102,
+        "multi_legal": 84
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194440,
+      "trial": 0,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 67
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194489,
+      "trial": 1,
+      "flags": {
+        "commands": 82,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194538,
+      "trial": 2,
+      "flags": {
+        "commands": 46,
+        "multi_legal": 41
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194587,
+      "trial": 3,
+      "flags": {
+        "commands": 90,
+        "multi_legal": 86
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194636,
+      "trial": 4,
+      "flags": {
+        "commands": 80,
+        "multi_legal": 73
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194685,
+      "trial": 5,
+      "flags": {
+        "commands": 83,
+        "multi_legal": 74
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194734,
+      "trial": 6,
+      "flags": {
+        "commands": 141,
+        "multi_legal": 131
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "seed": 3147194783,
+      "trial": 7,
+      "flags": {
+        "commands": 191,
+        "multi_legal": 177
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194441,
+      "trial": 0,
+      "flags": {
+        "commands": 42,
+        "multi_legal": 35
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194490,
+      "trial": 1,
+      "flags": {
+        "commands": 91,
+        "multi_legal": 78,
+        "begin": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194539,
+      "trial": 2,
+      "flags": {
+        "commands": 72,
+        "multi_legal": 66
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194588,
+      "trial": 3,
+      "flags": {
+        "commands": 132,
+        "multi_legal": 112
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194637,
+      "trial": 4,
+      "flags": {
+        "commands": 59,
+        "multi_legal": 53
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194686,
+      "trial": 5,
+      "flags": {
+        "commands": 55,
+        "multi_legal": 49
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194735,
+      "trial": 6,
+      "flags": {
+        "commands": 128,
+        "multi_legal": 124
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "seed": 3147194784,
+      "trial": 7,
+      "flags": {
+        "commands": 100,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194442,
+      "trial": 0,
+      "flags": {
+        "commands": 90,
+        "multi_legal": 84
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194491,
+      "trial": 1,
+      "flags": {
+        "commands": 97,
+        "multi_legal": 87
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194540,
+      "trial": 2,
+      "flags": {
+        "commands": 88,
+        "multi_legal": 82
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194589,
+      "trial": 3,
+      "flags": {
+        "commands": 98,
+        "multi_legal": 96
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194638,
+      "trial": 4,
+      "flags": {
+        "commands": 118,
+        "multi_legal": 108
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194687,
+      "trial": 5,
+      "flags": {
+        "commands": 102,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194736,
+      "trial": 6,
+      "flags": {
+        "commands": 115,
+        "multi_legal": 106
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "seed": 3147194785,
+      "trial": 7,
+      "flags": {
+        "commands": 92,
+        "multi_legal": 86
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194443,
+      "trial": 0,
+      "flags": {
+        "commands": 57,
+        "multi_legal": 51
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194492,
+      "trial": 1,
+      "flags": {
+        "commands": 129,
+        "multi_legal": 120
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194541,
+      "trial": 2,
+      "flags": {
+        "commands": 35,
+        "multi_legal": 31,
+        "begin": 1,
+        "cancel": 1,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194590,
+      "trial": 3,
+      "flags": {
+        "commands": 128,
+        "multi_legal": 120
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194639,
+      "trial": 4,
+      "flags": {
+        "commands": 172,
+        "multi_legal": 156
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194688,
+      "trial": 5,
+      "flags": {
+        "commands": 52,
+        "multi_legal": 44
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194737,
+      "trial": 6,
+      "flags": {
+        "commands": 57,
+        "multi_legal": 51
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "seed": 3147194786,
+      "trial": 7,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 67,
+        "begin": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194444,
+      "trial": 0,
+      "flags": {
+        "commands": 148,
+        "multi_legal": 135
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194493,
+      "trial": 1,
+      "flags": {
+        "commands": 84,
+        "multi_legal": 78
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194542,
+      "trial": 2,
+      "flags": {
+        "commands": 148,
+        "multi_legal": 140,
+        "begin": 1,
+        "cancel": 1,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194591,
+      "trial": 3,
+      "flags": {
+        "commands": 80,
+        "multi_legal": 74
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194640,
+      "trial": 4,
+      "flags": {
+        "commands": 118,
+        "multi_legal": 110
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194689,
+      "trial": 5,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194738,
+      "trial": 6,
+      "flags": {
+        "commands": 94,
+        "multi_legal": 85
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "seed": 3147194787,
+      "trial": 7,
+      "flags": {
+        "commands": 85,
+        "multi_legal": 77
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194445,
+      "trial": 0,
+      "flags": {
+        "commands": 50,
+        "multi_legal": 46
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194494,
+      "trial": 1,
+      "flags": {
+        "commands": 98,
+        "multi_legal": 91
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194543,
+      "trial": 2,
+      "flags": {
+        "commands": 121,
+        "multi_legal": 114
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194592,
+      "trial": 3,
+      "flags": {
+        "commands": 46,
+        "multi_legal": 40
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194641,
+      "trial": 4,
+      "flags": {
+        "commands": 154,
+        "multi_legal": 146,
+        "begin": 3,
+        "cancel": 3,
+        "immediate_begin_cancel_pairs": 3
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194690,
+      "trial": 5,
+      "flags": {
+        "commands": 129,
+        "multi_legal": 120
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194739,
+      "trial": 6,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 78,
+        "begin": 1,
+        "cancel": 1,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "seed": 3147194788,
+      "trial": 7,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 76,
+        "begin": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194446,
+      "trial": 0,
+      "flags": {
+        "commands": 89,
+        "multi_legal": 84
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194495,
+      "trial": 1,
+      "flags": {
+        "commands": 93,
+        "multi_legal": 88
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194544,
+      "trial": 2,
+      "flags": {
+        "commands": 70,
+        "multi_legal": 63
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194593,
+      "trial": 3,
+      "flags": {
+        "commands": 69,
+        "multi_legal": 62
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194642,
+      "trial": 4,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194691,
+      "trial": 5,
+      "flags": {
+        "commands": 116,
+        "multi_legal": 106
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194740,
+      "trial": 6,
+      "flags": {
+        "commands": 91,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "seed": 3147194789,
+      "trial": 7,
+      "flags": {
+        "commands": 180,
+        "multi_legal": 169,
+        "begin": 1,
+        "cancel": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194447,
+      "trial": 0,
+      "flags": {
+        "commands": 130,
+        "multi_legal": 115
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194496,
+      "trial": 1,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 93,
+        "begin": 1,
+        "cancel": 1,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194545,
+      "trial": 2,
+      "flags": {
+        "commands": 100,
+        "multi_legal": 91
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194594,
+      "trial": 3,
+      "flags": {
+        "commands": 119,
+        "multi_legal": 114,
+        "begin": 1,
+        "cancel": 1,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194643,
+      "trial": 4,
+      "flags": {
+        "commands": 59,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194692,
+      "trial": 5,
+      "flags": {
+        "commands": 68,
+        "multi_legal": 63
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194741,
+      "trial": 6,
+      "flags": {
+        "commands": 71,
+        "multi_legal": 65
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "seed": 3147194790,
+      "trial": 7,
+      "flags": {
+        "commands": 52,
+        "multi_legal": 46
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194448,
+      "trial": 0,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194497,
+      "trial": 1,
+      "flags": {
+        "commands": 110,
+        "multi_legal": 101
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194546,
+      "trial": 2,
+      "flags": {
+        "commands": 87,
+        "multi_legal": 81
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194595,
+      "trial": 3,
+      "flags": {
+        "commands": 134,
+        "multi_legal": 126
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194644,
+      "trial": 4,
+      "flags": {
+        "commands": 70,
+        "multi_legal": 60
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194693,
+      "trial": 5,
+      "flags": {
+        "commands": 85,
+        "multi_legal": 79
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194742,
+      "trial": 6,
+      "flags": {
+        "commands": 71,
+        "multi_legal": 64
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "seed": 3147194791,
+      "trial": 7,
+      "flags": {
+        "commands": 148,
+        "multi_legal": 137
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194449,
+      "trial": 0,
+      "flags": {
+        "commands": 99,
+        "multi_legal": 93
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194498,
+      "trial": 1,
+      "flags": {
+        "commands": 50,
+        "multi_legal": 43
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194547,
+      "trial": 2,
+      "flags": {
+        "commands": 135,
+        "multi_legal": 122
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194596,
+      "trial": 3,
+      "flags": {
+        "commands": 115,
+        "multi_legal": 102
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194645,
+      "trial": 4,
+      "flags": {
+        "commands": 103,
+        "multi_legal": 94
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194694,
+      "trial": 5,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194743,
+      "trial": 6,
+      "flags": {
+        "commands": 42,
+        "multi_legal": 37
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "seed": 3147194792,
+      "trial": 7,
+      "flags": {
+        "commands": 93,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194450,
+      "trial": 0,
+      "flags": {
+        "commands": 100,
+        "multi_legal": 94
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194499,
+      "trial": 1,
+      "flags": {
+        "commands": 119,
+        "multi_legal": 108
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194548,
+      "trial": 2,
+      "flags": {
+        "commands": 126,
+        "multi_legal": 119
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194597,
+      "trial": 3,
+      "flags": {
+        "commands": 101,
+        "multi_legal": 91
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194646,
+      "trial": 4,
+      "flags": {
+        "commands": 48,
+        "multi_legal": 40
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194695,
+      "trial": 5,
+      "flags": {
+        "commands": 105,
+        "multi_legal": 94
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194744,
+      "trial": 6,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 72
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "seed": 3147194793,
+      "trial": 7,
+      "flags": {
+        "commands": 119,
+        "multi_legal": 103
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194451,
+      "trial": 0,
+      "flags": {
+        "commands": 108,
+        "multi_legal": 97
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194500,
+      "trial": 1,
+      "flags": {
+        "commands": 108,
+        "multi_legal": 100
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194549,
+      "trial": 2,
+      "flags": {
+        "commands": 115,
+        "multi_legal": 104
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194598,
+      "trial": 3,
+      "flags": {
+        "commands": 107,
+        "multi_legal": 94
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194647,
+      "trial": 4,
+      "flags": {
+        "commands": 96,
+        "multi_legal": 91
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194696,
+      "trial": 5,
+      "flags": {
+        "commands": 125,
+        "multi_legal": 114
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194745,
+      "trial": 6,
+      "flags": {
+        "commands": 166,
+        "multi_legal": 147
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "seed": 3147194794,
+      "trial": 7,
+      "flags": {
+        "commands": 119,
+        "multi_legal": 107
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194452,
+      "trial": 0,
+      "flags": {
+        "commands": 114,
+        "multi_legal": 104,
+        "begin": 3,
+        "cancel": 2,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194501,
+      "trial": 1,
+      "flags": {
+        "commands": 104,
+        "multi_legal": 96
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194550,
+      "trial": 2,
+      "flags": {
+        "commands": 150,
+        "multi_legal": 138
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194599,
+      "trial": 3,
+      "flags": {
+        "commands": 68,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194648,
+      "trial": 4,
+      "flags": {
+        "commands": 136,
+        "multi_legal": 125
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194697,
+      "trial": 5,
+      "flags": {
+        "commands": 110,
+        "multi_legal": 103
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194746,
+      "trial": 6,
+      "flags": {
+        "commands": 83,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "seed": 3147194795,
+      "trial": 7,
+      "flags": {
+        "commands": 50,
+        "multi_legal": 43
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194453,
+      "trial": 0,
+      "flags": {
+        "commands": 120,
+        "multi_legal": 108
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194502,
+      "trial": 1,
+      "flags": {
+        "commands": 50,
+        "multi_legal": 44
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194551,
+      "trial": 2,
+      "flags": {
+        "commands": 83,
+        "multi_legal": 74
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194600,
+      "trial": 3,
+      "flags": {
+        "commands": 140,
+        "multi_legal": 130
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194649,
+      "trial": 4,
+      "flags": {
+        "commands": 71,
+        "multi_legal": 60
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194698,
+      "trial": 5,
+      "flags": {
+        "commands": 70,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194747,
+      "trial": 6,
+      "flags": {
+        "commands": 109,
+        "multi_legal": 99
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "seed": 3147194796,
+      "trial": 7,
+      "flags": {
+        "commands": 149,
+        "multi_legal": 139
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194454,
+      "trial": 0,
+      "flags": {
+        "commands": 46,
+        "multi_legal": 39
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194503,
+      "trial": 1,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 46
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194552,
+      "trial": 2,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 49
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194601,
+      "trial": 3,
+      "flags": {
+        "commands": 66,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194650,
+      "trial": 4,
+      "flags": {
+        "commands": 69,
+        "multi_legal": 66
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194699,
+      "trial": 5,
+      "flags": {
+        "commands": 52,
+        "multi_legal": 47
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194748,
+      "trial": 6,
+      "flags": {
+        "commands": 41,
+        "multi_legal": 36
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "seed": 3147194797,
+      "trial": 7,
+      "flags": {
+        "commands": 44,
+        "multi_legal": 37
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194455,
+      "trial": 0,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 66
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194504,
+      "trial": 1,
+      "flags": {
+        "commands": 79,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194553,
+      "trial": 2,
+      "flags": {
+        "commands": 56,
+        "multi_legal": 52
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194602,
+      "trial": 3,
+      "flags": {
+        "commands": 105,
+        "multi_legal": 98
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194651,
+      "trial": 4,
+      "flags": {
+        "commands": 75,
+        "multi_legal": 65
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194700,
+      "trial": 5,
+      "flags": {
+        "commands": 59,
+        "multi_legal": 54
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194749,
+      "trial": 6,
+      "flags": {
+        "commands": 51,
+        "multi_legal": 47
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 0,
+      "seed": 3147194798,
+      "trial": 7,
+      "flags": {
+        "commands": 62,
+        "multi_legal": 56
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194456,
+      "trial": 0,
+      "flags": {
+        "commands": 89,
+        "multi_legal": 79
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194505,
+      "trial": 1,
+      "flags": {
+        "commands": 116,
+        "multi_legal": 107
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194554,
+      "trial": 2,
+      "flags": {
+        "commands": 76,
+        "multi_legal": 67
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194603,
+      "trial": 3,
+      "flags": {
+        "commands": 85,
+        "multi_legal": 77
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194652,
+      "trial": 4,
+      "flags": {
+        "commands": 113,
+        "multi_legal": 102
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194701,
+      "trial": 5,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 68
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194750,
+      "trial": 6,
+      "flags": {
+        "commands": 70,
+        "multi_legal": 65
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "seed": 3147194799,
+      "trial": 7,
+      "flags": {
+        "commands": 57,
+        "multi_legal": 51
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194457,
+      "trial": 0,
+      "flags": {
+        "commands": 121,
+        "multi_legal": 110
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194506,
+      "trial": 1,
+      "flags": {
+        "commands": 64,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194555,
+      "trial": 2,
+      "flags": {
+        "commands": 64,
+        "multi_legal": 57
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194604,
+      "trial": 3,
+      "flags": {
+        "commands": 74,
+        "multi_legal": 66
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194653,
+      "trial": 4,
+      "flags": {
+        "commands": 84,
+        "multi_legal": 77
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194702,
+      "trial": 5,
+      "flags": {
+        "commands": 100,
+        "multi_legal": 89
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194751,
+      "trial": 6,
+      "flags": {
+        "commands": 189,
+        "multi_legal": 177
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "seed": 3147194800,
+      "trial": 7,
+      "flags": {
+        "commands": 45,
+        "multi_legal": 41
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194458,
+      "trial": 0,
+      "flags": {
+        "commands": 61,
+        "multi_legal": 54
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194507,
+      "trial": 1,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 68
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194556,
+      "trial": 2,
+      "flags": {
+        "commands": 137,
+        "multi_legal": 123
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194605,
+      "trial": 3,
+      "flags": {
+        "commands": 112,
+        "multi_legal": 99
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194654,
+      "trial": 4,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 61
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194703,
+      "trial": 5,
+      "flags": {
+        "commands": 137,
+        "multi_legal": 127
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194752,
+      "trial": 6,
+      "flags": {
+        "commands": 49,
+        "multi_legal": 41
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "seed": 3147194801,
+      "trial": 7,
+      "flags": {
+        "commands": 107,
+        "multi_legal": 102
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194459,
+      "trial": 0,
+      "flags": {
+        "commands": 119,
+        "multi_legal": 113
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194508,
+      "trial": 1,
+      "flags": {
+        "commands": 93,
+        "multi_legal": 88
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194557,
+      "trial": 2,
+      "flags": {
+        "commands": 58,
+        "multi_legal": 54
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194606,
+      "trial": 3,
+      "flags": {
+        "commands": 79,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194655,
+      "trial": 4,
+      "flags": {
+        "commands": 148,
+        "multi_legal": 134,
+        "begin": 3,
+        "cancel": 2,
+        "immediate_begin_cancel_pairs": 1
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194704,
+      "trial": 5,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 70
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194753,
+      "trial": 6,
+      "flags": {
+        "commands": 69,
+        "multi_legal": 64
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "seed": 3147194802,
+      "trial": 7,
+      "flags": {
+        "commands": 81,
+        "multi_legal": 77
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194460,
+      "trial": 0,
+      "flags": {
+        "commands": 67,
+        "multi_legal": 63
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194509,
+      "trial": 1,
+      "flags": {
+        "commands": 79,
+        "multi_legal": 72
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194558,
+      "trial": 2,
+      "flags": {
+        "commands": 142,
+        "multi_legal": 127
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194607,
+      "trial": 3,
+      "flags": {
+        "commands": 54,
+        "multi_legal": 49
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194656,
+      "trial": 4,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194705,
+      "trial": 5,
+      "flags": {
+        "commands": 53,
+        "multi_legal": 46
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194754,
+      "trial": 6,
+      "flags": {
+        "commands": 78,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "seed": 3147194803,
+      "trial": 7,
+      "flags": {
+        "commands": 94,
+        "multi_legal": 87
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194461,
+      "trial": 0,
+      "flags": {
+        "commands": 63,
+        "multi_legal": 60
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194510,
+      "trial": 1,
+      "flags": {
+        "commands": 139,
+        "multi_legal": 131
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194559,
+      "trial": 2,
+      "flags": {
+        "commands": 73,
+        "multi_legal": 69
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194608,
+      "trial": 3,
+      "flags": {
+        "commands": 110,
+        "multi_legal": 98
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194657,
+      "trial": 4,
+      "flags": {
+        "commands": 90,
+        "multi_legal": 83
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194706,
+      "trial": 5,
+      "flags": {
+        "commands": 64,
+        "multi_legal": 58
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194755,
+      "trial": 6,
+      "flags": {
+        "commands": 84,
+        "multi_legal": 75
+      },
+      "truncated": false,
+      "terminal_winner": 1,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "seed": 3147194804,
+      "trial": 7,
+      "flags": {
+        "commands": 77,
+        "multi_legal": 71
+      },
+      "truncated": false,
+      "terminal_winner": 0,
+      "repeated_pairs_by_seat": [
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "All eight finished or natively truncated episodes per ordered pair, following the saved sampled trajectories including repeated actions. Both commands count for a begin immediately cancelled by the same player. An exact repeat additionally requires the same earlier immediate cancellation to return to the same full 2,988-byte view and legal mask. This deliberately conservative definition ignores repeats with a changed history window."
+}

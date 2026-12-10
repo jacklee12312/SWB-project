@@ -1,0 +1,121 @@
+{
+  "checkpoint": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+  "data": "6b548ff3673f677a3335c877d3a05d7ce115801c45ad43a2253ce59339be3020",
+  "complete": true,
+  "results": [
+    {
+      "mode": "masked",
+      "seed": 41,
+      "steps": 300,
+      "selected_step": 135,
+      "initial": {
+        "bce": 0.6970517039299011,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "validation_bce": 0.6931572556495667,
+      "heldout": {
+        "bce": 0.6931586265563965,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "trainable": 5185
+    },
+    {
+      "mode": "visible",
+      "seed": 41,
+      "steps": 300,
+      "selected_step": 285,
+      "initial": {
+        "bce": 0.6970517039299011,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "validation_bce": 0.11113732308149338,
+      "heldout": {
+        "bce": 0.12851589918136597,
+        "accuracy": 0.9722222089767456,
+        "pair_correct": 1.0
+      },
+      "trainable": 5185
+    },
+    {
+      "mode": "masked",
+      "seed": 73,
+      "steps": 300,
+      "selected_step": 165,
+      "initial": {
+        "bce": 0.6932712197303772,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "validation_bce": 0.6931493878364563,
+      "heldout": {
+        "bce": 0.6931492686271667,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "trainable": 5185
+    },
+    {
+      "mode": "visible",
+      "seed": 73,
+      "steps": 300,
+      "selected_step": 300,
+      "initial": {
+        "bce": 0.6932712197303772,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "validation_bce": 0.16021610796451569,
+      "heldout": {
+        "bce": 0.186021625995636,
+        "accuracy": 0.9027777910232544,
+        "pair_correct": 1.0
+      },
+      "trainable": 5185
+    },
+    {
+      "mode": "masked",
+      "seed": 107,
+      "steps": 300,
+      "selected_step": 270,
+      "initial": {
+        "bce": 0.6952193975448608,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "validation_bce": 0.6931484937667847,
+      "heldout": {
+        "bce": 0.6931482553482056,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "trainable": 5185
+    },
+    {
+      "mode": "visible",
+      "seed": 107,
+      "steps": 300,
+      "selected_step": 300,
+      "initial": {
+        "bce": 0.6952193975448608,
+        "accuracy": 0.5,
+        "pair_correct": 0.0
+      },
+      "validation_bce": 0.18690156936645508,
+      "heldout": {
+        "bce": 0.19043222069740295,
+        "accuracy": 0.9027777910232544,
+        "pair_correct": 0.9444444179534912
+      },
+      "trainable": 5185
+    }
+  ],
+  "train_pairs": 108,
+  "val_pairs": 36,
+  "test_pairs": 36,
+  "train_groups": 54,
+  "test_groups": 18,
+  "task": "Frozen Tiny trunk, balanced mirrored cases, read out which Last Words occupied the free hand slot. Both arms have the same parameter shapes. Partition by scenario before pairing."
+}

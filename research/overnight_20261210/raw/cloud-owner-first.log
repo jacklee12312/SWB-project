@@ -1,0 +1,9 @@
+Verified release swb-research-1209-124425 {'utc': '2026-12-09T12:44:48.291478+00:00', 'balance': 199.93562452878206, 'rate': 0.0, 'active': 0} total CU 0.0
+Traceback (most recent call last):
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 206, in <module>
+    else:owner(args)
+         ~~~~~^^^^^^
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 179, in owner
+    if json.loads((out/"finish.json").read_text())["code"]:raise ChildProcessError("See collected work.log")
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ChildProcessError: See collected work.log

@@ -1,0 +1,348 @@
+{
+  "bank": "813671f5055ecee75888a7c1f0fc609f92b4eecad524954a28f57a2d8e5d1ea0",
+  "weights": "dca4c50800c6ebefbdafbc05fa9db97c57abf61d5ac7068ea15301e47bb3aaa0",
+  "torch": "2.5.1+cu121",
+  "splits": [
+    5360,
+    1807,
+    1735
+  ],
+  "heldout_games": 132,
+  "subsets": {
+    "all": {
+      "rows": 1735,
+      "target_entropy": 0.10630163550376892
+    },
+    "nonempty": {
+      "rows": 1213,
+      "target_entropy": 0.152047261595726
+    },
+    "recent_changes_rule": {
+      "rows": 761,
+      "target_entropy": 0.23324817419052124
+    }
+  },
+  "learned": {
+    "recent24_GRU": [
+      {
+        "seed": 217,
+        "selected_epoch": 27,
+        "development_ce": 1.0883700847625732,
+        "parameters": 23552,
+        "test": {
+          "all": {
+            "ce": 1.1535289287567139,
+            "tv": 0.5030303001403809,
+            "brier": 0.477780282497406
+          },
+          "nonempty": {
+            "ce": 1.3956505060195923,
+            "tv": 0.5321459770202637,
+            "brier": 0.5745365619659424
+          },
+          "recent_changes_rule": {
+            "ce": 2.130887031555176,
+            "tv": 0.7737374901771545,
+            "brier": 0.8945621848106384
+          }
+        }
+      },
+      {
+        "seed": 607,
+        "selected_epoch": 27,
+        "development_ce": 1.0866641998291016,
+        "parameters": 23552,
+        "test": {
+          "all": {
+            "ce": 1.1530030965805054,
+            "tv": 0.5056517720222473,
+            "brier": 0.4758886396884918
+          },
+          "nonempty": {
+            "ce": 1.3733570575714111,
+            "tv": 0.5240339636802673,
+            "brier": 0.5576820969581604
+          },
+          "recent_changes_rule": {
+            "ce": 2.1044235229492188,
+            "tv": 0.7663339972496033,
+            "brier": 0.8703786730766296
+          }
+        }
+      },
+      {
+        "seed": 907,
+        "selected_epoch": 27,
+        "development_ce": 1.0875401496887207,
+        "parameters": 23552,
+        "test": {
+          "all": {
+            "ce": 1.1467766761779785,
+            "tv": 0.5085726976394653,
+            "brier": 0.47491753101348877
+          },
+          "nonempty": {
+            "ce": 1.3610411882400513,
+            "tv": 0.5271525979042053,
+            "brier": 0.5563432574272156
+          },
+          "recent_changes_rule": {
+            "ce": 2.0775976181030273,
+            "tv": 0.7668344974517822,
+            "brier": 0.8670189380645752
+          }
+        }
+      }
+    ],
+    "full_GRU": [
+      {
+        "seed": 217,
+        "selected_epoch": 36,
+        "development_ce": 0.11092408746480942,
+        "parameters": 23552,
+        "test": {
+          "all": {
+            "ce": 0.13460713624954224,
+            "tv": 0.011468612588942051,
+            "brier": 0.004073688294738531
+          },
+          "nonempty": {
+            "ce": 0.19247084856033325,
+            "tv": 0.016341185197234154,
+            "brier": 0.005826739594340324
+          },
+          "recent_changes_rule": {
+            "ce": 0.2972618341445923,
+            "tv": 0.025074375793337822,
+            "brier": 0.00908020418137312
+          }
+        }
+      },
+      {
+        "seed": 607,
+        "selected_epoch": 35,
+        "development_ce": 0.11113747209310532,
+        "parameters": 23552,
+        "test": {
+          "all": {
+            "ce": 0.13950061798095703,
+            "tv": 0.012231344357132912,
+            "brier": 0.0045388247817754745
+          },
+          "nonempty": {
+            "ce": 0.19946914911270142,
+            "tv": 0.01743105798959732,
+            "brier": 0.006492041517049074
+          },
+          "recent_changes_rule": {
+            "ce": 0.3071857988834381,
+            "tv": 0.025625942274928093,
+            "brier": 0.00921274721622467
+          }
+        }
+      },
+      {
+        "seed": 907,
+        "selected_epoch": 35,
+        "development_ce": 0.11287946254014969,
+        "parameters": 23552,
+        "test": {
+          "all": {
+            "ce": 0.14686226844787598,
+            "tv": 0.018017061054706573,
+            "brier": 0.01039433479309082
+          },
+          "nonempty": {
+            "ce": 0.20998607575893402,
+            "tv": 0.025693900883197784,
+            "brier": 0.014867394231259823
+          },
+          "recent_changes_rule": {
+            "ce": 0.3217187225818634,
+            "tv": 0.037912964820861816,
+            "brier": 0.02150827646255493
+          }
+        }
+      }
+    ],
+    "native_register_DeepSets": [
+      {
+        "seed": 217,
+        "selected_epoch": 35,
+        "development_ce": 0.11031368374824524,
+        "parameters": 23792,
+        "test": {
+          "all": {
+            "ce": 0.13847936689853668,
+            "tv": 0.005815144162625074,
+            "brier": 0.001419126521795988
+          },
+          "nonempty": {
+            "ce": 0.19795989990234375,
+            "tv": 0.008205209858715534,
+            "brier": 0.0020297954324632883
+          },
+          "recent_changes_rule": {
+            "ce": 0.306230753660202,
+            "tv": 0.012705076485872269,
+            "brier": 0.0032241209410130978
+          }
+        }
+      },
+      {
+        "seed": 607,
+        "selected_epoch": 36,
+        "development_ce": 0.11040043085813522,
+        "parameters": 23792,
+        "test": {
+          "all": {
+            "ce": 0.13776016235351562,
+            "tv": 0.006936818826943636,
+            "brier": 0.0019954959861934185
+          },
+          "nonempty": {
+            "ce": 0.19692382216453552,
+            "tv": 0.009802195243537426,
+            "brier": 0.0028541930951178074
+          },
+          "recent_changes_rule": {
+            "ce": 0.3045636713504791,
+            "tv": 0.015302716754376888,
+            "brier": 0.004546464886516333
+          }
+        }
+      },
+      {
+        "seed": 907,
+        "selected_epoch": 36,
+        "development_ce": 0.11071775108575821,
+        "parameters": 23792,
+        "test": {
+          "all": {
+            "ce": 0.14442576467990875,
+            "tv": 0.009223493747413158,
+            "brier": 0.002741717966273427
+          },
+          "nonempty": {
+            "ce": 0.20646162331104279,
+            "tv": 0.013076645322144032,
+            "brier": 0.003921546041965485
+          },
+          "recent_changes_rule": {
+            "ce": 0.3193843364715576,
+            "tv": 0.019532427191734314,
+            "brier": 0.00588031904771924
+          }
+        }
+      }
+    ]
+  },
+  "exact_register": {
+    "all": {
+      "ce": 0.10630163550376892,
+      "tv": 0.0,
+      "brier": 0.0
+    },
+    "nonempty": {
+      "ce": 0.152047261595726,
+      "tv": 0.0,
+      "brier": 0.0
+    },
+    "recent_changes_rule": {
+      "ce": 0.23324817419052124,
+      "tv": 0.0,
+      "brier": 0.0
+    }
+  },
+  "paired_mean_seed_ce": {
+    "full_GRU_minus_recent24_GRU": {
+      "all": {
+        "difference": -1.0107795000076294,
+        "paired_95": [
+          -1.1243950864205614,
+          -0.9046852998330894
+        ],
+        "games": 132,
+        "opportunities": 1735
+      },
+      "nonempty": {
+        "difference": -1.1760410070419312,
+        "paired_95": [
+          -1.3256209921223445,
+          -1.0400225701597638
+        ],
+        "games": 112,
+        "opportunities": 1213
+      },
+      "recent_changes_rule": {
+        "difference": -1.7955806255340576,
+        "paired_95": [
+          -1.9630614734691434,
+          -1.644815221570175
+        ],
+        "games": 99,
+        "opportunities": 761
+      }
+    },
+    "native_register_DeepSets_minus_full_GRU": {
+      "all": {
+        "difference": -0.00010158253280678764,
+        "paired_95": [
+          -0.008660874889864832,
+          0.009242630072688302
+        ],
+        "games": 132,
+        "opportunities": 1735
+      },
+      "nonempty": {
+        "difference": -0.00019358094141352922,
+        "paired_95": [
+          -0.012272474238091038,
+          0.012641529455631757
+        ],
+        "games": 112,
+        "opportunities": 1213
+      },
+      "recent_changes_rule": {
+        "difference": 0.0013374596601352096,
+        "paired_95": [
+          -0.0160787964253046,
+          0.02320230054576404
+        ],
+        "games": 99,
+        "opportunities": 761
+      }
+    },
+    "native_register_exact_minus_full_GRU": {
+      "all": {
+        "difference": -0.034021709114313126,
+        "paired_95": [
+          -0.07096936316201766,
+          -0.006795062743238664
+        ],
+        "games": 132,
+        "opportunities": 1735
+      },
+      "nonempty": {
+        "difference": -0.04859475791454315,
+        "paired_95": [
+          -0.10000537022122463,
+          -0.00967821626377867
+        ],
+        "games": 112,
+        "opportunities": 1213
+      },
+      "recent_changes_rule": {
+        "difference": -0.07547394931316376,
+        "paired_95": [
+          -0.1627900838240059,
+          -0.013550783218896651
+        ],
+        "games": 99,
+        "opportunities": 761
+      }
+    }
+  },
+  "exact_rows_matching": 1735,
+  "scope": "Rules research readout of actual legal opportunities. Exact is a zero-parameter public registered rule, CE includes intrinsic entropy of randomized card selection. Full vs recent GRU have identical parameters and seed. DeepSets has its own reported parameter count. Intervals resample held-out games, conditional on these three fit seeds. No neural-policy win rate is measured."
+}

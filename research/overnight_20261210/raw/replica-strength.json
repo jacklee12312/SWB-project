@@ -1,0 +1,41 @@
+{
+  "complete": false,
+  "rows": {
+    "647": {
+      "score": 0.5,
+      "ci": [
+        0.4575892857142857,
+        0.546875
+      ],
+      "games": 224,
+      "wins": 109,
+      "draws": 6,
+      "source": "independent-strength-647.json"
+    },
+    "983": {
+      "score": 0.5,
+      "ci": [
+        0.45982142857142855,
+        0.5424107142857143
+      ],
+      "games": 224,
+      "wins": 111,
+      "draws": 2,
+      "source": "independent-strength-983.json"
+    }
+  },
+  "design_sha": "6dbebf98835cf368ffb57139de2b8b2990f2bb1dfb69c6ca8c04e13bd82be36b",
+  "same_reference_983_minus_647": {
+    "games": 224,
+    "opportunity_pairs": 112,
+    "score_parent": 0.5,
+    "score_later": 0.5,
+    "delta": 0.0,
+    "paired_95": [
+      -0.05357142857142857,
+      0.05580357142857143
+    ],
+    "improved": 26,
+    "declined": 26
+  }
+}

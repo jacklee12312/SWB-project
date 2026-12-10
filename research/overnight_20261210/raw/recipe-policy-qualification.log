@@ -1,0 +1,17 @@
+1 2.3 -0.0342
+2 2.3 -0.0096
+3 2.4 -0.0098
+finished 2.3
+1 2.3 -0.0342
+finished 2.3
+2 2.3 -0.0096
+3 2.4 -0.0098
+finished 2.3
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\verify_recipe_policy.py", line 57, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\SWB project\research\overnight_20261210\verify_recipe_policy.py", line 44, in main
+    for k in ("spec","model","opt","env","torch_cpu","pool","optimizer_steps"):assert same(a[k],b[k]),(mode,k)
+                                                                                           ~^^^
+KeyError: 'opt'

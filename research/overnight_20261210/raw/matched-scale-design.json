@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-09T22:54:16.488266+00:00",
+  "native": "683fd255112734783ffbd567e6f126332eb219b0a27c672cbab4037baf8f13ac",
+  "eligibility": "1M and 6M frozen now; 8M only if both precise checkpoints exist by 07:55 Beijing.",
+  "pairs": {
+    "1M": [
+      "raw\\swb-research-1209-143502\\results\\study-remaining\\update-0000128.pt",
+      "raw\\tiny-1m-local\\update-0001024.pt"
+    ],
+    "6M": [
+      "raw\\swb-research-1209-170728\\results\\scale-learn\\update-0000736.pt",
+      "raw\\tiny-extended\\update-0005888.pt"
+    ],
+    "8M": [
+      "raw\\swb-research-1209-170728\\results\\scale-learn\\update-0000992.pt",
+      "raw\\tiny-extended\\update-0007936.pt"
+    ]
+  },
+  "protocol": "Each Small vs each contemporaneous Tiny at exactly equal total environment decisions. Four common seeds per unordered deck pairing, both seat assignments on fixed newest native, greedy and categorical(T=1). Caller is always Small. Draw or truncation half. Within-matchup paired chance intervals are conditional on this one trajectory per configuration. Architectures, optimizer batches, earlier engines, history and precision may differ. This tests deployed configurations, not a size-only causal effect."
+}

@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "parent": "raw/swb-research-1209-170728/results/scale-learn/update-0001221.pt",
+  "parent_sha256": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "inherited_exposure": 10002432,
+  "old_optimizer_steps": 39072,
+  "fresh_decisions": 384,
+  "new_optimizer_steps": 24,
+  "fresh_environment_count": 16,
+  "preserved_all_model_tensors": true,
+  "reset_optimizer_and_inflight_positions": true,
+  "exact_cpu_continuation": true,
+  "matched": [
+    "model",
+    "optimizer",
+    "pool",
+    "spec",
+    "env",
+    "assignment",
+    "learner_seat",
+    "torch_cpu",
+    "python_random",
+    "np_generator"
+  ],
+  "early_rejections": [
+    "wrong source digest on full resume",
+    "different public rule query vocabulary",
+    "simultaneous resume and weights-only initialization"
+  ],
+  "engine_source": "6eab7c2e431217deba877af842c2adaaef051d7c03a11dc1f3d1fedee55d0c72",
+  "actor_max_weight_change": 0.000994943082332611,
+  "checkpoint": "raw/migration-10m-v9-resumed/update-0000003.pt",
+  "checkpoint_sha256": "659135ea6d2a248f7f1fa9b7b9a8488109c6c49065680c21b2580d1196615558",
+  "training_code": "e04a2d4a9fed803ddc16db102460889375e656a2f550fa753a2c02b03cf82252",
+  "scope": "FP32 CPU, fresh legal games under v9 engine, policy retains its v4b 2816B model projection. Three genuine PPO updates with environment rewards and GAE. The new run has its own 384-decision coordinate. No CUDA bitwise parity or strength change claimed."
+}

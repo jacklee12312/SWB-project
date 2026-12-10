@@ -1,0 +1,45 @@
+{
+  "commit": "74878feef314585db86ca7cab60078d239629ab8",
+  "worktree_count": 18,
+  "rows": {
+    "test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays": "still_failed",
+    "test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal": "skipped_without_assets",
+    "test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked": "still_failed",
+    "test_training_speed_stage_2_6.TrainingSpeedStage26AcceptanceTests.test_saved_acceptance_report_is_current_and_passed": "still_failed",
+    "test_training_speed_stage_2_6.TrainingSpeedStage26BCompile001Tests.test_saved_compile_gate_distinguishes_failures": "still_failed",
+    "test_training_speed_stage_2_7.TrainingSpeedStage27APaddedCompute001Tests.test_saved_gate_reclassifies_fast_but_drifting_candidate": "still_failed",
+    "test_training_speed_stage_2_7.TrainingSpeedStage27BLearnerAmp001Tests.test_saved_amp_gate_closes_below_variability_variants": "still_failed",
+    "test_card_bug_audit_baseline.CardBugAuditBaselineTests.test_saved_reports_match_current_deterministic_generation": "still_failed",
+    "test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat": "still_failed",
+    "test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation": "still_failed",
+    "test_full_pool_gate.FullPoolGateTests.test_all_nine_checklist_gates_pass": "still_failed",
+    "test_full_pool_gate.FullPoolGateTests.test_saved_reports_match_frozen_generation": "still_failed",
+    "test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation": "still_failed",
+    "test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation": "still_failed",
+    "test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation": "still_failed",
+    "test_training_speed_stage_2_6.TrainingSpeedStage26BPrecision001Tests.test_saved_precision_gate_covers_numeric_contract": "still_failed",
+    "test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current": "still_failed",
+    "test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation": "still_failed"
+  },
+  "raw_log": "legacy-frozen-red-tests.log",
+  "exit_code": 1,
+  "sample_file_hashes": {
+    "swb/engine/state.py": {
+      "worktree_sha": "617dfb03a5e947aa66c933e7111d4ce2396821beb32d4710cb53a3fd7eb5f086",
+      "git_sha": "7f7f646d3854bbef0d71d0ee3bc721d60737b91254ad820416b6ec5d919ae854",
+      "equal_after_lf_normalization": true
+    },
+    "data/rules/basic_fanfares.json": {
+      "worktree_sha": "1922c754056f17e11974d3c290567021df7db07518e750721a7c28d1e5034c75",
+      "git_sha": "7853cff1afd2f4af45e66ac93b30d215f8d839a4712d970c0b9388adf611d736",
+      "equal_after_lf_normalization": true
+    },
+    "scripts/card_bug_repro_package.py": {
+      "worktree_sha": "8d0178459778ea70a57d3706f09b2f7386cf73dc23827a9104d20ae50453abb9",
+      "git_sha": "cd2f6f1187d4c532f13070ead50b8c7036faefd2e6fa9891947a9d31b657eebf",
+      "equal_after_lf_normalization": true
+    }
+  },
+  "working_tree_autocrlf": "true",
+  "scope": "The complete earlier run used the working tree. This follow-up reruns exactly its eighteen failing/error test IDs from identical committed Git blobs with LF checked out in a disposable directory, on the same Windows Python interpreter and dependency path. It does not change the historical reports or restore untracked binary assets."
+}

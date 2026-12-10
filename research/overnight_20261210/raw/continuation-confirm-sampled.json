@@ -1,0 +1,4462 @@
+{
+  "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+  "models": {
+    "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+    "existence": "c7d95eb5711e6975fdf75b21ff0b2df0efb2b74b30bcbef75bb97683883f0197",
+    "continuation": "37bec0f0f30803c1c74ab6d525687e636b982dd1af7eaea808f3e7a9e966fc62",
+    "actual_four": "2edbf600a8e29b27fdfa49e5c28c5a944421bf7d532ddd4c20b4450c8e7586d2"
+  },
+  "banks": {
+    "4m": "306660cd5d12a0d5e78caa74933af3654f9ae9d69bc82996a8124703772d0f35",
+    "10m": "e02495048cebdc35340f842043e12c1f45eb6de46561163d0005024ce61ceb3d"
+  },
+  "bank_stats": {
+    "4m": {
+      "candidate_main_decisions": 711,
+      "attack_nodes": 8562,
+      "mixed_nodes": 118490,
+      "games": 392,
+      "commands": 42969,
+      "attack_already_solves": 195,
+      "mixed_budget_unknown": 200,
+      "attack_budget_unknown": 6
+    },
+    "10m": {
+      "candidate_main_decisions": 779,
+      "attack_nodes": 7474,
+      "mixed_nodes": 146161,
+      "attack_already_solves": 163,
+      "games": 392,
+      "commands": 70832,
+      "mixed_budget_unknown": 250,
+      "attack_budget_unknown": 4
+    }
+  },
+  "summary": {
+    "all": {
+      "4": {
+        "roots": 207,
+        "wins": {
+          "parent": 108,
+          "existence": 111,
+          "continuation": 112,
+          "actual_four": 110
+        },
+        "deltas": {
+          "existence_minus_parent": {
+            "change": 0.014492753623188406,
+            "paired_95": [
+              -0.010101010101010102,
+              0.04245283018867924
+            ]
+          },
+          "continuation_minus_parent": {
+            "change": 0.01932367149758454,
+            "paired_95": [
+              -0.005,
+              0.04525401069518709
+            ]
+          },
+          "actual_four_minus_parent": {
+            "change": 0.00966183574879227,
+            "paired_95": [
+              -0.005435525065336184,
+              0.028091865801550847
+            ]
+          },
+          "actual_four_minus_existence": {
+            "change": -0.004830917874396135,
+            "paired_95": [
+              -0.02564102564102564,
+              0.015151515151515152
+            ]
+          },
+          "actual_four_minus_continuation": {
+            "change": -0.00966183574879227,
+            "paired_95": [
+              -0.028040673950243514,
+              0.005291005291005291
+            ]
+          }
+        }
+      },
+      "8": {
+        "roots": 207,
+        "wins": {
+          "parent": 155,
+          "existence": 156,
+          "continuation": 158,
+          "actual_four": 156
+        },
+        "deltas": {
+          "existence_minus_parent": {
+            "change": 0.004830917874396135,
+            "paired_95": [
+              -0.015706806282722512,
+              0.029415386844392877
+            ]
+          },
+          "continuation_minus_parent": {
+            "change": 0.014492753623188406,
+            "paired_95": [
+              -0.004901960784313725,
+              0.03508992330071406
+            ]
+          },
+          "actual_four_minus_parent": {
+            "change": 0.004830917874396135,
+            "paired_95": [
+              -0.009950248756218905,
+              0.02
+            ]
+          },
+          "actual_four_minus_existence": {
+            "change": 0.0,
+            "paired_95": [
+              -0.01834862385321101,
+              0.018604651162790697
+            ]
+          },
+          "actual_four_minus_continuation": {
+            "change": -0.00966183574879227,
+            "paired_95": [
+              -0.023474178403755867,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "4m": {
+      "4": {
+        "roots": 94,
+        "wins": {
+          "parent": 53,
+          "existence": 53,
+          "continuation": 54,
+          "actual_four": 53
+        },
+        "deltas": {
+          "existence_minus_parent": {
+            "change": 0.0,
+            "paired_95": [
+              -0.030612244897959183,
+              0.030927835051546393
+            ]
+          },
+          "continuation_minus_parent": {
+            "change": 0.010638297872340425,
+            "paired_95": [
+              -0.021739130434782608,
+              0.045055282555282405
+            ]
+          },
+          "actual_four_minus_parent": {
+            "change": 0.0,
+            "paired_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "actual_four_minus_existence": {
+            "change": 0.0,
+            "paired_95": [
+              -0.030927835051546393,
+              0.030612244897959183
+            ]
+          },
+          "actual_four_minus_continuation": {
+            "change": -0.010638297872340425,
+            "paired_95": [
+              -0.04505528255528255,
+              0.021739130434782608
+            ]
+          }
+        }
+      },
+      "8": {
+        "roots": 94,
+        "wins": {
+          "parent": 74,
+          "existence": 74,
+          "continuation": 75,
+          "actual_four": 74
+        },
+        "deltas": {
+          "existence_minus_parent": {
+            "change": 0.0,
+            "paired_95": [
+              -0.026333570412517774,
+              0.028853155339805724
+            ]
+          },
+          "continuation_minus_parent": {
+            "change": 0.010638297872340425,
+            "paired_95": [
+              0.0,
+              0.03296703296703297
+            ]
+          },
+          "actual_four_minus_parent": {
+            "change": 0.0,
+            "paired_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "actual_four_minus_existence": {
+            "change": 0.0,
+            "paired_95": [
+              -0.028853155339805824,
+              0.02633357041251752
+            ]
+          },
+          "actual_four_minus_continuation": {
+            "change": -0.010638297872340425,
+            "paired_95": [
+              -0.03296703296703297,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "10m": {
+      "4": {
+        "roots": 113,
+        "wins": {
+          "parent": 55,
+          "existence": 58,
+          "continuation": 58,
+          "actual_four": 57
+        },
+        "deltas": {
+          "existence_minus_parent": {
+            "change": 0.02654867256637168,
+            "paired_95": [
+              -0.008849557522123894,
+              0.06422018348623854
+            ]
+          },
+          "continuation_minus_parent": {
+            "change": 0.02654867256637168,
+            "paired_95": [
+              -0.008928571428571428,
+              0.06307378807378791
+            ]
+          },
+          "actual_four_minus_parent": {
+            "change": 0.017699115044247787,
+            "paired_95": [
+              -0.010638297872340425,
+              0.05128205128205128
+            ]
+          },
+          "actual_four_minus_existence": {
+            "change": -0.008849557522123894,
+            "paired_95": [
+              -0.03677151416122004,
+              0.018352871219843636
+            ]
+          },
+          "actual_four_minus_continuation": {
+            "change": -0.008849557522123894,
+            "paired_95": [
+              -0.02727272727272727,
+              0.0
+            ]
+          }
+        }
+      },
+      "8": {
+        "roots": 113,
+        "wins": {
+          "parent": 81,
+          "existence": 82,
+          "continuation": 83,
+          "actual_four": 82
+        },
+        "deltas": {
+          "existence_minus_parent": {
+            "change": 0.008849557522123894,
+            "paired_95": [
+              -0.018518518518518517,
+              0.037383177570093455
+            ]
+          },
+          "continuation_minus_parent": {
+            "change": 0.017699115044247787,
+            "paired_95": [
+              -0.01505227913533834,
+              0.05154639175257732
+            ]
+          },
+          "actual_four_minus_parent": {
+            "change": 0.008849557522123894,
+            "paired_95": [
+              -0.018518518518518517,
+              0.037383177570093455
+            ]
+          },
+          "actual_four_minus_existence": {
+            "change": 0.0,
+            "paired_95": [
+              -0.02381428571428571,
+              0.025429161234245903
+            ]
+          },
+          "actual_four_minus_continuation": {
+            "change": -0.008849557522123894,
+            "paired_95": [
+              -0.02727272727272727,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 0,
+      "seed": 3147194413,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 0,
+      "seed": 3147194419,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 0,
+      "seed": 3147194420,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 3,
+      "trial": 0,
+      "seed": 3147194423,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 0,
+      "seed": 3147194434,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 4,
+      "trial": 0,
+      "seed": 3147194438,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 40,
+        "existence": 40,
+        "continuation": 40,
+        "actual_four": 40
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 5,
+      "trial": 0,
+      "seed": 3147194439,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 0,
+      "trial": 0,
+      "seed": 3147194441,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79,
+        "actual_four": 79
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 1,
+      "trial": 0,
+      "seed": 3147194442,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108,
+        "actual_four": 108
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 0,
+      "seed": 3147194443,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 5,
+      "trial": 0,
+      "seed": 3147194446,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 2,
+      "trial": 0,
+      "seed": 3147194450,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 1,
+      "trial": 0,
+      "seed": 3147194456,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 1,
+      "seed": 3147194466,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 5,
+      "trial": 1,
+      "seed": 3147194467,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8,
+        "actual_four": 8
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 3,
+      "trial": 1,
+      "seed": 3147194493,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 5,
+      "trial": 1,
+      "seed": 3147194495,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 1,
+      "seed": 3147194497,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 0,
+      "trial": 1,
+      "seed": 3147194504,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 3,
+      "trial": 1,
+      "seed": 3147194507,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 4,
+      "trial": 1,
+      "seed": 3147194508,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 79,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 3,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 6,
+      "trial": 1,
+      "seed": 3147194510,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 3,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 2,
+      "seed": 3147194515,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 5,
+      "trial": 2,
+      "seed": 3147194516,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 3,
+      "trial": 2,
+      "seed": 3147194528,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 2,
+      "seed": 3147194532,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 1,
+      "trial": 2,
+      "seed": 3147194533,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 2,
+      "trial": 2,
+      "seed": 3147194534,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 6,
+      "trial": 2,
+      "seed": 3147194538,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 1,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 2,
+      "seed": 3147194541,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 97,
+        "existence": 97,
+        "continuation": 97,
+        "actual_four": 97
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 5,
+      "trial": 2,
+      "seed": 3147194551,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 3,
+      "seed": 3147194560,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 1,
+      "trial": 3,
+      "seed": 3147194561,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 3,
+      "seed": 3147194564,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 3,
+      "seed": 3147194581,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88,
+        "actual_four": 88
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 5,
+      "trial": 3,
+      "seed": 3147194586,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 3,
+      "seed": 3147194592,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 3,
+      "seed": 3147194595,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 3,
+      "seed": 3147194598,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 1,
+      "trial": 3,
+      "seed": 3147194603,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194609,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 4,
+      "seed": 3147194615,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107,
+        "actual_four": 107
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194616,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 6,
+      "trial": 4,
+      "seed": 3147194622,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194623,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 4,
+      "trial": 4,
+      "seed": 3147194627,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 2,
+      "trial": 4,
+      "seed": 3147194632,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 5,
+      "trial": 4,
+      "seed": 3147194635,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 6,
+        "continuation": 79,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 5,
+        "continuation": 3,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 4,
+      "seed": 3147194639,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 3,
+      "trial": 4,
+      "seed": 3147194640,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 6,
+      "trial": 4,
+      "seed": 3147194643,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 4,
+      "seed": 3147194647,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108,
+        "actual_four": 108
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 5,
+      "trial": 4,
+      "seed": 3147194649,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 4,
+      "trial": 4,
+      "seed": 3147194655,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 5,
+      "seed": 3147194658,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 5,
+      "seed": 3147194661,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 3,
+      "trial": 5,
+      "seed": 3147194668,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 4,
+      "trial": 5,
+      "seed": 3147194683,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 5,
+      "trial": 5,
+      "seed": 3147194691,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 40,
+        "existence": 40,
+        "continuation": 40,
+        "actual_four": 40
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 5,
+      "seed": 3147194693,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107,
+        "actual_four": 107
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 5,
+      "seed": 3147194696,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 2,
+      "trial": 5,
+      "seed": 3147194702,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 41,
+        "existence": 41,
+        "continuation": 41,
+        "actual_four": 41
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194707,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 97,
+        "existence": 97,
+        "continuation": 97,
+        "actual_four": 97
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 6,
+      "seed": 3147194713,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194714,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 1,
+      "trial": 6,
+      "seed": 3147194715,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 3,
+      "trial": 6,
+      "seed": 3147194717,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 6,
+      "trial": 6,
+      "seed": 3147194720,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 2,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 0,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 4,
+      "trial": 6,
+      "seed": 3147194725,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194735,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194742,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 3,
+        "existence": 10,
+        "continuation": 10,
+        "actual_four": 10
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 1,
+      "trial": 6,
+      "seed": 3147194743,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 5,
+      "trial": 6,
+      "seed": 3147194747,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 6,
+      "trial": 6,
+      "seed": 3147194748,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 5,
+      "trial": 6,
+      "seed": 3147194754,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 6,
+      "trial": 6,
+      "seed": 3147194755,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 1,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 1
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194756,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85,
+        "actual_four": 85
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 1,
+      "trial": 7,
+      "seed": 3147194757,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 5,
+      "trial": 7,
+      "seed": 3147194761,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 7,
+      "seed": 3147194762,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 11,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194763,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108,
+        "actual_four": 108
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 1,
+      "trial": 7,
+      "seed": 3147194764,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 4,
+      "trial": 7,
+      "seed": 3147194767,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194770,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194773,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194777,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85,
+        "actual_four": 85
+      },
+      "depth": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 2,
+      "trial": 7,
+      "seed": 3147194779,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 1,
+      "trial": 7,
+      "seed": 3147194785,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79,
+        "actual_four": 79
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 7,
+      "seed": 3147194786,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194787,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 7,
+      "seed": 3147194788,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194791,
+      "actor": 1,
+      "behavior": "4m",
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 10,
+        "actual_four": 10
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194801,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 6,
+      "trial": 7,
+      "seed": 3147194804,
+      "actor": 0,
+      "behavior": "4m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 0,
+      "seed": 3147194416,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107,
+        "actual_four": 107
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 2,
+      "trial": 0,
+      "seed": 3147194422,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 4,
+      "trial": 0,
+      "seed": 3147194424,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 10,
+        "actual_four": 10
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 5,
+      "trial": 0,
+      "seed": 3147194432,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 0,
+      "seed": 3147194434,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 6,
+      "trial": 0,
+      "seed": 3147194440,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 91,
+        "existence": 107,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 6,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 3,
+      "trial": 0,
+      "seed": 3147194444,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85,
+        "actual_four": 85
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 0,
+      "seed": 3147194448,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 2,
+      "trial": 0,
+      "seed": 3147194450,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 0,
+      "seed": 3147194451,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 4,
+      "trial": 0,
+      "seed": 3147194452,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 6,
+      "trial": 0,
+      "seed": 3147194454,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 2,
+      "trial": 0,
+      "seed": 3147194457,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 4,
+      "trial": 0,
+      "seed": 3147194459,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8,
+        "actual_four": 8
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 1,
+      "seed": 3147194462,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 1,
+      "trial": 1,
+      "seed": 3147194463,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 1,
+      "seed": 3147194465,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79,
+        "actual_four": 79
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 1,
+      "seed": 3147194466,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 1,
+      "seed": 3147194468,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 1,
+      "seed": 3147194483,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 1,
+      "trial": 1,
+      "seed": 3147194484,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 4,
+      "trial": 1,
+      "seed": 3147194487,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 3,
+      "trial": 1,
+      "seed": 3147194493,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 1,
+      "seed": 3147194494,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 6,
+      "trial": 1,
+      "seed": 3147194496,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 4,
+      "trial": 1,
+      "seed": 3147194501,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 6,
+      "trial": 1,
+      "seed": 3147194503,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107,
+        "actual_four": 107
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 2,
+      "trial": 1,
+      "seed": 3147194506,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 6,
+      "trial": 1,
+      "seed": 3147194510,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 2,
+      "seed": 3147194511,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 2,
+      "seed": 3147194514,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 2,
+      "seed": 3147194515,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 10,
+        "actual_four": 10
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 2,
+      "seed": 3147194517,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79,
+        "actual_four": 79
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 2,
+      "trial": 2,
+      "seed": 3147194520,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 2,
+      "trial": 2,
+      "seed": 3147194534,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 4,
+      "trial": 2,
+      "seed": 3147194536,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88,
+        "actual_four": 88
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 6,
+      "trial": 2,
+      "seed": 3147194538,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 6,
+      "trial": 2,
+      "seed": 3147194545,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 2,
+      "seed": 3147194549,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 94,
+        "existence": 94,
+        "continuation": 94,
+        "actual_four": 94
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 4,
+      "trial": 2,
+      "seed": 3147194550,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 5,
+      "trial": 2,
+      "seed": 3147194551,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8,
+        "actual_four": 8
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 0,
+      "trial": 2,
+      "seed": 3147194553,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 2,
+      "trial": 2,
+      "seed": 3147194555,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 4,
+      "trial": 2,
+      "seed": 3147194557,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 7,
+        "existence": 10,
+        "continuation": 100,
+        "actual_four": 100
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 6,
+      "trial": 2,
+      "seed": 3147194559,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 3,
+      "seed": 3147194560,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 1,
+      "trial": 3,
+      "seed": 3147194561,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 2,
+      "trial": 3,
+      "seed": 3147194562,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 3,
+      "seed": 3147194567,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 2,
+      "trial": 3,
+      "seed": 3147194569,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 6,
+      "trial": 3,
+      "seed": 3147194573,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 2,
+      "trial": 3,
+      "seed": 3147194576,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 16,
+        "existence": 16,
+        "continuation": 16,
+        "actual_four": 16
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 1,
+      "trial": 3,
+      "seed": 3147194582,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 3,
+      "trial": 3,
+      "seed": 3147194584,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 4,
+      "trial": 3,
+      "seed": 3147194585,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88,
+        "actual_four": 88
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 3,
+      "seed": 3147194590,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 3,
+      "seed": 3147194592,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 2,
+      "trial": 3,
+      "seed": 3147194597,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108,
+        "actual_four": 108
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 3,
+      "seed": 3147194598,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 100,
+        "existence": 100,
+        "continuation": 100,
+        "actual_four": 100
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 5,
+      "trial": 3,
+      "seed": 3147194600,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 91,
+        "existence": 6,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 4,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 6,
+      "trial": 3,
+      "seed": 3147194608,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194609,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8,
+        "actual_four": 8
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 4,
+      "seed": 3147194612,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 4,
+      "seed": 3147194613,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 4,
+      "trial": 4,
+      "seed": 3147194627,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88,
+        "actual_four": 88
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194630,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 1,
+      "trial": 4,
+      "seed": 3147194631,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8,
+        "actual_four": 8
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194637,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 4,
+      "seed": 3147194641,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 6,
+      "trial": 4,
+      "seed": 3147194643,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 0,
+      "trial": 4,
+      "seed": 3147194644,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 5,
+      "seed": 3147194658,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 5,
+      "seed": 3147194661,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 5,
+      "seed": 3147194665,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88,
+        "actual_four": 88
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 1,
+      "trial": 5,
+      "seed": 3147194666,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 6,
+      "trial": 5,
+      "seed": 3147194671,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 2,
+      "trial": 5,
+      "seed": 3147194674,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 4,
+      "trial": 5,
+      "seed": 3147194676,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 6,
+      "trial": 5,
+      "seed": 3147194678,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 2,
+      "trial": 5,
+      "seed": 3147194681,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 6,
+      "trial": 5,
+      "seed": 3147194685,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 5,
+      "seed": 3147194696,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88,
+        "actual_four": 88
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 4,
+      "trial": 5,
+      "seed": 3147194704,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 3,
+      "trial": 6,
+      "seed": 3147194710,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79,
+        "actual_four": 79
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194714,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91,
+        "actual_four": 91
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 1,
+      "trial": 6,
+      "seed": 3147194715,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 4,
+      "trial": 6,
+      "seed": 3147194718,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194721,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 3,
+      "trial": 6,
+      "seed": 3147194724,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 5,
+      "trial": 6,
+      "seed": 3147194726,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 16,
+        "existence": 16,
+        "continuation": 16,
+        "actual_four": 16
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 3,
+      "trial": 6,
+      "seed": 3147194731,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 6,
+      "seed": 3147194737,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 6,
+      "seed": 3147194739,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 0,
+      "trial": 6,
+      "seed": 3147194749,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 94,
+        "existence": 94,
+        "continuation": 94,
+        "actual_four": 94
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 6,
+      "opponent": 1,
+      "trial": 6,
+      "seed": 3147194750,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5,
+        "actual_four": 5
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194756,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 1,
+      "trial": 7,
+      "seed": 3147194757,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 2,
+      "trial": 7,
+      "seed": 3147194758,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 4,
+      "trial": 7,
+      "seed": 3147194760,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 10,
+        "actual_four": 10
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 0,
+      "opponent": 6,
+      "trial": 7,
+      "seed": 3147194762,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 82,
+        "continuation": 82,
+        "actual_four": 82
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 1,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194766,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 0,
+      "trial": 7,
+      "seed": 3147194770,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106,
+        "actual_four": 106
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194773,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 2,
+      "opponent": 5,
+      "trial": 7,
+      "seed": 3147194775,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 6
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194780,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 4,
+      "trial": 7,
+      "seed": 3147194781,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1,
+        "actual_four": 1
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 5,
+      "trial": 7,
+      "seed": 3147194782,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85,
+        "actual_four": 85
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 3,
+      "opponent": 6,
+      "trial": 7,
+      "seed": 3147194783,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 5,
+        "existence": 6,
+        "continuation": 6,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 2,
+      "trial": 7,
+      "seed": 3147194786,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7,
+        "actual_four": 7
+      },
+      "depth": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 4,
+      "trial": 7,
+      "seed": 3147194788,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2,
+        "actual_four": 2
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 4,
+      "opponent": 5,
+      "trial": 7,
+      "seed": 3147194789,
+      "actor": 0,
+      "behavior": "10m",
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8,
+        "actual_four": 8
+      },
+      "depth": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 3,
+      "trial": 7,
+      "seed": 3147194794,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3,
+        "actual_four": 3
+      },
+      "depth": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0,
+        "actual_four": 0
+      }
+    },
+    {
+      "own": 5,
+      "opponent": 4,
+      "trial": 7,
+      "seed": 3147194795,
+      "actor": 1,
+      "behavior": "10m",
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111,
+        "actual_four": 111
+      },
+      "depth": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4,
+        "actual_four": 4
+      }
+    }
+  ],
+  "scope": "Frozen first-action scoring and one shared, observation-only parent continuation. Source positions selected offline by a rule search. Confirmation uses no optimizer or model selection. Strata are ordered deck pairs; chance seeds are resampled together across both occupancy behaviors."
+}

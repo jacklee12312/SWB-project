@@ -1,0 +1,336 @@
+{
+  "training_openings": 1568,
+  "heldout_openings": 3136,
+  "heldout_seeds": 1568,
+  "heldout_branches": 50176,
+  "results": {
+    "uniform": {
+      "hand": {
+        "brier_without": 0.19730383998899212,
+        "brier_with": 0.19739932521288905,
+        "improvement": -9.548522389695978e-05,
+        "paired_95": [
+          -0.00018510518410012035,
+          -2.8994339975572406e-06
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 196.0,
+            "observed_outcome": 0.5338010204081632
+          },
+          "1": {
+            "expected_openings": 784.0,
+            "observed_outcome": 0.5373883928571429
+          },
+          "2": {
+            "expected_openings": 1176.0,
+            "observed_outcome": 0.5351828231292517
+          },
+          "3": {
+            "expected_openings": 784.0,
+            "observed_outcome": 0.5415338010204082
+          },
+          "4": {
+            "expected_openings": 196.0,
+            "observed_outcome": 0.5443239795918368
+          }
+        }
+      },
+      "terminal": {
+        "brier_without": 0.1780419323522382,
+        "brier_with": 0.17815848764016207,
+        "improvement": -0.00011655528792385122,
+        "paired_95": [
+          -0.00018644114870651322,
+          -4.76101682262355e-05
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 196.0,
+            "observed_outcome": 0.491390306122449
+          },
+          "1": {
+            "expected_openings": 784.0,
+            "observed_outcome": 0.49075255102040816
+          },
+          "2": {
+            "expected_openings": 1176.0,
+            "observed_outcome": 0.4883078231292517
+          },
+          "3": {
+            "expected_openings": 784.0,
+            "observed_outcome": 0.4889987244897959
+          },
+          "4": {
+            "expected_openings": 196.0,
+            "observed_outcome": 0.47767857142857145
+          }
+        }
+      }
+    },
+    "board": {
+      "hand": {
+        "brier_without": 0.1384608441295032,
+        "brier_with": 0.13845199723961504,
+        "improvement": 8.84688988815887e-06,
+        "paired_95": [
+          -0.0010501258250797882,
+          0.00101321432772246
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 350.0,
+            "observed_outcome": 0.54
+          },
+          "1": {
+            "expected_openings": 962.0,
+            "observed_outcome": 0.6278586278586279
+          },
+          "2": {
+            "expected_openings": 1071.0,
+            "observed_outcome": 0.6928104575163399
+          },
+          "3": {
+            "expected_openings": 609.0,
+            "observed_outcome": 0.7602627257799671
+          },
+          "4": {
+            "expected_openings": 144.0,
+            "observed_outcome": 0.75
+          }
+        }
+      },
+      "terminal": {
+        "brier_without": 0.18625379985084295,
+        "brier_with": 0.1869281666183265,
+        "improvement": -0.0006743667674835644,
+        "paired_95": [
+          -0.0016363253151373055,
+          0.000254366171877897
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 350.0,
+            "observed_outcome": 0.6314285714285715
+          },
+          "1": {
+            "expected_openings": 962.0,
+            "observed_outcome": 0.5654885654885655
+          },
+          "2": {
+            "expected_openings": 1071.0,
+            "observed_outcome": 0.4565826330532213
+          },
+          "3": {
+            "expected_openings": 609.0,
+            "observed_outcome": 0.41707717569786534
+          },
+          "4": {
+            "expected_openings": 144.0,
+            "observed_outcome": 0.3194444444444444
+          }
+        }
+      }
+    },
+    "retain_cheap_follower": {
+      "hand": {
+        "brier_without": 0.09395195191141925,
+        "brier_with": 0.07286268449659347,
+        "improvement": 0.021089267414825762,
+        "paired_95": [
+          0.018056175047668557,
+          0.024435030938614464
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 4.0,
+            "observed_outcome": 1.0
+          },
+          "1": {
+            "expected_openings": 77.0,
+            "observed_outcome": 1.0
+          },
+          "2": {
+            "expected_openings": 455.0,
+            "observed_outcome": 1.0
+          },
+          "3": {
+            "expected_openings": 1138.0,
+            "observed_outcome": 1.0
+          },
+          "4": {
+            "expected_openings": 1462.0,
+            "observed_outcome": 0.4582763337893297
+          }
+        }
+      },
+      "terminal": {
+        "brier_without": 0.17714330506145093,
+        "brier_with": 0.177765012006469,
+        "improvement": -0.0006217069450180573,
+        "paired_95": [
+          -0.0014888518030194838,
+          0.00025500874520083315
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 4.0,
+            "observed_outcome": 0.5
+          },
+          "1": {
+            "expected_openings": 77.0,
+            "observed_outcome": 0.4155844155844156
+          },
+          "2": {
+            "expected_openings": 455.0,
+            "observed_outcome": 0.3934065934065934
+          },
+          "3": {
+            "expected_openings": 1138.0,
+            "observed_outcome": 0.45166959578207383
+          },
+          "4": {
+            "expected_openings": 1462.0,
+            "observed_outcome": 0.5471956224350205
+          }
+        }
+      }
+    },
+    "small10m_greedy": {
+      "hand": {
+        "brier_without": 0.15247294617952653,
+        "brier_with": 0.1513553770504294,
+        "improvement": 0.0011175691290971192,
+        "paired_95": [
+          -0.00028689294203172304,
+          0.0025644600507260112
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 26.0,
+            "observed_outcome": 0.6538461538461539
+          },
+          "1": {
+            "expected_openings": 333.0,
+            "observed_outcome": 0.7237237237237237
+          },
+          "2": {
+            "expected_openings": 1204.0,
+            "observed_outcome": 0.6445182724252492
+          },
+          "3": {
+            "expected_openings": 1228.0,
+            "observed_outcome": 0.6359934853420195
+          },
+          "4": {
+            "expected_openings": 345.0,
+            "observed_outcome": 0.6115942028985507
+          }
+        }
+      },
+      "terminal": {
+        "brier_without": 0.18170381100098443,
+        "brier_with": 0.1826609450926147,
+        "improvement": -0.0009571340916303207,
+        "paired_95": [
+          -0.0017928238925517123,
+          -0.00014442966977597547
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 26.0,
+            "observed_outcome": 0.4230769230769231
+          },
+          "1": {
+            "expected_openings": 333.0,
+            "observed_outcome": 0.5075075075075075
+          },
+          "2": {
+            "expected_openings": 1204.0,
+            "observed_outcome": 0.47674418604651164
+          },
+          "3": {
+            "expected_openings": 1228.0,
+            "observed_outcome": 0.49267100977198697
+          },
+          "4": {
+            "expected_openings": 345.0,
+            "observed_outcome": 0.43478260869565216
+          }
+        }
+      }
+    },
+    "small10m_sampled": {
+      "hand": {
+        "brier_without": 0.16448354489037756,
+        "brier_with": 0.16371261897460568,
+        "improvement": 0.0007709259157718866,
+        "paired_95": [
+          0.0003600011525918348,
+          0.0011821425638872212
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 40.47716109735725,
+            "observed_outcome": 0.6393372319867348
+          },
+          "1": {
+            "expected_openings": 464.67152767363507,
+            "observed_outcome": 0.6392868822723873
+          },
+          "2": {
+            "expected_openings": 1270.1906723334864,
+            "observed_outcome": 0.6199661388526561
+          },
+          "3": {
+            "expected_openings": 1081.4963935834105,
+            "observed_outcome": 0.6258235965566659
+          },
+          "4": {
+            "expected_openings": 279.16424531211095,
+            "observed_outcome": 0.611141069289101
+          }
+        }
+      },
+      "terminal": {
+        "brier_without": 0.17912967981150818,
+        "brier_with": 0.17947530793476743,
+        "improvement": -0.00034562812325926754,
+        "paired_95": [
+          -0.000625388731020073,
+          -6.9213323709036e-05
+        ],
+        "outcome_by_count": {
+          "0": {
+            "expected_openings": 40.47716109735725,
+            "observed_outcome": 0.4718850749529529
+          },
+          "1": {
+            "expected_openings": 464.67152767363507,
+            "observed_outcome": 0.5067252368302658
+          },
+          "2": {
+            "expected_openings": 1270.1906723334864,
+            "observed_outcome": 0.4855013405742387
+          },
+          "3": {
+            "expected_openings": 1081.4963935834105,
+            "observed_outcome": 0.4798467563795597
+          },
+          "4": {
+            "expected_openings": 279.16424531211095,
+            "observed_outcome": 0.43158991101716593
+          }
+        }
+      }
+    }
+  },
+  "parent_sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "sources": {
+    "mulligan-intervention-0-8.npz": "df0b567beb3baf6250391504777da82f659436416d2b5927c26268d3ea309b52",
+    "mulligan-intervention-8-16.npz": "317769562e07f58ba9107b568ebdea1c539586210066b6e8cba573407c384aea",
+    "mulligan-heldout-16-32.npz": "eb5e970cb99222d0981e88fc642da81e9592931cfb78aa576af9f32a9d66b53e",
+    "mulligan-heldout-32-48.npz": "dd265d5e8e94272fd01f4437e0c0e2c2f19b6e7c4e06fa4e4ee828557d8db88c"
+  },
+  "method": "All 16 redraw subsets have physical post-redraw cards and complete board-policy terminal scores. The opposing policy either selects one subset or analytically averages its probability over all subsets. Class-only hand predictor and opposing-class x viewer-deck x first-player terminal predictor are estimated on the earlier openings. Conditional count bins shrink toward that same baseline by 24 prior openings. Paired CIs cluster seats within chance seed and stratify by decks. Lower Brier is better. Positive improvement favors knowing the count. The binary hand target means a printed follower of cost <=2 after replacement and before ordinary draws. This measures predictive information, not a policy win-rate improvement."
+}

@@ -1,0 +1,1606 @@
+{
+  "datasets": {
+    "uniform": {
+      "games": 1120,
+      "matched_openings": 560,
+      "total_rows": 5550,
+      "complete_pair_rows": 5548,
+      "source": "archetype-uniform.npz",
+      "sha": "a7867daa0130478142b91eab24a0a1359c38265b0f4a1805a96838640a50da7e"
+    },
+    "board": {
+      "games": 1120,
+      "matched_openings": 560,
+      "total_rows": 5575,
+      "complete_pair_rows": 5568,
+      "source": "archetype-board.npz",
+      "sha": "86bd28d978e9d4a28b596925eef3dc63353ec890c0dd7ecbfbceb927fb80bd4e"
+    }
+  },
+  "checkpoint": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+  "experiments": {
+    "uniform_to_uniform": {
+      "prior": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.6931471805599453,
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "calibration_error_10_bins": 0.0,
+          "log_loss_delta_vs_equal_prior_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_current": 0.2910375012023495,
+          "log_loss_delta_vs_current_95": [
+            0.2671945106721323,
+            0.3135634772335166
+          ],
+          "log_loss_delta_vs_recent24": 0.3084475762969468,
+          "log_loss_delta_vs_recent24_95": [
+            0.2848474626597813,
+            0.3311998535249963
+          ],
+          "log_loss_delta_vs_frozen_small": 0.2552680866626699,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.22975284373496102,
+            0.28155545529230425
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.44022109946468596,
+          "brier": 0.13554639791302758,
+          "accuracy": 0.8358181818181818,
+          "calibration_error_10_bins": 0.00631861382138759,
+          "log_loss_delta_vs_equal_mixture_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "current": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.4021096793575958,
+          "brier": 0.13919012657819266,
+          "accuracy": 0.7490909090909091,
+          "calibration_error_10_bins": 0.03420863532770816,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.3135634772335166,
+            -0.2671945106721323
+          ],
+          "log_loss_delta_vs_current": 0.0,
+          "log_loss_delta_vs_current_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_recent24": 0.01741007509459729,
+          "log_loss_delta_vs_recent24_95": [
+            0.012579648771992528,
+            0.022277371282538524
+          ],
+          "log_loss_delta_vs_frozen_small": -0.03576941453967964,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.05167710787118387,
+            -0.021074617499922548
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6937195278214149,
+            "brier": 0.25028600990251976,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.01691182729688902
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.622909690566349,
+            "brier": 0.22258267233600385,
+            "accuracy": 0.5795454545454546,
+            "calibration_error_10_bins": 0.021382190387290865
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.4998910248064702,
+            "brier": 0.17512005671599232,
+            "accuracy": 0.6847826086956522,
+            "calibration_error_10_bins": 0.04368049155813113
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.34124221487144124,
+            "brier": 0.11603053927512202,
+            "accuracy": 0.8142857142857143,
+            "calibration_error_10_bins": 0.05458336765975525
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.15840980704732094,
+            "brier": 0.04830581103092448,
+            "accuracy": 0.9071428571428571,
+            "calibration_error_10_bins": 0.03958819630900033
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.3830413981984364,
+          "brier": 0.1222925184556902,
+          "accuracy": 0.8361212121212122,
+          "calibration_error_10_bins": 0.006862925856354888,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.0626098488812294,
+            -0.05195415752556597
+          ]
+        }
+      },
+      "recent24": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.3846996042629985,
+          "brier": 0.13352006463960145,
+          "accuracy": 0.7654545454545455,
+          "calibration_error_10_bins": 0.03750991625472775,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.33119985352499637,
+            -0.2848474626597813
+          ],
+          "log_loss_delta_vs_current": -0.01741007509459729,
+          "log_loss_delta_vs_current_95": [
+            -0.022277371282538524,
+            -0.012579648771992559
+          ],
+          "log_loss_delta_vs_recent24": 0.0,
+          "log_loss_delta_vs_recent24_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_frozen_small": -0.053179489634276926,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.0693478702103167,
+            -0.03845678224598344
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6938727025340078,
+            "brier": 0.2503624979232182,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019039378225619963
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6103151281366642,
+            "brier": 0.218217862231781,
+            "accuracy": 0.5946969696969697,
+            "calibration_error_10_bins": 0.026975126315381345
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.4830379507172375,
+            "brier": 0.16991002952721865,
+            "accuracy": 0.7028985507246377,
+            "calibration_error_10_bins": 0.04569009422236681
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.31117118780789194,
+            "brier": 0.10572972324955554,
+            "accuracy": 0.8392857142857143,
+            "calibration_error_10_bins": 0.0581227923329507
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.14857129956089887,
+            "brier": 0.045582374339226815,
+            "accuracy": 0.9142857142857143,
+            "calibration_error_10_bins": 0.041610157117465754
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.3801151377002579,
+          "brier": 0.12171179002151411,
+          "accuracy": 0.8355151515151515,
+          "calibration_error_10_bins": 0.0061273400195518595,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06553888595161773,
+            -0.05473192675465584
+          ]
+        }
+      },
+      "all_public_plays": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.37443251004894845,
+          "brier": 0.12972893151100542,
+          "accuracy": 0.7745454545454545,
+          "calibration_error_10_bins": 0.04073350723186254,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.3430720696256733,
+            -0.2942140504676018
+          ],
+          "log_loss_delta_vs_current": -0.02767716930864731,
+          "log_loss_delta_vs_current_95": [
+            -0.03579734119148845,
+            -0.020334126243234905
+          ],
+          "log_loss_delta_vs_recent24": -0.010267094214050025,
+          "log_loss_delta_vs_recent24_95": [
+            -0.014807057244023052,
+            -0.006143521385848488
+          ],
+          "log_loss_delta_vs_frozen_small": -0.06344658384832694,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.08095260028915068,
+            -0.047848649725899056
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6939299224353639,
+            "brier": 0.25039106475508305,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019775357268152143
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6112525326423259,
+            "brier": 0.21823787580145895,
+            "accuracy": 0.5946969696969697,
+            "calibration_error_10_bins": 0.028764682096216753
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.4773963043964272,
+            "brier": 0.16692498108212586,
+            "accuracy": 0.7282608695652174,
+            "calibration_error_10_bins": 0.06866767065927248
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.29252976531027564,
+            "brier": 0.09812739044762579,
+            "accuracy": 0.8392857142857143,
+            "calibration_error_10_bins": 0.04773792073898521
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.13155492191420773,
+            "brier": 0.041214504808995835,
+            "accuracy": 0.925,
+            "calibration_error_10_bins": 0.03611229898554393
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.37793640437056225,
+          "brier": 0.12120525729451623,
+          "accuracy": 0.8353333333333334,
+          "calibration_error_10_bins": 0.008853957788456603,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06798152381423091,
+            -0.056599148383069724
+          ]
+        }
+      },
+      "frozen_small": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.4378790938972754,
+          "brier": 0.15151790440529106,
+          "accuracy": 0.7227272727272728,
+          "calibration_error_10_bins": 0.05613644777038095,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.28155545529230425,
+            -0.22975284373496105
+          ],
+          "log_loss_delta_vs_current": 0.03576941453967964,
+          "log_loss_delta_vs_current_95": [
+            0.021074617499922513,
+            0.051677107871183854
+          ],
+          "log_loss_delta_vs_recent24": 0.053179489634276926,
+          "log_loss_delta_vs_recent24_95": [
+            0.038456782245983416,
+            0.06934787021031667
+          ],
+          "log_loss_delta_vs_frozen_small": 0.0,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.7095849141608254,
+            "brier": 0.2576791592226207,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.06831735809056264
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6312161161634589,
+            "brier": 0.22619423401818006,
+            "accuracy": 0.5795454545454546,
+            "calibration_error_10_bins": 0.0465897825073227
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.52647371003811,
+            "brier": 0.18636301190597857,
+            "accuracy": 0.6376811594202898,
+            "calibration_error_10_bins": 0.0816616275927097
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.39215736674161,
+            "brier": 0.13481216142678173,
+            "accuracy": 0.7571428571428571,
+            "calibration_error_10_bins": 0.10707005028511707
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.21398264986314508,
+            "brier": 0.06346721635525605,
+            "accuracy": 0.9071428571428571,
+            "calibration_error_10_bins": 0.05562388620293769
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.3898813804682238,
+          "brier": 0.12385987018293422,
+          "accuracy": 0.8360606060606061,
+          "calibration_error_10_bins": 0.013793562182335148,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.05628136335994287,
+            -0.04424595617883037
+          ]
+        }
+      },
+      "hand_given_true_deck_diagnostic": {
+        "n": 16500,
+        "log_loss": 0.3087977711685449,
+        "brier": 0.10698213516212028,
+        "accuracy": 0.8343030303030303,
+        "calibration_error_10_bins": 0.007696042424359527
+      },
+      "single_deck_signature_seen": {
+        "n": 483,
+        "eligible": 1100,
+        "correct": 483,
+        "both_lists_seen": 0
+      }
+    },
+    "uniform_to_board": {
+      "prior": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.6931471805599453,
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "calibration_error_10_bins": 0.0,
+          "log_loss_delta_vs_equal_prior_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_current": 0.4639654135874021,
+          "log_loss_delta_vs_current_95": [
+            0.4464488137525372,
+            0.4820154474171598
+          ],
+          "log_loss_delta_vs_recent24": 0.47022021647718004,
+          "log_loss_delta_vs_recent24_95": [
+            0.45309684158466695,
+            0.4883030898320164
+          ],
+          "log_loss_delta_vs_frozen_small": 0.4280189741856009,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.4060438055399553,
+            0.4488425323795348
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.3790981481157857,
+          "brier": 0.1096778898403583,
+          "accuracy": 0.8775375375375375,
+          "calibration_error_10_bins": 0.039839504977472164,
+          "log_loss_delta_vs_equal_mixture_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "current": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.22918176697254317,
+          "brier": 0.07529797059668826,
+          "accuracy": 0.8684684684684685,
+          "calibration_error_10_bins": 0.03420299981060798,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.4820154474171598,
+            -0.4464488137525372
+          ],
+          "log_loss_delta_vs_current": 0.0,
+          "log_loss_delta_vs_current_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_recent24": 0.0062548028897779755,
+          "log_loss_delta_vs_recent24_95": [
+            0.00424287564977924,
+            0.008437295406366034
+          ],
+          "log_loss_delta_vs_frozen_small": -0.035946439401801235,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.05146203447163637,
+            -0.02118831498109524
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6937195278214149,
+            "brier": 0.25028600990251976,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.01691182729688902
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.48853179575173394,
+            "brier": 0.16956593635052414,
+            "accuracy": 0.7137681159420289,
+            "calibration_error_10_bins": 0.06308447725579847
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.29810541795366136,
+            "brier": 0.09835648071184282,
+            "accuracy": 0.8188405797101449,
+            "calibration_error_10_bins": 0.032644252497988
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.11007862536771038,
+            "brier": 0.030159643039432815,
+            "accuracy": 0.9464285714285714,
+            "calibration_error_10_bins": 0.03523292635102205
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.023229767100269645,
+            "brier": 0.004278633820393857,
+            "accuracy": 0.9928057553956835,
+            "calibration_error_10_bins": 0.016744548640062293
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.3185589926282296,
+          "brier": 0.10082761083667957,
+          "accuracy": 0.8738738738738738,
+          "calibration_error_10_bins": 0.039842645652407985,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06587961400693036,
+            -0.055854728028462676
+          ]
+        }
+      },
+      "recent24": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.22292696408276524,
+          "brier": 0.07428666677506948,
+          "accuracy": 0.8711711711711712,
+          "calibration_error_10_bins": 0.030735177378260026,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.4883030898320164,
+            -0.453096841584667
+          ],
+          "log_loss_delta_vs_current": -0.0062548028897779755,
+          "log_loss_delta_vs_current_95": [
+            -0.008437295406366034,
+            -0.004242875649779241
+          ],
+          "log_loss_delta_vs_recent24": 0.0,
+          "log_loss_delta_vs_recent24_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_frozen_small": -0.04220124229157921,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.0582477646165415,
+            -0.027042625983006774
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6938727025340078,
+            "brier": 0.2503624979232182,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019039378225619963
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.4798073875263381,
+            "brier": 0.1680703575542319,
+            "accuracy": 0.717391304347826,
+            "calibration_error_10_bins": 0.05816229435168692
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.2924328655173568,
+            "brier": 0.09811202074848277,
+            "accuracy": 0.8188405797101449,
+            "calibration_error_10_bins": 0.026215909404170568
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.10290007298266154,
+            "brier": 0.028832742851088212,
+            "accuracy": 0.95,
+            "calibration_error_10_bins": 0.035743845546827926
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.019779136175051712,
+            "brier": 0.0033046608290401842,
+            "accuracy": 0.9964028776978417,
+            "calibration_error_10_bins": 0.017404924395171762
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.317734969022636,
+          "brier": 0.10084850269690068,
+          "accuracy": 0.8736336336336337,
+          "calibration_error_10_bins": 0.0398466954379696,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06672589732566875,
+            -0.0566336457729532
+          ]
+        }
+      },
+      "all_public_plays": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.22023185206894155,
+          "brier": 0.07386960888327115,
+          "accuracy": 0.872072072072072,
+          "calibration_error_10_bins": 0.02992644788714653,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.49072966037285953,
+            -0.45581431890837254
+          ],
+          "log_loss_delta_vs_current": -0.008949914903601643,
+          "log_loss_delta_vs_current_95": [
+            -0.011574470195200751,
+            -0.006562161083545982
+          ],
+          "log_loss_delta_vs_recent24": -0.002695112013823668,
+          "log_loss_delta_vs_recent24_95": [
+            -0.004349562692928517,
+            -0.0011935743795660702
+          ],
+          "log_loss_delta_vs_frozen_small": -0.04489635430540287,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.06094299565805945,
+            -0.029434145401110088
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6939299224353639,
+            "brier": 0.25039106475508305,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019775357268152143
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.4836347543458294,
+            "brier": 0.16864722599251164,
+            "accuracy": 0.717391304347826,
+            "calibration_error_10_bins": 0.06184690651806223
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.2917964678018599,
+            "brier": 0.09800502643118424,
+            "accuracy": 0.822463768115942,
+            "calibration_error_10_bins": 0.029386085465820635
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.09608974651926583,
+            "brier": 0.027858119153831722,
+            "accuracy": 0.95,
+            "calibration_error_10_bins": 0.022295597245832025
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.012709386540893684,
+            "brier": 0.002154571325244703,
+            "accuracy": 0.9964028776978417,
+            "calibration_error_10_bins": 0.011026866627624117
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.31734061872060326,
+          "brier": 0.1008614196447942,
+          "accuracy": 0.8735135135135135,
+          "calibration_error_10_bins": 0.039829768888619214,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06713639949590532,
+            -0.05701095130711832
+          ]
+        }
+      },
+      "frozen_small": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.2651282063743444,
+          "brier": 0.08488876159481384,
+          "accuracy": 0.8693693693693694,
+          "calibration_error_10_bins": 0.04864650298640627,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.4488425323795348,
+            -0.4060438055399553
+          ],
+          "log_loss_delta_vs_current": 0.035946439401801235,
+          "log_loss_delta_vs_current_95": [
+            0.021188314981095233,
+            0.05146203447163636
+          ],
+          "log_loss_delta_vs_recent24": 0.04220124229157921,
+          "log_loss_delta_vs_recent24_95": [
+            0.027042625983006746,
+            0.058247764616541485
+          ],
+          "log_loss_delta_vs_frozen_small": 0.0,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.7095849129786448,
+            "brier": 0.2576791586394551,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.06831735802757269
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.48764528160930376,
+            "brier": 0.168972934241459,
+            "accuracy": 0.717391304347826,
+            "calibration_error_10_bins": 0.05407519297031005
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.32845057393114524,
+            "brier": 0.10797412694901794,
+            "accuracy": 0.8333333333333334,
+            "calibration_error_10_bins": 0.06402308794374945
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.18323351101372387,
+            "brier": 0.052888620067977725,
+            "accuracy": 0.9285714285714286,
+            "calibration_error_10_bins": 0.05026505721979306
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.06382902828243074,
+            "brier": 0.010720585836827256,
+            "accuracy": 0.9964028776978417,
+            "calibration_error_10_bins": 0.05083298465348672
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.3217976067030962,
+          "brier": 0.10090247170765665,
+          "accuracy": 0.8752552552552553,
+          "calibration_error_10_bins": 0.03991865916656602,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06263515851697016,
+            -0.05258543839670452
+          ]
+        }
+      },
+      "hand_given_true_deck_diagnostic": {
+        "n": 16650,
+        "log_loss": 0.28815311453217834,
+        "brier": 0.09703230572630038,
+        "accuracy": 0.8718918918918919,
+        "calibration_error_10_bins": 0.04225449263348553
+      },
+      "single_deck_signature_seen": {
+        "n": 682,
+        "eligible": 1110,
+        "correct": 682,
+        "both_lists_seen": 0
+      }
+    },
+    "board_to_uniform": {
+      "prior": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.6931471805599453,
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "calibration_error_10_bins": 0.0,
+          "log_loss_delta_vs_equal_prior_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_current": 0.28008569965780294,
+          "log_loss_delta_vs_current_95": [
+            0.2559958672192247,
+            0.30414125293788025
+          ],
+          "log_loss_delta_vs_recent24": 0.29688083878424787,
+          "log_loss_delta_vs_recent24_95": [
+            0.27278823548932296,
+            0.32157387169013185
+          ],
+          "log_loss_delta_vs_frozen_small": 0.23995803215731737,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.20760897327317557,
+            0.27293407755658844
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.4696594519136711,
+          "brier": 0.1408369882238594,
+          "accuracy": 0.8358181818181818,
+          "calibration_error_10_bins": 0.0527158702755657,
+          "log_loss_delta_vs_equal_mixture_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "current": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.41306148090214234,
+          "brier": 0.1427526544936087,
+          "accuracy": 0.73,
+          "calibration_error_10_bins": 0.05620631386629686,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.3041412529378803,
+            -0.2559958672192247
+          ],
+          "log_loss_delta_vs_current": 0.0,
+          "log_loss_delta_vs_current_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_recent24": 0.01679513912644494,
+          "log_loss_delta_vs_recent24_95": [
+            0.012262579957887815,
+            0.02145053874680012
+          ],
+          "log_loss_delta_vs_frozen_small": -0.04012766750048555,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.06208052934270304,
+            -0.01780502477141246
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6939208354946084,
+            "brier": 0.2503865283506479,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019660324276265313
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6287522709890506,
+            "brier": 0.22537679381448278,
+            "accuracy": 0.5643939393939394,
+            "calibration_error_10_bins": 0.05502457694894668
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.5066536596934486,
+            "brier": 0.1778597645230227,
+            "accuracy": 0.6666666666666666,
+            "calibration_error_10_bins": 0.05265945340554065
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.3549341684867101,
+            "brier": 0.1201427517692296,
+            "accuracy": 0.775,
+            "calibration_error_10_bins": 0.06641304593421016
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.1755680435699164,
+            "brier": 0.05285421740074135,
+            "accuracy": 0.9035714285714286,
+            "calibration_error_10_bins": 0.058091360548184576
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.41687671579978886,
+          "brier": 0.13077176366068455,
+          "accuracy": 0.8337575757575758,
+          "calibration_error_10_bins": 0.04218321473892315,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.058015182501023006,
+            -0.04782912080991043
+          ]
+        }
+      },
+      "recent24": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.3962663417756974,
+          "brier": 0.13769157330095136,
+          "accuracy": 0.740909090909091,
+          "calibration_error_10_bins": 0.05157207819301979,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.32157387169013185,
+            -0.27278823548932296
+          ],
+          "log_loss_delta_vs_current": -0.01679513912644494,
+          "log_loss_delta_vs_current_95": [
+            -0.02145053874680013,
+            -0.012262579957887822
+          ],
+          "log_loss_delta_vs_recent24": 0.0,
+          "log_loss_delta_vs_recent24_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_frozen_small": -0.056922806626930486,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.07851796012928018,
+            -0.034512821389462135
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6940616817564551,
+            "brier": 0.2504568326968553,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.021373644912727308
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6202005338083972,
+            "brier": 0.2230582024695718,
+            "accuracy": 0.5643939393939394,
+            "calibration_error_10_bins": 0.06309647863040384
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.4916298770477028,
+            "brier": 0.17367459303908894,
+            "accuracy": 0.677536231884058,
+            "calibration_error_10_bins": 0.04844715203044708
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.32392612380095137,
+            "brier": 0.109599667338597,
+            "accuracy": 0.8,
+            "calibration_error_10_bins": 0.04547756509889298
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.16346740820863545,
+            "brier": 0.04982596659101373,
+            "accuracy": 0.9107142857142857,
+            "calibration_error_10_bins": 0.04988101237786328
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.4142084353627419,
+          "brier": 0.13041686532199673,
+          "accuracy": 0.8318787878787879,
+          "calibration_error_10_bins": 0.04251738399362034,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06066767522032496,
+            -0.0502763953552907
+          ]
+        }
+      },
+      "all_public_plays": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.38837656575283797,
+          "brier": 0.13469983488333417,
+          "accuracy": 0.7481818181818182,
+          "calibration_error_10_bins": 0.05008466642516882,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.3312005127276216,
+            -0.27890213561433425
+          ],
+          "log_loss_delta_vs_current": -0.02468491514930434,
+          "log_loss_delta_vs_current_95": [
+            -0.03188019992428006,
+            -0.018229112321824725
+          ],
+          "log_loss_delta_vs_recent24": -0.007889776022859403,
+          "log_loss_delta_vs_recent24_95": [
+            -0.011897760489404247,
+            -0.004231798227544366
+          ],
+          "log_loss_delta_vs_frozen_small": -0.0648125826497899,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.08712600281402158,
+            -0.04190816383675202
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6939267618313508,
+            "brier": 0.25038948692009116,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019735422977254353
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6212214254272284,
+            "brier": 0.22311522714974022,
+            "accuracy": 0.5643939393939394,
+            "calibration_error_10_bins": 0.06338039153925837
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.48806479735602476,
+            "brier": 0.17151016423219442,
+            "accuracy": 0.6811594202898551,
+            "calibration_error_10_bins": 0.052835468167070854
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.31224716765103694,
+            "brier": 0.1046787596903264,
+            "accuracy": 0.8107142857142857,
+            "calibration_error_10_bins": 0.05343492751672815
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.14670241072421542,
+            "brier": 0.045073358438425457,
+            "accuracy": 0.925,
+            "calibration_error_10_bins": 0.035175429139340686
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.41253921390651244,
+          "brier": 0.13010392174247815,
+          "accuracy": 0.8325454545454546,
+          "calibration_error_10_bins": 0.042186223670349514,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06273355768279201,
+            -0.05153956391062952
+          ]
+        }
+      },
+      "frozen_small": {
+        "archetype": {
+          "n": 1100,
+          "log_loss": 0.45318914840262786,
+          "brier": 0.15743793171363285,
+          "accuracy": 0.7418181818181818,
+          "calibration_error_10_bins": 0.05981118791530126,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.27293407755658844,
+            -0.20760897327317565
+          ],
+          "log_loss_delta_vs_current": 0.04012766750048555,
+          "log_loss_delta_vs_current_95": [
+            0.017805024771412454,
+            0.06208052934270303
+          ],
+          "log_loss_delta_vs_recent24": 0.056922806626930486,
+          "log_loss_delta_vs_recent24_95": [
+            0.03451282138946211,
+            0.07851796012928018
+          ],
+          "log_loss_delta_vs_frozen_small": 0.0,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.7143408954249224,
+            "brier": 0.26004140067743237,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0845528256845033
+          },
+          "1": {
+            "n": 264,
+            "log_loss": 0.6542187028879763,
+            "brier": 0.2351304173709965,
+            "accuracy": 0.5833333333333334,
+            "calibration_error_10_bins": 0.09308971410305182
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.5401332093627793,
+            "brier": 0.18916016055202556,
+            "accuracy": 0.6992753623188406,
+            "calibration_error_10_bins": 0.08823482146591576
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.4143828281905094,
+            "brier": 0.14296053242209866,
+            "accuracy": 0.7678571428571429,
+            "calibration_error_10_bins": 0.07850428986923255
+          },
+          "4": {
+            "n": 280,
+            "log_loss": 0.21675131429641156,
+            "brier": 0.06739336181609423,
+            "accuracy": 0.9071428571428571,
+            "calibration_error_10_bins": 0.035672453845834166
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16500,
+          "log_loss": 0.42546169020609415,
+          "brier": 0.13221507783451147,
+          "accuracy": 0.8330909090909091,
+          "calibration_error_10_bins": 0.05055440732905193,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.05090332760575745,
+            -0.03784127364462439
+          ]
+        }
+      },
+      "hand_given_true_deck_diagnostic": {
+        "n": 16500,
+        "log_loss": 0.3434095465524772,
+        "brier": 0.11796234147038957,
+        "accuracy": 0.828969696969697,
+        "calibration_error_10_bins": 0.05328119764143537
+      },
+      "single_deck_signature_seen": {
+        "n": 483,
+        "eligible": 1100,
+        "correct": 483,
+        "both_lists_seen": 0
+      }
+    },
+    "board_to_board": {
+      "prior": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.6931471805599453,
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "calibration_error_10_bins": 0.0,
+          "log_loss_delta_vs_equal_prior_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_current": 0.46117347851305085,
+          "log_loss_delta_vs_current_95": [
+            0.44261041616560615,
+            0.47985860235498357
+          ],
+          "log_loss_delta_vs_recent24": 0.46873169031236295,
+          "log_loss_delta_vs_recent24_95": [
+            0.45062110544097633,
+            0.4869794032172263
+          ],
+          "log_loss_delta_vs_frozen_small": 0.43895161072903255,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.4111954441183824,
+            0.46374369674340515
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.6931471805599454,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.6931471805599453,
+            "brier": 0.25,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.0
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.35103119144685346,
+          "brier": 0.10325757718873547,
+          "accuracy": 0.8775375375375375,
+          "calibration_error_10_bins": 0.00790663114006569,
+          "log_loss_delta_vs_equal_mixture_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "current": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.23197370204689435,
+          "brier": 0.07490931830716785,
+          "accuracy": 0.8774774774774775,
+          "calibration_error_10_bins": 0.03883792967359225,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.47985860235498357,
+            -0.44261041616560615
+          ],
+          "log_loss_delta_vs_current": 0.0,
+          "log_loss_delta_vs_current_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_recent24": 0.007558211799312063,
+          "log_loss_delta_vs_recent24_95": [
+            0.005979281435916182,
+            0.009314718825068463
+          ],
+          "log_loss_delta_vs_frozen_small": -0.02222186778401832,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.040054971633958436,
+            -0.006288511792488507
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6939208354946084,
+            "brier": 0.2503865283506479,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019660324276265313
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.48173919610011884,
+            "brier": 0.16554791258199988,
+            "accuracy": 0.7282608695652174,
+            "calibration_error_10_bins": 0.04695184792007666
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.30196843699347414,
+            "brier": 0.09853443535582143,
+            "accuracy": 0.8442028985507246,
+            "calibration_error_10_bins": 0.064052183879973
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.1198472291317292,
+            "brier": 0.03250225272905214,
+            "accuracy": 0.9428571428571428,
+            "calibration_error_10_bins": 0.048579243913822304
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.02744704453718322,
+            "brier": 0.004179800453176389,
+            "accuracy": 0.9928057553956835,
+            "calibration_error_10_bins": 0.021677081125389956
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.2880044415768105,
+          "brier": 0.09028012529113774,
+          "accuracy": 0.8771171171171172,
+          "calibration_error_10_bins": 0.007311460762121699,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06776700546875952,
+            -0.05896081993970758
+          ]
+        }
+      },
+      "recent24": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.22441549024758234,
+          "brier": 0.07377634171118777,
+          "accuracy": 0.8765765765765766,
+          "calibration_error_10_bins": 0.03342507369884011,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.4869794032172264,
+            -0.4506211054409764
+          ],
+          "log_loss_delta_vs_current": -0.007558211799312063,
+          "log_loss_delta_vs_current_95": [
+            -0.009314718825068463,
+            -0.005979281435916183
+          ],
+          "log_loss_delta_vs_recent24": 0.0,
+          "log_loss_delta_vs_recent24_95": [
+            0.0,
+            0.0
+          ],
+          "log_loss_delta_vs_frozen_small": -0.02978007958333038,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.04858037492846624,
+            -0.01416737683426316
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6940616817564551,
+            "brier": 0.2504568326968553,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.021373644912727308
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.474258527408405,
+            "brier": 0.1645332283048548,
+            "accuracy": 0.7282608695652174,
+            "calibration_error_10_bins": 0.03962123489825557
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.29513514902943283,
+            "brier": 0.09793544112837732,
+            "accuracy": 0.8333333333333334,
+            "calibration_error_10_bins": 0.05117024101165589
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.10949065414192748,
+            "brier": 0.03089570200693813,
+            "accuracy": 0.9428571428571428,
+            "calibration_error_10_bins": 0.039854585175730074
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.021910634238249793,
+            "brier": 0.0028762229277110307,
+            "accuracy": 1.0,
+            "calibration_error_10_bins": 0.0200333058685305
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.2869640560480153,
+          "brier": 0.09020594079503612,
+          "accuracy": 0.8765765765765766,
+          "calibration_error_10_bins": 0.007360037749296558,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06882268243942477,
+            -0.05990433737588633
+          ]
+        }
+      },
+      "all_public_plays": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.2223791427373434,
+          "brier": 0.07337262717084077,
+          "accuracy": 0.8774774774774775,
+          "calibration_error_10_bins": 0.03151983737001993,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.48932029675945643,
+            -0.4524263679954992
+          ],
+          "log_loss_delta_vs_current": -0.009594559309550972,
+          "log_loss_delta_vs_current_95": [
+            -0.011697429105937228,
+            -0.007729153553144807
+          ],
+          "log_loss_delta_vs_recent24": -0.0020363475102389093,
+          "log_loss_delta_vs_recent24_95": [
+            -0.0035940088725792164,
+            -0.0007407652049321103
+          ],
+          "log_loss_delta_vs_frozen_small": -0.03181642709356929,
+          "log_loss_delta_vs_frozen_small_95": [
+            -0.050872132444115516,
+            -0.015945174128518834
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.6939267618313508,
+            "brier": 0.25038948692009116,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.019735422977254353
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.477380392375603,
+            "brier": 0.16506264532906736,
+            "accuracy": 0.7282608695652174,
+            "calibration_error_10_bins": 0.043114682392279266
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.2941448727870398,
+            "brier": 0.09769359447643167,
+            "accuracy": 0.8333333333333334,
+            "calibration_error_10_bins": 0.04327251973572698
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.10595988936821968,
+            "brier": 0.030185956253161398,
+            "accuracy": 0.9464285714285714,
+            "calibration_error_10_bins": 0.036315683629023376
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.015219806584389537,
+            "brier": 0.001693619505145072,
+            "accuracy": 1.0,
+            "calibration_error_10_bins": 0.01417847381231691
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.286652138745139,
+          "brier": 0.0901550253380642,
+          "accuracy": 0.877057057057057,
+          "calibration_error_10_bins": 0.007336682752938924,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06923807323598377,
+            -0.06018977667322896
+          ]
+        }
+      },
+      "frozen_small": {
+        "archetype": {
+          "n": 1110,
+          "log_loss": 0.2541955698309127,
+          "brier": 0.08348203855248047,
+          "accuracy": 0.8675675675675676,
+          "calibration_error_10_bins": 0.031063786119130427,
+          "log_loss_delta_vs_equal_prior_95": [
+            -0.46374369674340515,
+            -0.4111954441183824
+          ],
+          "log_loss_delta_vs_current": 0.02222186778401832,
+          "log_loss_delta_vs_current_95": [
+            0.006288511792488501,
+            0.04005497163395843
+          ],
+          "log_loss_delta_vs_recent24": 0.02978007958333038,
+          "log_loss_delta_vs_recent24_95": [
+            0.014167376834263157,
+            0.048580374928466195
+          ],
+          "log_loss_delta_vs_frozen_small": 0.0,
+          "log_loss_delta_vs_frozen_small_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_opponent_turns": {
+          "0": {
+            "n": 280,
+            "log_loss": 0.7143408921864381,
+            "brier": 0.2600413990869387,
+            "accuracy": 0.5,
+            "calibration_error_10_bins": 0.08455282467115892
+          },
+          "1": {
+            "n": 276,
+            "log_loss": 0.4844287542830781,
+            "brier": 0.1678397507648308,
+            "accuracy": 0.7282608695652174,
+            "calibration_error_10_bins": 0.058771692915476466
+          },
+          "2": {
+            "n": 276,
+            "log_loss": 0.33825967100176274,
+            "brier": 0.11311697788141373,
+            "accuracy": 0.8188405797101449,
+            "calibration_error_10_bins": 0.04870862372262571
+          },
+          "3": {
+            "n": 280,
+            "log_loss": 0.1613522203974056,
+            "brier": 0.04839494052570396,
+            "accuracy": 0.9321428571428572,
+            "calibration_error_10_bins": 0.036298000639959756
+          },
+          "4": {
+            "n": 278,
+            "log_loss": 0.03567070295835796,
+            "brier": 0.005649001221916317,
+            "accuracy": 0.9892086330935251,
+            "calibration_error_10_bins": 0.028781176787591938
+          }
+        },
+        "unconfirmed_hand": {
+          "n": 16650,
+          "log_loss": 0.29049681833781443,
+          "brier": 0.09085242574122719,
+          "accuracy": 0.8768168168168168,
+          "calibration_error_10_bins": 0.007492787151565442,
+          "log_loss_delta_vs_equal_mixture_95": [
+            -0.06558173526323098,
+            -0.055638673470275006
+          ]
+        }
+      },
+      "hand_given_true_deck_diagnostic": {
+        "n": 16650,
+        "log_loss": 0.2560346371379552,
+        "brier": 0.08481239222802717,
+        "accuracy": 0.8757957957957958,
+        "calibration_error_10_bins": 0.007251225044237528
+      },
+      "single_deck_signature_seen": {
+        "n": 682,
+        "eligible": 1110,
+        "correct": 682,
+        "both_lists_seen": 0
+      }
+    }
+  },
+  "archetype_prior": 0.5,
+  "holdout": "Group by own deck, observer seat and opportunity seed. Both hidden archetypes and every time point for a group share the split. Retain only paired turn opportunities; no seed, dataset deck identity, future action or private hand enters predictors.",
+  "scope": "Two candidate Portalcraft lists, 8 shared and 15 exclusive initial identities. Train/test fixed behavioral policies and a fixed equal prior. Cross-entropy in nats and Brier score are lower-is-better. Unconfirmed-hand probabilities mix training-only class-conditional empirical rates, not an exact hidden-state posterior. The true-deck hand diagnostic still has a misspecified hand model."
+}

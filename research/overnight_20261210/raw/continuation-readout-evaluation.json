@@ -1,0 +1,5264 @@
+{
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "fit": {
+    "existence": {
+      "epoch": 29,
+      "development_curve": [
+        1.164207100868225,
+        1.0537320375442505,
+        1.0184388160705566,
+        0.986058235168457,
+        0.9592824578285217,
+        0.9452421069145203,
+        0.9382458329200745,
+        0.9337583780288696,
+        0.9167506098747253,
+        0.9220194816589355,
+        0.8990020751953125,
+        0.8978326320648193,
+        0.892392635345459,
+        0.8981017470359802,
+        0.8982948064804077,
+        0.882513701915741,
+        0.8684324026107788,
+        0.8832322359085083,
+        0.8763124346733093,
+        0.8799574971199036,
+        0.8764357566833496,
+        0.8729016780853271,
+        0.8648552298545837,
+        0.8588308095932007,
+        0.8659945726394653,
+        0.860738217830658,
+        0.86887127161026,
+        0.8771575689315796,
+        0.8578978776931763,
+        0.8541832566261292,
+        0.8590561747550964,
+        0.8639469146728516,
+        0.8671881556510925
+      ],
+      "sha": "c7d95eb5711e6975fdf75b21ff0b2df0efb2b74b30bcbef75bb97683883f0197",
+      "first_changes": 21
+    },
+    "continuation": {
+      "epoch": 30,
+      "development_curve": [
+        4.138122081756592,
+        3.7852609157562256,
+        3.6101279258728027,
+        3.5425195693969727,
+        3.5119214057922363,
+        3.5020503997802734,
+        3.4839420318603516,
+        3.46223521232605,
+        3.447538375854492,
+        3.453705310821533,
+        3.4318039417266846,
+        3.423739433288574,
+        3.430201768875122,
+        3.435149669647217,
+        3.422905683517456,
+        3.4224514961242676,
+        3.398193120956421,
+        3.415804862976074,
+        3.416935920715332,
+        3.4171857833862305,
+        3.4033043384552,
+        3.3862826824188232,
+        3.3791308403015137,
+        3.3873932361602783,
+        3.3904497623443604,
+        3.3837409019470215,
+        3.376680374145508,
+        3.375075101852417,
+        3.3667118549346924,
+        3.36326003074646,
+        3.3613667488098145,
+        3.3697168827056885,
+        3.3738529682159424
+      ],
+      "sha": "37bec0f0f30803c1c74ab6d525687e636b982dd1af7eaea808f3e7a9e966fc62",
+      "first_changes": 20
+    }
+  },
+  "mirrored_baseline_argmax_differences": 0,
+  "summary": {
+    "all": {
+      "roots": 254,
+      "wins": {
+        "parent": 195,
+        "existence": 198,
+        "continuation": 198
+      },
+      "deltas": {
+        "existence_minus_parent": {
+          "delta": 0.011811023622047244,
+          "paired_game_95": [
+            -0.007633587786259542,
+            0.0321285140562249
+          ]
+        },
+        "continuation_minus_parent": {
+          "delta": 0.011811023622047244,
+          "paired_game_95": [
+            -0.003875968992248062,
+            0.029411764705882353
+          ]
+        },
+        "continuation_minus_existence": {
+          "delta": 0.0,
+          "paired_game_95": [
+            -0.011194029850746268,
+            0.010991038481813362
+          ]
+        }
+      }
+    },
+    "parent_fails_but_one_move_recovers": {
+      "roots": 50,
+      "wins": {
+        "parent": 0,
+        "existence": 5,
+        "continuation": 4
+      },
+      "deltas": {
+        "existence_minus_parent": {
+          "delta": 0.1,
+          "paired_game_95": [
+            0.02564102564102564,
+            0.18867924528301888
+          ]
+        },
+        "continuation_minus_parent": {
+          "delta": 0.08,
+          "paired_game_95": [
+            0.0196078431372549,
+            0.1590909090909091
+          ]
+        },
+        "continuation_minus_existence": {
+          "delta": -0.02,
+          "paired_game_95": [
+            -0.06382978723404255,
+            0.0
+          ]
+        }
+      }
+    },
+    "parent_already_wins": {
+      "roots": 195,
+      "wins": {
+        "parent": 195,
+        "existence": 193,
+        "continuation": 194
+      },
+      "deltas": {
+        "existence_minus_parent": {
+          "delta": -0.010256410256410256,
+          "paired_game_95": [
+            -0.02564102564102564,
+            0.0
+          ]
+        },
+        "continuation_minus_parent": {
+          "delta": -0.005128205128205128,
+          "paired_game_95": [
+            -0.015957446808510637,
+            0.0
+          ]
+        },
+        "continuation_minus_existence": {
+          "delta": 0.005128205128205128,
+          "paired_game_95": [
+            0.0,
+            0.016129032258064516
+          ]
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "seed": 14786247,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786248,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 5,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786437,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 1,
+      "opponent": 1,
+      "trial": 36,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14786438,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 1,
+      "opponent": 2,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786440,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 1,
+      "opponent": 4,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786441,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 5,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786442,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 6,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786635,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 6,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786823,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 1,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786824,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 2,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787015,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 0,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787016,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 1,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787017,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 2,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787018,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 3,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787020,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 5,
+      "trial": 36,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14787021,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 6,
+      "trial": 36,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14787208,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 0,
+      "trial": 36,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14787405,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 4,
+      "trial": 36,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14787407,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 6,
+      "opponent": 6,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797270,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 2,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14797271,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 1,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797273,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 3,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797656,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797657,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 1,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14797660,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 4,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797855,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 6,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 106,
+        "continuation": 94
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798042,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798045,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 3,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798047,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 5,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798048,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 6,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798235,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 5,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798238,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 3,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798240,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 5,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 110,
+        "continuation": 110
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798428,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 6,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14798430,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 2,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798431,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 3,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14798432,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 6,
+      "opponent": 4,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808297,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 0,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808298,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 1,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808301,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 38,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14808491,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 1,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808495,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 5,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808684,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 1,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808686,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808877,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 1,
+      "trial": 38,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14808879,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809072,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14809073,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809263,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 1,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809455,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 6,
+      "opponent": 0,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 103,
+        "existence": 103,
+        "continuation": 103
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809458,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14809459,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 6,
+      "opponent": 4,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819325,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 1,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819327,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 3,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819328,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819330,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 6,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819519,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 2,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 94
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819520,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 1,
+      "opponent": 3,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819710,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819711,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 1,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819712,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 2,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819716,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 6,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819906,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 3,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819908,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 39,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14820096,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14820098,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 2,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 100,
+        "existence": 100,
+        "continuation": 100
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820100,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 4,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820102,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 6,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820289,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820485,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 3,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820486,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 4,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830352,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 1,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830354,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 10
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830355,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830356,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 5,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830357,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 6,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830544,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 0,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830548,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 4,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830738,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 1,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830739,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 2,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830740,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830741,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 4,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830742,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 5,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830932,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 2,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830933,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830935,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831125,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 2,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14831126,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14831127,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 40,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14831319,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 5,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 91,
+        "continuation": 91
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831322,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 6,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831510,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 6,
+      "opponent": 1,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 94,
+        "continuation": 94
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14831515,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 6,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841378,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841379,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 1,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841380,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 2,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841571,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841573,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 1,
+      "opponent": 2,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841767,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 2,
+      "opponent": 3,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841957,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841959,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 2,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841960,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 3,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841961,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14841963,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 6,
+      "trial": 41,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14842150,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842151,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 1,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842153,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 3,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842154,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14842155,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 5,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842348,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 5,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842349,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 6,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852405,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852406,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 1,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852408,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 3,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852410,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 5,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852411,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 6,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852604,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 6,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852791,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852793,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 2,
+      "trial": 42,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 109,
+        "existence": 109,
+        "continuation": 109
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14852794,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 3,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852795,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 4,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852797,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 6,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 42,
+        "existence": 42,
+        "continuation": 42
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852989,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 42,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14853180,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 4,
+      "opponent": 3,
+      "trial": 42,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14853563,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 40,
+        "existence": 40,
+        "continuation": 40
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863432,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 0,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 40,
+        "existence": 40,
+        "continuation": 40
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863434,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 2,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863436,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863438,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 0,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863629,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 1,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863822,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863824,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 2,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864011,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 0,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 2,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 0,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864015,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 3,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 91,
+        "existence": 3,
+        "continuation": 91
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864016,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 43,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 40,
+        "existence": 40,
+        "continuation": 40
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864017,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 3,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864206,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 2,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864208,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 109,
+        "existence": 109,
+        "continuation": 109
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864210,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 4,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864399,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 5,
+      "opponent": 2,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 100,
+        "continuation": 100
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864400,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 5,
+      "opponent": 3,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864402,
+      "behavior": "uniform",
+      "actor": 0,
+      "own": 5,
+      "opponent": 5,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 91,
+        "existence": 106,
+        "continuation": 91
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864593,
+      "behavior": "uniform",
+      "actor": 1,
+      "own": 6,
+      "opponent": 3,
+      "trial": 43,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14786244,
+      "behavior": "board",
+      "actor": 1,
+      "own": 0,
+      "opponent": 1,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786245,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 2,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786247,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 4,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 94,
+        "existence": 94,
+        "continuation": 94
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14786629,
+      "behavior": "board",
+      "actor": 1,
+      "own": 2,
+      "opponent": 0,
+      "trial": 36,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14787019,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 36,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14787210,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 2,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787211,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 3,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787213,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 5,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14787405,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 4,
+      "trial": 36,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797270,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797469,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 6,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 103,
+        "continuation": 103
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14797661,
+      "behavior": "board",
+      "actor": 0,
+      "own": 2,
+      "opponent": 5,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797662,
+      "behavior": "board",
+      "actor": 1,
+      "own": 2,
+      "opponent": 6,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14797849,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14797851,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 2,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14797854,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 5,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798043,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 1,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798044,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 2,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14798428,
+      "behavior": "board",
+      "actor": 1,
+      "own": 6,
+      "opponent": 0,
+      "trial": 37,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808298,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 1,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 10,
+        "existence": 10,
+        "continuation": 10
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808300,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808302,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 5,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808494,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 4,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808689,
+      "behavior": "board",
+      "actor": 1,
+      "own": 2,
+      "opponent": 6,
+      "trial": 38,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14808876,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 0,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 10,
+        "continuation": 10
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14808879,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14808881,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809073,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809074,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 5,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809262,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 0,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 10,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809455,
+      "behavior": "board",
+      "actor": 1,
+      "own": 6,
+      "opponent": 0,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809457,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 2,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809458,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 3,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14809459,
+      "behavior": "board",
+      "actor": 1,
+      "own": 6,
+      "opponent": 4,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14809461,
+      "behavior": "board",
+      "actor": 1,
+      "own": 6,
+      "opponent": 6,
+      "trial": 38,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819324,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819325,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 1,
+      "trial": 39,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14819329,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 5,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819712,
+      "behavior": "board",
+      "actor": 1,
+      "own": 2,
+      "opponent": 2,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14819903,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 91,
+        "continuation": 91
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820098,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 2,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820099,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 3,
+      "trial": 39,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14820100,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 94,
+        "existence": 94,
+        "continuation": 94
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820289,
+      "behavior": "board",
+      "actor": 0,
+      "own": 5,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820294,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 5,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820295,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 6,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820482,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 0,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14820487,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 5,
+      "trial": 39,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830351,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 0,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830354,
+      "behavior": "board",
+      "actor": 1,
+      "own": 0,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 9,
+        "existence": 9,
+        "continuation": 9
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830355,
+      "behavior": "board",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 10,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830356,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 5,
+      "trial": 40,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830546,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 2,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830547,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 3,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 97,
+        "existence": 97,
+        "continuation": 97
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830548,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 4,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 4,
+        "continuation": 4
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14830738,
+      "behavior": "board",
+      "actor": 1,
+      "own": 2,
+      "opponent": 1,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830930,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 0,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 91,
+        "existence": 91,
+        "continuation": 91
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14830935,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831123,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 0,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831124,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 1,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831317,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 1,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 107,
+        "existence": 107,
+        "continuation": 107
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831321,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 5,
+      "trial": 40,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 4,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14831509,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 0,
+      "trial": 40,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 40,
+        "existence": 40,
+        "continuation": 40
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841378,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841380,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 2,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 41,
+        "existence": 41,
+        "continuation": 41
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841571,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841572,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 1,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841575,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841576,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 5,
+      "trial": 41,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 7,
+        "existence": 7,
+        "continuation": 7
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14841767,
+      "behavior": "board",
+      "actor": 0,
+      "own": 2,
+      "opponent": 3,
+      "trial": 41,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 109,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841768,
+      "behavior": "board",
+      "actor": 0,
+      "own": 2,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841959,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 2,
+      "trial": 41,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14841961,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14841962,
+      "behavior": "board",
+      "actor": 0,
+      "own": 3,
+      "opponent": 5,
+      "trial": 41,
+      "recoverable": false,
+      "possible": false,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14842150,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 0,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842153,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 3,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842346,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 3,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842347,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14842540,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 4,
+      "trial": 41,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 8,
+        "existence": 8,
+        "continuation": 8
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14852405,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852409,
+      "behavior": "board",
+      "actor": 1,
+      "own": 0,
+      "opponent": 4,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 79,
+        "continuation": 79
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852410,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 5,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852598,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852601,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 3,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852602,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 4,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852791,
+      "behavior": "board",
+      "actor": 0,
+      "own": 2,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852984,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 82,
+        "existence": 82,
+        "continuation": 82
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14852988,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 4,
+      "trial": 42,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14853177,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 0,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 5,
+        "existence": 5,
+        "continuation": 5
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14853179,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 2,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14853180,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 3,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 94,
+        "existence": 94,
+        "continuation": 94
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14853371,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 1,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14853372,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 2,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 42,
+        "existence": 42,
+        "continuation": 42
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14853375,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 5,
+      "trial": 42,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863432,
+      "behavior": "board",
+      "actor": 1,
+      "own": 0,
+      "opponent": 0,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863435,
+      "behavior": "board",
+      "actor": 0,
+      "own": 0,
+      "opponent": 3,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863438,
+      "behavior": "board",
+      "actor": 1,
+      "own": 0,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 2,
+        "existence": 2,
+        "continuation": 2
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863625,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 0,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 111,
+        "existence": 111,
+        "continuation": 111
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863627,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 2,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863630,
+      "behavior": "board",
+      "actor": 0,
+      "own": 1,
+      "opponent": 5,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14863631,
+      "behavior": "board",
+      "actor": 1,
+      "own": 1,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 88,
+        "existence": 88,
+        "continuation": 88
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864012,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 1,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 108,
+        "existence": 108,
+        "continuation": 108
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864013,
+      "behavior": "board",
+      "actor": 1,
+      "own": 3,
+      "opponent": 2,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864205,
+      "behavior": "board",
+      "actor": 1,
+      "own": 4,
+      "opponent": 1,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864207,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 3,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 6,
+        "existence": 6,
+        "continuation": 6
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864208,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864210,
+      "behavior": "board",
+      "actor": 0,
+      "own": 4,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864400,
+      "behavior": "board",
+      "actor": 0,
+      "own": 5,
+      "opponent": 3,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 3,
+        "existence": 3,
+        "continuation": 3
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864403,
+      "behavior": "board",
+      "actor": 1,
+      "own": 5,
+      "opponent": 6,
+      "trial": 43,
+      "recoverable": false,
+      "possible": true,
+      "actions": {
+        "parent": 79,
+        "existence": 41,
+        "continuation": 41
+      },
+      "outcomes": {
+        "parent": 1,
+        "existence": 1,
+        "continuation": 1
+      }
+    },
+    {
+      "seed": 14864594,
+      "behavior": "board",
+      "actor": 1,
+      "own": 6,
+      "opponent": 4,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 85,
+        "existence": 85,
+        "continuation": 85
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    },
+    {
+      "seed": 14864595,
+      "behavior": "board",
+      "actor": 0,
+      "own": 6,
+      "opponent": 5,
+      "trial": 43,
+      "recoverable": true,
+      "possible": true,
+      "actions": {
+        "parent": 106,
+        "existence": 106,
+        "continuation": 106
+      },
+      "outcomes": {
+        "parent": 0,
+        "existence": 0,
+        "continuation": 0
+      }
+    }
+  ],
+  "scope": "Two identical 256-coefficient readouts with different demonstrated action targets. Held-out labels were kept out of optimizer, weighting and epoch selection. Select one first move using player observation, then use the fixed parent at all later decisions. All returns in the table are outcomes of native branches actually rolled out for the selected first action. Under this finite, seeded evaluation the one-move ceiling requires an oracle over candidate outcomes, so it is diagnostic rather than deployable."
+}

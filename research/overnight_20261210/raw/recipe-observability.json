@@ -1,0 +1,86 @@
+{
+  "binding": "f3fd4395b394015b4faf69d7f4d4340fa91c99306c762cb8f3bb6e311194372e",
+  "runs": {
+    "uniform": {
+      "behavior": "uniform",
+      "games": 392,
+      "counts": {
+        "commands": 35946,
+        "striker_or_fortifier_held": 682,
+        "fusion_opportunity": 318,
+        "fusion_opened": 47,
+        "alpha_held": 105
+      },
+      "affected_games": {
+        "striker_or_fortifier_held": 47,
+        "fusion_opportunity": 36,
+        "fusion_opened": 20,
+        "alpha_held": 4
+      },
+      "raw": "barrier-rules64-uniform.npz",
+      "source_sha": "069a1610dd52ad6a5c3c874c779abbd0668e25e39ae8a3589532c71c2b79fbe0",
+      "v6_trace_sha": "5a5d48ddd5f85dda6b0ccf1f1b9c60529fd285addaeb06694fbc7d8a1de05762"
+    },
+    "board": {
+      "behavior": "board",
+      "games": 392,
+      "counts": {
+        "commands": 40955,
+        "striker_or_fortifier_held": 429,
+        "fusion_opportunity": 141,
+        "fusion_opened": 49,
+        "alpha_held": 139
+      },
+      "affected_games": {
+        "striker_or_fortifier_held": 65,
+        "fusion_opportunity": 43,
+        "fusion_opened": 21,
+        "alpha_held": 14
+      },
+      "raw": "barrier-rules64-board.npz",
+      "source_sha": "8e9ccf3f34da66e9ca094b9b0a9fb77cd1b1a8db68050902b535a1d027443ab1",
+      "v6_trace_sha": "649dc089429bf83c3956e75579b276d2ce1fb036f96dbcd22f7f183a8918ec2c"
+    },
+    "small4m": {
+      "behavior": "update-0000512",
+      "games": 392,
+      "counts": {
+        "commands": 42969,
+        "striker_or_fortifier_held": 12964,
+        "fusion_opportunity": 6339,
+        "fusion_opened": 6205,
+        "alpha_held": 32
+      },
+      "affected_games": {
+        "striker_or_fortifier_held": 29,
+        "fusion_opportunity": 24,
+        "fusion_opened": 10,
+        "alpha_held": 2
+      },
+      "raw": "update-0000512.pt",
+      "source_sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+      "v6_trace_sha": "b2ba79d3794e3eae5131d389bcd8038008b21edd5e145c111591754c0f331185"
+    },
+    "small10m": {
+      "behavior": "update-0001221",
+      "games": 392,
+      "counts": {
+        "commands": 70832,
+        "striker_or_fortifier_held": 39926,
+        "fusion_opportunity": 19870,
+        "fusion_opened": 19543
+      },
+      "affected_games": {
+        "striker_or_fortifier_held": 50,
+        "fusion_opportunity": 41,
+        "fusion_opened": 27
+      },
+      "raw": "update-0001221.pt",
+      "source_sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+      "v6_trace_sha": "667777e29c1eb886ae75d1a9a3b58ab22cc0bacd9efa84c69101ca71c55084cd"
+    }
+  },
+  "sample_games": 1568,
+  "sample_commands": 190702,
+  "scope": "Counts are per acting-seat decision, including menus, plus affected normal game counts. Board and uniform reproduce archived masks, seats, actions and outcomes. Frozen model exposures are sampled anew on the accepted rules; old sampled commands can diverge. No inference from absent observations to global unreachability."
+}

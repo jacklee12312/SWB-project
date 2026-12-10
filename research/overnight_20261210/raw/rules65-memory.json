@@ -1,0 +1,131 @@
+{
+  "binding": "86600d85c476794ad6ece6638eec85d87fc977f62d47c8e619497e6ac1a217a5",
+  "hand": [
+    90073110,
+    90073110,
+    90073120,
+    90073130,
+    90073120,
+    90072110,
+    90071130
+  ],
+  "initial": {
+    "same_hand": true,
+    "different_full_fields": [],
+    "different_model_bytes": [],
+    "same_mask": true,
+    "v6_sha256": [
+      "2588fee82767b4ddf6853d950a987c6c4c16bb6090d1d8e690e32d4042be4279",
+      "2588fee82767b4ddf6853d950a987c6c4c16bb6090d1d8e690e32d4042be4279"
+    ],
+    "different_v7_bytes": null
+  },
+  "immediate": {
+    "same_hand": true,
+    "different_full_fields": [
+      "observed_events"
+    ],
+    "different_model_bytes": [
+      1424,
+      1450,
+      1484,
+      1510,
+      1512
+    ],
+    "same_mask": true,
+    "v6_sha256": [
+      "5114f23d0cc37920980c475beb4ca7c1e313e9bacbf279fc4beaf1b9540d3dae",
+      "92e051bbd492c92e5a2267b4126a5833291f4a428c1583d6373a9c3715d8b17c"
+    ],
+    "different_v7_bytes": null
+  },
+  "private_commands": [
+    [
+      79,
+      45,
+      47,
+      82,
+      45,
+      46
+    ],
+    [
+      79,
+      46,
+      47,
+      82,
+      45,
+      46
+    ]
+  ],
+  "common": [
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    0,
+    0
+  ],
+  "predecision": {
+    "same_hand": true,
+    "different_full_fields": [
+      "observed_events"
+    ],
+    "different_model_bytes": [],
+    "same_mask": true,
+    "v6_sha256": [
+      "9692288f373576006f33fab984a54f6cbe490865ddbaec8252fbbfd848b1ba40",
+      "9692288f373576006f33fab984a54f6cbe490865ddbaec8252fbbfd848b1ba40"
+    ],
+    "different_v7_bytes": null
+  },
+  "continuation": [
+    79,
+    45,
+    45
+  ],
+  "actual": [
+    90073110,
+    90074110
+  ],
+  "equal_two_world_outcome_entropy_bits": {
+    "v6": 1,
+    "complete_history": 0
+  },
+  "scope": "Imported hand with two Alpha of identical printed identity. Each receives exactly one of Beta and Gamma. The two assignments give the same hand, legal moves and old packed actor input after 40 open/cancel commands and two turns. A fresh Beta consumes identically; only one Alpha becomes Omega. Demonstrates insufficiency, not natural frequency."
+}

@@ -1,0 +1,1398 @@
+{
+  "checkpoint_sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "update": 1221,
+  "opponent": "board",
+  "trials": 6,
+  "source": {
+    "name": "official_qr_evolve_haven_20260727",
+    "class_id": 6,
+    "deck_size": 40,
+    "unique": 16,
+    "unique_absent_from_training_lists": 13,
+    "new_ids": [
+      10362220,
+      10461110,
+      10463210,
+      10564110,
+      10661110,
+      10663110,
+      10804120,
+      10861110,
+      10862120,
+      10863110,
+      10863210,
+      10864110,
+      10864120
+    ],
+    "archive_hashes": {
+      "data/reports/ppo_haven_specialist_8deck_1200k_training.json": "976a76bf4d2e9cb110645841eab05992b806af4f6d9f661d4db6f1f4b6ca62df",
+      "data/reports/ppo_haven_specialist_8deck_10k_benchmark.json": "ab4f5cca3dee66ac1c24aeb42b33279c4cb35a5abf4371cff8bbcd521df2f430",
+      "data/reports/ppo_evolve_haven_entity_action_4m_training.json": "ed905eb638507c36873acba420be4dd7077cfb9cdb27c9e3ab3c0c0f54e11b31"
+    },
+    "ordered_deck_sha": "834f8516c06169a1eb1bfa4a3ba5093c788f72d194a24c38e766a66bcd224498"
+  },
+  "summary": {
+    "opp_heldout": {
+      "score": 0.7380952380952381,
+      "games": 84,
+      "deck_stratified_paired_95": [
+        0.6607142857142857,
+        0.8154761904761905
+      ]
+    },
+    "play_heldout": {
+      "score": 0.6190476190476191,
+      "games": 84,
+      "deck_stratified_paired_95": [
+        0.5476190476190477,
+        0.6785714285714286
+      ]
+    }
+  },
+  "cases": [
+    {
+      "familiar": 6,
+      "seed": 9272617,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 35
+    },
+    {
+      "familiar": 4,
+      "seed": 9272615,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 43
+    },
+    {
+      "familiar": 4,
+      "seed": 9282622,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 44
+    },
+    {
+      "familiar": 1,
+      "seed": 9282619,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 45
+    },
+    {
+      "familiar": 0,
+      "seed": 9282618,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 46
+    },
+    {
+      "familiar": 6,
+      "seed": 9282624,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 47
+    },
+    {
+      "familiar": 3,
+      "seed": 9282621,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 52
+    },
+    {
+      "familiar": 3,
+      "seed": 9282621,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 54
+    },
+    {
+      "familiar": 6,
+      "seed": 9282624,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 57
+    },
+    {
+      "familiar": 2,
+      "seed": 9282620,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 58
+    },
+    {
+      "familiar": 5,
+      "seed": 9282623,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 59
+    },
+    {
+      "familiar": 6,
+      "seed": 9272617,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 61
+    },
+    {
+      "familiar": 6,
+      "seed": 9282624,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 61
+    },
+    {
+      "familiar": 5,
+      "seed": 9282623,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 62
+    },
+    {
+      "familiar": 1,
+      "seed": 9272612,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 64
+    },
+    {
+      "familiar": 1,
+      "seed": 9282619,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 64
+    },
+    {
+      "familiar": 4,
+      "seed": 9272615,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 65
+    },
+    {
+      "familiar": 0,
+      "seed": 9272611,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 66
+    },
+    {
+      "familiar": 6,
+      "seed": 9272617,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 67
+    },
+    {
+      "familiar": 0,
+      "seed": 9282618,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 69
+    },
+    {
+      "familiar": 4,
+      "seed": 9282622,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 70
+    },
+    {
+      "familiar": 3,
+      "seed": 9282621,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 72
+    },
+    {
+      "familiar": 0,
+      "seed": 9272611,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 77
+    },
+    {
+      "familiar": 1,
+      "seed": 9272612,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 77
+    },
+    {
+      "familiar": 6,
+      "seed": 9272617,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 79
+    },
+    {
+      "familiar": 5,
+      "seed": 9282623,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 81
+    },
+    {
+      "familiar": 5,
+      "seed": 9282623,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 81
+    },
+    {
+      "familiar": 1,
+      "seed": 9272612,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 83
+    },
+    {
+      "familiar": 6,
+      "seed": 9282624,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 83
+    },
+    {
+      "familiar": 0,
+      "seed": 9282618,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 87
+    },
+    {
+      "familiar": 1,
+      "seed": 9282619,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 88
+    },
+    {
+      "familiar": 5,
+      "seed": 9272616,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 89
+    },
+    {
+      "familiar": 1,
+      "seed": 9282619,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 89
+    },
+    {
+      "familiar": 3,
+      "seed": 9282621,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 91
+    },
+    {
+      "familiar": 4,
+      "seed": 9282622,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 93
+    },
+    {
+      "familiar": 3,
+      "seed": 9272614,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 94
+    },
+    {
+      "familiar": 4,
+      "seed": 9272615,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 94
+    },
+    {
+      "familiar": 5,
+      "seed": 9272616,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 94
+    },
+    {
+      "familiar": 0,
+      "seed": 9272611,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 95
+    },
+    {
+      "familiar": 1,
+      "seed": 9272612,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 96
+    },
+    {
+      "familiar": 0,
+      "seed": 9272611,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 97
+    },
+    {
+      "familiar": 2,
+      "seed": 9272613,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 98
+    },
+    {
+      "familiar": 4,
+      "seed": 9272615,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 100
+    },
+    {
+      "familiar": 4,
+      "seed": 9282622,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 100
+    },
+    {
+      "familiar": 3,
+      "seed": 9272614,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 102
+    },
+    {
+      "familiar": 0,
+      "seed": 9282618,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 102
+    },
+    {
+      "familiar": 2,
+      "seed": 9282620,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 105
+    },
+    {
+      "familiar": 5,
+      "seed": 9272616,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 107
+    },
+    {
+      "familiar": 2,
+      "seed": 9282620,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 113
+    },
+    {
+      "familiar": 3,
+      "seed": 9272614,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 118
+    },
+    {
+      "familiar": 2,
+      "seed": 9272613,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 124
+    },
+    {
+      "familiar": 5,
+      "seed": 9272616,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 130
+    },
+    {
+      "familiar": 3,
+      "seed": 9272614,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 135
+    },
+    {
+      "familiar": 2,
+      "seed": 9272613,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 147
+    },
+    {
+      "familiar": 2,
+      "seed": 9282620,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 173
+    },
+    {
+      "familiar": 2,
+      "seed": 9272613,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 203
+    },
+    {
+      "familiar": 6,
+      "seed": 9302638,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 44
+    },
+    {
+      "familiar": 6,
+      "seed": 9292631,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 47
+    },
+    {
+      "familiar": 4,
+      "seed": 9302636,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 47
+    },
+    {
+      "familiar": 4,
+      "seed": 9302636,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 49
+    },
+    {
+      "familiar": 2,
+      "seed": 9292627,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 50
+    },
+    {
+      "familiar": 1,
+      "seed": 9292626,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 51
+    },
+    {
+      "familiar": 4,
+      "seed": 9292629,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 51
+    },
+    {
+      "familiar": 1,
+      "seed": 9302633,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 51
+    },
+    {
+      "familiar": 6,
+      "seed": 9292631,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 52
+    },
+    {
+      "familiar": 6,
+      "seed": 9302638,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 52
+    },
+    {
+      "familiar": 4,
+      "seed": 9302636,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 54
+    },
+    {
+      "familiar": 6,
+      "seed": 9292631,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 55
+    },
+    {
+      "familiar": 0,
+      "seed": 9292625,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 58
+    },
+    {
+      "familiar": 0,
+      "seed": 9302632,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 58
+    },
+    {
+      "familiar": 0,
+      "seed": 9302632,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 59
+    },
+    {
+      "familiar": 0,
+      "seed": 9292625,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 64
+    },
+    {
+      "familiar": 3,
+      "seed": 9292628,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 64
+    },
+    {
+      "familiar": 0,
+      "seed": 9292625,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 66
+    },
+    {
+      "familiar": 5,
+      "seed": 9292630,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 68
+    },
+    {
+      "familiar": 5,
+      "seed": 9292630,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 68
+    },
+    {
+      "familiar": 0,
+      "seed": 9302632,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 68
+    },
+    {
+      "familiar": 3,
+      "seed": 9292628,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 70
+    },
+    {
+      "familiar": 4,
+      "seed": 9292629,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 71
+    },
+    {
+      "familiar": 5,
+      "seed": 9302637,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 71
+    },
+    {
+      "familiar": 5,
+      "seed": 9292630,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 72
+    },
+    {
+      "familiar": 0,
+      "seed": 9302632,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 72
+    },
+    {
+      "familiar": 1,
+      "seed": 9302633,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 73
+    },
+    {
+      "familiar": 4,
+      "seed": 9302636,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 74
+    },
+    {
+      "familiar": 3,
+      "seed": 9302635,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 80
+    },
+    {
+      "familiar": 2,
+      "seed": 9302634,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 83
+    },
+    {
+      "familiar": 3,
+      "seed": 9302635,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 83
+    },
+    {
+      "familiar": 1,
+      "seed": 9302633,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 85
+    },
+    {
+      "familiar": 6,
+      "seed": 9302638,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 85
+    },
+    {
+      "familiar": 5,
+      "seed": 9292630,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 87
+    },
+    {
+      "familiar": 0,
+      "seed": 9292625,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 88
+    },
+    {
+      "familiar": 1,
+      "seed": 9292626,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 89
+    },
+    {
+      "familiar": 1,
+      "seed": 9292626,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 91
+    },
+    {
+      "familiar": 6,
+      "seed": 9302638,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 92
+    },
+    {
+      "familiar": 3,
+      "seed": 9302635,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 95
+    },
+    {
+      "familiar": 2,
+      "seed": 9292627,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 96
+    },
+    {
+      "familiar": 2,
+      "seed": 9302634,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 96
+    },
+    {
+      "familiar": 5,
+      "seed": 9302637,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 97
+    },
+    {
+      "familiar": 2,
+      "seed": 9302634,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 98
+    },
+    {
+      "familiar": 3,
+      "seed": 9292628,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 99
+    },
+    {
+      "familiar": 3,
+      "seed": 9302635,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 106
+    },
+    {
+      "familiar": 2,
+      "seed": 9292627,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 107
+    },
+    {
+      "familiar": 4,
+      "seed": 9292629,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 109
+    },
+    {
+      "familiar": 1,
+      "seed": 9302633,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 110
+    },
+    {
+      "familiar": 1,
+      "seed": 9292626,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 112
+    },
+    {
+      "familiar": 5,
+      "seed": 9302637,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 115
+    },
+    {
+      "familiar": 2,
+      "seed": 9302634,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 116
+    },
+    {
+      "familiar": 3,
+      "seed": 9292628,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 117
+    },
+    {
+      "familiar": 6,
+      "seed": 9292631,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 126
+    },
+    {
+      "familiar": 2,
+      "seed": 9292627,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 131
+    },
+    {
+      "familiar": 5,
+      "seed": 9302637,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 135
+    },
+    {
+      "familiar": 4,
+      "seed": 9292629,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.5,
+      "steps": 2000
+    },
+    {
+      "familiar": 0,
+      "seed": 9312639,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 32
+    },
+    {
+      "familiar": 4,
+      "seed": 9312643,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 43
+    },
+    {
+      "familiar": 4,
+      "seed": 9312643,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 44
+    },
+    {
+      "familiar": 5,
+      "seed": 9312644,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 45
+    },
+    {
+      "familiar": 4,
+      "seed": 9322650,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 46
+    },
+    {
+      "familiar": 6,
+      "seed": 9322652,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 46
+    },
+    {
+      "familiar": 6,
+      "seed": 9312645,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 47
+    },
+    {
+      "familiar": 0,
+      "seed": 9322646,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 48
+    },
+    {
+      "familiar": 0,
+      "seed": 9312639,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 51
+    },
+    {
+      "familiar": 1,
+      "seed": 9322647,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 51
+    },
+    {
+      "familiar": 6,
+      "seed": 9322652,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 51
+    },
+    {
+      "familiar": 6,
+      "seed": 9322652,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 55
+    },
+    {
+      "familiar": 1,
+      "seed": 9312640,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 60
+    },
+    {
+      "familiar": 6,
+      "seed": 9322652,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 60
+    },
+    {
+      "familiar": 2,
+      "seed": 9312641,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 61
+    },
+    {
+      "familiar": 2,
+      "seed": 9322648,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 61
+    },
+    {
+      "familiar": 4,
+      "seed": 9322650,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 61
+    },
+    {
+      "familiar": 2,
+      "seed": 9312641,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 62
+    },
+    {
+      "familiar": 5,
+      "seed": 9322651,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 62
+    },
+    {
+      "familiar": 0,
+      "seed": 9312639,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 63
+    },
+    {
+      "familiar": 1,
+      "seed": 9312640,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 64
+    },
+    {
+      "familiar": 0,
+      "seed": 9322646,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 65
+    },
+    {
+      "familiar": 6,
+      "seed": 9312645,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 67
+    },
+    {
+      "familiar": 3,
+      "seed": 9312642,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 69
+    },
+    {
+      "familiar": 0,
+      "seed": 9322646,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 69
+    },
+    {
+      "familiar": 2,
+      "seed": 9322648,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 72
+    },
+    {
+      "familiar": 1,
+      "seed": 9322647,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 74
+    },
+    {
+      "familiar": 1,
+      "seed": 9312640,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 75
+    },
+    {
+      "familiar": 0,
+      "seed": 9322646,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 77
+    },
+    {
+      "familiar": 3,
+      "seed": 9312642,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 79
+    },
+    {
+      "familiar": 2,
+      "seed": 9322648,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 79
+    },
+    {
+      "familiar": 3,
+      "seed": 9322649,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 79
+    },
+    {
+      "familiar": 5,
+      "seed": 9322651,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 79
+    },
+    {
+      "familiar": 2,
+      "seed": 9312641,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 80
+    },
+    {
+      "familiar": 5,
+      "seed": 9312644,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 83
+    },
+    {
+      "familiar": 1,
+      "seed": 9322647,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 84
+    },
+    {
+      "familiar": 4,
+      "seed": 9322650,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 85
+    },
+    {
+      "familiar": 1,
+      "seed": 9312640,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 88
+    },
+    {
+      "familiar": 5,
+      "seed": 9312644,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 89
+    },
+    {
+      "familiar": 6,
+      "seed": 9312645,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 92
+    },
+    {
+      "familiar": 3,
+      "seed": 9322649,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 93
+    },
+    {
+      "familiar": 0,
+      "seed": 9312639,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 94
+    },
+    {
+      "familiar": 6,
+      "seed": 9312645,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 99
+    },
+    {
+      "familiar": 5,
+      "seed": 9322651,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 102
+    },
+    {
+      "familiar": 5,
+      "seed": 9312644,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 104
+    },
+    {
+      "familiar": 5,
+      "seed": 9322651,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 109
+    },
+    {
+      "familiar": 3,
+      "seed": 9322649,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 1.0,
+      "steps": 110
+    },
+    {
+      "familiar": 3,
+      "seed": 9322649,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 113
+    },
+    {
+      "familiar": 3,
+      "seed": 9312642,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 114
+    },
+    {
+      "familiar": 4,
+      "seed": 9322650,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 119
+    },
+    {
+      "familiar": 3,
+      "seed": 9312642,
+      "held_seat": 0,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 120
+    },
+    {
+      "familiar": 2,
+      "seed": 9322648,
+      "held_seat": 0,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 120
+    },
+    {
+      "familiar": 2,
+      "seed": 9312641,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.0,
+      "steps": 137
+    },
+    {
+      "familiar": 1,
+      "seed": 9322647,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 0.0,
+      "steps": 163
+    },
+    {
+      "familiar": 4,
+      "seed": 9312643,
+      "held_seat": 1,
+      "plays_haven": true,
+      "score": 1.0,
+      "steps": 165
+    },
+    {
+      "familiar": 4,
+      "seed": 9312643,
+      "held_seat": 1,
+      "plays_haven": false,
+      "score": 0.5,
+      "steps": 2000
+    }
+  ]
+}

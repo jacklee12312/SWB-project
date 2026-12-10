@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\train.py", line 282, in <module>
+    main()
+  File "D:\SWB project\research\overnight_20261210\train.py", line 278, in main
+    run(args)
+  File "D:\SWB project\research\overnight_20261210\train.py", line 81, in run
+    torch.cuda.set_device(device)
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\cuda\__init__.py", line 476, in set_device
+    device = _get_device_index(device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\cuda\_utils.py", line 38, in _get_device_index
+    return _torch_get_device_index(device, optional, allow_cpu)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\_utils.py", line 814, in _get_device_index
+    raise ValueError(
+ValueError: Expected a torch.device with a specified index or an integer, but got:cuda

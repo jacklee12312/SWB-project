@@ -1,0 +1,67 @@
+{
+  "equal_entire_observation": true,
+  "equal_legal_actions": true,
+  "different_bytes": [],
+  "sha256": [
+    "d7feef25749db4cecbb81dcedd6ad2ee57c2e474fe1440f7beadf2ac2a0e79bb",
+    "d7feef25749db4cecbb81dcedd6ad2ee57c2e474fe1440f7beadf2ac2a0e79bb"
+  ],
+  "rules_result": [
+    {
+      "destroyed": 10001110,
+      "events": 229,
+      "memory_sha256": "a1d7324eadbcfc76dcd143f42bce9db82da72f7c94a71a2d00ef5f9e729d1ddc",
+      "audit_deaths": [
+        {
+          "counts": {
+            "10001110": 1
+          },
+          "from_opening": false,
+          "unidentified": 0
+        },
+        {
+          "counts": {},
+          "from_opening": false,
+          "unidentified": 0
+        }
+      ],
+      "observed_reanimate_law": {
+        "10001110": "1"
+      },
+      "observed_own_graveyard_size": 33,
+      "option_action": 46,
+      "actual_summons": [
+        10001110
+      ]
+    },
+    {
+      "destroyed": 90021120,
+      "events": 229,
+      "memory_sha256": "bf4fcd45bc8e0638d548746a9a2aa2f273027c45c114cd76a4211c53ec5f81f3",
+      "audit_deaths": [
+        {
+          "counts": {
+            "90021120": 1
+          },
+          "from_opening": false,
+          "unidentified": 0
+        },
+        {
+          "counts": {},
+          "from_opening": false,
+          "unidentified": 0
+        }
+      ],
+      "observed_reanimate_law": {
+        "90021120": "1"
+      },
+      "observed_own_graveyard_size": 33,
+      "option_action": 46,
+      "actual_summons": [
+        90021120
+      ]
+    }
+  ],
+  "sequence": "One combat death followed by 64 passes with full own hand; cast Chaos Curse and choose Reanimate.",
+  "different_memory_observations": true
+}

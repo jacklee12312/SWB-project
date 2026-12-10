@@ -1,0 +1,353 @@
+{
+  "design": {
+    "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+    "source": "442bc3c08193d932884f142bae13df666877ec436f189d5d78cc44d14d1b906d",
+    "requested": 4,
+    "max_proposals": 48,
+    "target": 2,
+    "kind": "opp_hand",
+    "behavior": "board"
+  },
+  "complete": true,
+  "cases": [
+    {
+      "index": 0,
+      "seed": 14389274,
+      "actor": 0,
+      "trial": 0,
+      "own": 0,
+      "opponent": 3,
+      "witness": [
+        6,
+        45,
+        22
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          6,
+          45,
+          22
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "0094a692f394ea268f2cd59a41c51cf51961276b2f0e5b0c4b1d7cf08aee4ee2",
+      "proposals": 15,
+      "equal_final": 8,
+      "variants": [
+        {
+          "swap": [
+            16,
+            25
+          ],
+          "changed_seat": 1,
+          "diagnostic": [
+            10373310,
+            10374120,
+            10503210,
+            10573310,
+            10771310,
+            90071110,
+            90071130,
+            90071130
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              6,
+              45,
+              22
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 66
+        },
+        {
+          "swap": [
+            6,
+            28
+          ],
+          "changed_seat": 1,
+          "diagnostic": [
+            10374120,
+            10503210,
+            10573310,
+            10771310,
+            10771310,
+            90071110,
+            90071130,
+            90071130
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              6,
+              45,
+              22
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 66
+        }
+      ],
+      "diagnostic_original": [
+        10374120,
+        10503210,
+        10573310,
+        10573310,
+        10771310,
+        90071110,
+        90071130,
+        90071130
+      ]
+    },
+    {
+      "index": 1,
+      "seed": 14389465,
+      "actor": 0,
+      "trial": 0,
+      "own": 1,
+      "opponent": 1,
+      "witness": [
+        1,
+        16,
+        28
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          1,
+          16,
+          28
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "eba80c32013d0a33a11cb27e47638c873b0d617fd09ed2944dd0b54f81ce9f91",
+      "proposals": 7,
+      "equal_final": 5,
+      "variants": [
+        {
+          "swap": [
+            2,
+            9
+          ],
+          "changed_seat": 1,
+          "diagnostic": [
+            10314110,
+            10403120,
+            10414120,
+            10814120
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              1,
+              16,
+              28
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 86
+        },
+        {
+          "swap": [
+            18,
+            27
+          ],
+          "changed_seat": 1,
+          "diagnostic": [
+            10403120,
+            10414120,
+            10511110,
+            10813310
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              1,
+              16,
+              28
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 86
+        }
+      ],
+      "diagnostic_original": [
+        10314110,
+        10403120,
+        10414120,
+        10511110
+      ]
+    },
+    {
+      "index": 2,
+      "seed": 14389466,
+      "actor": 0,
+      "trial": 0,
+      "own": 1,
+      "opponent": 2,
+      "witness": [
+        85,
+        10
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          85,
+          10
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "f289f9fb4640bcc294bf94dc51965617977d6a4059a0a9c97228158848d81ecd",
+      "proposals": 7,
+      "equal_final": 4,
+      "variants": [
+        {
+          "swap": [
+            5,
+            37
+          ],
+          "changed_seat": 1,
+          "diagnostic": [
+            10351110,
+            10354110,
+            10653310,
+            10804110
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              85,
+              10
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 74
+        },
+        {
+          "swap": [
+            14,
+            34
+          ],
+          "changed_seat": 1,
+          "diagnostic": [
+            10351110,
+            10653310,
+            10854110,
+            10854120
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              85,
+              10
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 74
+        }
+      ],
+      "diagnostic_original": [
+        10351110,
+        10653310,
+        10804110,
+        10854110
+      ]
+    },
+    {
+      "index": 3,
+      "seed": 14389468,
+      "actor": 1,
+      "trial": 0,
+      "own": 1,
+      "opponent": 4,
+      "witness": [
+        10,
+        3,
+        16
+      ],
+      "original": {
+        "won": true,
+        "applied": [
+          10,
+          3,
+          16
+        ],
+        "terminal": true
+      },
+      "original_v6_sha_same": true,
+      "root_public_sha": "197bddaefc1b2ef98135261df66e8b5649b17f1b0bef6394fb7d787869f2177d",
+      "proposals": 7,
+      "equal_final": 4,
+      "variants": [
+        {
+          "swap": [
+            0,
+            14
+          ],
+          "changed_seat": 0,
+          "diagnostic": [
+            10403120,
+            10413110,
+            10513110,
+            10813310,
+            90011110
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              10,
+              3,
+              16
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 78
+        },
+        {
+          "swap": [
+            13,
+            25
+          ],
+          "changed_seat": 0,
+          "diagnostic": [
+            10413110,
+            10514120,
+            10811120,
+            10813310,
+            90011110
+          ],
+          "outcome": {
+            "won": true,
+            "applied": [
+              10,
+              3,
+              16
+            ],
+            "terminal": true
+          },
+          "verified_prefix_boundaries": 78
+        }
+      ],
+      "diagnostic_original": [
+        10413110,
+        10513110,
+        10811120,
+        10813310,
+        90011110
+      ]
+    }
+  ],
+  "summary": {
+    "roots": 4,
+    "roots_with_variant": 4,
+    "variants": 8,
+    "wins": 8,
+    "failed_roots": 0,
+    "old_witness_survives_rule_upgrade": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "tests": {
+    "masked": {
+      "parameters_equal": 118,
+      "optimizer_steps": 6,
+      "observed_width": 3172,
+      "restored_env": "69ae5b150eb3440a3d1bed9b126fa63356ca76da19614ff5f41ee28327083a5d"
+    },
+    "visible": {
+      "parameters_equal": 118,
+      "optimizer_steps": 6,
+      "observed_width": 3172,
+      "restored_env": "69ae5b150eb3440a3d1bed9b126fa63356ca76da19614ff5f41ee28327083a5d"
+    }
+  },
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "binding": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "scope": "Three continuous Small PPO updates versus 1+2 restored updates on CPU, with all optimizer tensors, model state, RNG, historical pool and reconstructed environment equal; frozen evaluation reads the 3172-byte input. Positive-input supervised learnability is evaluated separately."
+}

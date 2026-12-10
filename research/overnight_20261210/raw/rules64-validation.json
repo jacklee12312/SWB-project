@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "binding": "c9b45bc06e39a0d16e497e6d60c2fe1a8c57475792a463f17d62bd6b4a73ca66",
+  "previous_binding": "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36",
+  "python_passed": 56,
+  "rust_passed": 65,
+  "coverage": {
+    "cards": 156,
+    "scenarios": 270,
+    "executions": 732
+  },
+  "constructed_games": 8,
+  "hidden_pairs": 1176,
+  "games": 1001,
+  "decisions": 94521,
+  "source_files": {
+    "rules": "engine/rules-v64/core.patch",
+    "before": "raw/barrier-before.json",
+    "after": "raw/barrier-after.json"
+  },
+  "references": [
+    "https://shadowverse-wb.com/en/help/",
+    "https://gamewith.net/shadowverse-wb/69078"
+  ],
+  "scope": "This version changes actual Barrier resolution for all cards. On each of eight unchanged Forestcraft–Swordcraft fixture paths, Lyria with printed Barrier receives another from Michelle. First damage fully consumes Barrier, second hit destroys her; this differs from the frozen training engine. No model configuration or current training run was silently migrated."
+}

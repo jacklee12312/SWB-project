@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\hand_comparison.py", line 142, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\SWB project\research\overnight_20261210\hand_comparison.py", line 136, in main
+    study=constructed(core,away,home,by,a.draws)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\hand_comparison.py", line 70, in constructed
+    g=core.scenario(json.dumps(spec));g.set_pov_recording(True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: missing field `atk` at line 1 column 166

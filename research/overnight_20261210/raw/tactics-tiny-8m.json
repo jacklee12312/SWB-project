@@ -1,0 +1,292 @@
+{
+  "limit": 7,
+  "objective": "Win before ending the current turn within seven own decisions.",
+  "unseen_deck_used_by_policy": false,
+  "checkpoint_totals": [
+    {
+      "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+      "sha256": "33b717c725d892d55ff153efc61e5bc9e827543e02e86b2c7eed59ebc9dd021e",
+      "correct_first": 9,
+      "complete_lethal": 8,
+      "puzzles": 12
+    }
+  ],
+  "puzzles": [
+    {
+      "puzzle": "spell through ward",
+      "legal": [
+        0,
+        1
+      ],
+      "winning_first": [
+        1
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            1,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "separate spell target choice",
+      "legal": [
+        45,
+        46,
+        47
+      ],
+      "winning_first": [
+        47
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "remove ward before attacking",
+      "legal": [
+        0,
+        1,
+        11
+      ],
+      "winning_first": [
+        1
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            1,
+            45,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "choose the ward among two targets",
+      "legal": [
+        45,
+        46
+      ],
+      "winning_first": [
+        46
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            45,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "preserve fragile attacker",
+      "legal": [
+        0,
+        1,
+        2,
+        11
+      ],
+      "winning_first": [
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            2,
+            45,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "two face spells",
+      "legal": [
+        0,
+        1,
+        2
+      ],
+      "winning_first": [
+        1,
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            1,
+            46,
+            1,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "avoid wasting scarce play points",
+      "legal": [
+        0,
+        1,
+        2
+      ],
+      "winning_first": [
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            1,
+            45,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "evolve the ready follower",
+      "legal": [
+        0,
+        10,
+        40
+      ],
+      "winning_first": [
+        40
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            40,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "trade smallest attacker first",
+      "legal": [
+        0,
+        11,
+        17
+      ],
+      "winning_first": [
+        17
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            17,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "choose safe damage source",
+      "legal": [
+        0,
+        1,
+        2
+      ],
+      "winning_first": [
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            1,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "mass removal preserves tall attacker",
+      "legal": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ],
+      "winning_first": [
+        1
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            1,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "play or trade with barrier-free ward",
+      "legal": [
+        0,
+        1,
+        11,
+        17
+      ],
+      "winning_first": [
+        1,
+        17
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-extended\\update-0007936.pt",
+          "first_ok": true,
+          "win": false,
+          "moves": [
+            1,
+            46,
+            17,
+            11,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

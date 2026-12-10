@@ -1,0 +1,2437 @@
+{
+  "native": "907a83ba7c021e801b080e322e893a88baf84f566a90a93cf97958734f88e7eb",
+  "cases": [
+    {
+      "slot": 36,
+      "seed": 4260927,
+      "matchup": [
+        "international_qr_forest_20260728",
+        "international_qr_dragon_20260728"
+      ],
+      "frames": [
+        {
+          "step": 0,
+          "action": 56,
+          "pov": 0,
+          "legal": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "description": {
+            "choice_kind": "generic",
+            "option": {
+              "label": "更换：慈爱的凛华·奥尔提雅、温柔读心者·米榭儿、调和的舞者·尤艾尔&苏丝雅",
+              "option_id": "mulligan:11",
+              "target": null
+            },
+            "option_count": 16,
+            "option_index": 11,
+            "prompt": "选择要重新抽取的起手牌",
+            "type": "choose"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 36
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 36
+          }
+        },
+        {
+          "step": 1,
+          "action": 56,
+          "pov": 1,
+          "legal": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "description": {
+            "choice_kind": "generic",
+            "option": {
+              "label": "更换：掌握天空命运的少女·露莉亚、约束的《正义》·伊兰翠、烈绝的显现·嘉尔缪",
+              "option_id": "mulligan:11",
+              "target": null
+            },
+            "option_count": 16,
+            "option_index": 11,
+            "prompt": "选择要重新抽取的起手牌",
+            "type": "choose"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 36
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 36
+          }
+        },
+        {
+          "step": 2,
+          "action": 0,
+          "pov": 0,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 1,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 36
+          }
+        },
+        {
+          "step": 3,
+          "action": 111,
+          "pov": 1,
+          "legal": [
+            0,
+            111
+          ],
+          "description": {
+            "type": "use_extra_pp"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 1,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 1,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          }
+        },
+        {
+          "step": 4,
+          "action": 0,
+          "pov": 1,
+          "legal": [
+            0,
+            1,
+            5
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 2,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 1,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          }
+        },
+        {
+          "step": 5,
+          "action": 2,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": {
+            "card": 10812110,
+            "hand_slot": 1,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 2,
+            "board": [],
+            "hand_count": 6,
+            "deck_count": 34
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 1,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          }
+        },
+        {
+          "step": 6,
+          "action": 0,
+          "pov": 0,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 34
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 1,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 35
+          }
+        },
+        {
+          "step": 7,
+          "action": 111,
+          "pov": 1,
+          "legal": [
+            0,
+            1,
+            5,
+            111
+          ],
+          "description": {
+            "type": "use_extra_pp"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 2,
+            "board": [],
+            "hand_count": 6,
+            "deck_count": 34
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 8,
+          "action": 85,
+          "pov": 1,
+          "legal": [
+            0,
+            1,
+            5,
+            85
+          ],
+          "description": {
+            "card": 10844120,
+            "hand_slot": 2,
+            "mode": "accelerate_3",
+            "mode_cost": 3,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 3,
+            "board": [],
+            "hand_count": 6,
+            "deck_count": 34
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 9,
+          "action": 0,
+          "pov": 1,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 34
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 10,
+          "action": 6,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            2,
+            6,
+            10
+          ],
+          "description": {
+            "card": 10514120,
+            "hand_slot": 5,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 3,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 6,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 11,
+          "action": 45,
+          "pov": 0,
+          "legal": [
+            45,
+            46,
+            47
+          ],
+          "description": {
+            "choice_kind": "mode",
+            "option": {
+              "label": "将2张妖精加入手牌",
+              "option_id": "choose_one:add_fairies",
+              "target": null
+            },
+            "option_count": 3,
+            "option_index": 0,
+            "prompt": "虫风花·魅禄 选择 1 项",
+            "type": "choose"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10514120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 12,
+          "action": 10,
+          "pov": 0,
+          "legal": [
+            0,
+            10
+          ],
+          "description": {
+            "attacker": 10812110,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10514120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 7,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 13,
+          "action": 0,
+          "pov": 0,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10514120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 7,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 34
+          }
+        },
+        {
+          "step": 14,
+          "action": 4,
+          "pov": 1,
+          "legal": [
+            0,
+            1,
+            4
+          ],
+          "description": {
+            "card": 10543310,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 4,
+            "board": [],
+            "hand_count": 6,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10812110,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10514120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 7,
+            "deck_count": 33
+          }
+        },
+        {
+          "step": 15,
+          "action": 1,
+          "pov": 1,
+          "legal": [
+            0,
+            1
+          ],
+          "description": {
+            "card": 10543310,
+            "hand_slot": 0,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 2,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 8,
+            "deck_count": 33
+          }
+        },
+        {
+          "step": 16,
+          "action": 0,
+          "pov": 1,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 33
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 8,
+            "deck_count": 33
+          }
+        },
+        {
+          "step": 17,
+          "action": 82,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            3,
+            6,
+            7,
+            8,
+            82
+          ],
+          "description": {
+            "card": 10814120,
+            "hand_slot": 1,
+            "mode": "enhance_4",
+            "mode_cost": 4,
+            "mode_type": "enhance",
+            "special_index": 0,
+            "type": "play_special"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 4,
+            "board": [],
+            "hand_count": 9,
+            "deck_count": 32
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 33
+          }
+        },
+        {
+          "step": 18,
+          "action": 0,
+          "pov": 0,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10814120,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 32
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [],
+            "hand_count": 4,
+            "deck_count": 33
+          }
+        },
+        {
+          "step": 19,
+          "action": 3,
+          "pov": 1,
+          "legal": [
+            0,
+            3,
+            5
+          ],
+          "description": {
+            "card": 10444120,
+            "hand_slot": 2,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 5,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 32
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10814120,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 20,
+          "action": 40,
+          "pov": 1,
+          "legal": [
+            0,
+            40
+          ],
+          "description": {
+            "board_slot": 0,
+            "card": 10444120,
+            "type": "evolve"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 5,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 32
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10814120,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 21,
+          "action": 11,
+          "pov": 1,
+          "legal": [
+            0,
+            11
+          ],
+          "description": {
+            "attacker": 10444120,
+            "attacker_slot": 0,
+            "target": {
+              "card": 10814120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 7,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 32
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10814120,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 22,
+          "action": 0,
+          "pov": 1,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 32
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [],
+            "hand_count": 9,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 23,
+          "action": 4,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "description": {
+            "card": 10813310,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 5,
+            "board": [],
+            "hand_count": 9,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 24,
+          "action": 41,
+          "pov": 0,
+          "legal": [
+            0,
+            17,
+            40,
+            41
+          ],
+          "description": {
+            "board_slot": 1,
+            "card": 10814120,
+            "type": "evolve"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 25,
+          "action": 0,
+          "pov": 0,
+          "legal": [
+            0,
+            17
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 32
+          }
+        },
+        {
+          "step": 26,
+          "action": 1,
+          "pov": 1,
+          "legal": [
+            0,
+            1,
+            4,
+            5,
+            10,
+            11,
+            12
+          ],
+          "description": {
+            "card": 10644110,
+            "hand_slot": 0,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 7,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          }
+        },
+        {
+          "step": 27,
+          "action": 45,
+          "pov": 1,
+          "legal": [
+            45,
+            46,
+            47,
+            48
+          ],
+          "description": {
+            "choice_kind": "hand",
+            "option": {
+              "label": "焦灰的安纳提玛·班德奈特",
+              "option_id": "hand:14",
+              "target": {
+                "card": 10744110,
+                "owner": "self",
+                "slot": 0,
+                "zone": "hand"
+              }
+            },
+            "option_count": 4,
+            "option_index": 0,
+            "prompt": "为 断头的斩姬·相枛津 选择目标",
+            "type": "choose"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10644110,
+                "hp": 4,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 4,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          }
+        },
+        {
+          "step": 28,
+          "action": 41,
+          "pov": 1,
+          "legal": [
+            0,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            41
+          ],
+          "description": {
+            "board_slot": 1,
+            "card": 10644110,
+            "type": "evolve"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10644110,
+                "hp": 4,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          }
+        },
+        {
+          "step": 29,
+          "action": 16,
+          "pov": 1,
+          "legal": [
+            0,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18
+          ],
+          "description": {
+            "attacker": 10644110,
+            "attacker_slot": 1,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10644110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 20,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          }
+        },
+        {
+          "step": 30,
+          "action": 10,
+          "pov": 1,
+          "legal": [
+            0,
+            10,
+            11,
+            12
+          ],
+          "description": {
+            "attacker": 10444120,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10644110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 13,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          }
+        },
+        {
+          "step": 31,
+          "action": 0,
+          "pov": 1,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10644110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          },
+          "opponent": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 29
+          }
+        },
+        {
+          "step": 32,
+          "action": 3,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            40
+          ],
+          "description": {
+            "card": 10813110,
+            "hand_slot": 2,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 6,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10644110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 33,
+          "action": 30,
+          "pov": 0,
+          "legal": [
+            0,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            29,
+            30,
+            40,
+            42,
+            43
+          ],
+          "description": {
+            "attacker": 10812120,
+            "attacker_slot": 3,
+            "target": {
+              "card": 10644110,
+              "owner": "opponent",
+              "slot": 1,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10813110,
+                "hp": 1,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10812120,
+                "hp": 4,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10644110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 34,
+          "action": 42,
+          "pov": 0,
+          "legal": [
+            0,
+            10,
+            11,
+            16,
+            17,
+            40,
+            42
+          ],
+          "description": {
+            "board_slot": 2,
+            "card": 10813110,
+            "type": "evolve"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10813110,
+                "hp": 1,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 35,
+          "action": 23,
+          "pov": 0,
+          "legal": [
+            0,
+            10,
+            11,
+            16,
+            17,
+            23
+          ],
+          "description": {
+            "attacker": 10813110,
+            "attacker_slot": 2,
+            "target": {
+              "card": 10444120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10813110,
+                "hp": 3,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 4,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 36,
+          "action": 17,
+          "pov": 0,
+          "legal": [
+            0,
+            10,
+            11,
+            16,
+            17
+          ],
+          "description": {
+            "attacker": 10814120,
+            "attacker_slot": 1,
+            "target": {
+              "card": 10444120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10813110,
+                "hp": 3,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10444120,
+                "hp": 1,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 37,
+          "action": 10,
+          "pov": 0,
+          "legal": [
+            0,
+            10
+          ],
+          "description": {
+            "attacker": 10403120,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10813110,
+                "hp": 3,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 18,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 38,
+          "action": 0,
+          "pov": 0,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10813110,
+                "hp": 3,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          },
+          "opponent": {
+            "hp": 16,
+            "pp": 0,
+            "board": [],
+            "hand_count": 5,
+            "deck_count": 31
+          }
+        },
+        {
+          "step": 39,
+          "action": 111,
+          "pov": 1,
+          "legal": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            111
+          ],
+          "description": {
+            "type": "use_extra_pp"
+          },
+          "self": {
+            "hp": 16,
+            "pp": 8,
+            "board": [],
+            "hand_count": 6,
+            "deck_count": 30
+          },
+          "opponent": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10813110,
+                "hp": 3,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          }
+        },
+        {
+          "step": 40,
+          "action": 1,
+          "pov": 1,
+          "legal": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": {
+            "card": 10744110,
+            "hand_slot": 0,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 16,
+            "pp": 9,
+            "board": [],
+            "hand_count": 6,
+            "deck_count": 30
+          },
+          "opponent": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10814120,
+                "hp": 5,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              },
+              {
+                "card": 10813110,
+                "hp": 3,
+                "evolved": true,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          }
+        },
+        {
+          "step": 41,
+          "action": 106,
+          "pov": 1,
+          "legal": [
+            0,
+            106
+          ],
+          "description": {
+            "board_slot": 0,
+            "card": 10744110,
+            "type": "super_evolve"
+          },
+          "self": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 9,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          },
+          "opponent": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          }
+        },
+        {
+          "step": 42,
+          "action": 11,
+          "pov": 1,
+          "legal": [
+            0,
+            11
+          ],
+          "description": {
+            "attacker": 10744110,
+            "attacker_slot": 0,
+            "target": {
+              "card": 10403120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          },
+          "opponent": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          }
+        },
+        {
+          "step": 43,
+          "action": 0,
+          "pov": 1,
+          "legal": [
+            0
+          ],
+          "description": {
+            "type": "end_turn"
+          },
+          "self": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          },
+          "opponent": {
+            "hp": 6,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 28
+          }
+        },
+        {
+          "step": 44,
+          "action": 7,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            106
+          ],
+          "description": {
+            "card": 90014110,
+            "hand_slot": 6,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 4,
+            "pp": 7,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 9,
+            "deck_count": 27
+          },
+          "opponent": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          }
+        },
+        {
+          "step": 45,
+          "action": 7,
+          "pov": 0,
+          "legal": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            16,
+            17,
+            106,
+            107
+          ],
+          "description": {
+            "card": 90014110,
+            "hand_slot": 6,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 4,
+            "pp": 4,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 8,
+            "deck_count": 27
+          },
+          "opponent": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          }
+        },
+        {
+          "step": 46,
+          "action": 107,
+          "pov": 0,
+          "legal": [
+            0,
+            3,
+            4,
+            5,
+            10,
+            11,
+            16,
+            17,
+            22,
+            23,
+            106,
+            107,
+            108
+          ],
+          "description": {
+            "board_slot": 1,
+            "card": 90014110,
+            "type": "super_evolve"
+          },
+          "self": {
+            "hp": 4,
+            "pp": 1,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 7,
+            "deck_count": 27
+          },
+          "opponent": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          }
+        },
+        {
+          "step": 47,
+          "action": 5,
+          "pov": 0,
+          "legal": [
+            0,
+            3,
+            4,
+            5,
+            10,
+            11,
+            16,
+            17,
+            22,
+            23
+          ],
+          "description": {
+            "card": 90011110,
+            "hand_slot": 4,
+            "mode": "normal",
+            "type": "play"
+          },
+          "self": {
+            "hp": 4,
+            "pp": 1,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 7,
+            "deck_count": 27
+          },
+          "opponent": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          }
+        },
+        {
+          "step": 48,
+          "action": 29,
+          "pov": 0,
+          "legal": [
+            0,
+            10,
+            11,
+            16,
+            17,
+            22,
+            23,
+            29
+          ],
+          "description": {
+            "attacker": 90011110,
+            "attacker_slot": 3,
+            "target": {
+              "card": 10744110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "self": {
+            "hp": 4,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10403120,
+                "hp": 2,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 6,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": true
+              },
+              {
+                "card": 90014110,
+                "hp": 3,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              },
+              {
+                "card": 90011110,
+                "hp": 1,
+                "evolved": false,
+                "super_evolved": false,
+                "can_attack": true
+              }
+            ],
+            "hand_count": 6,
+            "deck_count": 27
+          },
+          "opponent": {
+            "hp": 16,
+            "pp": 0,
+            "board": [
+              {
+                "card": 10744110,
+                "hp": 12,
+                "evolved": true,
+                "super_evolved": true,
+                "can_attack": false
+              }
+            ],
+            "hand_count": 5,
+            "deck_count": 30
+          }
+        }
+      ]
+    }
+  ]
+}

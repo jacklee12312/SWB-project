@@ -1,0 +1,13 @@
+{
+  "binding": "683fd255112734783ffbd567e6f126332eb219b0a27c672cbab4037baf8f13ac",
+  "counts": {
+    "zone_checks": 49672,
+    "hand_guarantees": 26912,
+    "deck_guarantees": 333237,
+    "hidden_grave_slots": 9748,
+    "provable_physical_hand_slots": 12,
+    "physical_decisions": 17830,
+    "game_pairs": 196
+  },
+  "scope": "196 fresh seven-deck opportunity seeds. Tracked and untracked Game instances take identical uniformly sampled legal commands through terminal. For both owners and both viewers every third decision plus terminal, all reported hand/deck lower counts must be subsets of physical truth, guaranteed slots must match the true identities, hand/deck/grave cardinalities must agree, and unrecorded deck composition must remain unknown. Physical identity is used solely by this offline oracle."
+}

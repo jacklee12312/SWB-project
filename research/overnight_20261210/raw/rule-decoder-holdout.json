@@ -1,0 +1,24 @@
+{
+  "metrics": {
+    "current_grave_untyped": {
+      "queries": 1735,
+      "mismatch": 2,
+      "mean_tv": 0.0006628251127276035,
+      "partial_sidecar": null
+    },
+    "current_grave_typed": {
+      "queries": 1735,
+      "mismatch": 2,
+      "mean_tv": 0.0006628251127276035,
+      "partial_sidecar": null
+    },
+    "public_deaths": {
+      "queries": 1735,
+      "mismatch": 0,
+      "mean_tv": 9.103879473448977e-10,
+      "partial_sidecar": 0
+    }
+  },
+  "split": "Same holdout game ids as rule_probe",
+  "target": "Full-history conditional identity probabilities"
+}

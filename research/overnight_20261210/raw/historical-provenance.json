@@ -1,0 +1,119 @@
+{
+  "revision": "193e704ad46d81c9f7e0a017cf58f722e2fd3f7a",
+  "training_report_url": "https://raw.githubusercontent.com/jacklee12312/SWB-RL/193e704ad46d81c9f7e0a017cf58f722e2fd3f7a/data/reports/ppo_evolve_haven_entity_action_4m_training.json",
+  "training_report_sha256": "ed905eb638507c36873acba420be4dd7077cfb9cdb27c9e3ab3c0c0f54e11b31",
+  "model_parameters": 6505346,
+  "policy": "entity_action_v1",
+  "agent_steps_per_s": 157.88159555908732,
+  "elapsed_seconds": 24695.886725699995,
+  "archived_completed": 4001093,
+  "inferred_trained_in_timed_segment": 3899026,
+  "inferred_start": 102067,
+  "hyperparameters": {
+    "rollout_steps": 2048,
+    "sequence_length": 32,
+    "minibatch_sequences": 8,
+    "update_epochs": 2,
+    "hidden_size": 512,
+    "card_embedding_dim": 128,
+    "policy_architecture": "entity_action_v1",
+    "model_dim": 256,
+    "transformer_layers": 4,
+    "attention_heads": 8,
+    "feedforward_dim": 1024,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "value_coefficient": 0.5,
+    "entropy_coefficient": 0.01,
+    "max_grad_norm": 0.5,
+    "max_agent_steps_per_episode": 256,
+    "max_game_turns": 200,
+    "opponent_current_weight": 1.0,
+    "opponent_random_weight": 0.0,
+    "opponent_fixed_weight": 0.0,
+    "opponent_historical_weight": 0.0,
+    "opponent_max_history": 8,
+    "opponent_snapshot_interval_steps": 50000,
+    "rollout_workers": 4,
+    "rollout_result_timeout_seconds": 120.0,
+    "training_class_ids": [
+      6
+    ],
+    "training_deck": "official_qr_evolve_haven_20260727",
+    "match_setup": "official"
+  },
+  "source_files": {
+    "swb/rl/policy.py": {
+      "url": "https://raw.githubusercontent.com/jacklee12312/SWB-RL/193e704ad46d81c9f7e0a017cf58f722e2fd3f7a/swb/rl/policy.py",
+      "sha256": "f53575c87fbcd355b8bb9276b922163adc48fbf482c44561c4cbb63ba977d6d9",
+      "lines": 1958,
+      "matches_workspace_ignoring_crlf": true,
+      "classes": {
+        "MaskedPolicyNetwork": {
+          "line": 26,
+          "to": 48,
+          "methods": [
+            "initial_state",
+            "masked_logits",
+            "specification"
+          ]
+        },
+        "RecurrentMaskedActorCritic": {
+          "line": 51,
+          "to": 137,
+          "methods": [
+            "__init__",
+            "forward_step",
+            "specification"
+          ]
+        },
+        "EntityActionRecurrentActorCritic": {
+          "line": 140,
+          "to": 1943,
+          "methods": [
+            "__init__",
+            "_init_v4_1_modules",
+            "_build_action_layout",
+            "_field",
+            "_v41_semantic_context",
+            "_v41_masked_mean",
+            "_v41_modifier_context",
+            "_entity_features_v4_1",
+            "_entity_features",
+            "_entity_features_v4",
+            "_card_field",
+            "_card_index_field",
+            "_entity_card_tokens",
+            "_entity_card_indices",
+            "_masked_group_mean",
+            "_auxiliary_context",
+            "_v41_effect_context",
+            "_v41_leader_modifier_context",
+            "_encode_step_v4_1",
+            "_forward_encoded_step_v4_1",
+            "_forward_step_v4_1",
+            "_gather_entities",
+            "_choice_targets",
+            "forward_step",
+            "specification"
+          ]
+        }
+      }
+    },
+    "swb/rl/ppo.py": {
+      "url": "https://raw.githubusercontent.com/jacklee12312/SWB-RL/193e704ad46d81c9f7e0a017cf58f722e2fd3f7a/swb/rl/ppo.py",
+      "sha256": "8d94b7f7be94112dfb4361a7d41350d31630f5cae97d402c3fe6067113f56901",
+      "lines": 2447,
+      "matches_workspace_ignoring_crlf": false
+    },
+    "scripts/train_ppo.py": {
+      "url": "https://raw.githubusercontent.com/jacklee12312/SWB-RL/193e704ad46d81c9f7e0a017cf58f722e2fd3f7a/scripts/train_ppo.py",
+      "sha256": "7e71126bcd3997e9da323bdffe8de7f07ac22c13ead2148e0c0dfc92800c8131",
+      "lines": 782,
+      "matches_workspace_ignoring_crlf": false
+    }
+  },
+  "note": "The archived report is a continuation. Timed learner decisions are inferred from the recorded scalar rate and elapsed time."
+}

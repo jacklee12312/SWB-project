@@ -1,0 +1,32 @@
+{
+  "registered": "2026-12-10T00:07:14.399077+00:00",
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "native": "14793ce8d240b6acb30b7957acd653ce495a081c2c8b21dcaed3d0697ff847b5",
+  "hardware": "RTX 3050 4GB Laptop, local",
+  "schedule": [
+    [
+      1531,
+      "none"
+    ],
+    [
+      1531,
+      "visible"
+    ],
+    [
+      2203,
+      "visible"
+    ],
+    [
+      2203,
+      "none"
+    ]
+  ],
+  "envs": 512,
+  "horizon": 16,
+  "minibatch": 512,
+  "epochs": 2,
+  "total_updates": 3,
+  "warmup": 1,
+  "precision": "fp16",
+  "question": "Can the current accepted rules train real PPO from the 10M weights at original 512-environment batch size, using the existing 2816-byte model input or the trainable 3172-byte public clock input? Compare paired complete PPO time at the production batch size, after the first warmup update. Fresh game roots, sparse rewards, new optimizer, own source fingerprint. No claim of strength from three updates."
+}

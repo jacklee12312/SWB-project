@@ -1,0 +1,664 @@
+{
+  "complete": true,
+  "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+  "cases": [
+    {
+      "seed": 14411329,
+      "actor": 1,
+      "behavior": "board",
+      "eligible": true,
+      "prefix_length": 106,
+      "old_witness": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "weight_total": 18,
+      "weight_covered": 18,
+      "unrepresented": [],
+      "transpositions_probed": 737,
+      "states": [
+        {
+          "next_card": 10304120,
+          "weight": 1,
+          "swap": [
+            19,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 78
+        },
+        {
+          "next_card": 10471130,
+          "weight": 1,
+          "swap": [
+            6,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 79
+        },
+        {
+          "next_card": 10574120,
+          "weight": 1,
+          "swap": [
+            9,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 79
+        },
+        {
+          "next_card": 10673110,
+          "weight": 1,
+          "swap": [
+            34,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 76
+        },
+        {
+          "next_card": 10674110,
+          "weight": 3,
+          "swap": [
+            32,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 77
+        },
+        {
+          "next_card": 10772110,
+          "weight": 2,
+          "swap": [
+            11,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 80
+        },
+        {
+          "next_card": 10773110,
+          "weight": 2,
+          "swap": [
+            20,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 81
+        },
+        {
+          "next_card": 10774110,
+          "weight": 2,
+          "swap": null,
+          "perfect_best": 1,
+          "fixed_wins": true,
+          "possible_winning_first_actions": [
+            2
+          ],
+          "transitions": 56
+        },
+        {
+          "next_card": 10872120,
+          "weight": 1,
+          "swap": [
+            23,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 80
+        },
+        {
+          "next_card": 10874110,
+          "weight": 3,
+          "swap": [
+            28,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 77
+        },
+        {
+          "next_card": 10874120,
+          "weight": 1,
+          "swap": [
+            16,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 80
+        }
+      ],
+      "clairvoyant_winning_weight": 2,
+      "observation_policy_winning_weight": 2,
+      "fixed_witness_winning_weight": 2,
+      "root_action_winning_weight": {
+        "2": 2,
+        "1": 0,
+        "3": 0
+      },
+      "tree_transitions": 859,
+      "public_sha": "258d39d104e04429d7c6274641db51e827166cafd6bc13c2555aa44b8bfa8e44"
+    },
+    {
+      "seed": 14434152,
+      "actor": 0,
+      "behavior": "board",
+      "eligible": true,
+      "prefix_length": 134,
+      "old_witness": [
+        1,
+        2,
+        16
+      ],
+      "weight_total": 15,
+      "weight_covered": 15,
+      "unrepresented": [],
+      "transpositions_probed": 743,
+      "states": [
+        {
+          "next_card": 10072210,
+          "weight": 1,
+          "swap": [
+            17,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 14
+        },
+        {
+          "next_card": 10471130,
+          "weight": 1,
+          "swap": [
+            6,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 8
+        },
+        {
+          "next_card": 10673110,
+          "weight": 1,
+          "swap": [
+            36,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 7
+        },
+        {
+          "next_card": 10674110,
+          "weight": 2,
+          "swap": [
+            31,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 7
+        },
+        {
+          "next_card": 10772110,
+          "weight": 2,
+          "swap": [
+            11,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 14
+        },
+        {
+          "next_card": 10773110,
+          "weight": 2,
+          "swap": [
+            20,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 20
+        },
+        {
+          "next_card": 10774110,
+          "weight": 1,
+          "swap": null,
+          "perfect_best": 1,
+          "fixed_wins": true,
+          "possible_winning_first_actions": [
+            1
+          ],
+          "transitions": 6
+        },
+        {
+          "next_card": 10774120,
+          "weight": 1,
+          "swap": [
+            26,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 8
+        },
+        {
+          "next_card": 10872120,
+          "weight": 1,
+          "swap": [
+            2,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 11
+        },
+        {
+          "next_card": 10874110,
+          "weight": 1,
+          "swap": [
+            30,
+            38
+          ],
+          "perfect_best": 1,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [
+            1
+          ],
+          "transitions": 10
+        },
+        {
+          "next_card": 10874120,
+          "weight": 2,
+          "swap": [
+            14,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 14
+        }
+      ],
+      "clairvoyant_winning_weight": 2,
+      "observation_policy_winning_weight": 2,
+      "fixed_witness_winning_weight": 1,
+      "root_action_winning_weight": {
+        "1": 2,
+        "2": 0
+      },
+      "tree_transitions": 119,
+      "public_sha": "01f53a943b7596934f490d9f83c47f219d23741b8a7d64b8958f315f535727b3"
+    },
+    {
+      "seed": 14456208,
+      "actor": 1,
+      "behavior": "board",
+      "eligible": true,
+      "prefix_length": 113,
+      "old_witness": [
+        3,
+        91,
+        45,
+        34
+      ],
+      "weight_total": 17,
+      "weight_covered": 16,
+      "unrepresented": [
+        10771310
+      ],
+      "transpositions_probed": 746,
+      "states": [
+        {
+          "next_card": 10072210,
+          "weight": 2,
+          "swap": [
+            18,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 91
+        },
+        {
+          "next_card": 10304120,
+          "weight": 2,
+          "swap": [
+            4,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 123
+        },
+        {
+          "next_card": 10373110,
+          "weight": 2,
+          "swap": [
+            34,
+            36
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 133
+        },
+        {
+          "next_card": 10374110,
+          "weight": 2,
+          "swap": [
+            26,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 91
+        },
+        {
+          "next_card": 10374120,
+          "weight": 2,
+          "swap": [
+            28,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 103
+        },
+        {
+          "next_card": 10474120,
+          "weight": 1,
+          "swap": [
+            34,
+            39
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 141
+        },
+        {
+          "next_card": 10503210,
+          "weight": 1,
+          "swap": [
+            0,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 91
+        },
+        {
+          "next_card": 10571120,
+          "weight": 1,
+          "swap": [
+            31,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 97
+        },
+        {
+          "next_card": 10574120,
+          "weight": 1,
+          "swap": [
+            10,
+            34
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 107
+        },
+        {
+          "next_card": 10774110,
+          "weight": 1,
+          "swap": [
+            34,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 101
+        },
+        {
+          "next_card": 10874110,
+          "weight": 1,
+          "swap": null,
+          "perfect_best": 1,
+          "fixed_wins": true,
+          "possible_winning_first_actions": [
+            3,
+            4
+          ],
+          "transitions": 95
+        }
+      ],
+      "clairvoyant_winning_weight": 1,
+      "observation_policy_winning_weight": 1,
+      "fixed_witness_winning_weight": 1,
+      "root_action_winning_weight": {
+        "3": 1,
+        "1": 0,
+        "2": 0,
+        "4": 1,
+        "5": 0
+      },
+      "tree_transitions": 1173,
+      "public_sha": "8f88395d60d41b44775c88acd47fd67736bc18277c4cc54dcdc6202d800d3472"
+    },
+    {
+      "seed": 14445567,
+      "actor": 1,
+      "behavior": "uniform",
+      "eligible": true,
+      "prefix_length": 96,
+      "old_witness": [
+        1,
+        45,
+        3,
+        34
+      ],
+      "weight_total": 21,
+      "weight_covered": 21,
+      "unrepresented": [],
+      "transpositions_probed": 746,
+      "states": [
+        {
+          "next_card": 10072210,
+          "weight": 2,
+          "swap": [
+            19,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 38
+        },
+        {
+          "next_card": 10304120,
+          "weight": 2,
+          "swap": [
+            23,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 49
+        },
+        {
+          "next_card": 10372210,
+          "weight": 2,
+          "swap": [
+            20,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 50
+        },
+        {
+          "next_card": 10373110,
+          "weight": 2,
+          "swap": [
+            35,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 37
+        },
+        {
+          "next_card": 10374110,
+          "weight": 1,
+          "swap": [
+            26,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 34
+        },
+        {
+          "next_card": 10374120,
+          "weight": 1,
+          "swap": [
+            28,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 37
+        },
+        {
+          "next_card": 10474120,
+          "weight": 1,
+          "swap": [
+            38,
+            39
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 31
+        },
+        {
+          "next_card": 10503210,
+          "weight": 3,
+          "swap": [
+            0,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 38
+        },
+        {
+          "next_card": 10574120,
+          "weight": 2,
+          "swap": [
+            8,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 47
+        },
+        {
+          "next_card": 10774110,
+          "weight": 1,
+          "swap": null,
+          "perfect_best": 1,
+          "fixed_wins": true,
+          "possible_winning_first_actions": [
+            1
+          ],
+          "transitions": 22
+        },
+        {
+          "next_card": 10874110,
+          "weight": 1,
+          "swap": [
+            33,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 49
+        },
+        {
+          "next_card": 10874120,
+          "weight": 3,
+          "swap": [
+            5,
+            38
+          ],
+          "perfect_best": 0,
+          "fixed_wins": false,
+          "possible_winning_first_actions": [],
+          "transitions": 34
+        }
+      ],
+      "clairvoyant_winning_weight": 1,
+      "observation_policy_winning_weight": 1,
+      "fixed_witness_winning_weight": 1,
+      "root_action_winning_weight": {
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "tree_transitions": 478,
+      "public_sha": "1d625cdbf8d21ef022fc99e66db6d255c3197bda7b162cc8c3edd78eb36131c0"
+    }
+  ],
+  "scope": "Finite empirical information game, horizon four non-End-Turn commands with no handoff. Retained one physically reachable order per distinct next own card under a fixed pass probe. All past actor disclosures and at-turn masks agree at every boundary. Weights are remaining own inventory counts, defining a uniform next-card prior with one fixed continuation per identity, not the true posterior over all shuffled decks and opposing policies. Unrepresented mass is reported. Exact maximization over actions common to each information set; observation branches may adapt to new disclosures. The clairvoyant upper bound solves each world independently."
+}

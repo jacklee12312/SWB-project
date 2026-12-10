@@ -1,0 +1,128 @@
+   Compiling swb-core v0.1.0 (C:\Users\Lenovo\.codex\worktrees\overnight-20261210\swb-core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 13s
+     Running unittests src\lib.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/2954e16977fcabc5\out\swb_core-2954e16977fcabc5.exe)
+
+running 1 test
+test batch::fnv_tests::zero_runs_match_bytewise ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\accelerate_card_type.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/c7ec696a128055a0\out\accelerate_card_type-c7ec696a128055a0.exe)
+
+running 2 tests
+test accelerate_play_is_a_spell_play ... ok
+test normal_play_is_not_a_spell_play ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\ambush_ability_damage.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/1a2eb81c48d6841a\out\ambush_ability_damage-1a2eb81c48d6841a.exe)
+
+running 4 tests
+test emblem_damage_triggered_by_summoning_an_ambush_follower_keeps_ambush ... ok
+test evolve_ability_damage_removes_ambush_but_taking_damage_does_not ... ok
+test enhanced_waltz_keeps_ambush_gained_after_its_fanfare_damage ... ok
+test turn_end_ability_damage_removes_ambush_of_its_source_only ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\banish_emblems.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/a53bea75fd390009\out\banish_emblems-a53bea75fd390009.exe)
+
+running 2 tests
+test bahamut_banishing_emblems_does_not_fire_emblem_last_words ... ok
+test destroying_own_witch_crest_on_evolve_still_fires_its_last_words ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\bundle.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/15a8e6e13ffbfabc\out\bundle-15a8e6e13ffbfabc.exe)
+
+running 2 tests
+test load_bundle_and_catalog ... ok
+test random_play_over_trainable_pool ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s
+
+     Running tests\crystallize_card_type.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/4c9fa1069a84e2f9\out\crystallize_card_type-4c9fa1069a84e2f9.exe)
+
+running 2 tests
+test crystallize_play_is_not_a_follower_play ... ok
+test normal_play_is_a_follower_play ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\death_positions.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/4e97c5a0291e5301\out\death_positions-4e97c5a0291e5301.exe)
+
+running 1 test
+test death_batch_keeps_original_positions_around_survivor_and_banish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\drain_rules.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/60e66650ea56c466\out\drain_rules-60e66650ea56c466.exe)
+
+running 5 tests
+test drain_into_barrier_heals_nothing ... ok
+test drain_overkill_heals_full_combat_damage ... ok
+test drain_leader_attack_heals_damage_dealt ... ok
+test effect_damage_from_drain_follower_does_not_drain ... ok
+test defender_counter_damage_does_not_drain ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\effect_destroy_immunity_grant.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/1fce2ebd9007155b\out\effect_destroy_immunity_grant-1fce2ebd9007155b.exe)
+
+running 3 tests
+test board_grant_after_silence_still_protects ... ok
+test hand_grant_unchanged ... ok
+test board_grant_does_not_panic_and_blocks_effect_destroy ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\evolve_keyword_loss.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/e0bf58f2fff849fb\out\evolve_keyword_loss-e0bf58f2fff849fb.exe)
+
+running 5 tests
+test evolved_entry_turn_follower_survives_removal_expiry_and_ability_loss ... ok
+test no_over_grant_for_older_unevolved_exhausted_or_restricted_followers ... ok
+test evolved_storm_follower_losing_storm_falls_back_to_follower_attack ... ok
+test ilanthrae_super_evolved_on_entry_turn_keeps_follower_attack_after_losing_ward ... ok
+test ilanthrae_evolved_on_entry_turn_keeps_follower_attack_after_losing_ward ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\fusion_visibility.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/85dac929ef67c771\out\fusion_visibility-85dac929ef67c771.exe)
+
+running 2 tests
+test artifact_fusion_shows_result_and_materials ... ok
+test fusion_names_the_fuser_but_hides_sacrifices ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\hand_copy.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/5dffb805964d47ca\out\hand_copy-5dffb805964d47ca.exe)
+
+running 2 tests
+test privately_copied_material_stays_hidden_when_the_fuser_is_revealed ... ok
+test different_secret_copies_give_the_opponent_the_same_information ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\hand_cost_horizon.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/ddfe467b5fdbe763\out\hand_cost_horizon-ddfe467b5fdbe763.exe)
+
+running 2 tests
+test unchanged_and_clamped_projections_have_explicit_encodings ... ok
+test own_cost_at_the_boundary_and_permanent_baseline_respect_order_and_viewer ... FAILED
+
+failures:
+
+---- own_cost_at_the_boundary_and_permanent_baseline_respect_order_and_viewer stdout ----
+
+thread 'own_cost_at_the_boundary_and_permanent_baseline_respect_order_and_viewer' (11392) panicked at tests\hand_cost_horizon.rs:26:5:
+assertion `left == right` failed
+  left: (0, [5, 5], [0, 0])
+ right: (0, [4, 4], [0, 0])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    own_cost_at_the_boundary_and_permanent_baseline_respect_order_and_viewer
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test hand_cost_horizon`

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\topdeck_tail_study.py", line 144, in <module>
+    run()
+  File "D:\SWB project\research\overnight_20261210\topdeck_tail_study.py", line 90, in run
+    mapping = map_indices(core, decks, case, history, original, other)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\topdeck_tail_study.py", line 76, in map_indices
+    raise ValueError(f"Ambiguous or incomplete position tracing: {mapping}")
+ValueError: Ambiguous or incomplete position tracing: {10: 6, 17: 38, 1: 9, 15: 11, 14: 13, 6: 16, 9: 19, 11: 20, 0: 22, 8: 23, 5: 28, 2: 29, 7: 30, 12: 32, 13: 33, 3: 34, 16: 39}

@@ -1,0 +1,19 @@
+{
+  "initial_weights": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "seed": 491,
+  "maximum_decisions_per_arm": 524288,
+  "allowed_updates": [
+    512,
+    384,
+    256
+  ],
+  "gamma": 0.99,
+  "lambda_per_command": 0.95,
+  "control": "gamma per engine decision",
+  "treatment": "gamma only on observed new turn; terminal transitions remove every bootstrap",
+  "held_constant": "native rules64; fresh identical AdamW and game states, raw full legal support, shared policy and value encoding, PPO and historical opponent pool",
+  "primary": "448 games comparing turn-arm directly with command-arm under greedy full legal masks, shared fixed opportunities",
+  "secondary": "224 paired games vs fixed board for each checkpoint, report both per-command and per-turn target errors on the same frozen behavioral bank",
+  "evaluation_seed": 28701281,
+  "cost": "local RTX 3050, requires both completed fusion-study seeds and at least one measured paired training window"
+}

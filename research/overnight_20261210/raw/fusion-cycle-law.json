@@ -1,0 +1,522 @@
+{
+  "cases": [
+    {
+      "seed": 9922705,
+      "at": 51,
+      "begin": 88,
+      "cancel": 46,
+      "legal_root": [
+        0,
+        88
+      ],
+      "legal_menu": [
+        45,
+        46
+      ],
+      "policies": {
+        "1m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 0,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999999997062,
+              "conditional_cancel": 0.8764330473765894,
+              "exit_probability": 0.12356695262366804,
+              "expected_completed_loops": 7.092778682060496,
+              "after_32_pairs": 0.01468925736300936,
+              "probability_all_full_pairs_to_step_cap": 1.6145727874510833e-56,
+              "conditional_leave_at_root": 2.377663407710168e-12,
+              "conditional_leave_in_menu": 0.9999999999976223
+            },
+            "1.0": {
+              "choose_begin": 0.999999457966511,
+              "conditional_cancel": 0.7270166528619185,
+              "exit_probability": 0.27298374120545443,
+              "expected_completed_loops": 2.6632218299307975,
+              "after_32_pairs": 3.7103249706217814e-05,
+              "probability_all_full_pairs_to_step_cap": 1.3930804675774743e-135,
+              "conditional_leave_at_root": 1.9855889093186593e-06,
+              "conditional_leave_in_menu": 0.9999980144110907
+            },
+            "1.5": {
+              "choose_begin": 0.9999335254560837,
+              "conditional_cancel": 0.657691978931841,
+              "exit_probability": 0.3423517408424961,
+              "expected_completed_loops": 1.920972440622303,
+              "after_32_pairs": 1.4989860630925791e-06,
+              "probability_all_full_pairs_to_step_cap": 5.319113990396296e-178,
+              "conditional_leave_at_root": 0.0001941703107824178,
+              "conditional_leave_in_menu": 0.9998058296892175
+            }
+          }
+        },
+        "4m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 63,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999999850552,
+              "conditional_cancel": 0.9999996154298152,
+              "exit_probability": 3.845851296324037e-07,
+              "expected_completed_loops": 2600203.539774654,
+              "after_32_pairs": 0.9999876933492127,
+              "probability_all_full_pairs_to_step_cap": 0.9996254841602801,
+              "conditional_leave_at_root": 3.885968605296324e-05,
+              "conditional_leave_in_menu": 0.9999611403139468
+            },
+            "1.0": {
+              "choose_begin": 0.9999961341570325,
+              "conditional_cancel": 0.9993802469821472,
+              "exit_probability": 0.0006236164649524598,
+              "expected_completed_loops": 1602.5497075533967,
+              "after_32_pairs": 0.9802359687854244,
+              "probability_all_full_pairs_to_step_cap": 0.5446608842493706,
+              "conditional_leave_at_root": 0.006199071360041534,
+              "conditional_leave_in_menu": 0.9938009286399587
+            },
+            "1.5": {
+              "choose_begin": 0.9997537420290176,
+              "conditional_cancel": 0.992780422265412,
+              "exit_probability": 0.007464057827006188,
+              "expected_completed_loops": 132.9753821817719,
+              "after_32_pairs": 0.7868279215580695,
+              "probability_all_full_pairs_to_step_cap": 0.0006773923475955625,
+              "conditional_leave_at_root": 0.032992505777685324,
+              "conditional_leave_in_menu": 0.9670074942223151
+            }
+          }
+        },
+        "10m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 64,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 1.0,
+              "conditional_cancel": 0.9999999999999748,
+              "exit_probability": 2.5250137378203218e-14,
+              "expected_completed_loops": 39603744923115.11,
+              "after_32_pairs": 0.999999999999192,
+              "probability_all_full_pairs_to_step_cap": 0.9999999999754063,
+              "conditional_leave_at_root": 0.0001938851112570997,
+              "conditional_leave_in_menu": 0.9998061148887426
+            },
+            "1.0": {
+              "choose_begin": 0.9999999977873939,
+              "conditional_cancel": 0.9999998411125124,
+              "exit_probability": 1.611000933754329e-07,
+              "expected_completed_loops": 6207320.045243391,
+              "after_32_pairs": 0.9999948448098848,
+              "probability_all_full_pairs_to_step_cap": 0.9998431008063792,
+              "conditional_leave_at_root": 0.013734356296316962,
+              "conditional_leave_in_menu": 0.9862656437036823
+            },
+            "1.5": {
+              "choose_begin": 0.9999983020092068,
+              "conditional_cancel": 0.9999706653819468,
+              "exit_probability": 3.103255903640874e-05,
+              "expected_completed_loops": 32223.21969218706,
+              "after_32_pairs": 0.9990074356204202,
+              "probability_all_full_pairs_to_step_cap": 0.9702260615415351,
+              "conditional_leave_at_root": 0.05471642835354824,
+              "conditional_leave_in_menu": 0.9452835716464512
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 9932518,
+      "at": 58,
+      "begin": 85,
+      "cancel": 47,
+      "legal_root": [
+        0,
+        85
+      ],
+      "legal_menu": [
+        45,
+        46,
+        47
+      ],
+      "policies": {
+        "1m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 0,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999999999726,
+              "conditional_cancel": 0.7995359498819586,
+              "exit_probability": 0.20046405011806326,
+              "expected_completed_loops": 3.988425602550932,
+              "after_32_pairs": 0.0007777067503412959,
+              "probability_all_full_pairs_to_step_cap": 4.525785968905101e-95,
+              "conditional_leave_at_root": 1.3656429964056108e-13,
+              "conditional_leave_in_menu": 0.9999999999998634
+            },
+            "1.0": {
+              "choose_begin": 0.9999998345423814,
+              "conditional_cancel": 0.5854848452529753,
+              "exit_probability": 0.41451525161995284,
+              "expected_completed_loops": 1.4124564683493173,
+              "after_32_pairs": 3.6349527005657766e-08,
+              "probability_all_full_pairs_to_step_cap": 1.8098157808728905e-226,
+              "conditional_leave_at_root": 3.9915930219636256e-07,
+              "conditional_leave_in_menu": 0.9999996008406978
+            },
+            "1.5": {
+              "choose_begin": 0.9999698622051775,
+              "conditional_cancel": 0.4998043144812535,
+              "exit_probability": 0.5002107485186279,
+              "expected_completed_loops": 0.9991573610952904,
+              "after_32_pairs": 2.2971067665083876e-10,
+              "probability_all_full_pairs_to_step_cap": 3.3272962002995137e-293,
+              "conditional_leave_at_root": 6.0250194366535705e-05,
+              "conditional_leave_in_menu": 0.9999397498056334
+            }
+          }
+        },
+        "4m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 56,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999902231585954,
+              "conditional_cancel": 0.9999994756080541,
+              "exit_probability": 1.0301228223510076e-05,
+              "expected_completed_loops": 97074.80283657249,
+              "after_32_pairs": 0.9996704133246165,
+              "probability_all_full_pairs_to_step_cap": 0.9900473149424709,
+              "conditional_leave_at_root": 0.9490947285504437,
+              "conditional_leave_in_menu": 0.050905271449555485
+            },
+            "1.0": {
+              "choose_begin": 0.9968829370667552,
+              "conditional_cancel": 0.9989812258004438,
+              "exit_probability": 0.004132661549506176,
+              "expected_completed_loops": 240.97481163670247,
+              "after_32_pairs": 0.8758861282686624,
+              "probability_all_full_pairs_to_step_cap": 0.01793270600488321,
+              "conditional_leave_at_root": 0.7542507161316472,
+              "conditional_leave_in_menu": 0.24574928386835238
+            },
+            "1.5": {
+              "choose_begin": 0.979064709002992,
+              "conditional_cancel": 0.9874074882007388,
+              "exit_probability": 0.03326417489736838,
+              "expected_completed_loops": 29.062371998865142,
+              "after_32_pairs": 0.3387271534322865,
+              "probability_all_full_pairs_to_step_cap": 5.418590300615707e-15,
+              "conditional_leave_at_root": 0.6293645058565457,
+              "conditional_leave_in_menu": 0.3706354941434545
+            }
+          }
+        },
+        "10m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 58,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999915988920213,
+              "conditional_cancel": 0.9999999691021886,
+              "exit_probability": 8.432005530574493e-06,
+              "expected_completed_loops": 118594.74763963274,
+              "after_32_pairs": 0.999730211085012,
+              "probability_all_full_pairs_to_step_cap": 0.9918459144981331,
+              "conditional_leave_at_root": 0.9963356817449727,
+              "conditional_leave_in_menu": 0.003664318255026955
+            },
+            "1.0": {
+              "choose_begin": 0.9971098982356206,
+              "conditional_cancel": 0.9997748858367989,
+              "exit_probability": 0.0031145653247402682,
+              "expected_completed_loops": 320.0720905599861,
+              "after_32_pairs": 0.904998835800038,
+              "probability_all_full_pairs_to_step_cap": 0.04836579968009745,
+              "conditional_leave_at_root": 0.9279310154204017,
+              "conditional_leave_in_menu": 0.07206898457959797
+            },
+            "1.5": {
+              "choose_begin": 0.9800761516856502,
+              "conditional_cancel": 0.9954780350049289,
+              "exit_probability": 0.024355718364776173,
+              "expected_completed_loops": 40.058119699980764,
+              "after_32_pairs": 0.4542846998529546,
+              "probability_all_full_pairs_to_step_cap": 3.999906533314483e-11,
+              "conditional_leave_at_root": 0.8180357489748314,
+              "conditional_leave_in_menu": 0.1819642510251686
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 9952435,
+      "at": 51,
+      "begin": 88,
+      "cancel": 46,
+      "legal_root": [
+        0,
+        17,
+        88
+      ],
+      "legal_menu": [
+        45,
+        46
+      ],
+      "policies": {
+        "1m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 0,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999986140097,
+              "conditional_cancel": 0.8973134462049398,
+              "exit_probability": 0.10268655503872791,
+              "expected_completed_loops": 8.73837324295136,
+              "after_32_pairs": 0.031204239506468067,
+              "probability_all_full_pairs_to_step_cap": 1.4710469385889931e-46,
+              "conditional_leave_at_root": 1.3497291170632177e-08,
+              "conditional_leave_in_menu": 0.9999999865027087
+            },
+            "1.0": {
+              "choose_begin": 0.9999624059858797,
+              "conditional_cancel": 0.7472241404815699,
+              "exit_probability": 0.2528039506733184,
+              "expected_completed_loops": 2.95563438520877,
+              "after_32_pairs": 8.91058347407669e-05,
+              "probability_all_full_pairs_to_step_cap": 5.312124291250353e-124,
+              "conditional_leave_at_root": 0.00014870817493210792,
+              "conditional_leave_in_menu": 0.9998512918250678
+            },
+            "1.5": {
+              "choose_begin": 0.9988350638590533,
+              "conditional_cancel": 0.6731737283160752,
+              "exit_probability": 0.32761047608917593,
+              "expected_completed_loops": 2.0524054417838546,
+              "after_32_pairs": 3.0469829707499868e-06,
+              "probability_all_full_pairs_to_step_cap": 1.2670505652612034e-168,
+              "conditional_leave_at_root": 0.0035558574159563023,
+              "conditional_leave_in_menu": 0.9964441425840437
+            }
+          }
+        },
+        "4m": {
+          "greedy_repeats": false,
+          "actual_native_survivors_32_pairs": 0,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.3635208942777727,
+              "conditional_cancel": 0.9999988751645094,
+              "exit_probability": 0.6364795146234309,
+              "expected_completed_loops": 0.5711424751692815,
+              "after_32_pairs": 8.648174941252964e-15,
+              "probability_all_full_pairs_to_step_cap": 0.0,
+              "conditional_leave_at_root": 0.9999993575579511,
+              "conditional_leave_in_menu": 6.424420489267793e-07
+            },
+            "1.0": {
+              "choose_begin": 0.4295813140258618,
+              "conditional_cancel": 0.998940540430055,
+              "exit_probability": 0.5708738100083525,
+              "expected_completed_loops": 0.751700607854771,
+              "after_32_pairs": 1.7487215591919098e-12,
+              "probability_all_full_pairs_to_step_cap": 0.0,
+              "conditional_leave_at_root": 0.9992027589526177,
+              "conditional_leave_in_menu": 0.0007972410473823998
+            },
+            "1.5": {
+              "choose_begin": 0.4478024827449887,
+              "conditional_cancel": 0.9897071289576341,
+              "exit_probability": 0.5568066904623569,
+              "expected_completed_loops": 0.7959554314435906,
+              "after_32_pairs": 4.908878247325066e-12,
+              "probability_all_full_pairs_to_step_cap": 0.0,
+              "conditional_leave_at_root": 0.9917221303438036,
+              "conditional_leave_in_menu": 0.008277869656196304
+            }
+          }
+        },
+        "10m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 28,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9994336560299827,
+              "conditional_cancel": 0.999999999999984,
+              "exit_probability": 0.0005663439700332246,
+              "expected_completed_loops": 1764.7113925682565,
+              "after_32_pairs": 0.982035185415655,
+              "probability_all_full_pairs_to_step_cap": 0.5759264664386675,
+              "conditional_leave_at_root": 0.9999999999718732,
+              "conditional_leave_in_menu": 2.812669789169389e-11
+            },
+            "1.0": {
+              "choose_begin": 0.9767455349954152,
+              "conditional_cancel": 0.9999998737525907,
+              "exit_probability": 0.023254588316178194,
+              "expected_completed_loops": 42.002266322827175,
+              "after_32_pairs": 0.4709818301252651,
+              "probability_all_full_pairs_to_step_cap": 1.114458509780421e-10,
+              "conditional_leave_at_root": 0.999994697322024,
+              "conditional_leave_in_menu": 5.302677976156965e-06
+            },
+            "1.5": {
+              "choose_begin": 0.9233807316799643,
+              "conditional_cancel": 0.9999748345853677,
+              "exit_probability": 0.07664250557901196,
+              "expected_completed_loops": 12.047590138726406,
+              "after_32_pairs": 0.07795358837783273,
+              "probability_all_full_pairs_to_step_cap": 1.8632093061726345e-34,
+              "conditional_leave_at_root": 0.9996968097689314,
+              "conditional_leave_in_menu": 0.00030319023106879447
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 9952728,
+      "at": 103,
+      "begin": 82,
+      "cancel": 46,
+      "legal_root": [
+        0,
+        82
+      ],
+      "legal_menu": [
+        45,
+        46
+      ],
+      "policies": {
+        "1m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 0,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999999994323,
+              "conditional_cancel": 0.9655625781950761,
+              "exit_probability": 0.03443742180547207,
+              "expected_completed_loops": 28.038178457398377,
+              "after_32_pairs": 0.3258169111422558,
+              "probability_all_full_pairs_to_step_cap": 3.731157266345779e-15,
+              "conditional_leave_at_root": 1.648393099203486e-11,
+              "conditional_leave_in_menu": 0.9999999999835159
+            },
+            "1.0": {
+              "choose_begin": 0.9999992465657102,
+              "conditional_cancel": 0.8411465134344259,
+              "exit_probability": 0.15885412031420007,
+              "expected_completed_loops": 5.2950838040718375,
+              "after_32_pairs": 0.003943504136129307,
+              "probability_all_full_pairs_to_step_cap": 5.998092477665648e-72,
+              "conditional_leave_at_root": 4.7429319957540915e-06,
+              "conditional_leave_in_menu": 0.9999952570680043
+            },
+            "1.5": {
+              "choose_begin": 0.9999172068293822,
+              "conditional_cancel": 0.7523507174082391,
+              "exit_probability": 0.24771157209307174,
+              "expected_completed_loops": 3.03695310457387,
+              "after_32_pairs": 0.00011073889928862993,
+              "probability_all_full_pairs_to_step_cap": 6.492224022620478e-118,
+              "conditional_leave_at_root": 0.00033423214716306256,
+              "conditional_leave_in_menu": 0.9996657678528368
+            }
+          }
+        },
+        "4m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 64,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999967076237,
+              "conditional_cancel": 0.9999999820952129,
+              "exit_probability": 2.1197163256042473e-08,
+              "expected_completed_loops": 47176122.89549057,
+              "after_32_pairs": 0.9999993216909987,
+              "probability_all_full_pairs_to_step_cap": 0.9999799052909216,
+              "conditional_leave_at_root": 0.15532154986312913,
+              "conditional_leave_in_menu": 0.8446784501368717
+            },
+            "1.0": {
+              "choose_begin": 0.999942624060226,
+              "conditional_cancel": 0.9998662091306841,
+              "exit_probability": 0.00019115913271297867,
+              "expected_completed_loops": 5230.243654476496,
+              "after_32_pairs": 0.9939009978938093,
+              "probability_all_full_pairs_to_step_cap": 0.8342383043234798,
+              "conditional_leave_at_root": 0.3001475208621256,
+              "conditional_leave_in_menu": 0.6998524791378748
+            },
+            "1.5": {
+              "choose_begin": 0.998514551661922,
+              "conditional_cancel": 0.9973907138452535,
+              "exit_probability": 0.004090858533042339,
+              "expected_completed_loops": 243.44746547036132,
+              "after_32_pairs": 0.8770634261241517,
+              "probability_all_full_pairs_to_step_cap": 0.020525484097815815,
+              "conditional_leave_at_root": 0.3631140813303243,
+              "conditional_leave_in_menu": 0.6368859186696755
+            }
+          }
+        },
+        "10m": {
+          "greedy_repeats": true,
+          "actual_native_survivors_32_pairs": 64,
+          "trials": 64,
+          "temperatures": {
+            "0.5": {
+              "choose_begin": 0.9999999999999989,
+              "conditional_cancel": 0.9999999999999999,
+              "exit_probability": 1.1893869350295659e-15,
+              "expected_completed_loops": 840769282517081.6,
+              "after_32_pairs": 0.9999999999999619,
+              "probability_all_full_pairs_to_step_cap": 0.9999999999988725,
+              "conditional_leave_at_root": 0.9405206635239078,
+              "conditional_leave_in_menu": 0.05947933647608998
+            },
+            "1.0": {
+              "choose_begin": 0.9999999665538805,
+              "conditional_cancel": 0.9999999915890581,
+              "exit_probability": 4.185706124363382e-08,
+              "expected_completed_loops": 23890830.56553647,
+              "after_32_pairs": 0.9999986605749092,
+              "probability_all_full_pairs_to_step_cap": 0.999960320292371,
+              "conditional_leave_at_root": 0.7990556092395951,
+              "conditional_leave_in_menu": 0.20094439076040468
+            },
+            "1.5": {
+              "choose_begin": 0.9999896193154594,
+              "conditional_cancel": 0.9999958641831646,
+              "exit_probability": 1.4516458443427837e-05,
+              "expected_completed_loops": 68886.3256446884,
+              "after_32_pairs": 0.9995355778355118,
+              "probability_all_full_pairs_to_step_cap": 0.9863325568524226,
+              "conditional_leave_at_root": 0.7150975963633681,
+              "conditional_leave_in_menu": 0.2849024036366323
+            }
+          }
+        }
+      }
+    }
+  ],
+  "binding": "07ded30f2ecd7aaf57d5d3c8fc9e7989549eb23f2ad31f0bc36cd51ec978a58a",
+  "diagnosis_sha": "c8f4366da4b8678d93cc0e8016acfb1dfff2bb8d70de59846d0b42f74fb1ec01",
+  "checkpoints": {
+    "1m": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+    "4m": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+    "10m": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118"
+  },
+  "scope": "Conditional on reaching one of four exact repeating main views found in the earlier capped 10M games. Two observations and both raw masks repeat, players and chance RNG are unchanged. With independently sampled actions, loop mass is p(begin)*q(cancel|begin), expected completed loops before another action is l/(1-l), and k consecutive returns have probability l^k. The first exit need not be a win or a different turn. Log-domain complements avoid loss of very small escape probabilities. The reported probabilities are conditional, not a population rate or training-distribution prior."
+}

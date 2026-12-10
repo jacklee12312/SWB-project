@@ -1,0 +1,41 @@
+{
+  "games": 392,
+  "old_decisions": 35946,
+  "new_decisions": 35946,
+  "compared": {},
+  "old_stacked": {
+    "decisions": 42,
+    "games": 2
+  },
+  "new_stacked": {
+    "decisions": 0,
+    "games": 0
+  },
+  "old_spent_keyword_still_displayed": {
+    "decisions": 2052,
+    "games": 136
+  },
+  "new_spent_keyword_still_displayed": {
+    "decisions": 0,
+    "games": 0
+  },
+  "old_capped": 0,
+  "new_capped": 0,
+  "behavior": "uniform",
+  "bindings": [
+    "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36",
+    "c9b45bc06e39a0d16e497e6d60c2fe1a8c57475792a463f17d62bd6b4a73ca66"
+  ],
+  "sources": [
+    {
+      "name": "barrier-v63-uniform.npz",
+      "sha": "95664886d2491aecf10540d2e10a788691abfd5e4db506116864e3645404f8ea"
+    },
+    {
+      "name": "barrier-rules64-uniform.npz",
+      "sha": "069a1610dd52ad6a5c3c874c779abbd0668e25e39ae8a3589532c71c2b79fbe0"
+    }
+  ],
+  "examples": [],
+  "scope": "Normal game reset, seven deck fixtures and all ordered pairs. Same separate per-seat decision RNG on both builds. No anti-loop mask. The stale marker identifies a visible Barrier keyword on a follower with zero ready charges. Physical differences cover leader life and body identity, attack and health, and are counted separately from keyword/charge display changes."
+}

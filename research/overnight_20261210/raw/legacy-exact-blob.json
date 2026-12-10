@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-09T13:20:50.364514+00:00",
+  "commit": "74878feef314585db86ca7cab60078d239629ab8",
+  "test_ids": [
+    "test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays",
+    "test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal",
+    "test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked",
+    "test_card_bug_audit_baseline.CardBugAuditBaselineTests.test_saved_reports_match_current_deterministic_generation",
+    "test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat",
+    "test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation",
+    "test_full_pool_gate.FullPoolGateTests.test_all_nine_checklist_gates_pass",
+    "test_full_pool_gate.FullPoolGateTests.test_saved_reports_match_frozen_generation",
+    "test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation",
+    "test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation",
+    "test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation",
+    "test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current",
+    "test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation"
+  ],
+  "returncode": 1,
+  "summary": [
+    "Ran 10 tests in 45.854s",
+    "FAILED (failures=6, errors=5, skipped=1)"
+  ],
+  "scope": "Only earlier failing test IDs. Tracked bytes from git archive; optional assets absent."
+}

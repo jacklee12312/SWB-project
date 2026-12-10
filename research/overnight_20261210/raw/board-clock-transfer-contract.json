@@ -1,0 +1,30 @@
+{
+  "native": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "parameters": {
+    "masked": {
+      "checkpoint": "board-clock-masked.weights.pt",
+      "sha": "dc885ecd2f17fbb331cc51abfd46107a8776a222ba59ede0c0babf7ee561fa6c",
+      "parameters": 6210082,
+      "mode": "masked",
+      "gate": false
+    },
+    "visible": {
+      "checkpoint": "board-clock-visible.weights.pt",
+      "sha": "35298e2ca168809fdd971613e7331f39efedbf245364b3909e75b8e7176e812c",
+      "parameters": 6210082,
+      "mode": "visible",
+      "gate": false
+    },
+    "visible-gated": {
+      "checkpoint": "board-clock-visible-gated.weights.pt",
+      "sha": "b808a0d83dfb81bcbdd97f5fdca8f30c8d6856791f6f97a9915e42bf270e1724",
+      "parameters": 6210082,
+      "mode": "visible",
+      "gate": true
+    }
+  },
+  "printed_eligible_ids": [
+    10703210
+  ],
+  "primary": "Each of the two learned policies and the deployment gate versus the same frozen board opponent in 448 ordinary games, with a freshly replayed parent baseline. Common fresh seed 43817513. Aggregate matched within normal deck opportunity and seat; these ordinary episodes are independent of the tactical validation."
+}

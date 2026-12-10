@@ -1,0 +1,36 @@
+{
+  "target": "aarch64-apple-darwin",
+  "host": "x86_64-pc-windows-msvc",
+  "configuration": "debug, python feature, rlib",
+  "archive": "libswb_core.rlib",
+  "size": 84411928,
+  "sha256": "c5b9ce042a8ce32691e6442b27375d886ad2a0647c2b9a4f88be6097bd373e4a",
+  "arm64_macho_relocatable_objects": 258,
+  "examples": [
+    {
+      "member": "lib.rmeta",
+      "cpu_type": "0x100000c",
+      "subtype": 0,
+      "filetype": 1
+    },
+    {
+      "member": "lib.rmeta-link",
+      "cpu_type": "0x100000c",
+      "subtype": 0,
+      "filetype": 1
+    },
+    {
+      "member": "swb_core-4126d2f815dad552.03rq0sziu5oj6oxnogiotqieo.1y14p1d.rcgu.o",
+      "cpu_type": "0x100000c",
+      "subtype": 0,
+      "filetype": 1
+    },
+    {
+      "member": "swb_core-4126d2f815dad552.04le34o5bqv1c9luqqt5e33t3.1y14p1d.rcgu.o",
+      "cpu_type": "0x100000c",
+      "subtype": 0,
+      "filetype": 1
+    }
+  ],
+  "scope": "Rust/PyO3/NumPy code generated into Mach-O ARM64 relocatables. Linking a macOS Python extension, importing on a Mac, MPS and speed require a real macOS test."
+}

@@ -1,0 +1,250 @@
+{
+  "starts": 64,
+  "first_seed": 35415913,
+  "eligible_per_policy": 27,
+  "opening_hand_at_dragons_first_main_action": 5,
+  "population": 40,
+  "two_cost_copies": 12,
+  "zoe_copies": 3,
+  "policies": [
+    {
+      "conditional_spend_probability": 0.0,
+      "theory": {
+        "prior": {
+          "two": 0.8506401137980085,
+          "zoe": 0.33755060728744934
+        },
+        "spend": null,
+        "end": {
+          "mass": 1.0,
+          "two": 0.8506401137980085,
+          "zoe": 0.33755060728744934
+        }
+      },
+      "observed": [
+        {
+          "public_action": "end",
+          "target": "two",
+          "games": 27,
+          "positives": 18,
+          "empirical": 0.6666666666666666,
+          "posterior": 0.8506401137980085,
+          "prior": 0.8506401137980085,
+          "empirical_brier_prior": 0.2560684514716109,
+          "empirical_brier_posterior": 0.2560684514716109
+        },
+        {
+          "public_action": "end",
+          "target": "zoe",
+          "games": 27,
+          "positives": 9,
+          "empirical": 0.3333333333333333,
+          "posterior": 0.33755060728744934,
+          "prior": 0.33755060728744934,
+          "empirical_brier_prior": 0.22224000762182627,
+          "empirical_brier_posterior": 0.22224000762182627
+        }
+      ]
+    },
+    {
+      "conditional_spend_probability": 0.5,
+      "theory": {
+        "prior": {
+          "two": 0.8506401137980085,
+          "zoe": 0.33755060728744934
+        },
+        "spend": {
+          "mass": 0.42532005689900426,
+          "two": 1.0,
+          "zoe": 0.3161553468827715
+        },
+        "end": {
+          "mass": 0.5746799431009957,
+          "two": 0.7400990099009902,
+          "zoe": 0.3533852183295253
+        }
+      },
+      "observed": [
+        {
+          "public_action": "end",
+          "target": "two",
+          "games": 15,
+          "positives": 6,
+          "empirical": 0.4,
+          "posterior": 0.7400990099009902,
+          "prior": 0.8506401137980085,
+          "empirical_brier_prior": 0.4430765121638821,
+          "empirical_brier_posterior": 0.3556673365356338
+        },
+        {
+          "public_action": "end",
+          "target": "zoe",
+          "games": 15,
+          "positives": 5,
+          "empirical": 0.3333333333333333,
+          "posterior": 0.3533852183295253,
+          "prior": 0.33755060728744934,
+          "empirical_brier_prior": 0.2222400076218263,
+          "empirical_brier_posterior": 0.22262430031412273
+        },
+        {
+          "public_action": "spend",
+          "target": "two",
+          "games": 12,
+          "positives": 12,
+          "empirical": 1.0,
+          "posterior": 1.0,
+          "prior": 0.8506401137980085,
+          "empirical_brier_prior": 0.022308375606271844,
+          "empirical_brier_posterior": 0.0
+        },
+        {
+          "public_action": "spend",
+          "target": "zoe",
+          "games": 12,
+          "positives": 4,
+          "empirical": 0.3333333333333333,
+          "posterior": 0.3161553468827715,
+          "prior": 0.33755060728744934,
+          "empirical_brier_prior": 0.22224000762182627,
+          "empirical_brier_posterior": 0.22251730544071788
+        }
+      ]
+    },
+    {
+      "conditional_spend_probability": 1.0,
+      "theory": {
+        "prior": {
+          "two": 0.8506401137980085,
+          "zoe": 0.33755060728744934
+        },
+        "spend": {
+          "mass": 0.8506401137980085,
+          "two": 1.0,
+          "zoe": 0.3161553468827715
+        },
+        "end": {
+          "mass": 0.14935988620199148,
+          "two": 0.0,
+          "zoe": 0.4594017094017096
+        }
+      },
+      "observed": [
+        {
+          "public_action": "end",
+          "target": "two",
+          "games": 9,
+          "positives": 0,
+          "empirical": 0.0,
+          "posterior": 0.0,
+          "prior": 0.8506401137980085,
+          "empirical_brier_prior": 0.7235886032022889,
+          "empirical_brier_posterior": 0.0
+        },
+        {
+          "public_action": "end",
+          "target": "zoe",
+          "games": 9,
+          "positives": 3,
+          "empirical": 0.3333333333333333,
+          "posterior": 0.4594017094017096,
+          "prior": 0.33755060728744934,
+          "empirical_brier_prior": 0.2222400076218263,
+          "empirical_brier_posterior": 0.2381154576667398
+        },
+        {
+          "public_action": "spend",
+          "target": "two",
+          "games": 18,
+          "positives": 18,
+          "empirical": 1.0,
+          "posterior": 1.0,
+          "prior": 0.8506401137980085,
+          "empirical_brier_prior": 0.022308375606271844,
+          "empirical_brier_posterior": 0.0
+        },
+        {
+          "public_action": "spend",
+          "target": "zoe",
+          "games": 18,
+          "positives": 6,
+          "empirical": 0.3333333333333333,
+          "posterior": 0.3161553468827715,
+          "prior": 0.33755060728744934,
+          "empirical_brier_prior": 0.2222400076218263,
+          "empirical_brier_posterior": 0.2225173054407179
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "seed": 35415913,
+      "rho": 0.0,
+      "public_event": "turn_ended",
+      "hidden_label_two": false,
+      "hidden_label_zoe": false
+    },
+    {
+      "seed": 35415913,
+      "rho": 0.5,
+      "public_event": "turn_ended",
+      "hidden_label_two": false,
+      "hidden_label_zoe": false
+    },
+    {
+      "seed": 35415913,
+      "rho": 1.0,
+      "public_event": "turn_ended",
+      "hidden_label_two": false,
+      "hidden_label_zoe": false
+    },
+    {
+      "seed": 35415915,
+      "rho": 0.0,
+      "public_event": "turn_ended",
+      "hidden_label_two": true,
+      "hidden_label_zoe": false
+    },
+    {
+      "seed": 35415915,
+      "rho": 0.5,
+      "public_event": "extra_pp_activated",
+      "hidden_label_two": true,
+      "hidden_label_zoe": false
+    },
+    {
+      "seed": 35415915,
+      "rho": 1.0,
+      "public_event": "extra_pp_activated",
+      "hidden_label_two": true,
+      "hidden_label_zoe": false
+    },
+    {
+      "seed": 35415916,
+      "rho": 0.0,
+      "public_event": "turn_ended",
+      "hidden_label_two": true,
+      "hidden_label_zoe": true
+    },
+    {
+      "seed": 35415916,
+      "rho": 0.5,
+      "public_event": "turn_ended",
+      "hidden_label_two": true,
+      "hidden_label_zoe": true
+    },
+    {
+      "seed": 35415916,
+      "rho": 1.0,
+      "public_event": "extra_pp_activated",
+      "hidden_label_two": true,
+      "hidden_label_zoe": true
+    }
+  ],
+  "action_labels": {
+    "spend": "activate Extra PP before any card payment",
+    "end": "end turn"
+  },
+  "scope": "Ordinary legal starts with Rune first, both keep all and Rune ends. Dragon activates first-turn Extra PP with stated probability when holding any printed two-cost, otherwise ends immediately. The Rune predictor receives only this public action and the stipulated list/policy. Labels are pre-action and taken from the owner's entitled view. These are controlled opponent models, with no claim about trained policies or live human play."
+}

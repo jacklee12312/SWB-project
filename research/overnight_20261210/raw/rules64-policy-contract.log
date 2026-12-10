@@ -1,0 +1,20 @@
+test_action_opportunities_use_mask_and_learner_assignment (test_training.TrainingContracts.test_action_opportunities_use_mask_and_learner_assignment) ... ok
+test_gae_switches_sign_only_on_handoff_and_cuts_reset (test_training.TrainingContracts.test_gae_switches_sign_only_on_handoff_and_cuts_reset) ... ok
+test_remaining_deck_ablation_has_same_parameters_and_uses_guaranteed_counts (test_training.TrainingContracts.test_remaining_deck_ablation_has_same_parameters_and_uses_guaranteed_counts) ... ok
+test_shared_card_weights_follow_swapped_hand_slots (test_training.TrainingContracts.test_shared_card_weights_follow_swapped_hand_slots) ... ok
+test_slot_reconstruction_across_autoreset (test_training.TrainingContracts.test_slot_reconstruction_across_autoreset) ... ok
+test_control_matches_reference_and_can_train_the_visible_slots (test_ordered_board.OrderedBoardTests.test_control_matches_reference_and_can_train_the_visible_slots) ... ok
+test_positions_share_across_sides_and_mask_stays_inactive (test_ordered_board.OrderedBoardTests.test_positions_share_across_sides_and_mask_stays_inactive) ... ok
+test_real_pair_policy_value_and_gradient (test_leader_policy.LeaderPolicyContracts.test_real_pair_policy_value_and_gradient) ... ok
+test_signed_values_and_both_flags (test_leader_policy.LeaderPolicyContracts.test_signed_values_and_both_flags) ... ok
+test_hidden_archetype_only_changes_supervision_at_identical_opening (test_archetype_aux.ArchetypeAuxTests.test_hidden_archetype_only_changes_supervision_at_identical_opening) ... ok
+test_labels_follow_opposing_seat_and_ignore_unrelated_decks (test_archetype_aux.ArchetypeAuxTests.test_labels_follow_opposing_seat_and_ignore_unrelated_decks) ... ok
+test_parameter_matched_initial_policy_and_gradient (test_memory_policy.Controls.test_parameter_matched_initial_policy_and_gradient) ... ok
+test_unknown_card_sentinel_does_not_index_table (test_memory_policy.Controls.test_unknown_card_sentinel_does_not_index_table) ... ok
+test_nonattack_reserved_byte_and_empty_history (test_target_slot_policy.TargetSlotPolicyTests.test_nonattack_reserved_byte_and_empty_history) ... ok
+test_zero_init_and_mask_are_compatible_with_the_frozen_policy (test_target_slot_policy.TargetSlotPolicyTests.test_zero_init_and_mask_are_compatible_with_the_frozen_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.706s
+
+OK

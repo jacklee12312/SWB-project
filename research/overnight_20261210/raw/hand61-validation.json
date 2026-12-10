@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "checks": {
+    "rust_complete": true,
+    "python_complete": true,
+    "repaired_all_constructed": true,
+    "same_eight_openings": true,
+    "imported_pairs": true,
+    "hidden_worlds": true,
+    "both_interfaces": true,
+    "bounds_sound": true,
+    "unchanged_rules_on_uniform": true
+  },
+  "hand_source": "915c02296bb74a666b24c96c89e32ec9059084fb2e83e241446885a0d8f37766",
+  "binding": "07ded30f2ecd7aaf57d5d3c8fc9e7989549eb23f2ad31f0bc36cd51ec978a58a",
+  "rust_passed": 60,
+  "python_passed": 50,
+  "coverage": {
+    "cards": 156,
+    "scenarios": 270,
+    "executions": 732
+  },
+  "coverage_basis": "Unchanged test_pack_effects fixtures and full suite on corrected binary",
+  "sources": [
+    "v61-rust-tests.log",
+    "v61-all-python.log",
+    "fusion-constructed-frozen.json",
+    "fusion-constructed-v61.json",
+    "fusion-information-v61.json",
+    "hidden-world-v61.json",
+    "v61-1000-games.json",
+    "hand-bounds-v61.json",
+    "hand-exposure-uniform.json"
+  ]
+}

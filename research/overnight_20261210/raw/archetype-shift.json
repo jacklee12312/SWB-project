@@ -1,0 +1,197 @@
+{
+  "trials": {
+    "uniform": {
+      "games": 1680,
+      "matched_five_way_openings": 336,
+      "distinct_hybrid_deck_multisets": 1008,
+      "common_copy_count": 17,
+      "swappable_copy_count": 23,
+      "source": "archetype-shift-uniform.npz",
+      "source_sha": "9588dc84da0319d431d6eb4fcb98d49de3623ac30d6c86fe8b5c4a01de548fce",
+      "results": [
+        {
+          "index": 0,
+          "fraction_from_b_among_differences": 0.0,
+          "n_observations": 1335,
+          "tested_uncertain_hand_labels": 20025,
+          "average_binary_deck_probability": 0.2544364101161624,
+          "confident": 650,
+          "both_deck_signatures_played": 0,
+          "high_confidence_despite_both": 0,
+          "uncertain_hand_loss_equal": 0.46477653273062697,
+          "uncertain_hand_loss_public_fit": 0.39457297874135566,
+          "hand_loss_difference_95": [
+            -0.07621182966439866,
+            -0.0638992535651492
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.32763669520080074
+        },
+        {
+          "index": 1,
+          "fraction_from_b_among_differences": 0.2608695652173913,
+          "n_observations": 1335,
+          "tested_uncertain_hand_labels": 20025,
+          "average_binary_deck_probability": 0.37214616543503815,
+          "confident": 555,
+          "both_deck_signatures_played": 109,
+          "high_confidence_despite_both": 33,
+          "uncertain_hand_loss_equal": 0.4592428547204253,
+          "uncertain_hand_loss_public_fit": 0.5381674727570898,
+          "hand_loss_difference_95": [
+            0.06428337509720797,
+            0.09457905136496751
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.4399114901490059
+        },
+        {
+          "index": 2,
+          "fraction_from_b_among_differences": 0.5217391304347826,
+          "n_observations": 1333,
+          "tested_uncertain_hand_labels": 19995,
+          "average_binary_deck_probability": 0.5025082813828957,
+          "confident": 542,
+          "both_deck_signatures_played": 117,
+          "high_confidence_despite_both": 31,
+          "uncertain_hand_loss_equal": 0.4500778023376729,
+          "uncertain_hand_loss_public_fit": 0.5758315622525517,
+          "hand_loss_difference_95": [
+            0.1086356202924284,
+            0.14286369205956265
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.4496133809757296
+        },
+        {
+          "index": 3,
+          "fraction_from_b_among_differences": 0.7391304347826086,
+          "n_observations": 1334,
+          "tested_uncertain_hand_labels": 20010,
+          "average_binary_deck_probability": 0.6023592552049549,
+          "confident": 488,
+          "both_deck_signatures_played": 91,
+          "high_confidence_despite_both": 22,
+          "uncertain_hand_loss_equal": 0.4443454736697293,
+          "uncertain_hand_loss_public_fit": 0.5106122819928741,
+          "hand_loss_difference_95": [
+            0.05299925364267979,
+            0.07944052933012573
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.4199539064003277
+        },
+        {
+          "index": 4,
+          "fraction_from_b_among_differences": 1.0,
+          "n_observations": 1335,
+          "tested_uncertain_hand_labels": 20025,
+          "average_binary_deck_probability": 0.7170171093506436,
+          "confident": 549,
+          "both_deck_signatures_played": 0,
+          "high_confidence_despite_both": 0,
+          "uncertain_hand_loss_equal": 0.41322993599038943,
+          "uncertain_hand_loss_public_fit": 0.35157562434522227,
+          "hand_loss_difference_95": [
+            -0.06628975056522035,
+            -0.057096101420634246
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.2836941416648252
+        }
+      ]
+    },
+    "board": {
+      "games": 1680,
+      "matched_five_way_openings": 336,
+      "distinct_hybrid_deck_multisets": 1008,
+      "common_copy_count": 17,
+      "swappable_copy_count": 23,
+      "source": "archetype-shift-board.npz",
+      "source_sha": "34f471ea9ca49550cad3246e4bef70f7c2956bb4d9fb0303a473a98ff5ac96e3",
+      "results": [
+        {
+          "index": 0,
+          "fraction_from_b_among_differences": 0.0,
+          "n_observations": 1343,
+          "tested_uncertain_hand_labels": 20145,
+          "average_binary_deck_probability": 0.1603728765826557,
+          "confident": 927,
+          "both_deck_signatures_played": 0,
+          "high_confidence_despite_both": 0,
+          "uncertain_hand_loss_equal": 0.3841125889669788,
+          "uncertain_hand_loss_public_fit": 0.3156226074938256,
+          "hand_loss_difference_95": [
+            -0.0732863524411986,
+            -0.06355538884583402
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.2835466752407492
+        },
+        {
+          "index": 1,
+          "fraction_from_b_among_differences": 0.2608695652173913,
+          "n_observations": 1340,
+          "tested_uncertain_hand_labels": 20100,
+          "average_binary_deck_probability": 0.350950417192682,
+          "confident": 730,
+          "both_deck_signatures_played": 211,
+          "high_confidence_despite_both": 79,
+          "uncertain_hand_loss_equal": 0.3738010253760023,
+          "uncertain_hand_loss_public_fit": 0.44093866127056974,
+          "hand_loss_difference_95": [
+            0.05492381847282924,
+            0.08044062745232361
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.35487515244223733
+        },
+        {
+          "index": 2,
+          "fraction_from_b_among_differences": 0.5217391304347826,
+          "n_observations": 1342,
+          "tested_uncertain_hand_labels": 20130,
+          "average_binary_deck_probability": 0.550687717620048,
+          "confident": 712,
+          "both_deck_signatures_played": 205,
+          "high_confidence_despite_both": 76,
+          "uncertain_hand_loss_equal": 0.3726791188069419,
+          "uncertain_hand_loss_public_fit": 0.4966834359918145,
+          "hand_loss_difference_95": [
+            0.10933723351753379,
+            0.1383156712524648
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.37273376952282533
+        },
+        {
+          "index": 3,
+          "fraction_from_b_among_differences": 0.7391304347826086,
+          "n_observations": 1342,
+          "tested_uncertain_hand_labels": 20130,
+          "average_binary_deck_probability": 0.7011843194315119,
+          "confident": 735,
+          "both_deck_signatures_played": 156,
+          "high_confidence_despite_both": 59,
+          "uncertain_hand_loss_equal": 0.3729132422935499,
+          "uncertain_hand_loss_public_fit": 0.45705672158338084,
+          "hand_loss_difference_95": [
+            0.06858674985681343,
+            0.10058185292717835
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.3617165682898337
+        },
+        {
+          "index": 4,
+          "fraction_from_b_among_differences": 1.0,
+          "n_observations": 1343,
+          "tested_uncertain_hand_labels": 20145,
+          "average_binary_deck_probability": 0.8275841191559205,
+          "confident": 848,
+          "both_deck_signatures_played": 0,
+          "high_confidence_despite_both": 0,
+          "uncertain_hand_loss_equal": 0.34598320419975725,
+          "uncertain_hand_loss_public_fit": 0.27484150763089643,
+          "hand_loss_difference_95": [
+            -0.07521656211914395,
+            -0.06693784255114252
+          ],
+          "hand_loss_oracle_fraction_diagnostic": 0.2414552964448189
+        }
+      ]
+    }
+  },
+  "scope": "Each hybrid is one real 40-card deck validated by the native Game constructor, with no more than three copies. A continuous composition fraction is not the probability that the deck belongs to pure class B. Every hand target uses its actual hidden identity only as a supervised score. Logged proper-score differences are assessed on entirely new seeds with within-game clustering."
+}

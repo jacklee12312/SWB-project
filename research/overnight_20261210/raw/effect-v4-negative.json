@@ -1,0 +1,39 @@
+{
+  "checkpoint_sha": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+  "update": 1024,
+  "dataset_sha": "55663272ab0980dae8a664c2cdd2130fff83cbc5242ca9e468184c01aec8787e",
+  "model_observation_width": 2816,
+  "rows": [
+    {
+      "effect": "immune",
+      "decisions": 109,
+      "games": 24,
+      "paired_situations_mean_face_probability_delta": 0.0,
+      "equal_game_mean_face_probability_delta": 0.0,
+      "equal_game_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean_absolute_face_probability_delta": 0.0,
+      "mean_absolute_value_delta": 0.0,
+      "greedy_actions_changed": 0,
+      "max_absolute_face_probability_delta": 0.0
+    },
+    {
+      "effect": "permanent_additive",
+      "decisions": 122,
+      "games": 26,
+      "paired_situations_mean_face_probability_delta": 0.0,
+      "equal_game_mean_face_probability_delta": 0.0,
+      "equal_game_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean_absolute_face_probability_delta": 0.0,
+      "mean_absolute_value_delta": 0.0,
+      "greedy_actions_changed": 0,
+      "max_absolute_face_probability_delta": 0.0
+    }
+  ],
+  "scope": "Conditional on controlled uniform-policy visits with a legal face attack and an affected opponent across 24 selected ordered matchups. Model input intervention only; no claim that an attack into immunity is always wrong, or that probability changes equal match regret."
+}

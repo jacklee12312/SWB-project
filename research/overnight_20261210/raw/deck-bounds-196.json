@@ -1,0 +1,12 @@
+{
+  "games": 196,
+  "decisions": 17071,
+  "checks": 23800,
+  "by_view": {
+    "own_exact": 11900,
+    "opponent_partial": 11888,
+    "opponent_exact": 12
+  },
+  "seed": 4513,
+  "definition": "Four directional checks per sampled state against debug-only sorted ground truth; every third decision and terminal."
+}

@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "identical_input_projection_and_move": 49,
+    "owner_positive": 49,
+    "pending": 72,
+    "forced": 76,
+    "search": 361,
+    "finished_games": 7,
+    "action_mismatch": 29
+  },
+  "configuration": {
+    "worlds": 2,
+    "beam": 4,
+    "max_depth": 5,
+    "nodes": 80,
+    "reply": false,
+    "lethal_budget": 80
+  },
+  "scope": "Only audit/v6/legal candidates, fixed training deck pool and policy RNG cross the opponent boundary. The native Teacher receives a newly materialized public approximation. The test covers 49 hidden-world pairs and seven ordinary games."
+}

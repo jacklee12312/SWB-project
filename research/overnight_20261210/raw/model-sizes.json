@@ -1,0 +1,37 @@
+{
+  "tiny": {
+    "width": 96,
+    "layers": 2,
+    "heads": 4,
+    "history": 24,
+    "trainable_parameters": 400610
+  },
+  "small": {
+    "width": 256,
+    "layers": 7,
+    "heads": 4,
+    "history": 24,
+    "trainable_parameters": 6204930
+  },
+  "base": {
+    "width": 448,
+    "layers": 8,
+    "heads": 7,
+    "history": 24,
+    "trainable_parameters": 20928322
+  },
+  "large": {
+    "width": 640,
+    "layers": 9,
+    "heads": 10,
+    "history": 24,
+    "trainable_parameters": 47232002
+  },
+  "xl": {
+    "width": 896,
+    "layers": 10,
+    "heads": 14,
+    "history": 24,
+    "trainable_parameters": 101689730
+  }
+}

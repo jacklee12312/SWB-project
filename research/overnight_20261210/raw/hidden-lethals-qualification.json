@@ -1,0 +1,33 @@
+{
+  "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+  "runs": {
+    "board-opp_hand": {
+      "roots": 88,
+      "variants": 257,
+      "paired_prefix_boundaries": 22172,
+      "matched_own_command_descriptions": 10728
+    },
+    "board-own_draw": {
+      "roots": 91,
+      "variants": 264,
+      "paired_prefix_boundaries": 23859,
+      "matched_own_command_descriptions": 11660,
+      "first_pass_draw_was_physical_top": 264
+    },
+    "uniform-opp_hand": {
+      "roots": 139,
+      "variants": 411,
+      "paired_prefix_boundaries": 33357,
+      "matched_own_command_descriptions": 16393
+    },
+    "uniform-own_draw": {
+      "roots": 112,
+      "variants": 308,
+      "paired_prefix_boundaries": 24383,
+      "matched_own_command_descriptions": 12106,
+      "first_pass_draw_was_physical_top": 308
+    }
+  },
+  "pass_probe_exceptions": [],
+  "scope": "Both adapters replayed every original and alternate command. For the fixed viewer at each decision checked their entire native audit, their own legal mask if acting, and the full description of every private action they actually took. Oracle physical deck order is read only after qualification to distinguish the top card from draws produced by later events under the neutral pass probe."
+}

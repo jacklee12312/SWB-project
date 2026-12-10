@@ -1,0 +1,15 @@
+{
+  "question": "Does the actual chronological order of publicly played enemy cards improve a held-out estimate of a random UNKNOWN opposing hand card, conditional on public class, current zones and the full public play multiset?",
+  "conditions": [
+    "counts: identical network + start symbol, all visible board/grave/known counts and public play histogram available",
+    "sorted: same public fields plus the entire public play sequence sorted by publicly declared ID, removing time information while exactly preserving multiplicity",
+    "ordered: same fields plus the original entire chronological public play sequence"
+  ],
+  "splits": "Within each of the 49 fixture matchups, 20 repeats for uniform and board each, roll%5<3 train, ==3 dev, ==4 held out. No heldout outcome for selection. Board and uniform trained separately. Confirm transfer to all eight disjoint stochastic Small4M repeats per matchup and report both scripted cross-behavior transfers.",
+  "seeds": [
+    317,
+    619
+  ],
+  "max_epochs": 20,
+  "selection": "Minimum development NLL per unknown hand slot, by epoch within each arm, train behavior and seed. Primary ordered minus sorted loss; also compare full histogram-only model. Paired bootstrap of matches stratified by fixture; condition on trained weights. Inputs never see the private hand; private counts are used only as supervised loss. Unknown generated identities aggregate in OTHER. This is a posterior prediction about individual slots, not joint hand entropy or playing strength."
+}

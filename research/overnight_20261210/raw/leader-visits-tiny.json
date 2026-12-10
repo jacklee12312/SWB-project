@@ -1,0 +1,6302 @@
+{
+  "policy": "sampled frozen PPO",
+  "checkpoint": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+  "coverage": "all seven decks equally weighted in ordered pairs",
+  "games": 392,
+  "games_with_protection": 2,
+  "totals": {
+    "decisions": 29807,
+    "opponent_dragon_decisions": 4065,
+    "face_legal": 8487,
+    "opponent_protected": 11,
+    "protected_face_legal": 4,
+    "face_selected_into_protection": 2,
+    "opponent_maxhp_one": 14,
+    "maxhp_one_tp": 11,
+    "maxhp_one_and_recent_zoe_tp": 4,
+    "maxhp_one_and_recent_zoe_fn": 7,
+    "maxhp_one_fp": 3
+  },
+  "by_game": [
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 30981686,
+      "counts": {
+        "decisions": 41,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 30974625,
+      "counts": {
+        "decisions": 51,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 30972169,
+      "counts": {
+        "decisions": 53,
+        "opponent_dragon_decisions": 53,
+        "face_legal": 5,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 30973397,
+      "counts": {
+        "decisions": 53,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 30978002,
+      "counts": {
+        "decisions": 54,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 30976160,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 30974011,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 30974318,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 29,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 30975239,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 30980765,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 33,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 30981072,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 30981993,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 30972783,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 30976467,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 37,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 30979537,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 30975546,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 30985063,
+      "counts": {
+        "decisions": 67,
+        "opponent_dragon_decisions": 33,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 30973090,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 37,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 30981379,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 30985984,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 30982607,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 30983528,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 30972476,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 36,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 30985370,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 30985677,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 37,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 30978616,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 46,
+        "face_legal": 6,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 30979844,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 30984142,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 30984756,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 36,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 30983221,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 30980151,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 30977081,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 30986598,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 42,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 30976774,
+      "counts": {
+        "decisions": 83,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 30977695,
+      "counts": {
+        "decisions": 83,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 6,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 30978309,
+      "counts": {
+        "decisions": 87,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 42,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 30973704,
+      "counts": {
+        "decisions": 89,
+        "opponent_dragon_decisions": 52,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 30986905,
+      "counts": {
+        "decisions": 91,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 35,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 30977388,
+      "counts": {
+        "decisions": 92,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 30978923,
+      "counts": {
+        "decisions": 93,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 30980458,
+      "counts": {
+        "decisions": 93,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 30975853,
+      "counts": {
+        "decisions": 94,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 30974932,
+      "counts": {
+        "decisions": 96,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 30984449,
+      "counts": {
+        "decisions": 96,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 54,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 30982914,
+      "counts": {
+        "decisions": 105,
+        "opponent_dragon_decisions": 60,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 30979230,
+      "counts": {
+        "decisions": 111,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 30986291,
+      "counts": {
+        "decisions": 156,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 30982300,
+      "counts": {
+        "decisions": 173,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 55,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 30983835,
+      "counts": {
+        "decisions": 190,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 40,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 30984018,
+      "counts": {
+        "decisions": 38,
+        "opponent_dragon_decisions": 23,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 30996298,
+      "counts": {
+        "decisions": 41,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 30984325,
+      "counts": {
+        "decisions": 44,
+        "opponent_dragon_decisions": 20,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 30994149,
+      "counts": {
+        "decisions": 46,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 30995070,
+      "counts": {
+        "decisions": 50,
+        "opponent_dragon_decisions": 26,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 30995377,
+      "counts": {
+        "decisions": 54,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 30982790,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 26,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 30991693,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 30983711,
+      "counts": {
+        "decisions": 56,
+        "opponent_dragon_decisions": 36,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 30990772,
+      "counts": {
+        "decisions": 58,
+        "opponent_dragon_decisions": 30,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 30985860,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 30988623,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 30994763,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 30996605,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 30993228,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 30987395,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 30988316,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 31,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 30992307,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 30982176,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 68,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 30984939,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 30983404,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 43,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 30990158,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 30985553,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 30983097,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 49,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 30984632,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 30986167,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 35,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 30989237,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 30991386,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 30989851,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 30990465,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 30992000,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 30988009,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 35,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 30995684,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 30991079,
+      "counts": {
+        "decisions": 84,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 30992614,
+      "counts": {
+        "decisions": 84,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 30993535,
+      "counts": {
+        "decisions": 84,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 30982483,
+      "counts": {
+        "decisions": 86,
+        "opponent_dragon_decisions": 35,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 30985246,
+      "counts": {
+        "decisions": 86,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 30988930,
+      "counts": {
+        "decisions": 86,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 30993842,
+      "counts": {
+        "decisions": 91,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 30992921,
+      "counts": {
+        "decisions": 92,
+        "opponent_dragon_decisions": 52,
+        "face_legal": 37,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 30995991,
+      "counts": {
+        "decisions": 93,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 30994456,
+      "counts": {
+        "decisions": 94,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 30996912,
+      "counts": {
+        "decisions": 95,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 33,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 30987088,
+      "counts": {
+        "decisions": 96,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 30987702,
+      "counts": {
+        "decisions": 96,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 30986474,
+      "counts": {
+        "decisions": 97,
+        "opponent_dragon_decisions": 42,
+        "face_legal": 38,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 30986781,
+      "counts": {
+        "decisions": 112,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 30989544,
+      "counts": {
+        "decisions": 138,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 30998630,
+      "counts": {
+        "decisions": 44,
+        "opponent_dragon_decisions": 22,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 30999858,
+      "counts": {
+        "decisions": 45,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 30992490,
+      "counts": {
+        "decisions": 46,
+        "opponent_dragon_decisions": 30,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 31005691,
+      "counts": {
+        "decisions": 47,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 31004770,
+      "counts": {
+        "decisions": 48,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 30997095,
+      "counts": {
+        "decisions": 53,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 31000779,
+      "counts": {
+        "decisions": 54,
+        "opponent_dragon_decisions": 32,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 30997402,
+      "counts": {
+        "decisions": 56,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 30997709,
+      "counts": {
+        "decisions": 56,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 31006612,
+      "counts": {
+        "decisions": 57,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 30994025,
+      "counts": {
+        "decisions": 58,
+        "opponent_dragon_decisions": 36,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 31006919,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 38,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 30994946,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 31005077,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 27,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 31003542,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 30994639,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 31002928,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 40,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 30999551,
+      "counts": {
+        "decisions": 67,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 31002314,
+      "counts": {
+        "decisions": 67,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 30993411,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 33,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 30993104,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 40,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 30995253,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 31001700,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 30998323,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 31001086,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 30995560,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 31002621,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 31005384,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 30993718,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 40,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 31006305,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 30992183,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 74,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 30996788,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 5,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 31005998,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 30995867,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 30994332,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 35,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 30996174,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 31004156,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 30992797,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 43,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 31003235,
+      "counts": {
+        "decisions": 84,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 34,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 31004463,
+      "counts": {
+        "decisions": 86,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 31002007,
+      "counts": {
+        "decisions": 89,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 30996481,
+      "counts": {
+        "decisions": 90,
+        "opponent_dragon_decisions": 47,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 30998016,
+      "counts": {
+        "decisions": 93,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 31000472,
+      "counts": {
+        "decisions": 94,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 34,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 30998937,
+      "counts": {
+        "decisions": 95,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 30999244,
+      "counts": {
+        "decisions": 98,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 31003849,
+      "counts": {
+        "decisions": 112,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 31001393,
+      "counts": {
+        "decisions": 135,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 31000165,
+      "counts": {
+        "decisions": 145,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 41,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 31016926,
+      "counts": {
+        "decisions": 49,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 31012014,
+      "counts": {
+        "decisions": 50,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 31002190,
+      "counts": {
+        "decisions": 52,
+        "opponent_dragon_decisions": 52,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 31007409,
+      "counts": {
+        "decisions": 52,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 31004032,
+      "counts": {
+        "decisions": 53,
+        "opponent_dragon_decisions": 35,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 31009558,
+      "counts": {
+        "decisions": 54,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 31002497,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 26,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 31008023,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 31010479,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 31016005,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 31010786,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 31009865,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 31013242,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 31011400,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 31015084,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 31,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 31006181,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 31007102,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 31014163,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 31011707,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 31012935,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 37,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 31013856,
+      "counts": {
+        "decisions": 67,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 31014777,
+      "counts": {
+        "decisions": 67,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 31011093,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 31006795,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 31004339,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 35,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 31012321,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 31016312,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 31008330,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 31012628,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 31003111,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 38,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 31006488,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 39,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 31015391,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 31016619,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 31002804,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 37,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 31005874,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 31,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 31003725,
+      "counts": {
+        "decisions": 83,
+        "opponent_dragon_decisions": 45,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 31015698,
+      "counts": {
+        "decisions": 83,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 31003418,
+      "counts": {
+        "decisions": 84,
+        "opponent_dragon_decisions": 46,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 31005260,
+      "counts": {
+        "decisions": 87,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 31004646,
+      "counts": {
+        "decisions": 92,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 31014470,
+      "counts": {
+        "decisions": 95,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 52,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 31007716,
+      "counts": {
+        "decisions": 97,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 31008637,
+      "counts": {
+        "decisions": 101,
+        "opponent_dragon_decisions": 57,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 31004953,
+      "counts": {
+        "decisions": 104,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 31008944,
+      "counts": {
+        "decisions": 105,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 31005567,
+      "counts": {
+        "decisions": 112,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 33,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 31009251,
+      "counts": {
+        "decisions": 112,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 31013549,
+      "counts": {
+        "decisions": 120,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 38,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 31010172,
+      "counts": {
+        "decisions": 159,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 31018030,
+      "counts": {
+        "decisions": 42,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 31018644,
+      "counts": {
+        "decisions": 42,
+        "opponent_dragon_decisions": 22,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 31012811,
+      "counts": {
+        "decisions": 43,
+        "opponent_dragon_decisions": 23,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 31014960,
+      "counts": {
+        "decisions": 49,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 31021714,
+      "counts": {
+        "decisions": 49,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 31026319,
+      "counts": {
+        "decisions": 52,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 31025398,
+      "counts": {
+        "decisions": 55,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 31021407,
+      "counts": {
+        "decisions": 56,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 31022021,
+      "counts": {
+        "decisions": 56,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 31017723,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 31022328,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 31014039,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 32,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 31013425,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 27,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 31022942,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 37,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 31024170,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 31015881,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 31025091,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 30,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 31013118,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 38,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 31016495,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 31,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 31026933,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 44,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 31015267,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 31015574,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 31020793,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 33,
+        "face_legal": 27,
+        "opponent_protected": 5,
+        "protected_face_legal": 4,
+        "face_selected_into_protection": 2,
+        "opponent_maxhp_one": 8,
+        "maxhp_one_tp": 5,
+        "maxhp_one_and_recent_zoe_tp": 3,
+        "maxhp_one_and_recent_zoe_fn": 2,
+        "maxhp_one_fp": 3
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 31024784,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 31012197,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 70,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 31023249,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 31013732,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 39,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 31026626,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 31,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 31016188,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 31023863,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 31026012,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 31018337,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 31,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 31019872,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 31020486,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 31017109,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 31025705,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 31014346,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 39,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 31017416,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 31014653,
+      "counts": {
+        "decisions": 85,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 31012504,
+      "counts": {
+        "decisions": 86,
+        "opponent_dragon_decisions": 48,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 31021100,
+      "counts": {
+        "decisions": 88,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 31019258,
+      "counts": {
+        "decisions": 98,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 31018951,
+      "counts": {
+        "decisions": 99,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 31016802,
+      "counts": {
+        "decisions": 103,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 31019565,
+      "counts": {
+        "decisions": 108,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 31024477,
+      "counts": {
+        "decisions": 108,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 31,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 31020179,
+      "counts": {
+        "decisions": 109,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 31022635,
+      "counts": {
+        "decisions": 111,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 39,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 31023556,
+      "counts": {
+        "decisions": 111,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 27,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 31035098,
+      "counts": {
+        "decisions": 36,
+        "opponent_dragon_decisions": 22,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 31032335,
+      "counts": {
+        "decisions": 51,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 3,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 31022204,
+      "counts": {
+        "decisions": 52,
+        "opponent_dragon_decisions": 52,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 31023432,
+      "counts": {
+        "decisions": 53,
+        "opponent_dragon_decisions": 28,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 31034791,
+      "counts": {
+        "decisions": 53,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 31025581,
+      "counts": {
+        "decisions": 54,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 8,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 31033256,
+      "counts": {
+        "decisions": 58,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 31031107,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 31024046,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 31036633,
+      "counts": {
+        "decisions": 60,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 31025888,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 31023125,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 36,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 31027730,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 31031414,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 31031721,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 31024660,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 31035712,
+      "counts": {
+        "decisions": 67,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 31,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 31024353,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 31,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 31032028,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 31030800,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 31030186,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 31027116,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 31028037,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 31029879,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 31022511,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 34,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 31033870,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 31034177,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 31024967,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 31026195,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 31032642,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 31035405,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 31025274,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 31030493,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 31028344,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 31032949,
+      "counts": {
+        "decisions": 88,
+        "opponent_dragon_decisions": 53,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 31036940,
+      "counts": {
+        "decisions": 90,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 36,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 31026502,
+      "counts": {
+        "decisions": 92,
+        "opponent_dragon_decisions": 52,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 31036019,
+      "counts": {
+        "decisions": 95,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 31023739,
+      "counts": {
+        "decisions": 98,
+        "opponent_dragon_decisions": 56,
+        "face_legal": 36,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 31022818,
+      "counts": {
+        "decisions": 99,
+        "opponent_dragon_decisions": 60,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 31029265,
+      "counts": {
+        "decisions": 99,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 2,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 31036326,
+      "counts": {
+        "decisions": 104,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 31026809,
+      "counts": {
+        "decisions": 106,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 36,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 31027423,
+      "counts": {
+        "decisions": 107,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 31028651,
+      "counts": {
+        "decisions": 107,
+        "opponent_dragon_decisions": 62,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 31028958,
+      "counts": {
+        "decisions": 125,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 31029572,
+      "counts": {
+        "decisions": 128,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 31034484,
+      "counts": {
+        "decisions": 135,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 68,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 31033563,
+      "counts": {
+        "decisions": 146,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 37,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 31033439,
+      "counts": {
+        "decisions": 39,
+        "opponent_dragon_decisions": 23,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 31037737,
+      "counts": {
+        "decisions": 41,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 31041421,
+      "counts": {
+        "decisions": 43,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 31043877,
+      "counts": {
+        "decisions": 44,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 31032211,
+      "counts": {
+        "decisions": 50,
+        "opponent_dragon_decisions": 50,
+        "face_legal": 6,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 31045105,
+      "counts": {
+        "decisions": 50,
+        "opponent_dragon_decisions": 28,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 31039579,
+      "counts": {
+        "decisions": 51,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 31040807,
+      "counts": {
+        "decisions": 58,
+        "opponent_dragon_decisions": 32,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 31034053,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 33,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 31038658,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 30,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 31040193,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 31042342,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 31043263,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 31036509,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 38,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 31045412,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 31038965,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 31044798,
+      "counts": {
+        "decisions": 66,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 31040500,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 31041114,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 31042035,
+      "counts": {
+        "decisions": 68,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 6,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 31035895,
+      "counts": {
+        "decisions": 69,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 31039886,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 14,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 31044184,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 31034974,
+      "counts": {
+        "decisions": 71,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 31034667,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 31035588,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 31042649,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 31036202,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 34,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 31046333,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 31046640,
+      "counts": {
+        "decisions": 75,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 31037123,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 31042956,
+      "counts": {
+        "decisions": 77,
+        "opponent_dragon_decisions": 50,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 31032825,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 48,
+        "face_legal": 12,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 31033132,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 46,
+        "face_legal": 11,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 31036816,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 31041728,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 31038351,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 31045719,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 35,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 31035281,
+      "counts": {
+        "decisions": 88,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 31032518,
+      "counts": {
+        "decisions": 92,
+        "opponent_dragon_decisions": 40,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 31046947,
+      "counts": {
+        "decisions": 97,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 31046026,
+      "counts": {
+        "decisions": 101,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 31037430,
+      "counts": {
+        "decisions": 104,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 31034360,
+      "counts": {
+        "decisions": 112,
+        "opponent_dragon_decisions": 53,
+        "face_legal": 43,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 31038044,
+      "counts": {
+        "decisions": 114,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 31033746,
+      "counts": {
+        "decisions": 116,
+        "opponent_dragon_decisions": 72,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 31044491,
+      "counts": {
+        "decisions": 127,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 31043570,
+      "counts": {
+        "decisions": 150,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 57,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 31039272,
+      "counts": {
+        "decisions": 162,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        0
+      ],
+      "seed": 31044367,
+      "counts": {
+        "decisions": 41,
+        "opponent_dragon_decisions": 21,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "seed": 31043446,
+      "counts": {
+        "decisions": 47,
+        "opponent_dragon_decisions": 24,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        6
+      ],
+      "seed": 31056954,
+      "counts": {
+        "decisions": 50,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 28,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        0
+      ],
+      "seed": 31046516,
+      "counts": {
+        "decisions": 52,
+        "opponent_dragon_decisions": 26,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        0
+      ],
+      "seed": 31052963,
+      "counts": {
+        "decisions": 54,
+        "opponent_dragon_decisions": 32,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "seed": 31044674,
+      "counts": {
+        "decisions": 56,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 10,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "seed": 31054805,
+      "counts": {
+        "decisions": 58,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "seed": 31052349,
+      "counts": {
+        "decisions": 59,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "seed": 31042218,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 61,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "seed": 31042525,
+      "counts": {
+        "decisions": 61,
+        "opponent_dragon_decisions": 32,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "seed": 31044060,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 31,
+        "face_legal": 19,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        5
+      ],
+      "seed": 31054498,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        1
+      ],
+      "seed": 31055419,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 38,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        5
+      ],
+      "seed": 31056647,
+      "counts": {
+        "decisions": 62,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        4
+      ],
+      "seed": 31054191,
+      "counts": {
+        "decisions": 63,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "seed": 31042832,
+      "counts": {
+        "decisions": 64,
+        "opponent_dragon_decisions": 42,
+        "face_legal": 18,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        2
+      ],
+      "seed": 31049279,
+      "counts": {
+        "decisions": 65,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "seed": 31043753,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 35,
+        "face_legal": 24,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "seed": 31048358,
+      "counts": {
+        "decisions": 70,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 20,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "seed": 31043139,
+      "counts": {
+        "decisions": 72,
+        "opponent_dragon_decisions": 41,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "seed": 31044981,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        1
+      ],
+      "seed": 31051121,
+      "counts": {
+        "decisions": 73,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "seed": 31045595,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 9,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "seed": 31047744,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 22,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        2
+      ],
+      "seed": 31051428,
+      "counts": {
+        "decisions": 74,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 40,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "seed": 31045902,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "seed": 31049893,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        2
+      ],
+      "seed": 31055726,
+      "counts": {
+        "decisions": 76,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        1
+      ],
+      "seed": 31048972,
+      "counts": {
+        "decisions": 78,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 17,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        0
+      ],
+      "seed": 31050814,
+      "counts": {
+        "decisions": 79,
+        "opponent_dragon_decisions": 43,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "seed": 31046209,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        2
+      ],
+      "seed": 31053577,
+      "counts": {
+        "decisions": 80,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 21,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "seed": 31050507,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 35,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        1
+      ],
+      "seed": 31053270,
+      "counts": {
+        "decisions": 81,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "seed": 31045288,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        3
+      ],
+      "seed": 31051735,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 13,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        0
+      ],
+      "seed": 31055112,
+      "counts": {
+        "decisions": 82,
+        "opponent_dragon_decisions": 42,
+        "face_legal": 25,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "seed": 31047437,
+      "counts": {
+        "decisions": 83,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 35,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "seed": 31052656,
+      "counts": {
+        "decisions": 83,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "seed": 31048051,
+      "counts": {
+        "decisions": 87,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 23,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        5,
+        3
+      ],
+      "seed": 31053884,
+      "counts": {
+        "decisions": 91,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 29,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "seed": 31047130,
+      "counts": {
+        "decisions": 92,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 30,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        4
+      ],
+      "seed": 31056340,
+      "counts": {
+        "decisions": 93,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 26,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "seed": 31050200,
+      "counts": {
+        "decisions": 95,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 36,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        4,
+        4
+      ],
+      "seed": 31052042,
+      "counts": {
+        "decisions": 97,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 16,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        0
+      ],
+      "seed": 31048665,
+      "counts": {
+        "decisions": 98,
+        "opponent_dragon_decisions": 56,
+        "face_legal": 13,
+        "opponent_protected": 6,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 6,
+        "maxhp_one_tp": 6,
+        "maxhp_one_and_recent_zoe_tp": 1,
+        "maxhp_one_and_recent_zoe_fn": 5
+      }
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "seed": 31046823,
+      "counts": {
+        "decisions": 107,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 32,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        6,
+        3
+      ],
+      "seed": 31056033,
+      "counts": {
+        "decisions": 108,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "seed": 31049586,
+      "counts": {
+        "decisions": 131,
+        "opponent_dragon_decisions": 0,
+        "face_legal": 15,
+        "opponent_protected": 0,
+        "protected_face_legal": 0,
+        "face_selected_into_protection": 0,
+        "opponent_maxhp_one": 0
+      }
+    }
+  ],
+  "scope": "Face attacks into protection may trigger other useful effects. Counts are opportunities, not estimates of policy regret."
+}

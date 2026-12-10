@@ -1,0 +1,19 @@
+{
+  "agent": "uniform",
+  "agent_sha": "",
+  "games": 392,
+  "counts": {
+    "decisions": 36685,
+    "with_either_known": 12466
+  },
+  "games_with_changed_hand": 0,
+  "old_only_card_frequencies": {},
+  "new_only_card_frequencies": {},
+  "old_binding": "1f6876d7e40f78adab31116dcc3c9601e12b9dbfcb986dc722226f82a64fb842",
+  "new_binding": "07ded30f2ecd7aaf57d5d3c8fc9e7989549eb23f2ad31f0bc36cd51ec978a58a",
+  "trace": "hand-exposure-uniform.npz",
+  "trace_sha": "b320955ad9ff942445676fd36435391b69769915f219a96396d75cd352417b3a",
+  "matched_legal_actors_terminals_rewards": "84b1e69d87f82f370ff996584d37cb946eecd8b04530154d5b35db93016b413f",
+  "examples": [],
+  "scope": "Seven fixed constructed decks, eight complete episodes per ordered pair by default. Every evaluated action is held fixed. A disagreement measures an input change; its frequency alone does not measure a causal effect on wins or the exact number of private-material disclosures."
+}

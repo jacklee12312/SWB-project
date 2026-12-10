@@ -1,0 +1,206 @@
+{
+  "checkpoint_sha": "9d9fb8262c301cdfa26a30b52aae6a9961ea656255414310384c1fc1784d7883",
+  "dataset_sha": "be1c2a3883df4bae87b15711943523439a8537f37fd9229b4ca7007d5863b97c",
+  "update": 256,
+  "pairs": 8,
+  "width": 2816,
+  "before_value_in_correct_order": 0,
+  "before_indistinguishable": 8,
+  "mean_before_value_delta": 0.0,
+  "mean_conditional_mode_probability_delta": 0.0,
+  "scope": "Single synthetic counterfactual family with shared layout; V predicts final match return, not the oracle's one-turn lethal label.",
+  "cases": [
+    {
+      "storm": 10021110,
+      "hp": 1,
+      "variant": 0,
+      "seed": 2082,
+      "slot": 1,
+      "pair": [
+        {
+          "victim": 10021110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.47699040174484253,
+      "vanilla_mode_probability": 0.47699040174484253
+    },
+    {
+      "storm": 10021110,
+      "hp": 1,
+      "variant": 1,
+      "seed": 2699,
+      "slot": 4,
+      "pair": [
+        {
+          "victim": 10021110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.4768502116203308,
+      "vanilla_mode_probability": 0.4768502116203308
+    },
+    {
+      "storm": 10021110,
+      "hp": 1,
+      "variant": 2,
+      "seed": 3316,
+      "slot": 7,
+      "pair": [
+        {
+          "victim": 10021110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.476853609085083,
+      "vanilla_mode_probability": 0.476853609085083
+    },
+    {
+      "storm": 10021110,
+      "hp": 1,
+      "variant": 3,
+      "seed": 3933,
+      "slot": 1,
+      "pair": [
+        {
+          "victim": 10021110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.47691258788108826,
+      "vanilla_mode_probability": 0.47691258788108826
+    },
+    {
+      "storm": 10942110,
+      "hp": 1,
+      "variant": 0,
+      "seed": 2150,
+      "slot": 5,
+      "pair": [
+        {
+          "victim": 10942110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.4773052930831909,
+      "vanilla_mode_probability": 0.4773052930831909
+    },
+    {
+      "storm": 10942110,
+      "hp": 1,
+      "variant": 1,
+      "seed": 2767,
+      "slot": 8,
+      "pair": [
+        {
+          "victim": 10942110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.4768567681312561,
+      "vanilla_mode_probability": 0.4768567681312561
+    },
+    {
+      "storm": 10942110,
+      "hp": 1,
+      "variant": 2,
+      "seed": 3384,
+      "slot": 2,
+      "pair": [
+        {
+          "victim": 10942110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.4768710732460022,
+      "vanilla_mode_probability": 0.4768710732460022
+    },
+    {
+      "storm": 10942110,
+      "hp": 1,
+      "variant": 3,
+      "seed": 4001,
+      "slot": 5,
+      "pair": [
+        {
+          "victim": 10942110,
+          "winning_options": [
+            46
+          ]
+        },
+        {
+          "victim": 90021120,
+          "winning_options": []
+        }
+      ],
+      "value_delta_before_cast": 0.0,
+      "value_delta_at_mode": 0.0,
+      "probability_delta_for_storm_winning_mode": 0.0,
+      "storm_mode_probability": 0.4771178364753723,
+      "vanilla_mode_probability": 0.4771178364753723
+    }
+  ]
+}

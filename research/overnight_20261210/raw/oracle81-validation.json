@@ -1,0 +1,111 @@
+{
+  "complete": true,
+  "binding": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "version": 8,
+  "test_commands": {
+    "all-python": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-runtime\\tests",
+      "-p",
+      "test*.py",
+      "-v"
+    ],
+    "directed": [
+      "artifact_stages.py",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-stages.json",
+      "--strict"
+    ],
+    "replay": [
+      "artifact_constructed.py",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-unchanged-decks.json",
+      "--reuse",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\artifact-constructed-before.json"
+    ],
+    "memory": [
+      "artifact_memory.py",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-memory.json"
+    ],
+    "hidden": [
+      "privacy_interventions.py",
+      "--observation-version",
+      "8",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-hidden.json"
+    ],
+    "interfaces": [
+      "verify_matches.py",
+      "--observation-version",
+      "8",
+      "--games",
+      "1000",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-parity.json"
+    ],
+    "secret-fusion": [
+      "fusion_constructed.py",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-secret-fusion.json"
+    ],
+    "trainer": [
+      "-m",
+      "unittest",
+      "-v",
+      "test_training",
+      "test_ordered_board",
+      "test_leader_policy",
+      "test_archetype_aux",
+      "test_memory_policy",
+      "test_target_slot_policy"
+    ],
+    "babelon": [
+      "babelon_memory.py",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-babelon.json"
+    ],
+    "draw-order": [
+      "oracle_draw_order.py",
+      "--out",
+      "D:\\SWB project\\research\\overnight_20261210\\raw\\oracle81-draw-order.json",
+      "--strict"
+    ]
+  },
+  "python_passed": 65,
+  "rust_passed": 66,
+  "trainer_passed": 15,
+  "coverage": {
+    "cards": 156,
+    "scenarios": 270,
+    "executions": 732
+  },
+  "hidden_pairs": 1176,
+  "secret_fusion_pairs": 8,
+  "directed_cases": 12,
+  "prior_directed_failures": 5,
+  "ordinary_witnesses": 6,
+  "games": 1001,
+  "decisions": 94521,
+  "memory": {
+    "same_hand": true,
+    "different_full_fields": [
+      "observed_events",
+      "self"
+    ],
+    "different_model_bytes": [],
+    "same_mask": true,
+    "v6_sha256": [
+      "b0accd4d79492775941c8d7cf1998920b690115ea2095e27cb7293e6b5b8f01f",
+      "b0accd4d79492775941c8d7cf1998920b690115ea2095e27cb7293e6b5b8f01f"
+    ],
+    "different_v7_bytes": [
+      2994,
+      3002
+    ]
+  },
+  "patch": "engine/oracle-v81/core.patch"
+}

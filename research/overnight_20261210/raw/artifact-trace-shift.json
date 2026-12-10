@@ -1,0 +1,21 @@
+{
+  "archived_sampled_games": 392,
+  "rule64_status": {
+    "terminal": 390,
+    "illegal": 2
+  },
+  "rule65_status": {
+    "terminal": 390,
+    "illegal": 2
+  },
+  "changed_episodes": 0,
+  "examples": [],
+  "reference": "d73db5861d2d4f1edf9f022afbf5773706f1d3545b16fcf57a0467dcf2e6955d",
+  "bindings": [
+    "c9b45bc06e39a0d16e497e6d60c2fe1a8c57475792a463f17d62bd6b4a73ca66",
+    "86600d85c476794ad6ece6638eec85d87fc977f62d47c8e619497e6ac1a217a5"
+  ],
+  "paired_uniform_same_input_action_digest": true,
+  "paired_uniform_games": 1001,
+  "scope": "Replayed each archived sampled 4M episode in a separate normal reset. A branch stops at the first illegal recorded action or early terminal, preserving later episodes. Compare only the two corrected-barrier builds r64 vs r65 along these archived prefixes. The original sampled policy ran before several engine patches."
+}

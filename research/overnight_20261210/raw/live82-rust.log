@@ -1,0 +1,227 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling swb-core v0.1.0 (D:\SWB project\research\overnight_20261210\raw\live82-runtime)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 40s
+     Running unittests src\lib.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/2954e16977fcabc5\out\swb_core-2954e16977fcabc5.exe)
+
+running 1 test
+test batch::fnv_tests::zero_runs_match_bytewise ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\accelerate_card_type.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/c7ec696a128055a0\out\accelerate_card_type-c7ec696a128055a0.exe)
+
+running 2 tests
+test normal_play_is_not_a_spell_play ... ok
+test accelerate_play_is_a_spell_play ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\ambush_ability_damage.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/1a2eb81c48d6841a\out\ambush_ability_damage-1a2eb81c48d6841a.exe)
+
+running 4 tests
+test emblem_damage_triggered_by_summoning_an_ambush_follower_keeps_ambush ... ok
+test enhanced_waltz_keeps_ambush_gained_after_its_fanfare_damage ... ok
+test turn_end_ability_damage_removes_ambush_of_its_source_only ... ok
+test evolve_ability_damage_removes_ambush_but_taking_damage_does_not ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\banish_emblems.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/a53bea75fd390009\out\banish_emblems-a53bea75fd390009.exe)
+
+running 2 tests
+test destroying_own_witch_crest_on_evolve_still_fires_its_last_words ... ok
+test bahamut_banishing_emblems_does_not_fire_emblem_last_words ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\barrier_ruling.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/9771df580dd0d1a3\out\barrier_ruling-9771df580dd0d1a3.exe)
+
+running 3 tests
+test overlapping_timed_grants_stop_at_last_expiry ... ok
+test consumption_removes_printed_and_granted_barrier_until_a_fresh_grant ... ok
+test multiple_suppressions_restore_an_unspent_printed_barrier_only_at_last_expiry ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\bundle.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/15a8e6e13ffbfabc\out\bundle-15a8e6e13ffbfabc.exe)
+
+running 2 tests
+test load_bundle_and_catalog ... ok
+test random_play_over_trainable_pool ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
+
+     Running tests\crystallize_card_type.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/4c9fa1069a84e2f9\out\crystallize_card_type-4c9fa1069a84e2f9.exe)
+
+running 2 tests
+test crystallize_play_is_not_a_follower_play ... ok
+test normal_play_is_a_follower_play ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\death_positions.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/4e97c5a0291e5301\out\death_positions-4e97c5a0291e5301.exe)
+
+running 1 test
+test death_batch_keeps_original_positions_around_survivor_and_banish ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\drain_rules.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/60e66650ea56c466\out\drain_rules-60e66650ea56c466.exe)
+
+running 5 tests
+test drain_leader_attack_heals_damage_dealt ... ok
+test drain_overkill_heals_full_combat_damage ... ok
+test drain_into_barrier_heals_nothing ... ok
+test effect_damage_from_drain_follower_does_not_drain ... ok
+test defender_counter_damage_does_not_drain ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\effect_destroy_immunity_grant.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/1fce2ebd9007155b\out\effect_destroy_immunity_grant-1fce2ebd9007155b.exe)
+
+running 3 tests
+test board_grant_does_not_panic_and_blocks_effect_destroy ... ok
+test board_grant_after_silence_still_protects ... ok
+test hand_grant_unchanged ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\evolve_keyword_loss.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/e0bf58f2fff849fb\out\evolve_keyword_loss-e0bf58f2fff849fb.exe)
+
+running 5 tests
+test evolved_entry_turn_follower_survives_removal_expiry_and_ability_loss ... ok
+test no_over_grant_for_older_unevolved_exhausted_or_restricted_followers ... ok
+test ilanthrae_super_evolved_on_entry_turn_keeps_follower_attack_after_losing_ward ... ok
+test evolved_storm_follower_losing_storm_falls_back_to_follower_attack ... ok
+test ilanthrae_evolved_on_entry_turn_keeps_follower_attack_after_losing_ward ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\fusion_visibility.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/85dac929ef67c771\out\fusion_visibility-85dac929ef67c771.exe)
+
+running 3 tests
+test fusion_names_the_fuser_but_hides_sacrifices ... ok
+test artifact_fusion_shows_result_and_materials ... ok
+test artifact_transforms_keep_provenance_and_start_new_recipes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\hand_copy.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/5dffb805964d47ca\out\hand_copy-5dffb805964d47ca.exe)
+
+running 2 tests
+test different_secret_copies_give_the_opponent_the_same_information ... ok
+test privately_copied_material_stays_hidden_when_the_fuser_is_revealed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\hand_cost_horizon.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/ddfe467b5fdbe763\out\hand_cost_horizon-ddfe467b5fdbe763.exe)
+
+running 2 tests
+test own_cost_at_the_boundary_and_permanent_baseline_respect_order_and_viewer ... ok
+test unchanged_and_clamped_projections_have_explicit_encodings ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\kururu_health_decrease.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/1e7288cc04b12995\out\kururu_health_decrease-1e7288cc04b12995.exe)
+
+running 2 tests
+test kururu_ignores_combat_damage_and_attack_only_debuff_and_heals_once_on_health_debuff ... ok
+test trident_can_be_played_and_activated_on_empty_enemy_board ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\leader_observation.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/a965f0ff815dc645\out\leader_observation-a965f0ff815dc645.exe)
+
+running 2 tests
+test aggregate_by_effect_and_relative_expiry_order_independently ... ok
+test report_saturation_and_unrepresentable_semantics_and_clear_on_reuse ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mt.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/5325f15dfcbddddd\out\mt-5325f15dfcbddddd.exe)
+
+running 1 test
+test cpython_vectors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\nested_faith.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/8df574acbde7b090\out\nested_faith-8df574acbde7b090.exe)
+
+running 1 test
+test nested_faith_super_evolution_keeps_hand_listener ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\observation_knowledge.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/dbd85ab1c5e6ad66\out\observation_knowledge-dbd85ab1c5e6ad66.exe)
+
+running 1 test
+test equal_current_stats_with_different_expiry_differ_in_pov ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\public_death_encoding.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/a552301c76d84dc2\out\public_death_encoding-a552301c76d84dc2.exe)
+
+running 2 tests
+test overflow_is_reported_and_insertion_order_does_not_affect_projection ... ok
+test private_id_and_shared_unknown_are_observer_specific ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\rally_fanfare_self.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/8098183796d901e9\out\rally_fanfare_self-8098183796d901e9.exe)
+
+running 8 tests
+test silent_gildaria_rally20_super_evolves ... ok
+test attunement_gildaria_rally19_does_not_count_itself ... ok
+test rally_spell_at_exact_threshold_still_counts_everything ... ok
+test bunny_rally18_no_face_damage ... ok
+test attunement_gildaria_rally20_evolves_and_gains_emblem ... ok
+test silent_gildaria_rally19_does_not_count_itself ... ok
+test bunny_rally19_copy_summoned_by_fanfare_does_not_count ... ok
+test bunny_rally20_deals_four_damage ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\rush_grant_keeps_leader_attack.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/b90e8af263e439de\out\rush_grant_keeps_leader_attack-b90e8af263e439de.exe)
+
+running 3 tests
+test add_keyword_rush_state_transitions ... ok
+test granting_rush_to_follower_that_entered_this_turn_is_followers_only ... ok
+test granting_rush_to_old_follower_keeps_leader_attack ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\spellboost_timing.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/dcb8901a2d2d62d4\out\spellboost_timing-dcb8901a2d2d62d4.exe)
+
+running 4 tests
+test over_dimension_official_qa_returned_cards_keep_boosts ... ok
+test returned_hand_card_retains_spellboost_in_deck_until_later_draw ... ok
+test over_dimension_fresh_deck_cards_get_text_five_only ... ok
+test draw_spell_does_not_spellboost_cards_it_drew ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\talloc.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/e156efb0fe96b3c4\out\talloc-e156efb0fe96b3c4.exe)
+
+running 2 tests
+test sizes_alignment_zeroed_and_realloc ... ok
+test blocks_cross_threads_and_survive_thread_exit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests\transform_attack_state.rs (D:\C_Migrated\Temp\swb-overnight-20261210-target\debug\build\swb-core/3f0739d5e82c1c9a\out\transform_attack_state-3f0739d5e82c1c9a.exe)
+
+running 3 tests
+test follower_that_attacked_can_attack_again_after_transform_into_storm ... ok
+test transformed_veteran_into_rush_cannot_attack_leader ... ok
+test transformed_veteran_into_vanilla_has_summoning_sickness ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests swb_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,139 @@
+{
+  "binding": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "native_departures": 147,
+  "seat_forecasts": 294,
+  "entire_six_correct": 294,
+  "slots_correct": 1764,
+  "slots_total": 1764,
+  "examples": [
+    {
+      "seed": 8903500,
+      "classes": [
+        4,
+        4
+      ],
+      "viewer": 0,
+      "forecast": [
+        [
+          10744110,
+          10543310,
+          10544110
+        ],
+        [
+          10644110,
+          10503310,
+          10644110
+        ]
+      ],
+      "actual": [
+        [
+          10744110,
+          10543310,
+          10544110
+        ],
+        [
+          10644110,
+          10503310,
+          10644110
+        ]
+      ]
+    },
+    {
+      "seed": 8903500,
+      "classes": [
+        4,
+        4
+      ],
+      "viewer": 1,
+      "forecast": [
+        [
+          10644110,
+          10503310,
+          10644110
+        ],
+        [
+          10744110,
+          10543310,
+          10544110
+        ]
+      ],
+      "actual": [
+        [
+          10644110,
+          10503310,
+          10644110
+        ],
+        [
+          10744110,
+          10543310,
+          10544110
+        ]
+      ]
+    },
+    {
+      "seed": 8903553,
+      "classes": [
+        4,
+        4
+      ],
+      "viewer": 0,
+      "forecast": [
+        [
+          10644110,
+          10644110,
+          10344120
+        ],
+        [
+          10344120,
+          10842120,
+          10744110
+        ]
+      ],
+      "actual": [
+        [
+          10644110,
+          10644110,
+          10344120
+        ],
+        [
+          10344120,
+          10842120,
+          10744110
+        ]
+      ]
+    },
+    {
+      "seed": 8903553,
+      "classes": [
+        4,
+        4
+      ],
+      "viewer": 1,
+      "forecast": [
+        [
+          10344120,
+          10842120,
+          10744110
+        ],
+        [
+          10644110,
+          10644110,
+          10344120
+        ]
+      ],
+      "actual": [
+        [
+          10344120,
+          10842120,
+          10744110
+        ],
+        [
+          10644110,
+          10644110,
+          10344120
+        ]
+      ]
+    }
+  ],
+  "scope": "Three next draws per player after keep-all on 147 regular openings across the seven decklists; no actions besides pass during the three observed natural draws. References are private card_drawn records of the player actually drawing. Oracle is checked only offline. Actor features and the training value head never receive this buffer."
+}

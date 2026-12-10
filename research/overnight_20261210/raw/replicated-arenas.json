@@ -1,0 +1,93 @@
+{
+  "studies": {
+    "board_order": {
+      "fixed_training_seeds": 2,
+      "opportunity_pairs": 224,
+      "physical_games": 896,
+      "score": 0.5055803571428571,
+      "conditional_95": [
+        0.48158482142857145,
+        0.529031808035714
+      ],
+      "per_seed": [
+        {
+          "wins": 221,
+          "losses": 211,
+          "draws_or_truncations": 16,
+          "score": 0.5111607142857143,
+          "paired_95_interval": [
+            0.4765625,
+            0.5446428571428571
+          ]
+        },
+        {
+          "wins": 215,
+          "losses": 215,
+          "draws_or_truncations": 18,
+          "score": 0.5,
+          "paired_95_interval": [
+            0.46763392857142855,
+            0.5323660714285714
+          ]
+        }
+      ],
+      "difference_between_training_pairs": -0.011160714285714302,
+      "pair_correlation": -0.010933774627068711,
+      "source": [
+        {
+          "path": "swb-research-1209-194509/results/order-113-visible-vs-masked.json",
+          "sha": "29fc1d7adceecc425e6e235d997f11748f2a8830e4fe09f2ba3b9cb71a89bee3"
+        },
+        {
+          "path": "swb-research-1209-194509/results/order-229-visible-vs-masked.json",
+          "sha": "6ac7fdc5ca5bd6b6386f9fa612765471d30ad70438cdbc421d28c2aa2d89375d"
+        }
+      ]
+    },
+    "fusion": {
+      "fixed_training_seeds": 2,
+      "opportunity_pairs": 224,
+      "physical_games": 896,
+      "score": 0.45591517857142855,
+      "conditional_95": [
+        0.43359375,
+        0.47767857142857145
+      ],
+      "per_seed": [
+        {
+          "wins": 160,
+          "losses": 277,
+          "draws_or_truncations": 11,
+          "score": 0.36941964285714285,
+          "paired_95_interval": [
+            0.33590959821428573,
+            0.4029017857142857
+          ]
+        },
+        {
+          "wins": 237,
+          "losses": 199,
+          "draws_or_truncations": 12,
+          "score": 0.5424107142857143,
+          "paired_95_interval": [
+            0.5078125,
+            0.5747767857142857
+          ]
+        }
+      ],
+      "difference_between_training_pairs": 0.17299107142857145,
+      "pair_correlation": -0.12298053842381285,
+      "source": [
+        {
+          "path": "fusion-ppo-191-direct.json",
+          "sha": "c90443d427db6eb89c3ac0eb9415c22a2e1f5c56e1eec5f5f0e31d4a5a3dbd2d"
+        },
+        {
+          "path": "fusion-ppo-307-direct.json",
+          "sha": "0c5b830ec1a3a0c3f6f0b8baf496b7df5b0e4760366b7fa4cdd4b0dc84c30b06"
+        }
+      ]
+    }
+  },
+  "scope": "Within each unordered deck pairing, resample its eight chance seeds with replacement. Share the index draw across training seeds and across seat swaps. The conditional interval treats the two trained policy pairs as fixed; two training seeds do not give a reliable population interval for future training runs. Draw or decision cap scores one half."
+}

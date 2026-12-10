@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "checks": [
+    "all-python",
+    "same-name",
+    "different-names",
+    "hidden-value",
+    "fusion",
+    "hidden-worlds",
+    "interfaces"
+  ],
+  "binding_sha": "f5fe4b43856c75d90fbd5238704ef18d9c6935e142c39900b8d0c20d25a32e88",
+  "rust_passed": 60,
+  "python_passed": 52,
+  "previous_binding": "07ded30f2ecd7aaf57d5d3c8fc9e7989549eb23f2ad31f0bc36cd51ec978a58a",
+  "coverage": {
+    "cards": 156,
+    "scenarios": 270,
+    "executions": 732
+  },
+  "source_slot_offsets": [
+    1466,
+    1490
+  ],
+  "privacy_pairs": 1176,
+  "games": 1000,
+  "decisions": 94521,
+  "fusion_pairs": 8,
+  "scope": "Native public positions at attack declaration and paired information-set samples. Other public actions and older-than-window events require separate tests."
+}

@@ -1,0 +1,212 @@
+{
+  "decisions_per_second": 6567.69585154503,
+  "totals": {
+    "total_s": 9.978537599999072,
+    "rollout_s": 4.47650799999974,
+    "env_s": 0.6743574999973134,
+    "learner_s": 5.502029599999332,
+    "decisions": 65536,
+    "episodes": 786,
+    "zero_reward_ends": 0,
+    "optimizer_steps": 256
+  },
+  "parameter_delta_max": 0.020803183317184448,
+  "parameters": 403425,
+  "config": {
+    "device": "cuda",
+    "envs": 128,
+    "env_threads": 8,
+    "torch_threads": 4,
+    "horizon": 32,
+    "epochs": 2,
+    "minibatch": 512,
+    "warmup": 2,
+    "updates": 16,
+    "seed": 41
+  },
+  "updates": [
+    {
+      "total_s": 0.6179277000001093,
+      "rollout_s": 0.26838779999980034,
+      "env_s": 0.04393720000189205,
+      "learner_s": 0.349539900000309,
+      "decisions": 4096,
+      "episodes": 53,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.0031433142721652985
+    },
+    {
+      "total_s": 0.6398707999996986,
+      "rollout_s": 0.2872024999996938,
+      "env_s": 0.04073709999829589,
+      "learner_s": 0.3526683000000048,
+      "decisions": 4096,
+      "episodes": 43,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.03321421146392822
+    },
+    {
+      "total_s": 0.6389391000002433,
+      "rollout_s": 0.2786855000003925,
+      "env_s": 0.04047609999997803,
+      "learner_s": 0.36025359999985085,
+      "decisions": 4096,
+      "episodes": 45,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.09758985787630081
+    },
+    {
+      "total_s": 0.6183135999999649,
+      "rollout_s": 0.2755906000002142,
+      "env_s": 0.04097080000155984,
+      "learner_s": 0.34272299999975075,
+      "decisions": 4096,
+      "episodes": 47,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.0030622463673353195
+    },
+    {
+      "total_s": 0.6352823000006538,
+      "rollout_s": 0.26942420000068523,
+      "env_s": 0.04243930000211549,
+      "learner_s": 0.36585809999996854,
+      "decisions": 4096,
+      "episodes": 59,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.012146107852458954
+    },
+    {
+      "total_s": 0.5944281000001865,
+      "rollout_s": 0.2936093999996956,
+      "env_s": 0.04000499999983731,
+      "learner_s": 0.30081870000049094,
+      "decisions": 4096,
+      "episodes": 42,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.07616971433162689
+    },
+    {
+      "total_s": 0.6185937000000195,
+      "rollout_s": 0.27581869999994524,
+      "env_s": 0.045204300000477815,
+      "learner_s": 0.3427750000000742,
+      "decisions": 4096,
+      "episodes": 51,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.026489127427339554
+    },
+    {
+      "total_s": 0.6615646999998717,
+      "rollout_s": 0.29299190000074304,
+      "env_s": 0.04567669999960344,
+      "learner_s": 0.3685727999991286,
+      "decisions": 4096,
+      "episodes": 43,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.07273267954587936
+    },
+    {
+      "total_s": 0.6954991000002337,
+      "rollout_s": 0.3257595000004585,
+      "env_s": 0.044566999999915424,
+      "learner_s": 0.36973959999977524,
+      "decisions": 4096,
+      "episodes": 59,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.005833352915942669
+    },
+    {
+      "total_s": 0.6659506999994846,
+      "rollout_s": 0.2959627999998702,
+      "env_s": 0.04658509999899252,
+      "learner_s": 0.36998789999961446,
+      "decisions": 4096,
+      "episodes": 41,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.030576622113585472
+    },
+    {
+      "total_s": 0.7260978999993313,
+      "rollout_s": 0.3205813999993552,
+      "env_s": 0.049569499997232924,
+      "learner_s": 0.4055164999999761,
+      "decisions": 4096,
+      "episodes": 54,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.03631789982318878
+    },
+    {
+      "total_s": 0.6391456000001199,
+      "rollout_s": 0.3129573000005621,
+      "env_s": 0.04037209999933111,
+      "learner_s": 0.3261882999995578,
+      "decisions": 4096,
+      "episodes": 43,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.044916100800037384
+    },
+    {
+      "total_s": 0.5080918999992718,
+      "rollout_s": 0.23849179999979242,
+      "env_s": 0.039268599996830744,
+      "learner_s": 0.2696000999994794,
+      "decisions": 4096,
+      "episodes": 52,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.032461076974868774
+    },
+    {
+      "total_s": 0.5800043999997797,
+      "rollout_s": 0.25497899999936635,
+      "env_s": 0.03769520000241755,
+      "learner_s": 0.32502540000041336,
+      "decisions": 4096,
+      "episodes": 61,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.03092017024755478
+    },
+    {
+      "total_s": 0.5698393000002397,
+      "rollout_s": 0.24817929999971966,
+      "env_s": 0.03776439999910508,
+      "learner_s": 0.3216600000005201,
+      "decisions": 4096,
+      "episodes": 38,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": 0.003425106406211853
+    },
+    {
+      "total_s": 0.5689886999998635,
+      "rollout_s": 0.23788629999944533,
+      "env_s": 0.039089099999728205,
+      "learner_s": 0.33110240000041813,
+      "decisions": 4096,
+      "episodes": 55,
+      "zero_reward_ends": 0,
+      "optimizer_steps": 16,
+      "last_loss": -0.021953342482447624
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "torch_version": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.12.3",
+  "bundle_sha256": "83f0b58f53ef8d2ea687d19cbf344eb96dc1407c48b9d67df3fe91a5e53fb7db",
+  "binding_sha256": "c9bb58b914d7cabcfd168e6240571c2631260c649a1672185a9c612d9f1d06de",
+  "decks_sha256": "3e03e00f4cd4a025fd5f65d6f09677f23ca1e0bdd3290589be884af09dfe3642"
+}

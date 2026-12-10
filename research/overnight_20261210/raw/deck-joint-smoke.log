@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\deck_joint_knowledge.py", line 88, in <module>
+    a=p.parse_args();run(a.out,a.seeds)
+                     ^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\deck_joint_knowledge.py", line 63, in run
+    assert g.mask()[0]
+           ~~~~~~~~^^^
+AssertionError

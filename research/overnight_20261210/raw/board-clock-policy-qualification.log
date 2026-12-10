@@ -1,0 +1,27 @@
+1 2.2 -0.0367
+2 2.3 -0.009
+3 2.2 -0.0224
+finished 2.2
+1 2.2 -0.0367
+finished 2.2
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\train.py", line 459, in <module>
+    main()
+  File "D:\SWB project\research\overnight_20261210\train.py", line 455, in main
+    run(args)
+  File "D:\SWB project\research\overnight_20261210\train.py", line 245, in run
+    model.load_state_dict(source["model"])
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\nn\modules\module.py", line 2584, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for BoardClockPolicy:
+	size mismatch for identity_gate.weight: copying a param with shape torch.Size([15, 256]) from checkpoint, the shape in current model is torch.Size([16, 256]).
+	size mismatch for side_readout.weight: copying a param with shape torch.Size([17, 30]) from checkpoint, the shape in current model is torch.Size([17, 32]).
+	size mismatch for slot_readout.weight: copying a param with shape torch.Size([32, 15]) from checkpoint, the shape in current model is torch.Size([32, 16]).
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\verify_recipe_policy.py", line 68, in <module>
+    main(ap.parse_args().mode)
+  File "D:\SWB project\research\overnight_20261210\verify_recipe_policy.py", line 49, in main
+    subprocess.run([sys.executable,"-B",*map(str,common+["--out",dest,"--updates",n]+initial)],check=True,cwd=LAB)
+  File "D:\Python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Python\\python.exe', '-B', 'train.py', '--device', 'cpu', '--size', 'small', '--deck-view', 'remaining', '--board-clock', 'masked', '--envs', '4', '--horizon', '4', '--minibatch', '16', '--epochs', '2', '--seed', '1441', '--threads', '1', '--torch-threads', '1', '--save-every', '2', '--warmup', '0', '--log-every', '1', '--checkpoint', '--out', 'D:\\C_Migrated\\Temp\\swb-recipe-policy-0c29p_uc\\masked-resumed', '--updates', '2', '--resume', 'D:\\C_Migrated\\Temp\\swb-recipe-policy-0c29p_uc\\masked-part\\update-0000001.pt']' returned non-zero exit status 1.

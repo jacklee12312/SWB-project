@@ -1,0 +1,9 @@
+Verified release swb-research-1209-124559 {'utc': '2026-12-09T13:16:13.402705+00:00', 'balance': 199.54409922909494, 'rate': 0.0, 'active': 0} total CU 0.39152529968711747
+Traceback (most recent call last):
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 208, in <module>
+    args=p.parse_args()
+         ^^^^^^^^^^^
+  File "/mnt/d/SWB project/research/overnight_20261210/cloud_owner.py", line 188, in owner
+    retries+=1;event(out,"export_retry",error=type(e).__name__)
+    ^^^^^^^^^^
+KeyboardInterrupt

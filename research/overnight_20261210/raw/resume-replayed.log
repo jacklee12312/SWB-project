@@ -1,0 +1,11 @@
+Exception in thread Thread-1 (sample):
+Traceback (most recent call last):
+  File "D:\Python\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "D:\Python\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\SWB project\research\overnight_20261210\train.py", line 50, in sample
+    import psutil
+ModuleNotFoundError: No module named 'psutil'
+3 17.2 0.004
+finished 18.5

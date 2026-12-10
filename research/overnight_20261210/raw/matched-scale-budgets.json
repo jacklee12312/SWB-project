@@ -1,0 +1,118 @@
+{
+  "results": {
+    "Small": {
+      "chain": [
+        "raw/swb-research-1209-143502/results/study-remaining",
+        "raw/swb-research-1209-151913/results/scale-learn",
+        "raw/swb-research-1209-170728/results/scale-learn"
+      ],
+      "levels": {
+        "1M": {
+          "decisions": 1048576,
+          "learner_decisions": 999381,
+          "optimizer_steps": 4096,
+          "episodes": 13695,
+          "zero_reward_ends": 0,
+          "seconds": 953.6688576519966,
+          "rollout_updates": 128,
+          "parameters": 6204930,
+          "minibatch": 512,
+          "epochs": 2,
+          "precision": "fp16",
+          "historical_opponent_fraction": 0.2,
+          "actor_input_deck_view": "remaining",
+          "checkpoint": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c"
+        },
+        "6M": {
+          "decisions": 6029312,
+          "learner_decisions": 5491600,
+          "optimizer_steps": 23552,
+          "episodes": 75653,
+          "zero_reward_ends": 53,
+          "seconds": 5767.920825048982,
+          "rollout_updates": 736,
+          "parameters": 6204930,
+          "minibatch": 512,
+          "epochs": 2,
+          "precision": "fp16",
+          "historical_opponent_fraction": 0.2,
+          "actor_input_deck_view": "remaining",
+          "checkpoint": "f5d598c27b54aa331c13e1cda5955be0f68508e86a72df22f38f97adabd6fe76"
+        },
+        "8M": {
+          "decisions": 8126464,
+          "learner_decisions": 7366960,
+          "optimizer_steps": 31744,
+          "episodes": 98275,
+          "zero_reward_ends": 190,
+          "seconds": 7905.039876346984,
+          "rollout_updates": 992,
+          "parameters": 6204930,
+          "minibatch": 512,
+          "epochs": 2,
+          "precision": "fp16",
+          "historical_opponent_fraction": 0.2,
+          "actor_input_deck_view": "remaining",
+          "checkpoint": "a87c303ceef67158fd184e9b60f44fda504293f401cb8e2e257505e70cc2638f"
+        }
+      }
+    },
+    "Tiny": {
+      "chain": [
+        "raw/tiny-1m-local",
+        "raw/tiny-extended"
+      ],
+      "levels": {
+        "1M": {
+          "decisions": 1048576,
+          "learner_decisions": 955369,
+          "optimizer_steps": 16384,
+          "episodes": 14742,
+          "zero_reward_ends": 0,
+          "seconds": 3813.4040085000033,
+          "rollout_updates": 1024,
+          "parameters": 400610,
+          "minibatch": 128,
+          "epochs": 2,
+          "precision": "bf16",
+          "historical_opponent_fraction": 0.2,
+          "actor_input_deck_view": "initial",
+          "checkpoint": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6"
+        },
+        "6M": {
+          "decisions": 6029312,
+          "learner_decisions": 5430920,
+          "optimizer_steps": 94208,
+          "episodes": 78100,
+          "zero_reward_ends": 84,
+          "seconds": 26384.91157099994,
+          "rollout_updates": 5888,
+          "parameters": 400610,
+          "minibatch": 128,
+          "epochs": 2,
+          "precision": "bf16",
+          "historical_opponent_fraction": 0.2,
+          "actor_input_deck_view": "initial",
+          "checkpoint": "2b6afb9e25eabd09cb3cf9f1437a4a6328664c4605778c7b58e8795509f585db"
+        },
+        "8M": {
+          "decisions": 8126464,
+          "learner_decisions": 7327781,
+          "optimizer_steps": 126976,
+          "episodes": 102963,
+          "zero_reward_ends": 181,
+          "seconds": 35649.47588919987,
+          "rollout_updates": 7936,
+          "parameters": 400610,
+          "minibatch": 128,
+          "epochs": 2,
+          "precision": "bf16",
+          "historical_opponent_fraction": 0.2,
+          "actor_input_deck_view": "initial",
+          "checkpoint": "33b717c725d892d55ff153efc61e5bc9e827543e02e86b2c7eed59ebc9dd021e"
+        }
+      }
+    }
+  },
+  "scope": "Per milestone follow the actual resumed checkpoint ancestry, discard superseded updates, sum recorded counters, and match cumulative optimizer count and checksum against the physical binary tested in both arena protocols. Wall times sum timed training updates on different hardware and exclude setup and evaluation."
+}

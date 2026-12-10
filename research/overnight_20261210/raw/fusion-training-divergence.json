@@ -1,0 +1,87 @@
+{
+  "seeds": {
+    "191": {
+      "first_divergence_by_metric": {
+        "learner_decisions": 65,
+        "episodes": 15,
+        "zero_reward_ends": 180,
+        "opponent_handoffs": 15,
+        "loss": 15,
+        "grad_norm": 15,
+        "entropy": 15,
+        "approx_kl": 15,
+        "optimizer_steps": null
+      },
+      "identical_logged_prefix_updates": 14,
+      "control": {
+        "first_eligible_update": 15,
+        "counts": {
+          "begin": 6125,
+          "immediate_cancel": 6041,
+          "confirmed_returns": 4743,
+          "eligible_visits": 4742,
+          "confirmed_begin_reselected": 4714
+        },
+        "episodes": 3204,
+        "cuts": 1,
+        "decisions": 262144,
+        "learner": 242187
+      },
+      "guarded": {
+        "first_eligible_update": 15,
+        "counts": {
+          "begin": 709,
+          "immediate_cancel": 622,
+          "confirmed_returns": 17,
+          "eligible_visits": 17
+        },
+        "episodes": 3409,
+        "cuts": 0,
+        "decisions": 262144,
+        "learner": 242286
+      }
+    },
+    "307": {
+      "first_divergence_by_metric": {
+        "learner_decisions": 66,
+        "episodes": 6,
+        "zero_reward_ends": null,
+        "opponent_handoffs": 4,
+        "loss": 4,
+        "grad_norm": 4,
+        "entropy": 4,
+        "approx_kl": 4,
+        "optimizer_steps": null
+      },
+      "identical_logged_prefix_updates": 3,
+      "control": {
+        "first_eligible_update": 4,
+        "counts": {
+          "begin": 6978,
+          "immediate_cancel": 6913,
+          "confirmed_returns": 5999,
+          "eligible_visits": 5996,
+          "confirmed_begin_reselected": 5977
+        },
+        "episodes": 3155,
+        "cuts": 0,
+        "decisions": 262144,
+        "learner": 242888
+      },
+      "guarded": {
+        "first_eligible_update": 4,
+        "counts": {
+          "begin": 509,
+          "immediate_cancel": 429,
+          "confirmed_returns": 17,
+          "eligible_visits": 17
+        },
+        "episodes": 3422,
+        "cuts": 0,
+        "decisions": 262144,
+        "learner": 241543
+      }
+    }
+  },
+  "scope": "Equality uses serialized per-update losses, entropy, approximate KL, gradient norm, optimizer and environment summary counts, excluding wall time. Identical logs do not prove bitwise equality of every weight or trajectory; the first observed difference bounds divergence. Eligibility concerns confirmed return to an identical visible decision after voluntary cancellation."
+}

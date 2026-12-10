@@ -1,0 +1,2647 @@
+diff --git a/data/observation_queries.json b/data/observation_queries.json
+new file mode 100644
+index 0000000..c2b0a39
+--- /dev/null
++++ b/data/observation_queries.json
+@@ -0,0 +1,21 @@
++[
++  {
++    "distinct_names": false,
++    "filter": {
++      "card_id": 10844110
++    }
++  },
++  {
++    "distinct_names": true,
++    "filter": {
++      "card_type": "随从",
++      "tribe_name": "创造物"
++    }
++  },
++  {
++    "distinct_names": false,
++    "filter": {
++      "card_id": 10931110
++    }
++  }
++]
+diff --git a/src/batch.rs b/src/batch.rs
+index 70914af..2205904 100644
+--- a/src/batch.rs
++++ b/src/batch.rs
+@@ -183,7 +183,10 @@ fn write_obs_mask(s: &mut Slot, obs_out: &mut [u8], oracle_out: Option<&mut [u8]
+                 legal_cnt += v as usize;
+             }
+             let dp = s.env.decision_player();
+-            if obs_out.len() >= OBS_V3_SIZE {
++            if crate::knowledge::uses_pov(obs_out.len()) {
++                if !s.env.core.track_pov {return 3;}
++                crate::knowledge::encode_optional_memory(&mut s.env,dp,&m,obs_out);
++            } else if obs_out.len() >= OBS_V3_SIZE {
+                 obs::encode_v3(&s.env.core, dp, obs_out);
+             } else {
+                 obs::encode(&s.env.core, dp, obs_out);
+@@ -258,6 +261,7 @@ fn run_worker(chunk: Arc<Mutex<Vec<Slot>>>, offset: usize, stride: u64, rx: Rece
+                     let seed = s.seed;
+                     s.clear_turn_mem();
+                     let (o, or, m) = unsafe { slices(&b, offset + k) };
++                    s.env.core.track_pov = crate::knowledge::uses_pov(b.obs_stride);
+                     s.error = match s.env.reset(seed) {
+                         Ok(()) => write_obs_mask(s, o, or, m, b.anti_loop),
+                         Err(e) => err_code(&e),
+diff --git a/src/deck_knowledge.rs b/src/deck_knowledge.rs
+new file mode 100644
+index 0000000..92497c3
+--- /dev/null
++++ b/src/deck_knowledge.rs
+@@ -0,0 +1,86 @@
++use crate::engine::Engine;
++use serde_json::{json, Value};
++use std::collections::BTreeMap;
++
++/// Counts that the specified observer can guarantee without sampling a hidden world.
++/// A key may be absent even when the true deck contains that card.
++#[derive(Clone, Default)]
++pub struct DeckKnowledge {
++    pub lower: [[BTreeMap<i64, usize>; 2]; 2],
++}
++
++impl DeckKnowledge {
++    pub fn describe(&self, viewer: i64, owner: i64, size: usize) -> Value {
++        let lower = &self.lower[viewer as usize][owner as usize];
++        let known: usize = lower.values().sum();
++        assert!(known <= size, "deck knowledge exceeds public size");
++        json!({"lower": lower, "unknown_slots": size - known, "exact": known == size})
++    }
++}
++
++impl Engine {
++    pub fn start_deck_knowledge(&mut self, from_opening: bool) {
++        self.deck_knowledge = DeckKnowledge::default();
++        if self.track_pov && from_opening {
++            for owner in 0..2 {
++                if self.initial_list_known[owner] {
++                    for card in self.deck_lists[owner].iter() {
++                        *self.deck_knowledge.lower[owner][owner].entry(card.card_id).or_default() += 1;
++                    }
++                }
++            }
++        }
++    }
++
++    pub fn note_deck_move(&mut self, owner: i64, cid: i64, added: bool, public: bool) {
++        if !self.track_pov { return; }
++        for viewer in 0..2 {
++            let lower = &mut self.deck_knowledge.lower[viewer][owner as usize];
++            if public || viewer == owner as usize {
++                if added {
++                    *lower.entry(cid).or_default() += 1;
++                } else if let Some(count) = lower.get_mut(&cid) {
++                    *count -= 1;
++                    if *count == 0 { lower.remove(&cid); }
++                }
++            } else if !added {
++                lower.retain(|_, count| { *count -= 1; *count > 0 });
++            }
++        }
++    }
++
++    pub fn note_deck_glimpse(&mut self, viewer: i64, owner: i64, seen: &[crate::state::DeckEntry]) {
++        if self.track_pov {
++            let mut batch = BTreeMap::new();
++            for entry in seen { *batch.entry(entry.card.card_id).or_insert(0) += 1; }
++            let lower = &mut self.deck_knowledge.lower[viewer as usize][owner as usize];
++            for (cid, count) in batch { let known = lower.entry(cid).or_default(); *known = (*known).max(count); }
++        }
++    }
++
++    pub fn note_deck_deduplication(&mut self, owner: i64) {
++        if self.track_pov {
++            for viewer in 0..2 {
++                for lower in self.deck_knowledge.lower[viewer][owner as usize].values_mut() {
++                    *lower = 1;
++                }
++            }
++        }
++    }
++
++    pub fn note_deck_replacement(&mut self, owner: i64, public_rule_ids: &[i64]) {
++        if self.track_pov {
++            let mut known = BTreeMap::new();
++            for &cid in public_rule_ids { *known.entry(cid).or_default() += 1; }
++            for viewer in 0..2 { self.deck_knowledge.lower[viewer][owner as usize] = known.clone(); }
++        }
++    }
++
++    pub fn canonicalize_banish_batch(&mut self, start: usize) {
++        if self.track_pov {
++            let batch = &mut self.pov_events[start..];
++            debug_assert!(batch.iter().all(|e| e.kind == "card_banished"));
++            batch.sort_by_key(|event| event.card_id);
++        }
++    }
++}
+diff --git a/src/engine/combat.rs b/src/engine/combat.rs
+index 6017b34..57f948f 100644
+--- a/src/engine/combat.rs
++++ b/src/engine/combat.rs
+@@ -198,7 +198,7 @@ impl Engine {
+             }
+         }
+         if amount >= 0 && self.find_unit(tid).barrier_charges > 0 {
+-            self.find_unit_mut(tid).barrier_charges -= 1;
++            self.find_unit_mut(tid).consume_barrier();
+             prevented += amount;
+             barrier_consumed = true;
+             let mut ev = GameEvent::new(EventType::DamagePrevented, controller);
+@@ -378,7 +378,7 @@ impl Engine {
+             };
+             self.emit(ev);
+         } else if modified >= 0 && self.p(pi).leader_barrier_charges > 0 {
+-            self.pm(pi).leader_barrier_charges -= 1;
++            self.pm(pi).leader_barrier_charges = 0;
+             prevented = modified;
+             modified = 0;
+             barrier_consumed = true;
+diff --git a/src/engine/core.rs b/src/engine/core.rs
+index 698a095..f61e503 100644
+--- a/src/engine/core.rs
++++ b/src/engine/core.rs
+@@ -65,13 +65,20 @@ impl Engine {
+         self.departed.clear();
+         self.public_log = Default::default();
+         self.recorded_events.clear();
++        self.pov_events.clear();
++        self.start_deck_knowledge(true);
++        self.public_hand = Default::default();
++        self.public_deaths = crate::public_deaths::PublicDeaths::start(self.track_pov);
+         self.next_event_seq = 0;
+         self.turn_end_invocation_turn = None;
+         self.initialize_faiths();
+         for pi in 0..2i64 {
+             for _ in 0..self.cfg.starting_hand {
+                 let card = self.pm(pi).deck.pop().unwrap();
++                let def=card.card;
++                self.note_deck_move(pi, def.card_id, false, false);
+                 self.append_hand_card(pi, card, CardOrigin::Deck, None);
++                if self.track_pov {self.pov_events.push(crate::knowledge::private_card(self.turn(),pi,"opening_card",self.p(pi).hand.len()-1,def));}
+             }
+         }
+         if self.cfg.enable_mulligan {
+@@ -125,6 +132,8 @@ impl Engine {
+         if mask < 0 || mask >= (1i64 << n) {
+             illegal!("Mulligan mask is out of range");
+         }
++        // The observer does not learn which opening slots were privately replaced.
++        self.public_hand[player_index as usize] = Default::default();
+         let original: Vec<HandCard> = self.p(player_index).hand.clone();
+         let mut replacements: Vec<(usize, HandCard)> = vec![];
+         let mut returned: Vec<Card> = vec![];
+@@ -136,10 +145,13 @@ impl Engine {
+                 illegal!("Mulligan replacement requires a deck card");
+             }
+             let src = self.pm(player_index).deck.pop().unwrap();
++            self.note_deck_move(player_index, src.card.card_id, false, false);
++            self.note_deck_move(player_index, card.definition.card_id, true, false);
+             self.append_hand_card(player_index, src, CardOrigin::Deck, None);
+             let p = self.pm(player_index);
+             let rep = p.hand.pop().unwrap();
+             p.hand_entity_ids.pop();
++            if self.track_pov {self.pov_events.push(crate::knowledge::private_card(self.turn(),player_index,"mulligan_draw",index,rep.definition));}
+             replacements.push((index, rep));
+             returned.push(card.definition);
+         }
+@@ -998,7 +1010,8 @@ impl Engine {
+             }
+             let fused_ids = self.p(pi).hand[fidx].fused_material_ids.clone();
+             let existing = self.fusion_material_records(pi, &fused_ids);
+-            let mut prospective: Vec<Card> = existing.iter().map(|r| r.definition).collect();
++            let start = existing.iter().rposition(|m| m.completed_recipe).map_or(0, |i| i + 1);
++            let mut prospective: Vec<Card> = existing[start..].iter().map(|r| r.definition).collect();
+             prospective.extend(mats.iter().map(|m| m.definition));
+             let result = Self::fusion_transform_result(def, &prospective).cloned();
+             let replacement = result.as_ref().map(|r| match rb().card(r.card_id) {
+@@ -1016,6 +1029,7 @@ impl Engine {
+                     owner: pi,
+                     consumed_sequence: p.next_fusion_sequence,
+                     fused_into_entity_id: fusion_eid,
++                    completed_recipe: replacement.is_some() && selected.last() == Some(&m.entity_id),
+                     origin: m.origin,
+                     source_origin: m.source_origin,
+                     inherited_material_ids: m.fused_material_ids.clone(),
+@@ -1041,6 +1055,21 @@ impl Engine {
+             self.state.pending_choice = None;
+             self.state.phase = Phase::Main;
+             let result_card_id = self.p(pi).hand[fidx].card_id();
++            let mut shown = None;
++            if crate::hand_knowledge::shows_fusion_materials(fused_from_definition) {
++                let mut ids: Vec<_> = mats.iter().map(|m| m.card_id()).collect();
++                ids.sort_unstable();
++                shown = Some(ids);
++            }
++            self.public_hand[pi as usize].fuse(fused_from_card_id, result_card_id, &def.material_filter, mats.len(), shown.as_deref());
++            if self.track_pov {
++                for &id in shown.iter().flatten() {
++                    let mut event = crate::knowledge::private_card(self.turn(), pi, "fusion_material_revealed", 0, rb().card(id).unwrap());
++                    event.card_public = true;
++                    event.amount = None;
++                    self.pov_events.push(event);
++                }
++            }
+             let mut ev = GameEvent::new(EventType::CardFused, pi);
+             ev.source_id = Some(fusion_eid);
+             ev.amount = mats.len() as i64;
+diff --git a/src/engine/exec10.rs b/src/engine/exec10.rs
+index 3a5b4b7..b2f60c9 100644
+--- a/src/engine/exec10.rs
++++ b/src/engine/exec10.rs
+@@ -106,6 +106,7 @@ impl Engine {
+         let hc = p.hand.remove(i);
+         p.hand_entity_ids.remove(i);
+         p.banished.push(hc.definition);
++        self.public_hand[controller as usize].remove_hidden(1, |_| true);
+     }
+ 
+     /// `destroy_same_name`: effect-destroy every enemy follower sharing the
+diff --git a/src/engine/exec4.rs b/src/engine/exec4.rs
+index 4ff9cea..fa34b7e 100644
+--- a/src/engine/exec4.rs
++++ b/src/engine/exec4.rs
+@@ -116,7 +116,8 @@ impl Engine {
+         let mut order = selected.clone();
+         order.sort_by(|a, b| b.0.cmp(&a.0));
+         for (di, _) in &order {
+-            self.pm(controller).deck.remove(*di);
++            let removed = self.pm(controller).deck.remove(*di);
++            self.note_deck_move(controller, removed.card.card_id, false, true);
+         }
+         let count = selected.len() as i64;
+         let mut ids = vec![];
+@@ -214,15 +215,23 @@ impl Engine {
+         };
+         let controller = self.fr(fid).controller;
+         if let Some(idx) = self.p(controller).hand_entity_ids.iter().position(|e| *e == tid) {
++            let known = self.public_hand[controller as usize].certain_slot_identity(self.p(controller).hand.len());
+             let p = self.pm(controller);
+             let hc = p.hand.remove(idx);
+             p.hand_entity_ids.remove(idx);
+             let n = p.deck.len() as i64;
+             let pos = self.rng.randint(0, n) as usize;
+             self.pm(controller).deck.insert(pos, DeckEntry::from_hand_card(&hc));
++            if let Some(id) = known {
++                debug_assert_eq!(id, hc.card_id());
++                self.public_hand[controller as usize].remove_seen(id);
++            } else {
++                self.public_hand[controller as usize].remove_hidden(1, |_| true);
++            }
++            self.note_deck_move(controller, hc.card_id(), true, known.is_some());
+             let mut ev = GameEvent::new(EventType::CardReturnedToDeck, controller);
+             ev.source_id = Some(tid);
+-            ev.metadata = dict! {"source" => Val::Card(hc.definition)};
++            ev.metadata = dict! {"source" => Val::Card(hc.definition),"previously_revealed"=>known.is_some()};
+             self.emit(ev);
+             return;
+         }
+@@ -238,6 +247,7 @@ impl Engine {
+         let n = self.p(owner).deck.len() as i64;
+         let pos = self.rng.randint(0, n) as usize;
+         self.pm(owner).deck.insert(pos, DeckEntry::plain(def));
++        self.note_deck_move(owner, def.card_id, true, true);
+         let snap = Val::Board(ObjRef::of(&entity));
+         let mut ev = GameEvent::new(EventType::CardReturnedToDeck, owner);
+         ev.source_id = Some(eid);
+diff --git a/src/engine/exec5.rs b/src/engine/exec5.rs
+index bb07db0..31feda0 100644
+--- a/src/engine/exec5.rs
++++ b/src/engine/exec5.rs
+@@ -40,6 +40,7 @@ impl Engine {
+         let controller = self.fr(fid).controller;
+         if let Some(hi) = target_id.and_then(|t| self.find_hand_card(controller, t)) {
+             let mut ev = self.transform_hand_card(controller, hi, replacement, false);
++            self.public_hand[controller as usize].remove_hidden(1, |_| true);
+             if let Some(mode) = effect.mode {
+                 let mid = self.allocate_modifier_id();
+                 let m = CostModifier {
+diff --git a/src/engine/exec6.rs b/src/engine/exec6.rs
+index 2c34b50..9386f4f 100644
+--- a/src/engine/exec6.rs
++++ b/src/engine/exec6.rs
+@@ -123,7 +123,9 @@ impl Engine {
+         let f = self.fr(fid);
+         let (controller, seid) = (f.controller, f.source_entity_id);
+         let pi = if effect.target == TargetKind::OwnLeader { controller } else { 1 - controller };
+-        self.pm(pi).leader_barrier_charges += effect.amount;
++        if effect.amount > 0 {
++            self.pm(pi).leader_barrier_charges = 1;
++        }
+         let charges = self.p(pi).leader_barrier_charges;
+         let mut ev = GameEvent::new(EventType::LeaderBarrierGranted, controller);
+         ev.source_id = seid;
+diff --git a/src/engine/exec7.rs b/src/engine/exec7.rs
+index cd47099..65e684c 100644
+--- a/src/engine/exec7.rs
++++ b/src/engine/exec7.rs
+@@ -108,6 +108,7 @@ impl Engine {
+         let prev = self.p(ti).deck.len() as i64;
+         let ids: Vec<i64> = defs.iter().map(|d| d.card_id).collect();
+         self.pm(ti).deck = defs.into_iter().map(DeckEntry::plain).collect();
++        self.note_deck_replacement(ti, &effect.card_ids);
+         let mut ev = GameEvent::new(EventType::DeckReplaced, ti);
+         ev.source_id = seid;
+         ev.amount = ids.len() as i64;
+@@ -139,6 +140,8 @@ impl Engine {
+             return;
+         }
+         self.pm(controller).deck = kept;
++        self.note_deck_deduplication(controller);
++        let pov_start = self.pov_events.len();
+         for d in &banished {
+             self.pm(controller).banished.push(d);
+             let mut ev = GameEvent::new(EventType::CardBanished, controller);
+@@ -146,6 +149,7 @@ impl Engine {
+             ev.metadata = dict! {"source_card_id" => scid, "card_id" => d.card_id, "definition" => Val::Card(d), "from_zone" => "deck"};
+             self.emit(ev);
+         }
++        self.canonicalize_banish_batch(pov_start);
+         let remaining = self.p(controller).deck.len() as i64;
+         let mut ev = GameEvent::new(EventType::DeckDuplicatesBanished, controller);
+         ev.source_id = seid;
+@@ -175,7 +179,9 @@ impl Engine {
+             }
+         }
+         self.pm(controller).deck = kept;
++        let pov_start = self.pov_events.len();
+         for (d, c) in &banished {
++            self.note_deck_move(controller, d.card_id, false, false);
+             self.pm(controller).banished.push(d);
+             let mut ev = GameEvent::new(EventType::CardBanished, controller);
+             ev.source_id = f.source_entity_id;
+@@ -188,6 +194,7 @@ impl Engine {
+             };
+             self.emit(ev);
+         }
++        self.canonicalize_banish_batch(pov_start);
+         let count = banished.len() as i64;
+         if !effect.then_operations.is_empty() {
+             let label = format!("{}/banished×{}", f.label, count);
+diff --git a/src/engine/exec8.rs b/src/engine/exec8.rs
+index d629045..40f3796 100644
+--- a/src/engine/exec8.rs
++++ b/src/engine/exec8.rs
+@@ -306,6 +306,7 @@ impl Engine {
+                 .collect(),
+         };
+         let mut ev = self.transform_hand_card(controller, hi, sel.card, false);
++        self.public_hand[controller as usize].remove_hidden(1, |_| true);
+         let hc = &mut self.pm(controller).hand[hi];
+         hc.cost_modifiers.extend(inherited);
+         let ca = hc.current_cost();
+diff --git a/src/engine/exec9.rs b/src/engine/exec9.rs
+index 3a052d8..87a9c58 100644
+--- a/src/engine/exec9.rs
++++ b/src/engine/exec9.rs
+@@ -38,6 +38,7 @@ impl Engine {
+         let k = (effect.amount.max(0) as usize).min(deck_len);
+         let idx = self.rng.sample_indices(deck_len, k);
+         let selected: Vec<DeckEntry> = idx.iter().map(|&i| self.p(1 - controller).deck[i].clone()).collect();
++        self.note_deck_glimpse(controller, 1-controller, &selected);
+         for raw in selected {
+             let def = raw.card;
+             let origin = origin_for_added_card(def);
+@@ -221,10 +222,20 @@ impl Engine {
+         let p = self.pm(controller);
+         p.hand.clear();
+         p.hand_entity_ids.clear();
++        let hand = std::mem::take(&mut self.public_hand[controller as usize]);
++        let mut publicly_returned = hand.cards();
+         for (c, eid) in cards.iter().zip(ids.iter()) {
++            // The entire hand moves together. Its guaranteed identities form an unordered public multiset.
++            let public_id = publicly_returned.next();
+             let n = self.p(controller).deck.len() as i64;
+             let pos = self.rng.randint(0, n) as usize;
+             self.pm(controller).deck.insert(pos, DeckEntry::from_hand_card(c));
++            self.note_deck_move(controller, c.card_id(), true, false);
++            if self.track_pov {
++                if let Some(id) = public_id {
++                    *self.deck_knowledge.lower[(1-controller) as usize][controller as usize].entry(id).or_default() += 1;
++                }
++            }
+             let mut ev = GameEvent::new(EventType::CardReturnedToDeck, controller);
+             ev.source_id = Some(*eid);
+             ev.metadata = dict! {
+@@ -232,6 +243,7 @@ impl Engine {
+                 "definition" => Val::Card(c.definition),
+                 "card_id" => c.card_id(),
+                 "from_zone" => "hand",
++                "aggregate_public_card" => public_id.unwrap_or(0),
+             };
+             self.emit(ev);
+         }
+@@ -257,6 +269,7 @@ impl Engine {
+         let n = self.p(controller).deck.len() as i64;
+         let pos = self.rng.randint(0, n) as usize;
+         self.pm(controller).deck.insert(pos, DeckEntry::plain(def));
++        self.note_deck_move(controller, def.card_id, true, true);
+         let mut ev = GameEvent::new(EventType::CardAddedToDeck, controller);
+         ev.source_id = seid;
+         ev.metadata = dict! {"card_id" => def.card_id, "card" => Val::Card(def), "source_card_id" => scid, "derived" => true};
+@@ -350,6 +363,7 @@ impl Engine {
+         let p = self.pm(controller);
+         p.hand.push(c);
+         p.hand_entity_ids.push(gc.entity_id);
++        if !matches!(gc.entry_cause, "overdraw" | "hand_full") { self.public_hand[controller as usize].add(gc.definition.card_id); }
+         let mut ev = GameEvent::new(EventType::GraveyardCardReturned, controller);
+         ev.source_id = seid;
+         ev.target_id = Some(gc.entity_id);
+diff --git a/src/engine/mod.rs b/src/engine/mod.rs
+index 6ddb29b..fdfeba3 100644
+--- a/src/engine/mod.rs
++++ b/src/engine/mod.rs
+@@ -143,6 +143,12 @@ pub struct RecordedEvent {
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub card_id: Option<i64>,
+     pub card_public: bool,
++    /// Public member of an unordered transfer, independent of the owner's physical slot order.
++    #[serde(skip)]
++    pub aggregate_public_card: Option<i64>,
++    /// One-based public board positions at attack declaration. Zero denotes no board position.
++    #[serde(skip)]
++    pub attack_slots: [u8; 2],
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub target_seat: Option<i64>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+@@ -208,6 +214,12 @@ pub struct Engine {
+     /// Opt-in structured event recording for protocol / replay consumers.
+     /// Off by default so RL training pays zero allocation overhead.
+     pub record_events: bool,
++    pub track_pov: bool,
++    pub initial_list_known: [bool; 2],
++    pub deck_knowledge: crate::deck_knowledge::DeckKnowledge,
++    pub public_hand: [crate::hand_knowledge::PublicHand; 2],
++    pub pov_events: Vec<RecordedEvent>,
++    pub public_deaths: crate::public_deaths::PublicDeaths,
+     pub next_event_seq: u64,
+     pub recorded_events: Vec<RecordedEvent>,
+ }
+@@ -258,6 +270,12 @@ impl Engine {
+             public_log: Default::default(),
+             turn_end_invocation_turn: None,
+             record_events: false,
++            track_pov: false,
++            initial_list_known: [true; 2],
++            deck_knowledge: Default::default(),
++            public_hand: Default::default(),
++            pov_events: Vec::new(),
++            public_deaths: Default::default(),
+             next_event_seq: 0,
+             recorded_events: vec![],
+         }
+diff --git a/src/engine/turns.rs b/src/engine/turns.rs
+index b9f3671..822efaf 100644
+--- a/src/engine/turns.rs
++++ b/src/engine/turns.rs
+@@ -233,6 +233,7 @@ impl Engine {
+                 crate::internal!("list.remove(x): x not in list")
+             };
+             self.pm(pi).deck.remove(i);
++            self.note_deck_move(pi, cid, false, true);
+             if self.summon_follower_to_board(pi, entry.card, "invocation", None, CardOrigin::Deck, None, &[]).is_none() {
+                 illegal!("Invocation failed after board-space validation");
+             }
+@@ -458,6 +459,7 @@ impl Engine {
+                 continue;
+             }
+             let entry = self.pm(pi).deck.remove(di);
++            self.note_deck_move(pi, entry.card.card_id, false, true);
+             let uid = match self.summon_follower_to_board(pi, entry.card, "invocation", None, CardOrigin::Deck, None, &[]) {
+                 Some(u) => u,
+                 None => illegal!("Invocation failed after board-space validation"),
+@@ -612,6 +614,7 @@ impl Engine {
+     pub fn draw(&mut self, pi: i64) -> Option<BoundTargetSnapshot> {
+         if !self.p(pi).deck.is_empty() {
+             let entry = self.pm(pi).deck.pop().unwrap();
++            self.note_deck_move(pi, entry.card.card_id, false, false);
+             return Some(self.receive_drawn(pi, entry, None));
+         }
+         let outcome = self.p(pi).empty_deck_outcome;
+@@ -675,6 +678,7 @@ impl Engine {
+         }
+         let i = cands[self.rng.choice_index(cands.len())];
+         let entry = self.pm(pi).deck.remove(i);
++        self.note_deck_move(pi, entry.card.card_id, false, false);
+         Some(self.receive_drawn(pi, entry, Some(df)))
+     }
+ 
+diff --git a/src/engine/zones.rs b/src/engine/zones.rs
+index f440554..ad34915 100644
+--- a/src/engine/zones.rs
++++ b/src/engine/zones.rs
+@@ -454,6 +454,8 @@ impl Engine {
+                 seat,
+                 card_id: None,
+                 card_public: true,
++                aggregate_public_card: None,
++                attack_slots: [0; 2],
+                 target_seat: None,
+                 target_zone: None,
+                 target_card_id: None,
+@@ -505,7 +507,11 @@ impl Engine {
+             }
+             EventType::AttackDeclared => {
+                 let mut r = rec("attack_declared");
+-                r.card_id = Self::event_card_id(ev);
++                r.attack_slots = [
++                    ev.source_id.and_then(|id| self.board_index(seat,id)).map_or(0, |i| (i+1) as u8),
++                    ev.target_id.and_then(|id| self.board_index(1-seat,id)).map_or(0, |i| (i+1) as u8),
++                ];
++                r.card_id = Self::event_card_id(ev).or_else(|| ev.source_id.and_then(|id|self.try_find_board_entity(id)).map(|b|b.definition().card_id));
+                 r.target_seat = Some(1 - seat);
+                 match md.get("target") {
+                     Some(Val::Board(b)) => {
+@@ -605,6 +611,7 @@ impl Engine {
+             EventType::CardFused => {
+                 let mut r = rec("card_fused");
+                 r.card_id = md.get("fusion_card_id").and_then(|v| v.as_int());
++                r.target_card_id = md.get("result_card_id").and_then(|v| v.as_int()).filter(|id| Some(*id) != r.card_id);
+                 r.card_public = true;
+                 r.amount = Some(ev.amount);
+                 r
+@@ -620,6 +627,38 @@ impl Engine {
+                 r.cause = cause.map(str::to_string);
+                 r
+             }
++            EventType::HandCardTransformed => {
++                let mut r = rec("hand_transformed");
++                r.card_id = md.get("to_card_id").and_then(|v|v.as_int());
++                r.card_public = false;
++                r
++            }
++            EventType::BoardCardTransformed => {
++                let mut r = rec("board_transformed");
++                r.card_id = md.get("new_card_id").and_then(|v|v.as_int());
++                r
++            }
++            EventType::CardAddedToDeck => {
++                let mut r=rec("card_added_to_deck");
++                r.card_id=Self::event_card_id(ev);
++                r
++            }
++            EventType::DeckReplaced => {
++                let mut r=rec("deck_replaced");
++                r.amount=Some(ev.amount);
++                r
++            }
++            EventType::CardReturnedToDeck => {
++                let mut r=rec("card_returned_to_deck");
++                r.card_id=Self::event_card_id(ev);
++                r.card_public=matches!(md.get("source"), Some(Val::Board(_)))
++                    || md.get("previously_revealed").and_then(|v|v.as_bool())==Some(true);
++                if let Some(id) = md.get("aggregate_public_card").and_then(|v|v.as_int()) {
++                    r.aggregate_public_card = (id > 0).then_some(id);
++                    r.cause = Some("full_hand_shuffle".to_string());
++                }
++                r
++            }
+             EventType::AmuletActivated => {
+                 let mut r = rec("amulet_activated");
+                 r.card_id = Self::event_card_id(ev);
+@@ -636,10 +675,24 @@ impl Engine {
+             }
+             _ => return,
+         };
+-        self.recorded_events.push(out);
++        if self.track_pov {
++            self.public_deaths.observe(&out);
++            self.pov_events.push(out.clone());
++        }
++        if self.record_events { self.recorded_events.push(out); }
+     }
+ 
+     pub fn emit(&mut self, mut ev: GameEvent) {
++        match ev.etype {
++            EventType::CardPlayed | EventType::CardDiscarded | EventType::HandCardSummoned => {
++                if let Some(id) = Self::event_card_id(&ev) { self.public_hand[ev.player_index as usize].remove_seen(id); }
++            }
++            EventType::CardReturnedToHand | EventType::CardAddedToHand
++                if ev.metadata.get("revealed").and_then(|v| v.as_bool()) != Some(false) => {
++                if let Some(id) = Self::event_card_id(&ev) { self.public_hand[ev.player_index as usize].add(id); }
++            }
++            _ => {}
++        }
+         if ev.etype == EventType::CardPlayed {
+             let played = match ev.metadata.get("card") {
+                 Some(Val::Card(c)) => Some(*c),
+@@ -653,7 +706,7 @@ impl Engine {
+             }
+         }
+         self.log_public(&ev);
+-        if self.record_events {
++        if self.record_events || self.track_pov {
+             self.record_event(&ev);
+         }
+         if ev.listener_sources.is_none() {
+diff --git a/src/env.rs b/src/env.rs
+index c0611b9..5d3b134 100644
+--- a/src/env.rs
++++ b/src/env.rs
+@@ -405,8 +405,10 @@ impl Env {
+             return Err(EngineError::Illegal(format!("Illegal action: {action}")));
+         }
+         let acting = self.decision_player();
++        let observation_action = self.core.track_pov.then(|| crate::knowledge::own_action(self,action));
+         let cmd = match self.decode(action)? {
+             None => {
++                if let Some(event)=observation_action {self.core.pov_events.push(event);}
+                 self.agent_steps += 1;
+                 self.update_truncation();
+                 self.mask_cache = None;
+@@ -416,7 +418,9 @@ impl Env {
+         };
+         self.mask_cache = None;
+         let core = &mut self.core;
++        let before = core.pov_events.len();
+         guard(|| core.apply(&cmd))?;
++        if let Some(event)=observation_action {core.pov_events.insert(before,event);}
+         self.core.detached.clear();
+         self.agent_steps += 1;
+         self.update_truncation();
+diff --git a/src/fingerprint.rs b/src/fingerprint.rs
+index 61543ad..967f4fd 100644
+--- a/src/fingerprint.rs
++++ b/src/fingerprint.rs
+@@ -468,7 +468,11 @@ pub fn board_fp(e: &BoardCard) -> Value {
+ }
+ 
+ fn fusion_fp(m: &FusionMaterial) -> Value {
+-    json!([card(m.definition), m.entity_id, m.owner, m.consumed_sequence, m.fused_into_entity_id, s(m.origin.as_str()), origin(m.source_origin), ints(&m.inherited_material_ids)])
++    let mut fields = json!([card(m.definition), m.entity_id, m.owner, m.consumed_sequence, m.fused_into_entity_id, s(m.origin.as_str()), origin(m.source_origin), ints(&m.inherited_material_ids)]);
++    if m.completed_recipe {
++        fields.as_array_mut().unwrap().push(json!({"completed_recipe": true}));
++    }
++    fields
+ }
+ 
+ fn graveyard_fp(g: &GraveyardCard) -> Value {
+diff --git a/src/hand_knowledge.rs b/src/hand_knowledge.rs
+new file mode 100644
+index 0000000..92a760e
+--- /dev/null
++++ b/src/hand_knowledge.rs
+@@ -0,0 +1,58 @@
++//! Guaranteed enemy hand identities under the research observation's hidden-slot convention.
++use crate::bundle::{bundle, Card};
++use crate::eval::deck_filter_matches;
++use crate::types::DeckFilter;
++use std::collections::BTreeMap;
++
++#[derive(Clone, Default)]
++pub struct PublicHand {
++    lower: BTreeMap<i64, usize>,
++}
++
++impl PublicHand {
++    pub fn cards(&self) -> impl Iterator<Item = i64> + '_ {
++        self.lower.iter().flat_map(|(&id, &n)| std::iter::repeat_n(id, n))
++    }
++
++    pub fn add(&mut self, id: i64) {
++        *self.lower.entry(id).or_default() += 1;
++    }
++
++    pub fn remove_seen(&mut self, id: i64) {
++        if let Some(n) = self.lower.get_mut(&id) {
++            *n -= 1;
++            if *n == 0 { self.lower.remove(&id); }
++        }
++    }
++
++    pub fn remove_hidden(&mut self, number: usize, eligible: impl Fn(Card) -> bool) {
++        self.lower.retain(|&id, count| {
++            if eligible(bundle().card(id).expect("known hand card exists")) {
++                *count = count.saturating_sub(number);
++            }
++            *count > 0
++        });
++    }
++
++    /// A private selected slot has a definite identity only with this uniform, exact multiset.
++    pub fn certain_slot_identity(&self, hand_size: usize) -> Option<i64> {
++        let (&id, &count) = self.lower.first_key_value()?;
++        (self.lower.len() == 1 && count == hand_size).then_some(id)
++    }
++
++    pub fn fuse(&mut self, original: i64, result: i64, filter: &DeckFilter, number: usize, shown: Option<&[i64]>) {
++        // The named fuser is reserved first. Other copies of its name can be materials.
++        self.remove_seen(original);
++        if let Some(materials) = shown {
++            for &id in materials { self.remove_seen(id); }
++        } else {
++            self.remove_hidden(number, |card| deck_filter_matches(filter, card));
++        }
++        self.add(result);
++    }
++}
++
++pub fn shows_fusion_materials(fuser: Card) -> bool {
++    // The engine's artifact-fusion visibility contract names these materials publicly.
++    fuser.tribe_name.as_str() == "创造物"
++}
+diff --git a/src/knowledge.rs b/src/knowledge.rs
+new file mode 100644
+index 0000000..6d27622
+--- /dev/null
++++ b/src/knowledge.rs
+@@ -0,0 +1,290 @@
++//! Perspective-dependent training projection. No RNG, opponent deck or arbitrary engine ids.
++use crate::bundle::{bundle, Card};
++use crate::engine::{exec::expire_duration_values, RecordedEvent};
++use crate::env::*;
++use crate::eval::hand_filter_matches_card;
++use crate::obs;
++use crate::state::{BoardCard, ChoiceOption, Command, StatModifier};
++use crate::state::ChoiceKind;
++use crate::types::{HandFilter, ModifierDuration};
++use serde::Deserialize;
++use serde_json::{json, Value};
++use std::collections::{BTreeMap, HashSet};
++use std::sync::LazyLock;
++
++pub const SIZE: usize = 2816;
++pub const KNOWN_HAND: usize = 1024;
++pub const COUNTERS: usize = 1056;
++pub const MODIFIERS: usize = 1152;
++pub const EVENTS: usize = 1408;
++pub const EVENT_COUNT: usize = 32;
++pub const ACTIONS: usize = 1808;
++
++pub fn uses_pov(width: usize) -> bool {
++    matches!(width, SIZE | crate::public_deaths::SIZE | crate::leader_observation::SIZE | crate::recipe_observation::SIZE)
++}
++
++#[derive(Deserialize)]
++struct Query { distinct_names: bool, filter: HandFilter }
++static QUERIES: LazyLock<Vec<Query>> = LazyLock::new(|| {
++    let queries: Vec<Query> = serde_json::from_str(include_str!("../data/observation_queries.json")).expect("valid rule-history queries");
++    assert!(queries.len() <= 24);
++    queries
++});
++
++fn u8c(n:i64) -> u8 { n.clamp(0,255) as u8 }
++fn put(b:&mut [u8], x:usize, n:u16) { b[x..x+2].copy_from_slice(&n.to_le_bytes()); }
++fn index(cid:Option<i64>) -> u16 { cid.and_then(|c|bundle().card(c)).map_or(0, |c|(c.index+1) as u16) }
++fn code(c:Card)->u16 { (c.index+1) as u16 }
++fn stats(env:&Env, viewer:i64)->[Vec<usize>;2] {
++    [viewer,1-viewer].map(|owner| QUERIES.iter().map(|q|{
++        let matches=env.core.state.follower_entries.iter().filter(|r|r.owner==owner && hand_filter_matches_card(&q.filter,r.definition));
++        if q.distinct_names { matches.map(|r|r.definition.name.as_str()).collect::<HashSet<_>>().len() }
++        else { matches.count() }
++    }).collect())
++}
++
++pub const EVENT_TYPES: &[&str]=&["turn_started","turn_ended","card_drawn","card_played","follower_summoned","amulet_entered","spell_resolved","follower_evolved","follower_super_evolved","attack_declared","damage_applied","barrier_consumed","follower_destroyed","amulet_destroyed","card_banished","card_discarded","card_returned_to_hand","card_added_to_hand","card_fused","card_burned","amulet_activated","extra_pp_used","game_ended","own_action","hand_transformed","board_transformed","card_returned_to_deck"];
++fn visible(r:&RecordedEvent,p:i64)->bool {
++    !matches!(r.kind,"own_action"|"opening_card"|"mulligan_draw") || r.seat==p
++}
++fn visible_card(r:&RecordedEvent,p:i64)->Option<i64> {
++    if r.card_public || r.seat==p {r.card_id} else {r.aggregate_public_card}
++}
++fn event_json(r:&RecordedEvent,p:i64)->Value {
++    let mut event=json!({"kind":r.kind,"turn":r.turn,"owner":if r.seat==p{0}else{1},"card":visible_card(r,p),
++           "target_owner":r.target_seat.map(|s|if s==p{0}else{1}),"target_zone":r.target_zone,
++           "target_card":r.target_card_id,"amount":r.amount,"mode":r.mode,"cause":r.cause});
++    if r.kind=="attack_declared" {
++        event["source_board_slot"]=json!(r.attack_slots[0].checked_sub(1));
++        event["target_board_slot"]=json!(r.attack_slots[1].checked_sub(1));
++    }
++    event
++}
++
++// Resolve only identities that the observing player is entitled to know.
++fn option(env:&Env,p:i64,o:&ChoiceOption)->(u8,u16) {
++    if let Some(owner)=o.leader_player_index {return ((if owner==p{1}else{2}),0)}
++    let Some(id)=o.entity_id else {return (0,0)};
++    let me=env.core.p(p);
++    if let Some(i)=me.hand.iter().position(|c|c.entity_id==id){return ((3+i) as u8,code(me.hand[i].definition))}
++    for (side,owner) in [p,1-p].into_iter().enumerate(){
++        let player=env.core.p(owner);
++        if let Some(i)=player.board.iter().position(|c|c.entity_id()==id){return ((12+side*5+i) as u8,code(player.board[i].definition()))}
++        if let Some(g)=player.graveyard.iter().find(|g|g.entity_id==id){
++            if side==0 || !matches!(g.entry_cause,"overdraw"|"hand_full"){return (0,code(g.definition))}
++        }
++    }
++    let opponent=env.core.p(1-p);
++    if opponent.hand.iter().any(|c|c.entity_id==id) {
++        return (0,index(env.core.public_hand[(1-p) as usize].certain_slot_identity(opponent.hand.len())));
++    }
++    (0,0)
++}
++
++fn candidate(env:&mut Env,p:i64,a:usize)->[u8;8]{
++    let mut f=[0;8];
++    let mut card=0;
++    if let Some(r)=env.core.state.pending_choice.as_ref(){
++        if a==GRAVEYARD_PREV_PAGE || a==GRAVEYARD_NEXT_PAGE {f[0]=if a==GRAVEYARD_PREV_PAGE{10}else{11};}
++        else {
++            let i=if (GRAVEYARD_SLOT_OFFSET..MODE_PLAY_OFFSET).contains(&a){env.graveyard_page*GRAVEYARD_PAGE_SIZE+a-GRAVEYARD_SLOT_OFFSET}
++                else if (CHOICE_OFFSET..GRAVEYARD_CHOICE_OFFSET).contains(&a){a-CHOICE_OFFSET}else{return f};
++            f[0]=8; f[3]=u8c(i as i64); f[6]=1+r.choice_kind as u8;
++            if let Some(o)=r.options.get(i){
++                (f[2],card)=option(env,p,o);
++                f[7]=r.selected_options.iter().any(|s|s.option_id==o.option_id) as u8;
++            }
++        }
++    }else if a==END_TURN{f[0]=1;}
++    else if a==USE_EXTRA_PP{f[0]=9;}
++    else if a<ATTACK_OFFSET{f[0]=2;f[1]=(3+a-PLAY_OFFSET) as u8;}
++    else if a<EVOLVE_OFFSET{
++        let k=a-ATTACK_OFFSET;f[0]=3;f[1]=(12+k/TARGETS_PER_ATTACKER) as u8;
++        f[2]=match k%TARGETS_PER_ATTACKER{0=>2,n=>(16+n) as u8};
++    }else if a<CHOICE_OFFSET{
++        let i=a-EVOLVE_OFFSET;f[1]=(12+i) as u8;f[0]=if matches!(env.core.p(p).board.get(i),Some(BoardCard::Amulet(_))){5}else{4};
++    }else if (MODE_PLAY_OFFSET..SUPER_EVOLVE_OFFSET).contains(&a){
++        let k=a-MODE_PLAY_OFFSET; let i=k/MAX_SPECIAL_MODES; f[1]=(3+i) as u8; f[3]=(k%MAX_SPECIAL_MODES) as u8;
++        f[0]=match env.special_command_at(i,k%MAX_SPECIAL_MODES){Some(Command::BeginFusion{..})=>12,_=>6};
++    }else if (SUPER_EVOLVE_OFFSET..USE_EXTRA_PP).contains(&a){f[0]=7;f[1]=(12+a-SUPER_EVOLVE_OFFSET) as u8;}
++    put(&mut f,4,card); f
++}
++
++pub fn private_card(turn:i64,owner:i64,kind:&'static str,slot:usize,c:Card)->RecordedEvent{
++    RecordedEvent{seq:0,turn,kind,seat:owner,card_id:Some(c.card_id),card_public:false,aggregate_public_card:None,attack_slots:[0;2],target_card_id:None,
++        target_seat:None,target_zone:None,amount:Some(slot as i64),mode:None,cause:None}
++}
++
++pub fn own_action(env:&mut Env,a:usize)->RecordedEvent{
++    let p=env.decision_player();
++    let f=candidate(env,p,a);
++    let cid=u16::from_le_bytes([f[4],f[5]]);
++    let slot=f[1] as usize;
++    let source=if (3..12).contains(&slot){env.core.p(p).hand.get(slot-3).map(|h|h.card_id())}
++        else if (12..17).contains(&slot){env.core.p(p).board.get(slot-12).map(|b|b.definition().card_id)}else{None};
++    RecordedEvent{seq:0,turn:env.core.turn(),kind:"own_action",seat:p,card_id:source,card_public:false,aggregate_public_card:None,attack_slots:[0;2],
++        target_card_id:if cid>0{Some(bundle().cards[(cid-1) as usize].card_id)}else{None},
++        target_seat:None,target_zone:None,amount:Some(a as i64),mode:None,cause:None}
++}
++
++fn write_mods(buf:&mut [u8],stats:&[StatModifier]){
++    for m in stats{
++        let j=if m.duration=="permanent"{0}else{2};
++        buf[j]=((buf[j] as i8 as i64+m.attack_delta).clamp(-127,127) as i8) as u8;
++        buf[j+1]=((buf[j+1] as i8 as i64+m.health_delta).clamp(-127,127) as i8) as u8;
++        if m.duration!="permanent"{buf[4]=buf[4].saturating_add(1);}
++    }
++}
++
++fn sorted_initial(env:&Env,p:i64)->Vec<u16> {
++    if !env.core.initial_list_known[p as usize] {return vec![];}
++    let mut cards:Vec<_>=env.core.deck_lists[p as usize].iter().copied().map(code).collect();
++    cards.sort_unstable();cards
++}
++
++pub fn encode(env:&mut Env,p:i64,mask:&Mask,out:&mut [u8]){
++    assert_eq!(out.len(),SIZE);
++    out.fill(0);
++    obs::encode_v3(&env.core,p,&mut out[..1024]);
++    // Input semantics of this field in V4: known STARTING list, not the true current hidden deck.
++    out[896..976].fill(0);
++    for (i,c) in sorted_initial(env,p).iter().take(40).enumerate(){put(out,896+2*i,*c);}
++    // An opaque burn counts as entering the graveyard, but not as a known identity or type.
++    for (i,g) in env.core.p(1-p).graveyard.iter().rev().take(32).enumerate(){
++        if matches!(g.entry_cause,"overdraw"|"hand_full"){out[400+3*i..403+3*i].fill(0);}
++    }
++    // Rebuild choice slots (including current graveyard page) from view-safe references.
++    out[224..288].fill(0);
++    if let Some(r)=env.core.state.pending_choice.as_ref().filter(|r|r.player_index==p){
++        let page=if r.choice_kind==ChoiceKind::Graveyard {env.graveyard_page*GRAVEYARD_PAGE_SIZE} else {0};
++        for (i,o) in r.options.iter().skip(page).take(16).enumerate(){
++            let (slot,card)=option(env,p,o);let b=224+i*4;
++            out[b]=1;out[b+1]=slot;put(out,b+2,card);
++        }
++    }else{out[979]=0;}
++    let mut known:Vec<_>=env.core.public_hand[(1-p) as usize].cards().map(|id|index(Some(id))).collect();
++    known.sort_unstable();
++    for (i,c) in known.iter().take(9).enumerate(){put(out,KNOWN_HAND+2*i,*c);}
++    for (side,counts) in stats(env,p).iter().enumerate(){for (i,&n) in counts.iter().enumerate(){put(out,COUNTERS+48*side+2*i,n.min(65535) as u16);}}
++    for (i,h) in env.core.p(p).hand.iter().take(9).enumerate(){
++        let b=MODIFIERS+12*i;write_mods(&mut out[b..b+12],&h.stat_modifiers);
++        out[b+5]=u8c(h.cost_modifiers.iter().filter(|m|m.duration!="permanent").count() as i64);
++        out[b+6]=u8c(h.cost_modifiers.iter().filter(|m|m.duration=="permanent").count() as i64);
++        out[b+7]=u8c(h.temporary_keywords.len() as i64);out[b+8]=u8c(h.fused_material_ids.len() as i64);
++        out[b+9]=(h.fusion_used_turn==Some(env.core.turn())) as u8;
++        if out[b+5] != 0 {
++            let current = h.current_cost();
++            let active = env.core.state.active_player;
++            let end_durations = expire_duration_values(ModifierDuration::UntilEndOfTurn);
++            let after_end = h.cost_with_modifiers(h.cost_modifiers.iter().filter(|m| {
++                m.expires_for_player != Some(active) || !end_durations.contains(&m.duration)
++            }));
++            let permanent = h.cost_with_modifiers(h.cost_modifiers.iter().filter(|m| m.duration == "permanent"));
++            // Zero means unchanged. Otherwise store the projected cost plus one, saturating at 255.
++            // Only existing disclosed modifiers expire. No draws, new effects or spellboost are predicted.
++            for (slot, projected) in out[b+10..b+12].iter_mut().zip([after_end, permanent]) {
++                if projected != current { *slot = u8c(projected.saturating_add(1)); }
++            }
++        }
++    }
++    for (s,owner) in [p,1-p].into_iter().enumerate(){for (i,c) in env.core.p(owner).board.iter().take(5).enumerate(){
++        if let BoardCard::Unit(u)=c{let b=MODIFIERS+(9+s*5+i)*12;write_mods(&mut out[b..b+12],&u.stat_modifiers);out[b+7]=u8c(u.temporary_keywords.len() as i64);}
++    }}
++    for (i,r) in env.core.pov_events.iter().rev().filter(|r|visible(r,p)).take(EVENT_COUNT).enumerate(){
++        let b=EVENTS+12*i;
++        out[b]=match r.kind {"opening_card"=>28,"mulligan_draw"=>29,"leader_healed"=>30,"drain_healed"=>31,
++            "card_added_to_deck"=>32,"deck_replaced"=>33,"fusion_material_revealed"=>34,_=>EVENT_TYPES.iter().position(|&s|s==r.kind).map_or(0,|j|j as u8+1)};
++        out[b+1]=(r.seat!=p) as u8;out[b+2]=u8c(r.turn);out[b+3]=r.target_seat.map_or(0,|s|if s==p{1}else{2});
++        put(out,b+4,index(visible_card(r,p)));put(out,b+6,index(r.target_card_id));
++        out[b+8]=r.amount.map_or(0,u8c);out[b+9]=match r.target_zone{Some("leader")=>1,Some("board")=>2,_=>0};
++        out[b+10..b+12].copy_from_slice(&r.attack_slots);
++    }
++    // Canonical guaranteed counts. Unknown cards have no identity or order in this projection.
++    for (side,(owner,base,cap)) in [(p,2704,40),(1-p,2784,12)].into_iter().enumerate() {
++        let lower = &env.core.deck_knowledge.lower[p as usize][owner as usize];
++        let known:usize = lower.values().sum();
++        let size = env.core.p(owner).deck.len();
++        debug_assert!(known <= size);
++        put(out,2808+2*side,size.saturating_sub(known).min(u16::MAX as usize) as u16);
++        put(out,2812+2*side,known.min(u16::MAX as usize) as u16);
++        let cards=lower.iter().flat_map(|(&id,&n)| std::iter::repeat_n(index(Some(id)),n));
++        for (i,c) in cards.take(cap).enumerate() {put(out,base+2*i,c);}
++    }
++    if p==env.decision_player(){for (a,&enabled) in mask.iter().enumerate(){if enabled{let b=ACTIONS+a*8;out[b..b+8].copy_from_slice(&candidate(env,p,a));}}}
++}
++
++fn exact_modifiers(stats:&[StatModifier])->Vec<Value> {
++    stats.iter().map(|m|json!({"attack":m.attack_delta,"life":m.health_delta,"duration":m.duration,"expires_for":m.expires_for_player})).collect()
++}
++fn side_snapshot(env:&Env,viewer:i64,owner:i64)->Value {
++    let p=env.core.p(owner);
++    let me=owner==viewer;
++    let board:Vec<_>=p.board.iter().map(|cell|match cell{
++        BoardCard::Unit(u)=>json!({"card":u.definition.card_id,"kind":"follower","attack":u.attack,"hp":u.health,
++            "max_hp":u.max_health,"evolved":u.evolved,"super_evolved":u.super_evolved,"can_attack":u.can_attack,
++            "leader_attack":u.can_attack_leader(),"attacks":u.attacks_remaining,"barrier":u.barrier_charges,"keywords":u.effective_keywords(),
++            "stats":exact_modifiers(&u.stat_modifiers),"timed_keywords":u.temporary_keywords.iter().map(|m|(format!("{:?}",m.keyword),m.duration,m.expires_for_player)).collect::<Vec<_>>(),
++            "attack_restrictions":u.attack_restrictions.iter().map(|m|(format!("{:?}",m.restriction),m.duration,m.expires_for_player)).collect::<Vec<_>>(),
++            "effect_destroy_immunity":u.effect_destroy_immunity}),
++        BoardCard::Amulet(a)=>json!({"card":a.definition.card_id,"kind":"amulet","countdown":a.countdown,"clues":a.clue_count,
++            "sigils":a.earth_sigil_count,"activated_turn":a.activated_turn})
++    }).collect();
++    let hand:Vec<_>=if me {p.hand.iter().map(|h|json!({"card":h.card_id(),"cost":h.current_cost(),"attack":h.attack(),"life":h.life(),
++        "keywords":h.effective_keywords(),"stats":exact_modifiers(&h.stat_modifiers),
++        "cost_modifiers":h.cost_modifiers.iter().map(|m|(m.mode,m.amount,m.duration,m.expires_for_player)).collect::<Vec<_>>(),
++        "spellboost":h.spellboost_count,"fusion_used_turn":h.fusion_used_turn,
++        "own_current_recipe_materials":crate::recipe_observation::own_materials(p,h).iter().map(|c|c.card_id).collect::<Vec<_>>(),
++        "union_burst":h.union_burst_gauge(p.turns_started)})).collect()}else{vec![]};
++    let grave:Vec<_>=p.graveyard.iter().map(|g|if me || !matches!(g.entry_cause,"overdraw"|"hand_full"){Some(g.definition.card_id)}else{None}).collect();
++    let leader_mods:Vec<_>=p.leader_damage_modifiers.iter().map(|m|json!({"amount":m.amount,"duration":m.duration,"expires_for":m.expires_for_player,"mode":m.mode})).collect();
++    json!({"owner":owner,"class":p.class_id,"hp":p.health,"max_hp":p.max_health,"pp":p.mana,"max_pp":p.max_mana,
++        "ep":p.evolution_points,"sep":p.super_evolution_points,"extra_pp":p.extra_pp_available,
++        "shadows":p.shadows,"cooperation":p.cooperation,"turns_started":p.turns_started,
++        "cards_played_this_turn":p.cards_played_this_turn,"followers_evolved":p.followers_evolved_this_match,
++        "hand_count":p.hand.len(),"hand":hand,"deck_count":p.deck.len(),"graveyard":grave,"banished_count":p.banished.len(),
++        "board":board,"leader_damage_modifiers":leader_mods,"leader_barrier":p.leader_barrier_charges,
++        "emblems":p.emblems.iter().map(|e|json!({"source":e.source_card_id(),"countdown":e.countdown,"activation_counts":e.activation_counts,"turn_uses":e.once_per_turn_used})).collect::<Vec<_>>(),
++        "faiths":p.faiths.iter().map(|f|json!({"source":f.source_card_id(),"value":f.value,"mode_bonus":f.mode_selection_bonus})).collect::<Vec<_>>()})
++}
++pub fn encode_optional_memory(env: &mut Env, viewer: i64, mask: &Mask, out: &mut [u8]) {
++    let (base, memory) = out.split_at_mut(SIZE);
++    encode(env, viewer, mask, base);
++    if !memory.is_empty() {
++        let (deaths, leaders) = memory.split_at_mut(crate::public_deaths::SIZE - SIZE);
++        env.core.public_deaths.write(viewer as usize, deaths);
++        if !leaders.is_empty() {
++            let (leaders, recipes) = leaders.split_at_mut(2 * crate::leader_observation::SIDE_BYTES);
++            for (row, owner) in leaders.chunks_exact_mut(crate::leader_observation::SIDE_BYTES).zip([viewer, 1 - viewer]) {
++                crate::leader_observation::write_side(&env.core.p(owner).leader_damage_modifiers, viewer, row);
++            }
++            if !recipes.is_empty() {
++                crate::recipe_observation::write(env.core.p(viewer), recipes);
++            }
++        }
++    }
++}
++
++pub fn audit(env:&mut Env,p:i64,mask:&Mask)->Value{
++    let mut packed=vec![0;SIZE];encode(env,p,mask,&mut packed);
++    let mut entries=[BTreeMap::new(),BTreeMap::new()];
++    for r in env.core.state.follower_entries.iter(){*entries[(r.owner!=p) as usize].entry(r.definition.card_id).or_insert(0u32)+=1;}
++    let legal:Vec<_>=mask.iter().enumerate().filter(|(_,v)|**v && env.decision_player()==p).map(|(a,_)|{
++        let b=ACTIONS+8*a;json!({"action":a,"features":&packed[b..b+8]})
++    }).collect();
++    let events:Vec<_>=env.core.pov_events.iter().filter(|r|visible(r,p)).map(|r|event_json(r,p)).collect();
++    let known:Vec<_>=env.core.public_hand[(1-p) as usize].cards().collect();
++    let pending=env.core.state.pending_choice.as_ref().filter(|r|r.player_index==p).map(|r|json!({
++        "kind":format!("{:?}",r.choice_kind),"target_count":r.target_count,"duplicates":r.allow_duplicate_targets,
++        "options":r.options.iter().enumerate().map(|(i,o)|json!({"ordinal":i,"ref":option(env,p,o),"selected":r.selected_options.iter().any(|sel|sel.option_id==o.option_id)})).collect::<Vec<_>>(),
++        "page":env.graveyard_page}));
++    json!({"observer":p,"turn":env.core.turn(),"first_player":env.core.state.first_player,"active_player":env.core.state.active_player,"pending":pending,
++           "initial_list_known":env.core.initial_list_known[p as usize],
++           "public_deaths":[env.core.public_deaths.describe(p as usize,p as usize),env.core.public_deaths.describe(p as usize,(1-p) as usize)],
++           "deck_knowledge":[env.core.deck_knowledge.describe(p,p,env.core.p(p).deck.len()),
++                             env.core.deck_knowledge.describe(p,1-p,env.core.p(1-p).deck.len())],
++           "self":side_snapshot(env,p,p),"opponent":side_snapshot(env,p,1-p),
++           "known_enemy_hand":known,"own_initial_card_indices":sorted_initial(env,p),
++           "entry_counts_by_public_card":entries,"entry_queries":stats(env,p),"observed_events":events,
++           "legal":legal,"recording_enabled":env.core.track_pov})
++}
+diff --git a/src/leader_observation.rs b/src/leader_observation.rs
+new file mode 100644
+index 0000000..3e727be
+--- /dev/null
++++ b/src/leader_observation.rs
+@@ -0,0 +1,39 @@
++//! Player-visible leader damage modifiers, grouped by the event that expires them.
++//! Game resolution applies the summed additive modifiers, followed by positive-damage
++//! replacement. Multiple replacements with the same expiry are equivalent for this rule.
++use crate::state::LeaderDamageModifier;
++
++pub const SIDE_BYTES: usize = 16;
++pub const SIZE: usize = crate::public_deaths::SIZE + 2 * SIDE_BYTES;
++
++pub fn write_side(modifiers: &[LeaderDamageModifier], viewer: i64, out: &mut [u8]) {
++    assert_eq!(out.len(), SIDE_BYTES);
++    out.fill(0);
++    let mut additive = [0_i128; 5];
++    let mut immunity = [false; 5];
++    for modifier in modifiers {
++        let bucket = match (&*modifier.duration, modifier.expires_for_player) {
++            ("permanent", None) => 0,
++            ("until_end_of_turn" | "until_end_of_controller_turn" | "until_end_of_opponent_turn", Some(seat @ 0..=1)) => {
++                1 + usize::from(seat != viewer)
++            }
++            ("until_start_of_next_turn" | "until_start_of_controller_next_turn", Some(seat @ 0..=1)) => {
++                3 + usize::from(seat != viewer)
++            }
++            // A source-bound effect changes with its source and cannot be described by a turn boundary.
++            _ => { out[0] |= 1; continue; }
++        };
++        match &*modifier.mode {
++            "additive" => additive[bucket] += i128::from(modifier.amount),
++            "set_zero_if_positive" => immunity[bucket] = true,
++            _ => out[0] |= 1,
++        }
++    }
++    for bucket in 0..5 {
++        let value = additive[bucket].clamp(i128::from(i16::MIN), i128::from(i16::MAX));
++        if value != additive[bucket] { out[0] |= 2; }
++        let start = 1 + 3 * bucket;
++        out[start..start+2].copy_from_slice(&(value as i16).to_le_bytes());
++        out[start+2] = u8::from(immunity[bucket]);
++    }
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index 5104e0a..10279d0 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -14,6 +14,12 @@ pub mod engine;
+ pub mod fingerprint;
+ pub mod env;
+ pub mod obs;
++pub mod knowledge;
++pub mod deck_knowledge;
++pub mod hand_knowledge;
++pub mod public_deaths;
++pub mod leader_observation;
++pub mod recipe_observation;
+ pub mod batch;
+ pub mod search;
+ pub mod talloc;
+diff --git a/src/obs.rs b/src/obs.rs
+index 8fea90a..e7db3b1 100644
+--- a/src/obs.rs
++++ b/src/obs.rs
+@@ -322,10 +322,17 @@ fn encode_hand_slots(hand: &[HandCard], out: &mut [u8], turns_started: i64) {
+ fn encode_sorted_deck_bag(deck: &[DeckEntry], out: &mut [u8]) {
+     let mut ids: [u16; V3_DECK_SLOTS] = [0; V3_DECK_SLOTS];
+     let n = deck.len().min(V3_DECK_SLOTS);
+-    for (i, d) in deck.iter().take(n).enumerate() {
+-        ids[i] = (d.card.index + 1).min(u16::MAX as u32) as u16;
++    if deck.len() > V3_DECK_SLOTS {
++        // Canonicalize the entire multiset before projecting to the legacy width.
++        let mut all: Vec<u16> = deck.iter().map(|d| (d.card.index + 1) as u16).collect();
++        all.sort_unstable();
++        ids.copy_from_slice(&all[..n]);
++    } else {
++        for (i, d) in deck.iter().enumerate() {
++            ids[i] = (d.card.index + 1) as u16;
++        }
++        ids[..n].sort_unstable();
+     }
+-    ids[..n].sort_unstable();
+     for (i, &v) in ids[..n].iter().enumerate() {
+         let b = i * 2;
+         out[b] = (v & 0xff) as u8;
+diff --git a/src/public_deaths.rs b/src/public_deaths.rs
+new file mode 100644
+index 0000000..a05f9c9
+--- /dev/null
++++ b/src/public_deaths.rs
+@@ -0,0 +1,64 @@
++//! Observer-derived counts of destroyed followers. Card identities come from the
++//! same disclosures used by the view journal. An imported position has an unknown prefix.
++use std::collections::BTreeMap;
++
++use crate::bundle::bundle;
++use crate::engine::RecordedEvent;
++use serde_json::{json, Value};
++
++pub const SLOTS: usize = 16;
++pub const SIDE_BYTES: usize = 6 + 4 * SLOTS;
++pub const SIZE: usize = crate::knowledge::SIZE + 2 * SIDE_BYTES;
++
++#[derive(Clone, Default)]
++pub struct PublicDeaths {
++    from_opening: bool,
++    counts: [[BTreeMap<i64, u32>; 2]; 2],
++    unidentified: [[u32; 2]; 2],
++}
++
++impl PublicDeaths {
++    pub fn start(from_opening: bool) -> Self {
++        Self { from_opening, ..Self::default() }
++    }
++
++    pub fn observe(&mut self, event: &RecordedEvent) {
++        if event.kind != "follower_destroyed" { return; }
++        let owner = event.seat as usize;
++        for viewer in 0..2 {
++            let card = event.card_id.filter(|_| event.card_public || viewer == owner);
++            if let Some(card) = card {
++                *self.counts[viewer][owner].entry(card).or_default() += 1;
++            } else {
++                self.unidentified[viewer][owner] += 1;
++            }
++        }
++    }
++
++    pub fn describe(&self, viewer: usize, owner: usize) -> Value {
++        json!({"from_opening": self.from_opening,
++               "unidentified": self.unidentified[viewer][owner],
++               "counts": self.counts[viewer][owner]})
++    }
++
++    pub fn write(&self, viewer: usize, output: &mut [u8]) {
++        assert_eq!(output.len(), 2 * SIDE_BYTES);
++        output.fill(0);
++        for (side, owner) in [viewer, 1-viewer].into_iter().enumerate() {
++            let row = &mut output[side*SIDE_BYTES..(side+1)*SIDE_BYTES];
++            let counts = &self.counts[viewer][owner];
++            row[0] = u8::from(self.from_opening);
++            row[2..4].copy_from_slice(&(self.unidentified[viewer][owner].min(u16::MAX as u32) as u16).to_le_bytes());
++            let omitted = counts.len().saturating_sub(SLOTS).min(u16::MAX as usize) as u16;
++            row[4..6].copy_from_slice(&omitted.to_le_bytes());
++            // Canonical card-id order. Omitted identities and saturated counts are explicit.
++            for (slot, (&card, &count)) in counts.iter().take(SLOTS).enumerate() {
++                let code = bundle().card(card).map_or(0, |c| (c.index + 1) as u16);
++                if count > u16::MAX as u32 || code == 0 { row[1] = 1; }
++                let off = 6 + 4*slot;
++                row[off..off+2].copy_from_slice(&code.to_le_bytes());
++                row[off+2..off+4].copy_from_slice(&(count.min(u16::MAX as u32) as u16).to_le_bytes());
++            }
++        }
++    }
++}
+diff --git a/src/py.rs b/src/py.rs
+index 8e86ae1..0031471 100644
+--- a/src/py.rs
++++ b/src/py.rs
+@@ -12,6 +12,17 @@ use crate::engine::EngineError;
+ use crate::env::{self, Env, ACTION_SIZE};
+ use crate::fingerprint::Fp;
+ 
++fn observation_width(version: u8) -> PyResult<usize> {
++    match version {
++        3 => Ok(OBS_V3_SIZE),
++        4 => Ok(crate::knowledge::SIZE),
++        5 => Ok(crate::public_deaths::SIZE),
++        6 => Ok(crate::leader_observation::SIZE),
++        7 => Ok(crate::recipe_observation::SIZE),
++        _ => Err(PyValueError::new_err("supported observation versions are 3 through 7")),
++    }
++}
++
+ fn to_py(e: EngineError) -> PyErr {
+     match e {
+         EngineError::Illegal(s) => PyValueError::new_err(format!("IllegalCommand: {s}")),
+@@ -125,6 +136,68 @@ impl Game {
+         self.env.core.ensure_fixes
+     }
+ 
++    /// Enable before reset for a full match history. Live scenarios begin at the imported position.
++    fn set_pov_recording(&mut self, enabled:bool) {
++        if enabled && !self.env.core.track_pov { self.env.core.start_deck_knowledge(false); }
++        self.env.core.track_pov=enabled;
++        if !enabled {
++            self.env.core.pov_events.clear();
++            self.env.core.public_deaths = Default::default();
++        }
++    }
++
++    #[pyo3(signature = (perspective=None))]
++    fn observation_v4<'py>(&mut self,py:Python<'py>,perspective:Option<i64>)->PyResult<Bound<'py,PyBytes>>{
++        let p=perspective.unwrap_or(self.env.decision_player());
++        if !(0..=1).contains(&p) || !self.env.core.track_pov {return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));}
++        let mask=self.env.action_mask().map_err(to_py)?;
++        let mut out=vec![0;crate::knowledge::SIZE];
++        crate::knowledge::encode(&mut self.env,p,&mask,&mut out);
++        Ok(PyBytes::new(py,&out))
++    }
++
++    #[pyo3(signature = (perspective=None))]
++    fn observation_v5<'py>(&mut self, py: Python<'py>, perspective: Option<i64>) -> PyResult<Bound<'py,PyBytes>> {
++        let p = perspective.unwrap_or(self.env.decision_player());
++        if !(0..=1).contains(&p) || !self.env.core.track_pov {
++            return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));
++        }
++        let mask = self.env.action_mask().map_err(to_py)?;
++        let mut out = vec![0; crate::public_deaths::SIZE];
++        crate::knowledge::encode_optional_memory(&mut self.env, p, &mask, &mut out);
++        Ok(PyBytes::new(py, &out))
++    }
++
++    #[pyo3(signature = (perspective=None))]
++    fn observation_v6<'py>(&mut self, py: Python<'py>, perspective: Option<i64>) -> PyResult<Bound<'py,PyBytes>> {
++        let p = perspective.unwrap_or(self.env.decision_player());
++        if !(0..=1).contains(&p) || !self.env.core.track_pov {
++            return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));
++        }
++        let mask = self.env.action_mask().map_err(to_py)?;
++        let mut out = vec![0; crate::leader_observation::SIZE];
++        crate::knowledge::encode_optional_memory(&mut self.env, p, &mask, &mut out);
++        Ok(PyBytes::new(py, &out))
++    }
++
++    #[pyo3(signature = (perspective=None))]
++    fn observation_v7<'py>(&mut self, py: Python<'py>, perspective: Option<i64>) -> PyResult<Bound<'py,PyBytes>> {
++        let p = perspective.unwrap_or(self.env.decision_player());
++        if !(0..=1).contains(&p) || !self.env.core.track_pov {
++            return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));
++        }
++        let mask = self.env.action_mask().map_err(to_py)?;
++        let mut out = vec![0; crate::recipe_observation::SIZE];
++        crate::knowledge::encode_optional_memory(&mut self.env, p, &mask, &mut out);
++        Ok(PyBytes::new(py,&out))
++    }
++
++    fn player_information(&mut self,perspective:i64)->PyResult<String>{
++        if !(0..=1).contains(&perspective) || !self.env.core.track_pov {return Err(PyValueError::new_err("enable POV recording and use seat 0 or 1"));}
++        let mask=self.env.action_mask().map_err(to_py)?;
++        Ok(crate::knowledge::audit(&mut self.env,perspective,&mask).to_string())
++    }
++
+     /// Enable or disable structured event recording on this Game (off by default).
+     fn set_record_events(&mut self, enabled: bool) {
+         self.env.core.record_events = enabled;
+@@ -249,7 +322,7 @@ impl BatchEnv {
+     /// Reset slice `[start..end)` into caller buffers with obs_v3 (1024 B),
+     /// oracle_obs (256 B), mask (112 B), and decision_player (1 B).
+     #[allow(clippy::too_many_arguments)]
+-    #[pyo3(signature = (obs_v3, oracle, mask, decision_player, start=0, end=None, anti_loop=true))]
++    #[pyo3(signature = (obs_v3, oracle, mask, decision_player, start=0, end=None, anti_loop=true, *, observation_version=3))]
+     fn reset_rl_into(
+         &self,
+         py: Python<'_>,
+@@ -260,7 +333,9 @@ impl BatchEnv {
+         start: usize,
+         end: Option<usize>,
+         anti_loop: bool,
++        observation_version: u8,
+     ) -> PyResult<()> {
++        let width = observation_width(observation_version)?;
+         let end = end.unwrap_or(self.pool.n);
+         if start > end || end > self.pool.n {
+             return Err(PyValueError::new_err("invalid slice [start..end)"));
+@@ -270,7 +345,7 @@ impl BatchEnv {
+         let or = oracle.as_slice_mut()?;
+         let m = mask.as_slice_mut()?;
+         let p = decision_player.as_slice_mut()?;
+-        check_len::<u8>("obs_v3", o.len(), n * OBS_V3_SIZE)?;
++        check_len::<u8>("obs_v3", o.len(), n * width)?;
+         check_len::<u8>("oracle", or.len(), n * ORACLE_OBS_SIZE)?;
+         check_len::<u8>("mask", m.len(), n * ACTION_SIZE)?;
+         check_len::<u8>("decision_player", p.len(), n)?;
+@@ -282,7 +357,7 @@ impl BatchEnv {
+             done: 0,
+             dp: p.as_mut_ptr() as usize,
+             acts: 0,
+-            obs_stride: OBS_V3_SIZE,
++            obs_stride: width,
+             start,
+             end,
+             anti_loop,
+@@ -347,7 +422,7 @@ impl BatchEnv {
+     /// High-throughput RL step over slice `[start..end)`: writes obs_v3 (1024 B),
+     /// oracle_obs (256 B), anti-loop mask (112 B), reward, done, and decision_player.
+     #[allow(clippy::too_many_arguments)]
+-    #[pyo3(signature = (actions, obs_v3, oracle, mask, reward, done, decision_player, start=0, end=None, anti_loop=true))]
++    #[pyo3(signature = (actions, obs_v3, oracle, mask, reward, done, decision_player, start=0, end=None, anti_loop=true, *, observation_version=3))]
+     fn step_rl_into(
+         &self,
+         py: Python<'_>,
+@@ -361,7 +436,9 @@ impl BatchEnv {
+         start: usize,
+         end: Option<usize>,
+         anti_loop: bool,
++        observation_version: u8,
+     ) -> PyResult<()> {
++        let width = observation_width(observation_version)?;
+         let end = end.unwrap_or(self.pool.n);
+         if start > end || end > self.pool.n {
+             return Err(PyValueError::new_err("invalid slice [start..end)"));
+@@ -375,7 +452,7 @@ impl BatchEnv {
+         let d = done.as_slice_mut()?;
+         let p = decision_player.as_slice_mut()?;
+         check_len::<i64>("actions", a.len(), n)?;
+-        check_len::<u8>("obs_v3", o.len(), n * OBS_V3_SIZE)?;
++        check_len::<u8>("obs_v3", o.len(), n * width)?;
+         check_len::<u8>("oracle", or.len(), n * ORACLE_OBS_SIZE)?;
+         check_len::<u8>("mask", m.len(), n * ACTION_SIZE)?;
+         check_len::<f32>("reward", r.len(), n)?;
+@@ -389,7 +466,7 @@ impl BatchEnv {
+             done: d.as_mut_ptr() as usize,
+             dp: p.as_mut_ptr() as usize,
+             acts: a.as_ptr() as usize,
+-            obs_stride: OBS_V3_SIZE,
++            obs_stride: width,
+             start,
+             end,
+             anti_loop,
+@@ -472,6 +549,10 @@ fn swb_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+     m.add_class::<BatchEnv>()?;
+     m.add("OBS_SIZE", OBS_SIZE)?;
+     m.add("OBS_V3_SIZE", OBS_V3_SIZE)?;
++    m.add("OBS_V4_SIZE",crate::knowledge::SIZE)?;
++    m.add("OBS_V5_SIZE",crate::public_deaths::SIZE)?;
++    m.add("OBS_V6_SIZE",crate::leader_observation::SIZE)?;
++    m.add("OBS_V7_SIZE",crate::recipe_observation::SIZE)?;
+     m.add("ORACLE_OBS_SIZE", ORACLE_OBS_SIZE)?;
+     m.add("OBS_VERSION", obs::OBS_VERSION)?;
+     m.add("OBS_V3_VERSION", obs::OBS_V3_VERSION)?;
+diff --git a/src/recipe_observation.rs b/src/recipe_observation.rs
+new file mode 100644
+index 0000000..af0914e
+--- /dev/null
++++ b/src/recipe_observation.rs
+@@ -0,0 +1,44 @@
++//! The viewer's personally submitted materials on the current form of each own hand card.
++use crate::bundle::{bundle, Card};
++use crate::state::{HandCard, PlayerState};
++use std::collections::BTreeSet;
++
++pub const SLOT_BYTES: usize = 8;
++pub const SIZE: usize = crate::leader_observation::SIZE + 9 * SLOT_BYTES;
++
++/// Copies and returned cards have fresh entity ids. Their inherited material provenance may
++/// be private to someone else, so only direct, personally witnessed submissions are reported.
++pub fn own_materials(player: &PlayerState, hand: &HandCard) -> Vec<Card> {
++    if hand.fused_material_ids.is_empty() || bundle().fusion_for(hand.card_id()).is_none() {
++        return Vec::new();
++    }
++    let mut items: Vec<_> = player.fusion_materials.iter().rev()
++        .filter(|m| m.fused_into_entity_id == hand.entity_id && hand.fused_material_ids.contains(&m.entity_id))
++        .take_while(|m| !m.completed_recipe)
++        .map(|m| m.definition).collect();
++    items.reverse();
++    items
++}
++
++pub fn write(player: &PlayerState, out: &mut [u8]) {
++    assert_eq!(out.len(), 9 * SLOT_BYTES);
++    out.fill(0);
++    for (hand, row) in player.hand.iter().zip(out.chunks_exact_mut(SLOT_BYTES)) {
++        let materials = own_materials(player, hand);
++        if materials.is_empty() { continue; }
++        let ids: BTreeSet<_> = materials.iter().map(|c| c.card_id).collect();
++        let filter = &bundle().fusion_for(hand.card_id()).unwrap().material_filter;
++        let names: BTreeSet<_> = filter.card_id.iter().chain(&filter.card_ids).copied().collect();
++        let mut seen = 0u16;
++        for (i, id) in names.iter().enumerate() {
++            if ids.contains(id) { seen |= 1 << i.min(15); }
++        }
++        let cost: i64 = materials.iter().map(|c| c.cost).sum();
++        let summary = [materials.len().min(u16::MAX as usize) as u16,
++                       cost.clamp(0, u16::MAX as i64) as u16,
++                       ids.len().min(u16::MAX as usize) as u16, seen];
++        for (field, value) in row.chunks_exact_mut(2).zip(summary) {
++            field.copy_from_slice(&value.to_le_bytes());
++        }
++    }
++}
+diff --git a/src/search/live.rs b/src/search/live.rs
+index 12acc1a..b291c5a 100644
+--- a/src/search/live.rs
++++ b/src/search/live.rs
+@@ -256,11 +256,14 @@ fn make_unit(env: &mut Env, u: &LiveUnit) -> Result<BoardCard, String> {
+         unit.permanent_keywords &= !rt.bit();
+         unit.removed_keywords |= rt.bit();
+     }
+-    unit.barrier_charges = match u.barrier {
+-        Some(b) => b,
+-        None if unit.has_rt(Rt::Barrier) => 1,
+-        None => 0,
+-    };
++    if let Some(charges) = u.barrier {
++        if charges > 0 && !unit.has_rt(Rt::Barrier) {
++            unit.add_keyword(Rt::Barrier, "permanent", None);
++        } else if charges <= 0 && unit.has_rt(Rt::Barrier) {
++            unit.consume_barrier();
++        }
++    }
++    unit.barrier_charges = i64::from(unit.has_rt(Rt::Barrier));
+     unit.ambush_active = u.ambush.unwrap_or_else(|| unit.has_rt(Rt::Ambush) && !u.attacked);
+     unit.summoned_this_turn = u.summoned_this_turn;
+     let storm = unit.has_rt(Rt::Storm);
+@@ -368,6 +371,10 @@ fn apply_side(env: &mut Env, pi: i64, s: &LiveSide, viewer: bool, turn: i64) ->
+         v.extend(std::iter::repeat(filler).take(s.hand_hidden + s.deck_count));
+         v
+     };
++    let lower = &mut env.core.public_hand[pi as usize];
++    *lower = Default::default();
++    for c in hand.iter().filter(|c| c.public_known) { lower.add(c.card_id()); }
++    env.core.initial_list_known[pi as usize] = viewer && !s.deck_list.is_empty();
+     env.core.deck_lists[pi as usize] = list.into();
+     env.core.player_classes[pi as usize] = s.class_id;
+     for c in &played {
+@@ -557,7 +564,9 @@ pub fn view(env: &Env, viewer: i64, seed: u64) -> LiveSpec {
+             hand_hidden: if me { 0 } else { hidden_count },
+             deck: if me { deck } else { vec![] },
+             deck_count: p.deck.len(),
+-            deck_list: if me { env.core.deck_lists[pi as usize].iter().map(|c| c.card_id).collect() } else { vec![] },
++            deck_list: if me && env.core.initial_list_known[pi as usize] {
++                env.core.deck_lists[pi as usize].iter().map(|c| c.card_id).collect()
++            } else { vec![] },
+             revealed: if me { vec![] } else { expand(&revealed(env, pi)) },
+             graveyard: p.graveyard.iter().map(|g| g.definition.card_id).collect(),
+             played: p.played_cards.iter().map(|c| c.card_id).collect(),
+diff --git a/src/search/scenario.rs b/src/search/scenario.rs
+index b1f4519..40d608c 100644
+--- a/src/search/scenario.rs
++++ b/src/search/scenario.rs
+@@ -98,6 +98,7 @@ fn card(id: i64) -> Result<Card, String> {
+ }
+ 
+ fn apply_side(env: &mut Env, pi: i64, s: &SideSpec) -> Result<(), String> {
++    env.core.initial_list_known[pi as usize] = false;
+     let body = vanilla_for(s.class_id)?;
+     let hand: Vec<Card> = s.hand.iter().map(|&i| card(i)).collect::<Result<_, _>>()?;
+     let deck: Vec<Card> = if s.deck.is_empty() { filler_deck(s.class_id)?[..20].to_vec() } else { s.deck.iter().map(|&i| card(i)).collect::<Result<_, _>>()? };
+@@ -141,6 +142,7 @@ fn apply_side(env: &mut Env, pi: i64, s: &SideSpec) -> Result<(), String> {
+         }
+         new_board.push(BoardCard::Unit(unit));
+     }
++    env.core.public_hand[pi as usize] = Default::default();
+     let p = env.core.pm(pi);
+     p.hand = new_hand;
+     p.hand_entity_ids = p.hand.iter().map(|c| c.entity_id).collect();
+diff --git a/src/state.rs b/src/state.rs
+index 8939d88..b6c7bc3 100644
+--- a/src/state.rs
++++ b/src/state.rs
+@@ -128,6 +128,9 @@ pub struct FusionMaterial {
+     pub owner: i64,
+     pub consumed_sequence: i64,
+     pub fused_into_entity_id: i64,
++    /// This last material completed a transformation. Older materials remain
++    /// available for provenance but belong to the card's previous recipe.
++    pub completed_recipe: bool,
+     pub origin: CardOrigin,
+     pub source_origin: Option<CardOrigin>,
+     pub inherited_material_ids: Vec<i64>,
+@@ -346,7 +349,7 @@ pub struct GrantedTurnEndAbility {
+     pub operations: Ops,
+ }
+ 
+-pub fn apply_cost_modifiers(base: i64, mods: &[CostModifier]) -> i64 {
++pub fn apply_cost_modifiers<'a>(base: i64, mods: impl IntoIterator<Item = &'a CostModifier>) -> i64 {
+     let mut cost = base;
+     for m in mods {
+         match &*m.mode {
+@@ -483,11 +486,14 @@ impl HandCard {
+             public_known: false,
+         }
+     }
+-    pub fn current_cost(&self) -> i64 {
+-        let cost = apply_cost_modifiers(self.definition.cost, &self.cost_modifiers)
++    pub fn cost_with_modifiers<'a>(&self, mods: impl IntoIterator<Item = &'a CostModifier>) -> i64 {
++        let cost = apply_cost_modifiers(self.definition.cost, mods)
+             - self.spellboost_count * self.spellboost_cost_reduction;
+         cost.max(0)
+     }
++    pub fn current_cost(&self) -> i64 {
++        self.cost_with_modifiers(&self.cost_modifiers)
++    }
+     pub fn cost(&self) -> i64 {
+         self.current_cost()
+     }
+@@ -827,7 +833,7 @@ impl Unit {
+             self.temporary_keywords.push(KeywordModifier { keyword: canonical, duration, expires_for_player });
+         }
+         match canonical {
+-            Rt::Barrier => self.barrier_charges += 1,
++            Rt::Barrier => self.barrier_charges = 1,
+             Rt::Ambush => self.ambush_active = true,
+             Rt::Storm if self.attacks_remaining > 0 => {
+                 self.can_attack = true;
+@@ -844,11 +850,21 @@ impl Unit {
+         }
+     }
+ 
++    fn clear_keyword_grants(&mut self, canonical: Rt) {
++        self.permanent_keywords &= !canonical.bit();
++        self.temporary_keywords.retain(|m| m.keyword != canonical);
++        self.removed_keywords |= canonical.bit();
++        self.restore_removed_keywords &= !canonical.bit();
++    }
++
++    pub fn consume_barrier(&mut self) {
++        self.clear_keyword_grants(Rt::Barrier);
++        self.barrier_charges = 0;
++    }
++
+     pub fn remove_keyword(&mut self, canonical: Rt, duration: &'static str, expires_for_player: Option<i64>) {
+         if duration == "permanent" {
+-            self.permanent_keywords &= !canonical.bit();
+-            self.temporary_keywords.retain(|m| m.keyword != canonical);
+-            self.removed_keywords |= canonical.bit();
++            self.clear_keyword_grants(canonical);
+         } else {
+             let e = expires_for_player.expect("Temporary keyword removal requires expires_for_player");
+             let rb = canonical == Rt::Barrier && self.barrier_charges > 0;
+@@ -866,10 +882,7 @@ impl Unit {
+ 
+     pub fn expire_keywords(&mut self, duration: &'static str, player_index: i64) {
+         let matches_kw = |m: &KeywordModifier| &*m.duration == duration && m.expires_for_player == Some(player_index);
+-        let expired_barriers =
+-            self.temporary_keywords.iter().filter(|m| matches_kw(m) && m.keyword == Rt::Barrier).count() as i64;
+         self.temporary_keywords.retain(|m| !matches_kw(m));
+-        self.barrier_charges = (self.barrier_charges - expired_barriers).max(0);
+         let matches_rm = |m: &KeywordRemovalModifier| &*m.duration == duration && m.expires_for_player == player_index;
+         let expired: Vec<KeywordRemovalModifier> =
+             self.temporary_keyword_removals.iter().filter(|m| matches_rm(m)).cloned().collect();
+@@ -879,18 +892,13 @@ impl Unit {
+         self.removed_keywords |= lapsed;
+         self.restore_removed_keywords &= !lapsed;
+         self.synchronize_keyword_state();
+-        if self.has_rt(Rt::Barrier) && expired.iter().any(|m| m.restore_barrier_charge) {
+-            self.barrier_charges += 1;
+-        }
+         if self.has_rt(Rt::Ambush) && expired.iter().any(|m| m.restore_ambush) {
+             self.ambush_active = true;
+         }
+     }
+ 
+     pub fn synchronize_keyword_state(&mut self) {
+-        if !self.has_rt(Rt::Barrier) {
+-            self.barrier_charges = 0;
+-        }
++        self.barrier_charges = i64::from(self.has_rt(Rt::Barrier));
+         if !self.has_rt(Rt::Ambush) {
+             self.ambush_active = false;
+         }
+diff --git a/tests/barrier_ruling.rs b/tests/barrier_ruling.rs
+new file mode 100644
+index 0000000..a13b927
+--- /dev/null
++++ b/tests/barrier_ruling.rs
+@@ -0,0 +1,58 @@
++use swb_core::bundle::load_bundle;
++use swb_core::kw::Rt;
++use swb_core::state::{CardOrigin, Unit};
++
++fn unit(id: i64) -> Unit {
++    let bundle = load_bundle(concat!(env!("CARGO_MANIFEST_DIR"), "/data/bundle.json")).unwrap();
++    Unit::summon(bundle.card(id).unwrap(), 1, CardOrigin::Deck, None)
++}
++
++fn check(unit: &Unit, present: bool) {
++    assert_eq!(unit.barrier_charges, i64::from(present));
++    assert_eq!(unit.has_rt(Rt::Barrier), present);
++}
++
++#[test]
++fn overlapping_timed_grants_stop_at_last_expiry() {
++    let mut u = unit(90001110);
++    u.add_keyword(Rt::Barrier, "until_end_of_turn", Some(0));
++    u.add_keyword(Rt::Barrier, "until_end_of_turn", Some(1));
++    check(&u, true);
++    u.expire_keywords("until_end_of_turn", 0);
++    check(&u, true);
++    u.expire_keywords("until_end_of_turn", 1);
++    check(&u, false);
++}
++
++#[test]
++fn consumption_removes_printed_and_granted_barrier_until_a_fresh_grant() {
++    let mut u = unit(10403120);
++    check(&u, true);
++    u.add_keyword(Rt::Barrier, "permanent", None);
++    u.add_keyword(Rt::Barrier, "until_end_of_turn", Some(0));
++    u.consume_barrier();
++    check(&u, false);
++    u.expire_keywords("until_end_of_turn", 0);
++    check(&u, false);
++    u.add_keyword(Rt::Barrier, "until_end_of_turn", Some(0));
++    check(&u, true);
++    u.expire_keywords("until_end_of_turn", 0);
++    check(&u, false);
++    u.add_keyword(Rt::Barrier, "permanent", None);
++    check(&u, true);
++}
++
++#[test]
++fn multiple_suppressions_restore_an_unspent_printed_barrier_only_at_last_expiry() {
++    let mut u = unit(10403120);
++    u.remove_keyword(Rt::Barrier, "until_end_of_turn", Some(0));
++    u.remove_keyword(Rt::Barrier, "until_end_of_turn", Some(1));
++    check(&u, false);
++    u.expire_keywords("until_end_of_turn", 0);
++    check(&u, false);
++    u.expire_keywords("until_end_of_turn", 1);
++    check(&u, true);
++    u.add_keyword(Rt::Barrier, "until_end_of_turn", Some(0));
++    u.expire_keywords("until_end_of_turn", 0);
++    check(&u, true);
++}
+diff --git a/tests/fusion_visibility.rs b/tests/fusion_visibility.rs
+index 5936981..8fb76d8 100644
+--- a/tests/fusion_visibility.rs
++++ b/tests/fusion_visibility.rs
+@@ -127,3 +127,29 @@ fn artifact_fusion_shows_result_and_materials() {
+         assert_eq!(wp.fusion_materials[0].definition.card_id, PAST_CORE, "artifact materials stay public");
+     }
+ }
++
++#[test]
++fn artifact_transforms_keep_provenance_and_start_new_recipes() {
++    let mut env = env();
++    let source = to_hand(&mut env, FUTURE_CORE, CardOrigin::Token);
++    let gear = to_hand(&mut env, PAST_CORE, CardOrigin::Token);
++    let analytic = to_hand(&mut env, 90071130, CardOrigin::Token);
++    let beta = to_hand(&mut env, 90073120, CardOrigin::Token);
++    let gamma = to_hand(&mut env, 90073130, CardOrigin::Token);
++    let definition = |e: &Env| e.core.p(0).hand.iter().find(|h| h.entity_id == source).unwrap().card_id();
++
++    fuse(&mut env, source, &[gear]);
++    assert_eq!(definition(&env), ATTACK_ARTIFACT);
++    fuse(&mut env, source, &[analytic]);
++    assert_eq!(definition(&env), 90073110);
++    fuse(&mut env, source, &[beta]);
++    assert_eq!(definition(&env), 90073110);
++    env.core.end_turn();
++    env.core.end_turn();
++    fuse(&mut env, source, &[gamma]);
++    assert_eq!(definition(&env), 90074110);
++    let h = env.core.p(0).hand.iter().find(|h| h.entity_id == source).unwrap();
++    assert_eq!(h.fused_material_ids, [gear, analytic, beta, gamma]);
++    let receipts = env.core.fusion_material_records(0, &h.fused_material_ids);
++    assert_eq!(receipts.iter().map(|m| m.completed_recipe).collect::<Vec<_>>(), [true, true, false, true]);
++}
+diff --git a/tests/hand_cost_horizon.rs b/tests/hand_cost_horizon.rs
+new file mode 100644
+index 0000000..ef57821
+--- /dev/null
++++ b/tests/hand_cost_horizon.rs
+@@ -0,0 +1,41 @@
++use serde_json::json;
++use swb_core::{bundle::load_bundle, knowledge, search::live, state::CostModifier};
++
++fn project(mods: &[(&'static str,i64,&'static str,Option<i64>)], boost: i64) -> (i64, [u8;2], [u8;2]) {
++    load_bundle(concat!(env!("CARGO_MANIFEST_DIR"),"/data/bundle.json")).unwrap();
++    let spec=serde_json::from_value(json!({"seed":41,"turn":13,"me":{"class_id":3,"turns_started":7,
++        "hand":[10032120],"deck":[10002120]},"opp":{"class_id":2,"turns_started":6,"deck_count":4}})).unwrap();
++    let mut env=live::build(&spec).unwrap();
++    let h=&mut env.core.pm(0).hand[0];
++    h.spellboost_count=boost;
++    for (index,&(mode,amount,duration,expires)) in mods.iter().enumerate() {
++        h.cost_modifiers.push(CostModifier {modifier_id:index as i64+1,mode,amount,duration,expires_for_player:expires});
++    }
++    let cost=h.current_cost();let mask=env.action_mask().unwrap();
++    let mut enc=vec![0;knowledge::SIZE];
++    knowledge::encode(&mut env,0,&mask,&mut enc);let self_bytes=[enc[1162],enc[1163]];
++    knowledge::encode(&mut env,1,&mask,&mut enc);let other=[enc[1162],enc[1163]];
++    (cost,self_bytes,other)
++}
++
++#[test]
++fn own_cost_at_the_boundary_and_permanent_baseline_respect_order_and_viewer() {
++    // Blaze Destroyer has genuine -1 cost per Spellboost. Permanent modifiers in order yield four.
++    let s=[("set",2,"permanent",None),("add",5,"permanent",None),("halve_round_up",0,"permanent",None),("set",0,"until_end_of_turn",Some(0))];
++    assert_eq!(project(&s,0),(0,[5,5],[0,0]));
++    assert_eq!(project(&s,1),(0,[4,4],[0,0]));
++    let mut delayed=s;delayed[3].3=Some(1);
++    assert_eq!(project(&delayed,0),(0,[0,5],[0,0]));
++    let mut other_end=s;other_end[3].2="until_end_of_opponent_turn";
++    assert_eq!(project(&other_end,0),(0,[5,5],[0,0]));
++    let mut next_start=s;next_start[3].2="until_start_of_next_turn";
++    assert_eq!(project(&next_start,0),(0,[0,5],[0,0]));
++}
++
++#[test]
++fn unchanged_and_clamped_projections_have_explicit_encodings() {
++    assert_eq!(project(&[],0),(10,[0,0],[0,0]));
++    assert_eq!(project(&[("subtract",14,"permanent",None),("set",0,"until_end_of_turn",Some(0))],0),(0,[0,0],[0,0]));
++    assert_eq!(project(&[("set",400,"permanent",None),("set",0,"until_end_of_turn",Some(0))],0),(0,[255,255],[0,0]));
++    assert_eq!(project(&[("set",0,"permanent",None),("add",2,"until_end_of_turn",Some(0))],0),(2,[1,1],[0,0]));
++}
+diff --git a/tests/leader_observation.rs b/tests/leader_observation.rs
+new file mode 100644
+index 0000000..3de4928
+--- /dev/null
++++ b/tests/leader_observation.rs
+@@ -0,0 +1,41 @@
++use swb_core::leader_observation::{write_side, SIDE_BYTES};
++use swb_core::state::LeaderDamageModifier;
++
++fn modifier(amount: i64, mode: &'static str, duration: &'static str, expires: Option<i64>) -> LeaderDamageModifier {
++    LeaderDamageModifier { amount, mode, duration, expires_for_player: expires, modifier_id: 91,
++                           source_entity_id: None, source_controller: None, source_card_id: None }
++}
++
++#[test]
++fn aggregate_by_effect_and_relative_expiry_order_independently() {
++    let mut effects = vec![modifier(4,"additive","permanent",None), modifier(-3,"additive","permanent",None),
++                           modifier(0,"set_zero_if_positive","until_end_of_opponent_turn",Some(1)),
++                           modifier(-2,"additive","until_start_of_next_turn",Some(0))];
++    let mut own = [0; SIDE_BYTES];
++    let mut other = [0; SIDE_BYTES];
++    write_side(&effects,0,&mut own);
++    write_side(&effects,1,&mut other);
++    assert_eq!(own[0],0);
++    assert_eq!(own[1..3],1_i16.to_le_bytes());
++    assert_eq!(own[9],1);
++    assert_eq!(other[6],1);
++    assert_eq!(own[10..12],(-2_i16).to_le_bytes());
++    assert_eq!(other[13..15],(-2_i16).to_le_bytes());
++    effects.reverse();
++    let mut reversed = [0; SIDE_BYTES];
++    write_side(&effects,0,&mut reversed);
++    assert_eq!(reversed,own);
++}
++
++#[test]
++fn report_saturation_and_unrepresentable_semantics_and_clear_on_reuse() {
++    let effects = [modifier(i64::MAX,"additive","permanent",None),
++                   modifier(0,"set_zero_if_positive","while_source_in_play",Some(1))];
++    let mut out = [0; SIDE_BYTES];
++    write_side(&effects,0,&mut out);
++    assert_eq!(out[0],3);
++    assert_eq!(out[1..3],i16::MAX.to_le_bytes());
++    assert_eq!(out[3],0);
++    write_side(&[],1,&mut out);
++    assert_eq!(out,[0; SIDE_BYTES]);
++}
+diff --git a/tests/observation_knowledge.rs b/tests/observation_knowledge.rs
+new file mode 100644
+index 0000000..8f226f4
+--- /dev/null
++++ b/tests/observation_knowledge.rs
+@@ -0,0 +1,23 @@
++use serde_json::json;
++use swb_core::{bundle::load_bundle,knowledge,obs,search::live,state::{BoardCard,StatModifier}};
++
++#[test]
++fn equal_current_stats_with_different_expiry_differ_in_pov() {
++    load_bundle(concat!(env!("CARGO_MANIFEST_DIR"),"/data/bundle.json")).unwrap();
++    let spec=serde_json::from_value(json!({"seed":41,"turn":11,"me":{"class_id":2,"turns_started":6,
++        "board":[{"kind":"unit","card":10001110,"atk":4,"hp":4}]},"opp":{"class_id":1,"turns_started":5}})).unwrap();
++    let start=live::build(&spec).unwrap();
++    let mut old=vec![]; let mut new=vec![];
++    for duration in ["permanent","until_end_of_turn"] {
++        let mut env=start.clone();
++        if let BoardCard::Unit(u)=&mut env.core.pm(0).board[0] {
++            u.stat_modifiers.push(StatModifier{modifier_id:1,attack_delta:2,health_delta:2,duration,
++                expires_for_player:if duration=="permanent"{None}else{Some(0)}});
++        }
++        let mask=env.action_mask().unwrap();
++        let mut v3=vec![0;obs::OBS_V3_SIZE];obs::encode_v3(&env.core,0,&mut v3);old.push(v3);
++        let mut v4=vec![0;knowledge::SIZE];knowledge::encode(&mut env,0,&mask,&mut v4);new.push(v4);
++    }
++    assert_eq!(old[0],old[1]);
++    assert_ne!(new[0],new[1]);
++}
+diff --git a/tests/public_death_encoding.rs b/tests/public_death_encoding.rs
+new file mode 100644
+index 0000000..48803da
+--- /dev/null
++++ b/tests/public_death_encoding.rs
+@@ -0,0 +1,43 @@
++use swb_core::bundle::load_bundle;
++use swb_core::knowledge::private_card;
++use swb_core::public_deaths::{PublicDeaths, SIDE_BYTES, SLOTS};
++
++#[test]
++fn private_id_and_shared_unknown_are_observer_specific() {
++    let b=load_bundle(concat!(env!("CARGO_MANIFEST_DIR"),"/data/bundle.json")).unwrap();
++    let card=b.card(10001110).unwrap();
++    let mut event=private_card(3,0,"follower_destroyed",0,card);
++    let mut history=PublicDeaths::start(true);
++    history.observe(&event);
++    assert_eq!(history.describe(1,0)["unidentified"],1);
++    assert_eq!(history.describe(1,0)["counts"],serde_json::json!({}));
++    assert_eq!(history.describe(0,0)["counts"]["10001110"],1);
++    event.card_id=None;
++    history.observe(&event);
++    assert_eq!(history.describe(0,0)["unidentified"],1);
++    assert_eq!(history.describe(1,0)["unidentified"],2);
++}
++
++#[test]
++fn overflow_is_reported_and_insertion_order_does_not_affect_projection() {
++    let b=load_bundle(concat!(env!("CARGO_MANIFEST_DIR"),"/data/bundle.json")).unwrap();
++    let ids: Vec<_>=b.cards.iter().filter(|c|c.is_follower).take(SLOTS+2).map(|c|c.card_id).collect();
++    assert_eq!(ids.len(), SLOTS+2);
++    let mut packed=Vec::new();
++    for ordered in [ids.clone(),ids.iter().rev().copied().collect()] {
++        let mut history=PublicDeaths::start(true);
++        for cid in ordered {
++            let card=b.card(cid).unwrap();
++            let mut event=private_card(1,0,"follower_destroyed",0,card);
++            event.card_public=true;
++            history.observe(&event);
++        }
++        let mut row=vec![0;2*SIDE_BYTES];
++        history.write(0,&mut row);
++        assert_eq!(row[0],1);
++        assert_eq!(u16::from_le_bytes([row[4],row[5]]),2);
++        assert_eq!(history.describe(1,0)["counts"].as_object().unwrap().len(),SLOTS+2);
++        packed.push(row);
++    }
++    assert_eq!(packed[0],packed[1]);
++}
+diff --git a/tests/test_attack_history_slots.py b/tests/test_attack_history_slots.py
+new file mode 100644
+index 0000000..56e86f9
+--- /dev/null
++++ b/tests/test_attack_history_slots.py
+@@ -0,0 +1,61 @@
++"""Store attack-time public positions even when combat removes units or compacts the board."""
++import json
++from pathlib import Path
++import sys
++import unittest
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++
++def game():
++    units=[dict(card=10201110,atk=1,hp=1,can_attack=True) for _ in range(2)]
++    side=dict(class_id=2,hp=10,pp=3,turns_started=3,board=units,deck=[10002120]*6)
++    g=core.scenario(json.dumps(dict(seed=170211,turn=5,me=side,opp=side)))
++    g.set_pov_recording(True)
++    return g
++
++
++def public_attacks(g,viewer):
++    audit=json.loads(g.player_information(viewer))
++    return [e for e in audit["observed_events"] if e["kind"]=="attack_declared"]
++
++
++def packed(g,viewer):
++    raw=g.observation_v6(viewer)
++    return [(r[10],r[11]) for i in range(32) if (r:=raw[1408+12*i:1420+12*i])[0]==10]
++
++
++class AttackSlotTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):core.load_bundle(str(ROOT/"data/bundle.json"))
++
++    def test_identical_attackers_in_opposite_order(self):
++        gs=[game(),game()]
++        for g,order in zip(gs,((10,16),(16,10))):
++            for a in order:
++                self.assertTrue(g.mask()[a]);g.step(a)
++            g.step(0)
++            for p in (0,1):
++                expected=[(a-10)//6 for a in order]
++                ev=public_attacks(g,p)
++                self.assertEqual([e["source_board_slot"] for e in ev],expected)
++                self.assertEqual([e["target_board_slot"] for e in ev],[None,None])
++                self.assertEqual(packed(g,p),[(i+1,0) for i in reversed(expected)])
++        self.assertEqual(gs[0].mask(),gs[1].mask())
++        self.assertEqual(gs[0].observation_v3(1),gs[1].observation_v3(1))
++        self.assertNotEqual(gs[0].observation_v6(1),gs[1].observation_v6(1))
++
++    def test_dying_target_retains_original_position(self):
++        g=game();attack=10+6+1+1 # own second into enemy second
++        self.assertTrue(g.mask()[attack]);g.step(attack)
++        for p in (0,1):
++            e=public_attacks(g,p)[-1]
++            self.assertEqual((e["source_board_slot"],e["target_board_slot"]),(1,1))
++            self.assertEqual(packed(g,p),[(2,2)])
++            v=json.loads(g.player_information(p))
++            self.assertEqual((len(v["self"]["board"]),len(v["opponent"]["board"])),(1,1))
++
++
++if __name__=="__main__":unittest.main(verbosity=2)
+diff --git a/tests/test_barrier_ruling.py b/tests/test_barrier_ruling.py
+new file mode 100644
+index 0000000..fc84164
+--- /dev/null
++++ b/tests/test_barrier_ruling.py
+@@ -0,0 +1,62 @@
++"""Barrier grants are one prevention on followers and leaders, including an attack for zero."""
++import json
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "python"))
++import swb_core as core
++
++
++class BarrierRulingTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        core.load_bundle(str(ROOT / "data/bundle.json"))
++
++    def test_original_forest_fixture_second_hit_kills_lyria(self):
++        decks = json.loads((ROOT / "data/decks/fixtures.json").read_bytes())
++        own, enemy = decks[1], decks[6]
++        game = core.Game(own["card_ids"], own["class_id"], enemy["card_ids"], enemy["class_id"], 191712)
++        game.set_pov_recording(True)
++        game.reset(191712)
++        for step, action in enumerate([45,45,0,0,6,0,0,0,0,0,3,0,0,0,1,11,0,0,11], 1):
++            self.assertIn(action, game.legal_actions())
++            game.step(action)
++            if step not in (15,16,19):
++                continue
++            for viewer in (0,1):
++                view = json.loads(game.player_information(viewer))
++                board = view["self" if viewer == 0 else "opponent"]["board"]
++                lyria = next((unit for unit in board if unit["card"] == 10403120), None)
++                if step == 19:
++                    self.assertIsNone(lyria)
++                else:
++                    self.assertEqual(lyria["barrier"], int(step == 15))
++                    self.assertEqual("屏障" in lyria["keywords"], step == 15)
++
++    def test_two_temples_give_one_leader_barrier_and_zero_damage_consumes_it(self):
++        temple = dict(kind="amulet", card=10362210, countdown=1)
++        for attack in (0,2):
++            with self.subTest(attack=attack):
++                board = [dict(kind="unit",card=10002120,atk=x,hp=7) for x in (attack,3)]
++                spec = dict(seed=814,turn=12,first=0,me=dict(class_id=2,board=board,deck=[10002120]*4),
++                            opp=dict(class_id=6,board=[temple,temple],deck_count=9))
++                game = core.live_position(json.dumps(spec))
++                game.set_pov_recording(True)
++                for action, barrier, hp in [(0,1,20),(0,1,20),(10,0,20),(16,0,17)]:
++                    self.assertIn(action,game.legal_actions())
++                    game.step(action)
++                    enemy=json.loads(game.player_information(0))["opponent"]
++                    self.assertEqual((enemy["leader_barrier"],enemy["hp"]),(barrier,hp))
++
++    def test_live_import_of_depleted_and_legacy_stacked_barriers(self):
++        for charges in (0,1,2):
++            with self.subTest(charges=charges):
++                piece=dict(kind="unit",card=10403120,atk=1,hp=1,barrier=charges)
++                game=core.live_position(json.dumps(dict(me=dict(class_id=1,board=[piece],deck=[10403120]),
++                                                        opp=dict(class_id=2,deck_count=4),turn=12)))
++                game.set_pov_recording(True)
++                body=json.loads(game.player_information(0))["self"]["board"][0]
++                self.assertEqual(body["barrier"],int(charges>0))
++                self.assertEqual("屏障" in body["keywords"],charges>0)
+diff --git a/tests/test_deck_knowledge.py b/tests/test_deck_knowledge.py
+new file mode 100644
+index 0000000..76dadaf
+--- /dev/null
++++ b/tests/test_deck_knowledge.py
+@@ -0,0 +1,99 @@
++"""Knowledge follows observed draws and disclosures in both seats, including incomplete histories."""
++from collections import Counter
++import json
++from pathlib import Path
++import sys
++import unittest
++import numpy as np
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++def setUpModule():
++    core.load_bundle(str(ROOT/"data/bundle.json"))
++
++def live(me,opp=None):
++    spec={"seed":113,"turn":15,"me":{"class_id":2,"pp":10,"max_pp":10,"turns_started":8,**me},
++          "opp":{"class_id":1,"turns_started":7,"deck_count":12,**(opp or {})}}
++    g=core.live_position(json.dumps(spec))
++    g.set_pov_recording(True)
++    return g
++
++def view(g,p):
++    return json.loads(g.player_information(p))
++
++class DeckKnowledgeTests(unittest.TestCase):
++    def test_canonical_unordered_banish_does_not_disclose_physical_deck_order(self):
++        worlds=[]
++        for deck in ([10001110,10002120]*2,[10002120,10001110]*2):
++            g=live({"hand":[10303210],"deck":deck,"deck_list":sorted(deck)})
++            before=g.observation_v4();g.step(1)
++            audit=view(g,0)
++            self.assertEqual([e["card"] for e in audit["observed_events"] if e["kind"]=="card_banished"],[10001110,10002120])
++            self.assertEqual(audit["self"]["deck_count"],2)
++            worlds.append((before,g.observation_v4(),g.player_information(0),g.player_information(1)))
++        self.assertEqual(*worlds)
++
++    def test_listener_table_sixth_subject_is_a_registered_history_query(self):
++        worlds=[]
++        for n in (4,5):
++            g=live({"hand":[10931110],"entered":[10931110]*n})
++            before=g.observation_v4()
++            self.assertEqual(view(g,0)["entry_queries"][0][2],n)
++            g.step(1)
++            u=json.loads(core.live_view(g,0))["me"]["board"][0]
++            worlds.append((before,u["atk"],u["hp"]))
++        self.assertNotEqual(worlds[0][0],worlds[1][0])
++        self.assertEqual((worlds[1][1]-worlds[0][1],worlds[1][2]-worlds[0][2]),(3,3))
++
++    def test_imported_hidden_composition_does_not_become_initial_list(self):
++        worlds=[]
++        for card in (10002120,10001110):
++            g=live({"deck":[card]*10})
++            v=view(g,0)
++            self.assertFalse(v["initial_list_known"])
++            self.assertEqual(v["own_initial_card_indices"],[])
++            self.assertEqual(json.loads(core.live_view(g,0))["me"]["deck_list"],[])
++            self.assertEqual(v["deck_knowledge"][0],{"lower":{},"unknown_slots":10,"exact":False})
++            worlds.append((g.observation_v4(),g.player_information(0)))
++        self.assertEqual(*worlds)
++
++    def test_reset_mulligan_and_draw_exact_inventory(self):
++        decks=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())
++        d=decks[0];other=decks[1]
++        g=core.Game(d["card_ids"],d["class_id"],other["card_ids"],other["class_id"],71)
++        g.set_pov_recording(True);g.reset(71)
++        for phase in range(3):
++            for seat,deck in enumerate((d,other)):
++                v=view(g,seat);known=v["deck_knowledge"][0]
++                expected=Counter(deck["card_ids"])-Counter(x["card"] for x in v["self"]["hand"])
++                self.assertTrue(known["exact"]);self.assertEqual(known["unknown_slots"],0)
++                self.assertEqual(known["lower"],{str(k):n for k,n in expected.items()})
++                self.assertEqual(v["deck_knowledge"][1]["lower"],{})
++                self.assertTrue(v["initial_list_known"])
++            if phase<2:g.step(46)
++
++    def test_replacement_is_known_but_shuffled_sequence_is_hidden(self):
++        outcomes=[]
++        for _ in range(2):
++            g=live({"hand":[10104120],"deck":[10002120]*7})
++            g.step(1)
++            v=view(g,0);other=view(g,1)
++            public=v["deck_knowledge"][0]
++            self.assertTrue(public["exact"])
++            self.assertGreater(len(public["lower"]),1)
++            self.assertEqual(public,other["deck_knowledge"][1])
++            self.assertIn("deck_replaced",[e["kind"] for e in v["observed_events"]])
++            outcomes.append(public)
++        self.assertEqual(*outcomes)
++
++    def test_known_card_inserted_into_deck_survives_until_possible_hidden_draw(self):
++        card=90021120
++        g=live({"hand":[10021310,card],"hand_info":[{},{"public_known":True}],"deck":[10002120]*4})
++        g.step(1);g.step(45)
++        v=view(g,1)
++        # This effect shuffles one back and draws. Any unrevealed draw may be the known card.
++        self.assertEqual(v["deck_knowledge"][1]["lower"],{})
++        self.assertIn(card,[e["card"] for e in v["observed_events"] if e["kind"]=="card_returned_to_deck"])
++
++if __name__=="__main__":unittest.main()
+diff --git a/tests/test_hand_cost_horizon.py b/tests/test_hand_cost_horizon.py
+new file mode 100644
+index 0000000..f499f30
+--- /dev/null
++++ b/tests/test_hand_cost_horizon.py
+@@ -0,0 +1,41 @@
++"""Check the current-turn cost projection at a player's private hand boundary."""
++import json
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "python"))
++import swb_core as core
++
++
++class HandCostHorizonTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        core.load_bundle(str(ROOT / "data/bundle.json"))
++
++    def test_temporary_zero_cost_expires_for_owner_only(self):
++        private, public, actions = [], [], []
++        for cost in (0, 1):
++            side = dict(class_id=4, hp=14, pp=0, max_pp=9, super_evo=1, turns_started=7,
++                        hand=[10441120, 10002120], hand_info=[dict(cost=cost), dict(cost=10)],
++                        board=[dict(kind="unit", card=10101120, atk=1, hp=3)], deck=[10002120]*4)
++            game = core.live_position(json.dumps(dict(seed=946207, turn=13, first=0, me=side,
++                opp=dict(class_id=2, hp=13, pp=0, max_pp=8, turns_started=6, deck_count=5))))
++            game.set_pov_recording(True)
++            action, = [a for a in game.legal_actions() if json.loads(core.describe_action(game,a))["type"]=="super_evolve"]
++            game.step(action)
++            private.append(game.observation_v6(0))
++            public.append((game.observation_v6(1), game.player_information(1)))
++            actions.append(game.mask())
++            self.assertEqual(list(private[-1][1162:1164]), [0,0] if cost==0 else [2,2])
++            game.step(0)
++            self.assertEqual(json.loads(game.player_information(0))["self"]["hand"][0]["cost"], cost)
++            self.assertEqual(list(game.observation_v6(0)[1162:1164]), [0,0])
++            game.step(0)
++            self.assertTrue(game.mask()[2])
++            game.step(2)
++            self.assertEqual(bool(game.mask()[1]), cost==0)
++        self.assertEqual(actions[0], actions[1])
++        self.assertEqual(public[0], public[1])
++        self.assertEqual([i for i, (a,b) in enumerate(zip(*private)) if a!=b], [1162,1163])
+diff --git a/tests/test_hand_knowledge.py b/tests/test_hand_knowledge.py
+new file mode 100644
+index 0000000..8a8f24f
+--- /dev/null
++++ b/tests/test_hand_knowledge.py
+@@ -0,0 +1,98 @@
++"""Checks for public hand lower bounds and hidden selection under the research hidden-slot contract."""
++import json
++from pathlib import Path
++import sys
++import unittest
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++
++def start(ids,known):
++    setup=dict(turn=15,seed=1943,me=dict(class_id=3,hand=ids,hand_info=[{"public_known":v} for v in known],
++        pp=10,max_pp=10,turns_started=8,deck=[10002120]*12),opp=dict(class_id=4,turns_started=7,deck=[10002120]*12))
++    g=core.live_position(json.dumps(setup));g.set_pov_recording(True)
++    return g
++
++
++def action(g,pred):
++    choices=[a for a in g.legal_actions() if pred(json.loads(core.describe_action(g,a)))]
++    assert choices, g.legal_actions()
++    g.step(choices[0])
++
++
++def select_slot(g,slot):
++    action(g,lambda d:((d.get("option") or {}).get("target") or {}).get("slot")==slot)
++
++
++def fuse(g,slot):
++    action(g,lambda d:d["type"]=="begin_fusion" and d["hand_slot"]==0)
++    select_slot(g,slot)
++    action(g,lambda d:(d.get("option") or {}).get("option_id")=="fusion:confirm")
++
++
++def view(g,viewer=1):return json.loads(g.player_information(viewer))
++
++
++class PublicHandTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        core.load_bundle(str(ROOT/"data/bundle.json"))
++
++    def assert_same_at_opponent_decision(self,left,right):
++        for g in (left,right):g.step(0)
++        self.assertEqual(left.decision_player,1);self.assertEqual(right.decision_player,1)
++        self.assertEqual(left.player_information(1),right.player_information(1))
++        self.assertEqual(left.mask(),right.mask())
++        for ver in (4,5,6):
++            self.assertEqual(getattr(left,f"observation_v{ver}")(),getattr(right,f"observation_v{ver}")())
++
++    def test_secret_selection_preserves_guaranteed_duplicates_and_ineligible_cards(self):
++        # Two known Fairies, a known Neutral mammoth and a private eligible Forestcraft card.
++        games=[start([10213310,90011110,90011110,10002120,10111310],[False,True,True,True,False]) for _ in range(2)]
++        for g,slot in zip(games,(1,4)):
++            fuse(g,slot)
++            self.assertEqual(view(g)["known_enemy_hand"],sorted([10213310,90011110,10002120]))
++            self.assertFalse(any(e["kind"]=="fusion_material_revealed" for e in view(g)["observed_events"]))
++        self.assertNotEqual(view(games[0],0)["self"]["hand"],view(games[1],0)["self"]["hand"])
++        self.assert_same_at_opponent_decision(*games)
++
++    def test_same_public_play_with_known_and_private_copies(self):
++        gs=[start([10002120,10002120],[True,False]) for _ in range(2)]
++        for i,g in enumerate(gs):
++            action(g,lambda d:d["type"]=="play" and d.get("hand_slot")==i)
++            self.assertEqual(view(g)["known_enemy_hand"],[])
++        self.assert_same_at_opponent_decision(*gs)
++
++    def test_public_artifact_fusion_discloses_material_and_result(self):
++        g=start([90071210,90071220],[False,False])
++        fuse(g,1)
++        v=view(g)
++        self.assertEqual(v["known_enemy_hand"],[90072110])
++        self.assertEqual([e["card"] for e in v["observed_events"] if e["kind"]=="fusion_material_revealed"],[90071220])
++        fused=next(e for e in v["observed_events"] if e["kind"]=="card_fused")
++        self.assertEqual((fused["card"],fused["target_card"]),(90071210,90072110))
++
++    def test_private_return_to_deck_has_no_cross_zone_identity_leak(self):
++        gs=[start([10021310,10002120,10001110],[False,True,False]) for _ in range(2)]
++        for g,slot in zip(gs,(0,1)):
++            g.step(1);select_slot(g,slot)
++            self.assertEqual(view(g)["known_enemy_hand"],[])
++            self.assertEqual(view(g)["deck_knowledge"][1]["lower"],{})
++            self.assertEqual([e["card"] for e in view(g)["observed_events"] if e["kind"]=="card_returned_to_deck"],[None])
++        self.assert_same_at_opponent_decision(*gs)
++
++    def test_full_hand_redraw_preserves_public_multiset_and_hides_slot_order(self):
++        gs=[start([10554120,*cards],[False,*known]) for cards,known in (
++            ([10001110,10002120,10032120],[True,True,False]),([10032120,10002120,10001110],[False,True,True]))]
++        for g in gs:
++            g.step(1)
++            v=view(g)
++            first=[e["card"] for e in v["observed_events"] if e["kind"]=="card_returned_to_deck"][:3]
++            self.assertEqual(first,[10001110,10002120,None])
++            self.assertEqual(v["known_enemy_hand"],[])
++        self.assert_same_at_opponent_decision(*gs)
++
++
++if __name__=="__main__":unittest.main(verbosity=2)
+diff --git a/tests/test_leader_observation.py b/tests/test_leader_observation.py
+new file mode 100644
+index 0000000..d509ed9
+--- /dev/null
++++ b/tests/test_leader_observation.py
+@@ -0,0 +1,75 @@
++import json
++from pathlib import Path
++import sys
++import unittest
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++
++class LeaderObservationTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        core.load_bundle(str(ROOT/"data/bundle.json"))
++
++    def test_zoe_expiry_and_actor_relative_damage_replacement(self):
++        spec=dict(seed=558,turn=15,
++                  me=dict(class_id=4,pp=10,max_pp=10,hand=[10444120],deck=[10002120]*8),
++                  opp=dict(class_id=2,deck=[10002120]*8,board=[dict(card=10002120,atk=4,hp=8)]))
++        game=core.scenario(json.dumps(spec))
++        game.set_pov_recording(True)
++        self.assertEqual(game.observation_v6()[-32:],bytes(32))
++        game.step(79)
++        game.step(0)
++        for viewer, flag in ((0,9),(1,16+6)):
++            packed=game.observation_v6(viewer)
++            self.assertEqual(len(packed),2988)
++            self.assertEqual(packed[:2956],game.observation_v5(viewer))
++            self.assertEqual([i for i,b in enumerate(packed[-32:]) if b],[flag])
++        reward,done,truncated=game.step(10)
++        self.assertEqual((reward,done,truncated),(0.,False,False))
++        self.assertEqual(json.loads(game.player_information(0))["self"]["hp"],1)
++        game.step(0)
++        self.assertEqual(game.observation_v6()[-32:],bytes(32))
++
++    def test_permanent_public_damage_increase_stacks_across_turns(self):
++        card=10474120
++        unit=dict(card=10002120,atk=3,hp=20,can_attack=True)
++        spec=dict(seed=301,turn=17,
++                  me=dict(class_id=7,pp=10,max_pp=10,hand=[card,card],deck=[10002120]*8,board=[unit]),
++                  opp=dict(class_id=2,deck=[10002120]*8,board=[unit,unit]))
++        game=core.scenario(json.dumps(spec))
++        game.set_pov_recording(True)
++        for count in (1,2):
++            game.step(1)
++            while game.observation_v6()[27]:
++                choice=game.legal_actions()[0]
++                self.assertNotEqual(choice,0)
++                game.step(choice)
++            for viewer,offset in ((0,16),(1,0)):
++                side=game.observation_v6(viewer)[-32:][offset:offset+16]
++                self.assertEqual(side[0],0)
++                self.assertEqual(int.from_bytes(side[1:3],"little",signed=True),count)
++                self.assertFalse(any(side[3:]))
++            if count==1:
++                game.step(0)
++                game.step(0)
++        game.step(10)
++        self.assertEqual(json.loads(game.player_information(0))["opponent"]["hp"],15)
++
++    def test_recording_contract_and_reset(self):
++        deck=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())[0]
++        game=core.Game(deck["card_ids"],deck["class_id"],deck["card_ids"],deck["class_id"],719)
++        with self.assertRaises(ValueError):
++            game.observation_v6()
++        game.set_pov_recording(True)
++        for seed in (719,20181):
++            game.reset(seed)
++            self.assertEqual(game.observation_v6()[-32:],bytes(32))
++        with self.assertRaises(ValueError):
++            game.observation_v6(2)
++
++
++if __name__=="__main__":
++    unittest.main()
+diff --git a/tests/test_observation_v4.py b/tests/test_observation_v4.py
+new file mode 100644
+index 0000000..142bd25
+--- /dev/null
++++ b/tests/test_observation_v4.py
+@@ -0,0 +1,140 @@
++"""Paired information-set tests on the native game API, including negative controls."""
++import json
++from pathlib import Path
++import sys
++import unittest
++import numpy as np
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++
++def setUpModule():
++    core.load_bundle(str(ROOT/"data/bundle.json"))
++
++
++def live(me,other=None):
++    game=core.live_position(json.dumps({"seed":41,"turn":15,"me":{"class_id":7,"pp":10,"max_pp":10,"turns_started":8,**me},
++                                  "opp":{"class_id":4,"turns_started":7,**(other or {})}}))
++    game.set_pov_recording(True)
++    return game
++
++
++def view(game,p=0):
++    return json.loads(game.player_information(p))
++
++
++class PerspectiveTests(unittest.TestCase):
++    def test_rule_query_preserves_distinct_names_and_outcomes(self):
++        board=[{"kind":"unit","card":10001110,"atk":1,"hp":3}]
++        g=[live({"hand":[10774110],"entered":h},{"board":board}) for h in ([90071130]*3,[90071130,90071140,90071150])]
++        self.assertEqual(g[0].observation_v3(),g[1].observation_v3())
++        self.assertEqual(g[0].mask(),g[1].mask())
++        self.assertNotEqual(g[0].observation_v4(),g[1].observation_v4())
++        for game in g: game.step(1)
++        self.assertEqual([[(x["hp"]) for x in json.loads(core.live_view(game,0))["opp"]["board"]] for game in g],[[2],[]])
++
++    def test_deck_order_and_oversize_multiset(self):
++        f=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())[0]
++        for n in (1,40,41,57):
++            deck=(f["card_ids"]*2)[:n]
++            a,b=[live({"deck":cards,"deck_list":f["card_ids"]}) for cards in (deck,list(reversed(deck)))]
++            self.assertEqual(a.observation_v3(),b.observation_v3())
++            self.assertEqual(a.observation_v4(),b.observation_v4())
++            self.assertEqual(view(a),view(b))
++
++    def test_private_copy_not_in_observer_candidate_or_history(self):
++        variants=set()
++        opponent=set()
++        for seed in range(16):
++            spec={"turn":15,"seed":seed,"me":{"class_id":1,"pp":10,"max_pp":10,"hand":[10912120,10942310,90021120,90011310]},
++                  "opp":{"class_id":4,"hand":[10002120,10001110],"board":[{"atk":1,"hp":12,"card":90021120}]}}
++            g=core.scenario(json.dumps(spec));g.set_pov_recording(True)
++            for cid in (10912120,10942310):
++                action=next(a for a in g.legal_actions() if json.loads(core.describe_action(g,a)).get("card")==cid)
++                g.step(action)
++            variants.add(tuple(e["card"] for e in view(g)["observed_events"] if e["kind"]=="card_added_to_hand"))
++            opponent.add((g.observation_v4(1),g.player_information(1)))
++        self.assertEqual(len(variants),2)
++        self.assertEqual(len(opponent),1)
++
++    def test_known_opponent_hand_versus_unknown(self):
++        seen=[];hidden=[]
++        for cid in (10001110,10002120):
++            for known,dst in ((True,seen),(False,hidden)):
++                g=live({},{"hand":[cid],"hand_info":[{"public_known":known}]})
++                self.assertEqual(view(g)["known_enemy_hand"],[cid] if known else [])
++                dst.append(g.observation_v4(0))
++        self.assertNotEqual(*seen)
++        self.assertEqual(*hidden)
++
++    def test_known_card_lifecycle_on_play_bounce_shuffle_transform(self):
++        card=90021120
++        # Bounce from the public board into hand, then play the known card.
++        g=live({"hand":[10012310],"board":[{"kind":"unit","card":card,"atk":2,"hp":2}]})
++        g.step(1); g.step(45)
++        self.assertEqual(view(g,1)["known_enemy_hand"],[card])
++        self.assertIn("card_returned_to_hand",[r["kind"] for r in view(g,1)["observed_events"]])
++        g.step(1)
++        self.assertNotIn(card,view(g,1)["known_enemy_hand"])
++        # Shuffle away a known hand card. Previously seen remains in historical knowledge.
++        g=live({"hand":[10021310,card],"hand_info":[{},{"public_known":True}],"deck":[10002120]*4})
++        self.assertEqual(view(g,1)["known_enemy_hand"],[card])
++        g.step(1);g.step(45)
++        self.assertEqual(view(g,1)["known_enemy_hand"],[])
++        self.assertTrue(any(e["kind"]=="card_returned_to_deck" and e["card"]==card for e in view(g,1)["observed_events"]))
++        # Transformation from an unseen opposing deck revokes knowledge of the prior identity.
++        g=live({"hand":[card],"hand_info":[{"public_known":True}],"board":[{"kind":"amulet","card":10602210}]},{"deck_count":8})
++        g.step(40);g.step(45)
++        self.assertEqual(view(g,1)["known_enemy_hand"],[])
++        changes=[r for r in view(g,1)["observed_events"] if r["kind"]=="hand_transformed"]
++        self.assertEqual([r["card"] for r in changes],[None])
++
++    def test_summon_and_selected_target_are_observable_in_order(self):
++        g=live({"hand":[90021120,10012310]})
++        g.step(1);g.step(1);g.step(45)
++        events=view(g)["observed_events"]
++        kinds=[e["kind"] for e in events]
++        self.assertIn("follower_summoned",kinds)
++        self.assertTrue(any(e["kind"]=="own_action" and e["target_card"]==90021120 for e in events))
++        self.assertLess(kinds.index("follower_summoned"),kinds.index("card_returned_to_hand"))
++        self.assertFalse(any(e["kind"]=="own_action" for e in view(g,1)["observed_events"]))
++
++    def test_global_event_order_and_attack_targets(self):
++        board=[{"kind":"unit","card":10001110,"atk":1,"hp":10,"can_attack":True},
++               {"kind":"unit","card":10002120,"atk":1,"hp":10,"can_attack":True}]
++        def perform(sequence):
++            g=live({"board":board},{"board":[{"kind":"unit","card":90021120,"atk":0,"hp":9}]})
++            for a in sequence: g.step(a)
++            rows=[e for e in view(g)["observed_events"] if e["kind"]=="attack_declared"]
++            return rows,g.observation_v4()
++        x,ox=perform([11,17]);y,oy=perform([17,11])
++        self.assertEqual([e["card"] for e in x],[10001110,10002120])
++        self.assertEqual([e["card"] for e in y],[10002120,10001110])
++        self.assertTrue(all(e["target_card"]==90021120 for e in x+y))
++        self.assertNotEqual(ox,oy)
++
++    def test_batch_and_game_agree_including_terminal_reset_and_private_choices(self):
++        decks=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())
++        a,b=decks[:2]
++        pair=(a["card_ids"],a["class_id"],b["card_ids"],b["class_id"])
++        game=core.Game(*pair,2026);game.set_pov_recording(True);game.reset(2026)
++        batch=core.BatchEnv([pair],[2026],1)
++        obs=np.zeros(2816,np.uint8);oracle=np.zeros(256,np.uint8);mask=np.zeros(112,np.uint8)
++        seat=np.zeros(1,np.uint8);reward=np.zeros(1,np.float32);done=np.zeros(1,np.uint8)
++        batch.reset_rl_into(obs,oracle,mask,seat,anti_loop=False,observation_version=4)
++        rng=np.random.default_rng(41);ends=0
++        for _ in range(3000):
++            self.assertEqual(obs.tobytes(),game.observation_v4())
++            self.assertEqual(mask.tobytes(),game.mask())
++            self.assertEqual(seat[0],game.decision_player)
++            action=int(rng.choice(game.legal_actions()))
++            rew,term,trunc=game.step(action)
++            batch.step_rl_into(np.array([action],np.int64),obs,oracle,mask,reward,done,seat,anti_loop=False,observation_version=4)
++            self.assertEqual(list(batch.errors()),[0])
++            self.assertEqual((float(reward[0]),bool(done[0])),(rew,term or trunc))
++            if term or trunc:
++                ends+=1;game.reset(2026+ends)
++                if ends>=2: break
++        self.assertEqual(ends,2)
+diff --git a/tests/test_public_deaths.py b/tests/test_public_deaths.py
+new file mode 100644
+index 0000000..766b90d
+--- /dev/null
++++ b/tests/test_public_deaths.py
+@@ -0,0 +1,67 @@
++"""Public deaths are rights-preserving, persistent across the suffix and clear at reset."""
++import json
++import sys
++import unittest
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++class PublicDeathsTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        core.load_bundle(str(ROOT/"data/bundle.json"))
++        cls.index={c["card_id"]:i+1 for i,c in enumerate(json.loads((ROOT/"data/bundle.json").read_bytes())["cards"])}
++
++    def fresh(self,card):
++        spec={"seed":3719,"turn":9,"me":{"class_id":5,"pp":10,"max_pp":10,"turns_started":5,
++              "hand":[10051310]+[10002120]*8,"deck":[10002120]*40,"board":[{"card":card,"atk":1,"hp":1,"can_attack":True}]},
++              "opp":{"class_id":2,"deck":[10002120]*40,"board":[{"card":10002120,"atk":2,"hp":20}]}}
++        g=core.scenario(json.dumps(spec));g.set_pov_recording(True);return g
++
++    def test_observer_relative_source_reset_and_clone(self):
++        card=10001110;g=self.fresh(card);g.step(11)
++        for who,side in [(0,0),(1,1)]:
++            memory=json.loads(g.player_information(who))["public_deaths"]
++            self.assertFalse(memory[side]["from_opening"])
++            self.assertEqual(memory[side]["counts"],{str(card):1})
++            self.assertEqual(memory[1-side]["counts"],{})
++            extended=g.observation_v5(who)
++            self.assertEqual(len(extended),2956)
++            self.assertEqual(extended[:2816],g.observation_v4(who))
++            start=2816+70*side
++            self.assertEqual(int.from_bytes(extended[start+6:start+8],"little"),self.index[card])
++            self.assertEqual(int.from_bytes(extended[start+8:start+10],"little"),1)
++        clone=g.clone_game()
++        self.assertEqual(g.observation_v5(),clone.observation_v5())
++        g.set_pov_recording(False);g.set_pov_recording(True)
++        self.assertEqual(json.loads(g.player_information(0))["public_deaths"][0]["counts"],{})
++        self.assertEqual(json.loads(clone.player_information(0))["public_deaths"][0]["counts"],{str(card):1})
++
++    def test_full_input_collision_rule_resolution_and_older_than_32_cards(self):
++        variants=[]
++        for card in (10001110,90021120):
++            g=self.fresh(card);g.step(11)
++            for _ in range(64):g.step(0)
++            snapshot=json.loads(g.player_information(0))
++            self.assertEqual(len(snapshot["self"]["graveyard"]),33)
++            self.assertEqual(snapshot["public_deaths"][0]["counts"],{str(card):1})
++            variants.append((g.observation_v4(),g.mask(),g.observation_v5()))
++            g.step(1);g.step(46)
++            summons=[e["card"] for e in json.loads(g.player_information(0))["observed_events"]
++                     if e["kind"]=="follower_summoned" and e["cause"]=="reanimate"]
++            self.assertEqual(summons,[card])
++        self.assertEqual(variants[0][:2],variants[1][:2])
++        self.assertNotEqual(variants[0][2],variants[1][2])
++
++    def test_from_real_opening_and_reset(self):
++        d=json.loads((ROOT/"data/decks/fixtures.json").read_bytes())[0]
++        g=core.Game(d["card_ids"],d["class_id"],d["card_ids"],d["class_id"],51)
++        g.set_pov_recording(True);g.reset(51)
++        for side in json.loads(g.player_information(0))["public_deaths"]:
++            self.assertEqual(side,{"from_opening":True,"unidentified":0,"counts":{}})
++        g.step(g.legal_actions()[0]);g.reset(51)
++        self.assertEqual(g.observation_v5()[2816],1)
++        self.assertEqual(g.observation_v5()[2886],1)
++
++if __name__=="__main__":unittest.main()
+diff --git a/tests/test_recipe_observation.py b/tests/test_recipe_observation.py
+new file mode 100644
+index 0000000..c7fa90f
+--- /dev/null
++++ b/tests/test_recipe_observation.py
+@@ -0,0 +1,82 @@
++"""Player-owned material history is attached to its physical fuser and current form."""
++import json
++from pathlib import Path
++import sys
++import unittest
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"python"))
++import swb_core as core
++
++
++def start(hand):
++    g=core.scenario(json.dumps(dict(turn=13,me=dict(class_id=7,pp=10,max_pp=10,hand=hand,deck=[10002120]*8),
++        opp=dict(class_id=4,deck=[10002120]*8))))
++    g.set_pov_recording(True)
++    return g
++
++
++def step_matching(g, predicate):
++    for a in g.legal_actions():
++        if predicate(json.loads(core.describe_action(g,a))):
++            g.step(a);return
++    raise AssertionError("No legal matching action")
++
++
++def fuse(g,source,target):
++    step_matching(g,lambda d:d["type"]=="begin_fusion" and d["hand_slot"]==source)
++    step_matching(g,lambda d:((d.get("option") or {}).get("target") or {}).get("slot")==target)
++    step_matching(g,lambda d:(d.get("option") or {}).get("option_id")=="fusion:confirm")
++
++
++def rows(g,p=0):
++    packed=g.observation_v7(p)
++    assert packed[:2988]==g.observation_v6(p) and len(packed)==3060
++    return [[int.from_bytes(packed[i+j:i+j+2],"little") for j in range(0,8,2)] for i in range(2988,3060,8)]
++
++
++class RecipeObservation(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):core.load_bundle(str(ROOT/"data/bundle.json"))
++
++    def test_distinct_named_material_on_two_copies(self):
++        alpha,beta,gamma=90073110,90073120,90073130
++        for first,second,bits in ((beta,gamma,[1,2]),(gamma,beta,[2,1])):
++            g=start([alpha,alpha,first,second])
++            fuse(g,0,2);fuse(g,1,2)
++            self.assertEqual(rows(g)[:2],[[1,5,1,b] for b in bits])
++            self.assertEqual(rows(g,1),[[0]*4]*9)
++            player=json.loads(g.player_information(0))
++            self.assertEqual([c["own_current_recipe_materials"] for c in player["self"]["hand"]],[[first],[second]])
++            self.assertEqual(json.loads(g.player_information(1))["opponent"]["hand"],[])
++
++    def test_prior_form_does_not_count_and_new_submissions_do(self):
++        g=start([90072110,90071130,90073120,90073130])
++        fuse(g,0,1)
++        self.assertEqual(rows(g)[0],[0]*4)
++        fuse(g,0,1)
++        self.assertEqual(rows(g)[0],[1,5,1,1])
++        g.step(0);g.step(0);fuse(g,0,1)
++        self.assertEqual(rows(g)[0],[0]*4)
++
++    def test_secret_nonartifact_cost_is_not_in_opponent_row(self):
++        g=start([10933110,10002120])
++        fuse(g,0,1)
++        self.assertEqual(rows(g)[0],[1,7,1,0])
++        self.assertEqual(rows(g,1),[[0]*4]*9)
++
++    def test_receiving_a_copy_cannot_reveal_its_original_private_material(self):
++        views=[]
++        fuser,monkey=10933110,10912120
++        for hidden in (10002120,10001110):
++            spec=dict(turn=13,me=dict(class_id=3,pp=10,max_pp=10,turns_started=7,hand=[fuser,hidden],deck=[10001110]*8),
++                opp=dict(class_id=1,pp=10,max_pp=10,turns_started=6,hand=[monkey],deck=[10001110]*8))
++            g=core.scenario(json.dumps(spec));g.set_pov_recording(True)
++            fuse(g,0,1);g.step(0)
++            step_matching(g,lambda d:d["type"]=="play" and d["card"]==monkey)
++            owner=json.loads(g.player_information(1))
++            copy,=[c for c in owner["self"]["hand"] if c["card"]==fuser]
++            self.assertEqual(copy["own_current_recipe_materials"],[])
++            self.assertEqual(rows(g,1),[[0]*4]*9)
++            views.append((owner,g.observation_v7(1),g.mask()))
++        self.assertEqual(*views)

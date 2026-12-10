@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "checks": [
+    "all-python",
+    "cost-horizon",
+    "cost-constructed",
+    "same-name",
+    "fusion",
+    "hidden-worlds",
+    "interfaces"
+  ],
+  "binding": "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36",
+  "rust_passed": 62,
+  "python_passed": 53,
+  "coverage": {
+    "cards": 156,
+    "scenarios": 270,
+    "executions": 732
+  },
+  "constructed": 8,
+  "hidden_pairs": 1176,
+  "games": 1000,
+  "decisions": 94521,
+  "differing_offsets": [
+    1162,
+    1163
+  ],
+  "scope": "Static expiry of already disclosed cost effects. No future play, new triggers or unknown draws are predicted. Two projections compress ordered modifiers; the entitled audit retains their full order."
+}

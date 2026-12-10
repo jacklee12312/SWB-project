@@ -1,0 +1,528 @@
+{
+  "openings": 1568,
+  "branch_games": 25088,
+  "native_decisions": 2576976,
+  "terminated_early_cap": 0,
+  "seeds": 784,
+  "source_parts": [
+    {
+      "source": "mulligan-intervention-0-8.npz",
+      "sha": "df0b567beb3baf6250391504777da82f659436416d2b5927c26268d3ea309b52",
+      "decisions": 1288956,
+      "board": "ca8f391f85cd86d508bce97ed8dd136698fc675e1634c4d422c3640befb72e3a",
+      "binding": "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36"
+    },
+    {
+      "source": "mulligan-intervention-8-16.npz",
+      "sha": "317769562e07f58ba9107b568ebdea1c539586210066b6e8cba573407c384aea",
+      "decisions": 1288020,
+      "board": "ca8f391f85cd86d508bce97ed8dd136698fc675e1634c4d422c3640befb72e3a",
+      "binding": "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36"
+    }
+  ],
+  "low_cost_label": "at least one follower printed at cost two or less after mulligan and before normal draws",
+  "policies": {
+    "keep_all": {
+      "terminal_score": 0.49362244897959184,
+      "score_paired_95": [
+        0.4738520408163264,
+        0.5133928571428571
+      ],
+      "mean_cards_replaced": 0.0,
+      "early_follower_after_redraw_expected": 0.5261479591836735,
+      "early_follower_after_redraw_observed": 0.5261479591836735,
+      "by_own_deck": {
+        "0": 0.5133928571428571,
+        "1": 0.625,
+        "2": 0.5178571428571429,
+        "3": 0.26339285714285715,
+        "4": 0.6294642857142857,
+        "5": 0.17857142857142858,
+        "6": 0.7276785714285714
+      },
+      "by_pick_order": {
+        "moves_first": 0.5573979591836735,
+        "moves_second": 0.4298469387755102
+      }
+    },
+    "replace_all": {
+      "terminal_score": 0.5223214285714286,
+      "score_paired_95": [
+        0.5031887755102041,
+        0.5408163265306124
+      ],
+      "mean_cards_replaced": 4.0,
+      "early_follower_after_redraw_expected": 0.5334674562465679,
+      "early_follower_after_redraw_observed": 0.5503826530612245,
+      "by_own_deck": {
+        "0": 0.5223214285714286,
+        "1": 0.6741071428571429,
+        "2": 0.5401785714285714,
+        "3": 0.3080357142857143,
+        "4": 0.65625,
+        "5": 0.1875,
+        "6": 0.7678571428571429
+      },
+      "by_pick_order": {
+        "moves_first": 0.5714285714285714,
+        "moves_second": 0.4732142857142857
+      }
+    },
+    "board_mulligan": {
+      "terminal_score": 0.49744897959183676,
+      "score_paired_95": [
+        0.48022959183673475,
+        0.5146683673469387
+      ],
+      "mean_cards_replaced": 1.7755102040816326,
+      "early_follower_after_redraw_expected": 0.6636600554724055,
+      "early_follower_after_redraw_observed": 0.6626275510204082,
+      "by_own_deck": {
+        "0": 0.5133928571428571,
+        "1": 0.6741071428571429,
+        "2": 0.4955357142857143,
+        "3": 0.29910714285714285,
+        "4": 0.6160714285714286,
+        "5": 0.15625,
+        "6": 0.7276785714285714
+      },
+      "by_pick_order": {
+        "moves_first": 0.5573979591836735,
+        "moves_second": 0.4375
+      }
+    },
+    "uniform_masks": {
+      "terminal_score": 0.508171237244898,
+      "score_paired_95": [
+        0.49541513871173487,
+        0.5199298469387754
+      ],
+      "mean_cards_replaced": 2.0,
+      "early_follower_after_redraw_expected": 0.5291125689994614,
+      "early_follower_after_redraw_observed": 0.5344786352040817,
+      "by_own_deck": {
+        "0": 0.5259486607142857,
+        "1": 0.6671316964285714,
+        "2": 0.501953125,
+        "3": 0.306640625,
+        "4": 0.6314174107142857,
+        "5": 0.17801339285714285,
+        "6": 0.74609375
+      },
+      "by_pick_order": {
+        "moves_first": 0.5605070153061225,
+        "moves_second": 0.45583545918367346
+      }
+    },
+    "small1m_greedy": {
+      "terminal_score": 0.5076530612244898,
+      "score_paired_95": [
+        0.4878826530612245,
+        0.5267857142857143
+      ],
+      "mean_cards_replaced": 1.7436224489795917,
+      "early_follower_after_redraw_expected": 0.5488908523366057,
+      "early_follower_after_redraw_observed": 0.5516581632653061,
+      "by_own_deck": {
+        "0": 0.5178571428571429,
+        "1": 0.6919642857142857,
+        "2": 0.5357142857142857,
+        "3": 0.25892857142857145,
+        "4": 0.625,
+        "5": 0.20089285714285715,
+        "6": 0.7232142857142857
+      },
+      "by_pick_order": {
+        "moves_first": 0.5625,
+        "moves_second": 0.4528061224489796
+      }
+    },
+    "small1m_sampled": {
+      "terminal_score": 0.5105295304546439,
+      "score_paired_95": [
+        0.49567443133406996,
+        0.52445505459281
+      ],
+      "mean_cards_replaced": 1.872939626076795,
+      "early_follower_after_redraw_expected": 0.5447294624109905,
+      "early_follower_after_redraw_observed": 0.5509983570329019,
+      "by_own_deck": {
+        "0": 0.5298998784177112,
+        "1": 0.6747011398540028,
+        "2": 0.5240172716314422,
+        "3": 0.29330969613249963,
+        "4": 0.6261527511997516,
+        "5": 0.1937320119594371,
+        "6": 0.7318939639876627
+      },
+      "by_pick_order": {
+        "moves_first": 0.5649376232349244,
+        "moves_second": 0.45612143767436353
+      }
+    },
+    "small4m_greedy": {
+      "terminal_score": 0.5121173469387755,
+      "score_paired_95": [
+        0.49298469387755106,
+        0.5312499999999999
+      ],
+      "mean_cards_replaced": 2.6403061224489797,
+      "early_follower_after_redraw_expected": 0.6349017772693494,
+      "early_follower_after_redraw_observed": 0.642219387755102,
+      "by_own_deck": {
+        "0": 0.53125,
+        "1": 0.7053571428571429,
+        "2": 0.5044642857142857,
+        "3": 0.28125,
+        "4": 0.6294642857142857,
+        "5": 0.1875,
+        "6": 0.7455357142857143
+      },
+      "by_pick_order": {
+        "moves_first": 0.5650510204081632,
+        "moves_second": 0.45918367346938777
+      }
+    },
+    "small4m_sampled": {
+      "terminal_score": 0.5139177955355733,
+      "score_paired_95": [
+        0.4971136311217519,
+        0.5292303277200953
+      ],
+      "mean_cards_replaced": 2.5745626595701903,
+      "early_follower_after_redraw_expected": 0.6237776960557023,
+      "early_follower_after_redraw_observed": 0.6312549628006847,
+      "by_own_deck": {
+        "0": 0.5287949957984257,
+        "1": 0.7035412627040252,
+        "2": 0.5108290712221536,
+        "3": 0.2903032025556677,
+        "4": 0.62459194578353,
+        "5": 0.18677260440023108,
+        "6": 0.7525914862849794
+      },
+      "by_pick_order": {
+        "moves_first": 0.5681719356234798,
+        "moves_second": 0.4596636554476667
+      }
+    },
+    "small10m_greedy": {
+      "terminal_score": 0.5159438775510204,
+      "score_paired_95": [
+        0.496811224489796,
+        0.5350765306122449
+      ],
+      "mean_cards_replaced": 2.4980867346938775,
+      "early_follower_after_redraw_expected": 0.6413221998756212,
+      "early_follower_after_redraw_observed": 0.6428571428571429,
+      "by_own_deck": {
+        "0": 0.5357142857142857,
+        "1": 0.6964285714285714,
+        "2": 0.5044642857142857,
+        "3": 0.29910714285714285,
+        "4": 0.6294642857142857,
+        "5": 0.20535714285714285,
+        "6": 0.7410714285714286
+      },
+      "by_pick_order": {
+        "moves_first": 0.5612244897959183,
+        "moves_second": 0.47066326530612246
+      }
+    },
+    "small10m_sampled": {
+      "terminal_score": 0.5169619064233184,
+      "score_paired_95": [
+        0.5024595515831651,
+        0.5307120652366099
+      ],
+      "mean_cards_replaced": 2.343443983013061,
+      "early_follower_after_redraw_expected": 0.6195415768002103,
+      "early_follower_after_redraw_observed": 0.6229716995222156,
+      "by_own_deck": {
+        "0": 0.553592852775962,
+        "1": 0.6883431920798975,
+        "2": 0.492837967432412,
+        "3": 0.30690381126755045,
+        "4": 0.6341343335864972,
+        "5": 0.1870533193325437,
+        "6": 0.755867868488366
+      },
+      "by_pick_order": {
+        "moves_first": 0.5668188735875869,
+        "moves_second": 0.46710493925904994
+      }
+    }
+  },
+  "comparisons": {
+    "keep_all__vs__board_mulligan": {
+      "delta": -0.003826530612244898,
+      "paired_95": [
+        -0.024234693877551023,
+        0.01658163265306123
+      ]
+    },
+    "keep_all__vs__small1m_greedy": {
+      "delta": -0.01403061224489796,
+      "paired_95": [
+        -0.034438775510204085,
+        0.0063775510204081625
+      ]
+    },
+    "keep_all__vs__small1m_sampled": {
+      "delta": -0.01690708147505207,
+      "paired_95": [
+        -0.03399842605823825,
+        -1.5147078355072709e-05
+      ]
+    },
+    "replace_all__vs__keep_all": {
+      "delta": 0.028698979591836735,
+      "paired_95": [
+        0.0038265306122448987,
+        0.05293367346938777
+      ]
+    },
+    "replace_all__vs__board_mulligan": {
+      "delta": 0.024872448979591837,
+      "paired_95": [
+        0.0038265306122448987,
+        0.04465880102040823
+      ]
+    },
+    "replace_all__vs__small1m_greedy": {
+      "delta": 0.014668367346938776,
+      "paired_95": [
+        -0.008290816326530608,
+        0.036367984693877614
+      ]
+    },
+    "replace_all__vs__small1m_sampled": {
+      "delta": 0.011791898116784669,
+      "paired_95": [
+        -0.0058890847647624445,
+        0.029582532520860825
+      ]
+    },
+    "board_mulligan__vs__keep_all": {
+      "delta": 0.003826530612244898,
+      "paired_95": [
+        -0.01658163265306123,
+        0.024234693877551023
+      ]
+    },
+    "board_mulligan__vs__small1m_greedy": {
+      "delta": -0.01020408163265306,
+      "paired_95": [
+        -0.03126594387755102,
+        0.010841836734693877
+      ]
+    },
+    "board_mulligan__vs__small1m_sampled": {
+      "delta": -0.013080550862807171,
+      "paired_95": [
+        -0.029749571336992176,
+        0.0031236527643229224
+      ]
+    },
+    "uniform_masks__vs__keep_all": {
+      "delta": 0.014548788265306123,
+      "paired_95": [
+        -0.0017946827168367342,
+        0.030654097576530627
+      ]
+    },
+    "uniform_masks__vs__board_mulligan": {
+      "delta": 0.010722257653061224,
+      "paired_95": [
+        -0.003786670918367345,
+        0.025112603635204084
+      ]
+    },
+    "uniform_masks__vs__small1m_greedy": {
+      "delta": 0.0005181760204081633,
+      "paired_95": [
+        -0.014630500637755093,
+        0.015506417410714292
+      ]
+    },
+    "uniform_masks__vs__small1m_sampled": {
+      "delta": -0.002358293209745944,
+      "paired_95": [
+        -0.009531489581440957,
+        0.0049037869207281095
+      ]
+    },
+    "small1m_greedy__vs__keep_all": {
+      "delta": 0.01403061224489796,
+      "paired_95": [
+        -0.0063775510204081625,
+        0.034438775510204085
+      ]
+    },
+    "small1m_greedy__vs__board_mulligan": {
+      "delta": 0.01020408163265306,
+      "paired_95": [
+        -0.010841836734693877,
+        0.031265943877551085
+      ]
+    },
+    "small1m_greedy__vs__small1m_sampled": {
+      "delta": -0.002876469230154107,
+      "paired_95": [
+        -0.012729893018370108,
+        0.007221113224462895
+      ]
+    },
+    "small1m_sampled__vs__keep_all": {
+      "delta": 0.01690708147505207,
+      "paired_95": [
+        1.5147078355076331e-05,
+        0.03399842605823825
+      ]
+    },
+    "small1m_sampled__vs__board_mulligan": {
+      "delta": 0.013080550862807171,
+      "paired_95": [
+        -0.0031236527643229177,
+        0.02974957133699218
+      ]
+    },
+    "small1m_sampled__vs__small1m_greedy": {
+      "delta": 0.002876469230154107,
+      "paired_95": [
+        -0.007221113224462891,
+        0.012729893018370117
+      ]
+    },
+    "small4m_greedy__vs__keep_all": {
+      "delta": 0.018494897959183673,
+      "paired_95": [
+        -0.0038265306122448953,
+        0.04145408163265307
+      ]
+    },
+    "small4m_greedy__vs__board_mulligan": {
+      "delta": 0.014668367346938776,
+      "paired_95": [
+        -0.00510204081632653,
+        0.03380102040816327
+      ]
+    },
+    "small4m_greedy__vs__small1m_greedy": {
+      "delta": 0.004464285714285714,
+      "paired_95": [
+        -0.014668367346938776,
+        0.024234693877551026
+      ]
+    },
+    "small4m_greedy__vs__small1m_sampled": {
+      "delta": 0.001587816484131606,
+      "paired_95": [
+        -0.013939663026968105,
+        0.017485699072450785
+      ]
+    },
+    "small4m_sampled__vs__keep_all": {
+      "delta": 0.02029534655598138,
+      "paired_95": [
+        0.0005473556771071158,
+        0.040673389188463284
+      ]
+    },
+    "small4m_sampled__vs__board_mulligan": {
+      "delta": 0.016468815943736486,
+      "paired_95": [
+        -0.0008666308873314768,
+        0.03363361419059356
+      ]
+    },
+    "small4m_sampled__vs__small1m_greedy": {
+      "delta": 0.006264734311083422,
+      "paired_95": [
+        -0.009884845510340898,
+        0.023149314643468262
+      ]
+    },
+    "small4m_sampled__vs__small1m_sampled": {
+      "delta": 0.0033882650809293146,
+      "paired_95": [
+        -0.008467422655273346,
+        0.015314159047467184
+      ]
+    },
+    "small10m_greedy__vs__keep_all": {
+      "delta": 0.022321428571428572,
+      "paired_95": [
+        -0.0006377551020408167,
+        0.045280612244897975
+      ]
+    },
+    "small10m_greedy__vs__board_mulligan": {
+      "delta": 0.018494897959183673,
+      "paired_95": [
+        -0.0006377551020408181,
+        0.03762755102040818
+      ]
+    },
+    "small10m_greedy__vs__small1m_greedy": {
+      "delta": 0.008290816326530613,
+      "paired_95": [
+        -0.012117346938775512,
+        0.02869897959183674
+      ]
+    },
+    "small10m_greedy__vs__small1m_sampled": {
+      "delta": 0.005414347096376503,
+      "paired_95": [
+        -0.010996056312899311,
+        0.021563171129404417
+      ]
+    },
+    "small10m_sampled__vs__keep_all": {
+      "delta": 0.023339457443726536,
+      "paired_95": [
+        0.0036519095038551504,
+        0.042996782684248926
+      ]
+    },
+    "small10m_sampled__vs__board_mulligan": {
+      "delta": 0.019512926831481637,
+      "paired_95": [
+        0.0036433065941286185,
+        0.034924585472377825
+      ]
+    },
+    "small10m_sampled__vs__small1m_greedy": {
+      "delta": 0.009308845198828576,
+      "paired_95": [
+        -0.007190442395348093,
+        0.02563777448263663
+      ]
+    },
+    "small10m_sampled__vs__small1m_sampled": {
+      "delta": 0.00643237596867447,
+      "paired_95": [
+        -0.004131415969424148,
+        0.016449510095012138
+      ]
+    }
+  },
+  "checkpoints": {
+    "small1m": {
+      "sha": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+      "update": 128,
+      "path": "raw/swb-research-1209-143502/results/study-remaining/update-0000128.pt"
+    },
+    "small4m": {
+      "sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+      "update": 512,
+      "path": "raw/swb-research-1209-151913/results/scale-learn/update-0000512.pt"
+    },
+    "small10m": {
+      "sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+      "update": 1221,
+      "path": "raw/swb-research-1209-170728/results/scale-learn/update-0001221.pt"
+    }
+  },
+  "scope": "Only the four-card opening replacement decision differs. All sixteen counterfactual subsets have real engine terminal rewards under a shared subsequent board heuristic and common role-specific tie streams. The policy only sees its own root view; empirical values for sampled policies integrate over the root distribution analytically. No best-of-realized-seed oracle is scored. Paired bootstrap clusters both seats within chance seed and both sides' fixed deck identities. The early-follower proxy is an explicitly narrower hypergeometric probability, not a general opening win target."
+}

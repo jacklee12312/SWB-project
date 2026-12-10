@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "D:\swb-core\tools\ppo_bench.py", line 237, in <module>
+    main()
+  File "D:\swb-core\tools\ppo_bench.py", line 229, in main
+    result = run(args)
+             ^^^^^^^^^
+  File "D:\swb-core\tools\ppo_bench.py", line 76, in run
+    opt = torch.optim.Adam(model.parameters(), lr=1e-4)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\optim\adam.py", line 78, in __init__
+    super().__init__(params, defaults)
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\optim\optimizer.py", line 371, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\_compile.py", line 27, in inner
+    import torch._dynamo
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\_dynamo\__init__.py", line 3, in <module>
+    from . import convert_frame, eval_frame, resume_execution
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\_dynamo\convert_frame.py", line 31, in <module>
+    from torch._dynamo.utils import CompileTimeInstructionCounter
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\_dynamo\utils.py", line 62, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\fx\experimental\symbolic_shapes.py", line 65, in <module>
+    from torch.utils._sympy.functions import (
+  File "D:\C_Migrated\Temp\swb-torch-cu121-py312\torch\utils\_sympy\functions.py", line 7, in <module>
+    import sympy
+ModuleNotFoundError: No module named 'sympy'

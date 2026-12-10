@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\SWB project\research\overnight_20261210\live_export_audit.py", line 53, in <module>
+    p=argparse.ArgumentParser();p.add_argument("--out",required=True,type=Path);audit(p.parse_args().out)
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SWB project\research\overnight_20261210\live_export_audit.py", line 45, in audit
+    differences=different,live_hands=[f["opp"]["hand"] for f in exports],live_known=[f["opp"]["known_hand"] for f in exports],
+                                                                                     ~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'known_hand'

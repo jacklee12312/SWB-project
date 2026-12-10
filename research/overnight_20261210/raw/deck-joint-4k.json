@@ -1,0 +1,646 @@
+{
+  "source_card": 10104120,
+  "source_name": "终极之罪·深渊之主",
+  "identities": [
+    90004110,
+    90004120,
+    90004130,
+    90004310
+  ],
+  "starting_counts": [
+    3,
+    3,
+    3,
+    1
+  ],
+  "first_seed": 3793013,
+  "seeds": 4000,
+  "rows": [
+    {
+      "hidden_draws": 0,
+      "deck_size": 10,
+      "public_lower_counts": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "unknown_slots": 0,
+      "exact_joint_support": 1,
+      "marginal_lower_plus_size_support": 1,
+      "guaranteed_distinct_types": 4,
+      "seen_joint_outcomes": 1,
+      "observed_public_signatures": 1,
+      "example_signature": "c2ecb002f2cfeded1ecac8e01377caaead1f5d2c80f6d65b66e696f3751d6a43",
+      "total_variation": 0.0,
+      "entropy_bits": -0.0,
+      "configurations": [
+        {
+          "counts": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "probability": 1.0,
+          "observed": 4000
+        }
+      ]
+    },
+    {
+      "hidden_draws": 1,
+      "deck_size": 9,
+      "public_lower_counts": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "unknown_slots": 3,
+      "exact_joint_support": 4,
+      "marginal_lower_plus_size_support": 20,
+      "guaranteed_distinct_types": 3,
+      "seen_joint_outcomes": 4,
+      "observed_public_signatures": 1,
+      "example_signature": "952d87587ffa2bfd00bfd83c72234e6358fd6a41c840dbd59cf990f13085ddb0",
+      "total_variation": 0.012750000000000025,
+      "entropy_bits": 1.8954618442383218,
+      "configurations": [
+        {
+          "counts": [
+            3,
+            3,
+            3,
+            0
+          ],
+          "probability": 0.1,
+          "observed": 377
+        },
+        {
+          "counts": [
+            3,
+            3,
+            2,
+            1
+          ],
+          "probability": 0.3,
+          "observed": 1202
+        },
+        {
+          "counts": [
+            3,
+            2,
+            3,
+            1
+          ],
+          "probability": 0.3,
+          "observed": 1249
+        },
+        {
+          "counts": [
+            2,
+            3,
+            3,
+            1
+          ],
+          "probability": 0.3,
+          "observed": 1172
+        }
+      ]
+    },
+    {
+      "hidden_draws": 2,
+      "deck_size": 8,
+      "public_lower_counts": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "unknown_slots": 5,
+      "exact_joint_support": 9,
+      "marginal_lower_plus_size_support": 56,
+      "guaranteed_distinct_types": 3,
+      "seen_joint_outcomes": 9,
+      "observed_public_signatures": 1,
+      "example_signature": "fca29d5ff2592830d21a6c33868ddc4bce8caf271a5215c22dfbba6f83c4cae9",
+      "total_variation": 0.018166666666666664,
+      "entropy_bits": 2.955913095175825,
+      "configurations": [
+        {
+          "counts": [
+            3,
+            3,
+            2,
+            0
+          ],
+          "probability": 0.06666666666666667,
+          "observed": 258
+        },
+        {
+          "counts": [
+            3,
+            3,
+            1,
+            1
+          ],
+          "probability": 0.06666666666666667,
+          "observed": 258
+        },
+        {
+          "counts": [
+            3,
+            2,
+            3,
+            0
+          ],
+          "probability": 0.06666666666666667,
+          "observed": 271
+        },
+        {
+          "counts": [
+            3,
+            2,
+            2,
+            1
+          ],
+          "probability": 0.2,
+          "observed": 860
+        },
+        {
+          "counts": [
+            3,
+            1,
+            3,
+            1
+          ],
+          "probability": 0.06666666666666667,
+          "observed": 249
+        },
+        {
+          "counts": [
+            2,
+            3,
+            3,
+            0
+          ],
+          "probability": 0.06666666666666667,
+          "observed": 275
+        },
+        {
+          "counts": [
+            2,
+            3,
+            2,
+            1
+          ],
+          "probability": 0.2,
+          "observed": 773
+        },
+        {
+          "counts": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "probability": 0.2,
+          "observed": 795
+        },
+        {
+          "counts": [
+            1,
+            3,
+            3,
+            1
+          ],
+          "probability": 0.06666666666666667,
+          "observed": 261
+        }
+      ]
+    },
+    {
+      "hidden_draws": 3,
+      "deck_size": 7,
+      "public_lower_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unknown_slots": 7,
+      "exact_joint_support": 16,
+      "marginal_lower_plus_size_support": 120,
+      "guaranteed_distinct_types": 3,
+      "seen_joint_outcomes": 16,
+      "observed_public_signatures": 1,
+      "example_signature": "90ed6753fdb95b1e874713116523fa80e640f2e8e2c0a0fbb84db6c0b6be3994",
+      "total_variation": 0.01916666666666668,
+      "entropy_bits": 3.5784693440940907,
+      "configurations": [
+        {
+          "counts": [
+            3,
+            3,
+            1,
+            0
+          ],
+          "probability": 0.025,
+          "observed": 88
+        },
+        {
+          "counts": [
+            3,
+            3,
+            0,
+            1
+          ],
+          "probability": 0.008333333333333333,
+          "observed": 41
+        },
+        {
+          "counts": [
+            3,
+            2,
+            2,
+            0
+          ],
+          "probability": 0.075,
+          "observed": 315
+        },
+        {
+          "counts": [
+            3,
+            2,
+            1,
+            1
+          ],
+          "probability": 0.075,
+          "observed": 321
+        },
+        {
+          "counts": [
+            3,
+            1,
+            3,
+            0
+          ],
+          "probability": 0.025,
+          "observed": 100
+        },
+        {
+          "counts": [
+            3,
+            1,
+            2,
+            1
+          ],
+          "probability": 0.075,
+          "observed": 300
+        },
+        {
+          "counts": [
+            3,
+            0,
+            3,
+            1
+          ],
+          "probability": 0.008333333333333333,
+          "observed": 27
+        },
+        {
+          "counts": [
+            2,
+            3,
+            2,
+            0
+          ],
+          "probability": 0.075,
+          "observed": 298
+        },
+        {
+          "counts": [
+            2,
+            3,
+            1,
+            1
+          ],
+          "probability": 0.075,
+          "observed": 292
+        },
+        {
+          "counts": [
+            2,
+            2,
+            3,
+            0
+          ],
+          "probability": 0.075,
+          "observed": 295
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "probability": 0.225,
+          "observed": 882
+        },
+        {
+          "counts": [
+            2,
+            1,
+            3,
+            1
+          ],
+          "probability": 0.075,
+          "observed": 292
+        },
+        {
+          "counts": [
+            1,
+            3,
+            3,
+            0
+          ],
+          "probability": 0.025,
+          "observed": 111
+        },
+        {
+          "counts": [
+            1,
+            3,
+            2,
+            1
+          ],
+          "probability": 0.075,
+          "observed": 293
+        },
+        {
+          "counts": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "probability": 0.075,
+          "observed": 322
+        },
+        {
+          "counts": [
+            0,
+            3,
+            3,
+            1
+          ],
+          "probability": 0.008333333333333333,
+          "observed": 23
+        }
+      ]
+    },
+    {
+      "hidden_draws": 4,
+      "deck_size": 6,
+      "public_lower_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unknown_slots": 6,
+      "exact_joint_support": 22,
+      "marginal_lower_plus_size_support": 84,
+      "guaranteed_distinct_types": 2,
+      "seen_joint_outcomes": 22,
+      "observed_public_signatures": 1,
+      "example_signature": "37d3f32111f6ac9b816625e787b402590f05d610e6148591bbdb50ad4e9067e7",
+      "total_variation": 0.028940476190476187,
+      "entropy_bits": 3.9103355159353477,
+      "configurations": [
+        {
+          "counts": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "probability": 0.004761904761904762,
+          "observed": 21
+        },
+        {
+          "counts": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 167
+        },
+        {
+          "counts": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "probability": 0.014285714285714285,
+          "observed": 68
+        },
+        {
+          "counts": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 186
+        },
+        {
+          "counts": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 178
+        },
+        {
+          "counts": [
+            3,
+            0,
+            3,
+            0
+          ],
+          "probability": 0.004761904761904762,
+          "observed": 16
+        },
+        {
+          "counts": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "probability": 0.014285714285714285,
+          "observed": 62
+        },
+        {
+          "counts": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 177
+        },
+        {
+          "counts": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "probability": 0.014285714285714285,
+          "observed": 64
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "probability": 0.12857142857142856,
+          "observed": 512
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "probability": 0.12857142857142856,
+          "observed": 539
+        },
+        {
+          "counts": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 168
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "probability": 0.12857142857142856,
+          "observed": 451
+        },
+        {
+          "counts": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "probability": 0.014285714285714285,
+          "observed": 53
+        },
+        {
+          "counts": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 179
+        },
+        {
+          "counts": [
+            1,
+            3,
+            1,
+            1
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 164
+        },
+        {
+          "counts": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 166
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "probability": 0.12857142857142856,
+          "observed": 522
+        },
+        {
+          "counts": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "probability": 0.04285714285714286,
+          "observed": 186
+        },
+        {
+          "counts": [
+            0,
+            3,
+            3,
+            0
+          ],
+          "probability": 0.004761904761904762,
+          "observed": 29
+        },
+        {
+          "counts": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "probability": 0.014285714285714285,
+          "observed": 41
+        },
+        {
+          "counts": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "probability": 0.014285714285714285,
+          "observed": 51
+        }
+      ]
+    }
+  ],
+  "scope": "Real printed deck replacement and ordinary hidden draws from an imported late position. Both players pass after replacement. The public history identifies the four-card support and original known composition. Exact uniform shuffle law; no opponent action-selection evidence here. This card is outside the seven training lists. A deficiency of the pointwise lower-count summary alone is not a full v6 byte collision."
+}

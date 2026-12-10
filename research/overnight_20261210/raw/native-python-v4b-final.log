@@ -1,0 +1,44 @@
+test_canonical_unordered_banish_does_not_disclose_physical_deck_order (test_deck_knowledge.DeckKnowledgeTests.test_canonical_unordered_banish_does_not_disclose_physical_deck_order) ... ok
+test_imported_hidden_composition_does_not_become_initial_list (test_deck_knowledge.DeckKnowledgeTests.test_imported_hidden_composition_does_not_become_initial_list) ... ok
+test_known_card_inserted_into_deck_survives_until_possible_hidden_draw (test_deck_knowledge.DeckKnowledgeTests.test_known_card_inserted_into_deck_survives_until_possible_hidden_draw) ... ok
+test_listener_table_sixth_subject_is_a_registered_history_query (test_deck_knowledge.DeckKnowledgeTests.test_listener_table_sixth_subject_is_a_registered_history_query) ... ok
+test_replacement_is_known_but_shuffled_sequence_is_hidden (test_deck_knowledge.DeckKnowledgeTests.test_replacement_is_known_but_shuffled_sequence_is_hidden) ... ok
+test_reset_mulligan_and_draw_exact_inventory (test_deck_knowledge.DeckKnowledgeTests.test_reset_mulligan_and_draw_exact_inventory) ... ok
+test_four_copies (test_deck_validation.BatchDeckTests.test_four_copies) ... ok
+test_generated (test_deck_validation.BatchDeckTests.test_generated) ... ok
+test_invalid_player_class (test_deck_validation.BatchDeckTests.test_invalid_player_class) ... ok
+test_off_class (test_deck_validation.BatchDeckTests.test_off_class) ... ok
+test_reconfigure_rejects_entire_request (test_deck_validation.BatchDeckTests.test_reconfigure_rejects_entire_request) ... ok
+test_reconfigure_valid_decks_and_seed (test_deck_validation.BatchDeckTests.test_reconfigure_valid_decks_and_seed) ... ok
+test_size_39 (test_deck_validation.BatchDeckTests.test_size_39) ... ok
+test_size_41 (test_deck_validation.BatchDeckTests.test_size_41) ... ok
+test_three_copies (test_deck_validation.BatchDeckTests.test_three_copies) ... ok
+test_unknown_card (test_deck_validation.BatchDeckTests.test_unknown_card) ... ok
+test_four_copies (test_deck_validation.GameDeckTests.test_four_copies) ... ok
+test_generated (test_deck_validation.GameDeckTests.test_generated) ... ok
+test_invalid_player_class (test_deck_validation.GameDeckTests.test_invalid_player_class) ... ok
+test_off_class (test_deck_validation.GameDeckTests.test_off_class) ... ok
+test_size_39 (test_deck_validation.GameDeckTests.test_size_39) ... ok
+test_size_41 (test_deck_validation.GameDeckTests.test_size_41) ... ok
+test_three_copies (test_deck_validation.GameDeckTests.test_three_copies) ... ok
+test_unknown_card (test_deck_validation.GameDeckTests.test_unknown_card) ... ok
+test_both_displayed_stats_survive_play (test_exact_hand_copy.ExactHandCopyTests.test_both_displayed_stats_survive_play) ... ok
+test_card_specific_discount_applies_after_copy (test_exact_hand_copy.ExactHandCopyTests.test_card_specific_discount_applies_after_copy) ... ok
+test_copy_of_fused_card_resolves_using_original_materials (test_exact_hand_copy.ExactHandCopyTests.test_copy_of_fused_card_resolves_using_original_materials) ... ok
+test_private_copy_stays_hidden_while_choosing_discards (test_exact_hand_copy.ExactHandCopyTests.test_private_copy_stays_hidden_while_choosing_discards) ... ok
+test_batch_and_game_agree_including_terminal_reset_and_private_choices (test_observation_v4.PerspectiveTests.test_batch_and_game_agree_including_terminal_reset_and_private_choices) ... ok
+test_deck_order_and_oversize_multiset (test_observation_v4.PerspectiveTests.test_deck_order_and_oversize_multiset) ... ok
+test_global_event_order_and_attack_targets (test_observation_v4.PerspectiveTests.test_global_event_order_and_attack_targets) ... ok
+test_known_card_lifecycle_on_play_bounce_shuffle_transform (test_observation_v4.PerspectiveTests.test_known_card_lifecycle_on_play_bounce_shuffle_transform) ... ok
+test_known_opponent_hand_versus_unknown (test_observation_v4.PerspectiveTests.test_known_opponent_hand_versus_unknown) ... ok
+test_private_copy_not_in_observer_candidate_or_history (test_observation_v4.PerspectiveTests.test_private_copy_not_in_observer_candidate_or_history) ... ok
+test_rule_query_preserves_distinct_names_and_outcomes (test_observation_v4.PerspectiveTests.test_rule_query_preserves_distinct_names_and_outcomes) ... ok
+test_summon_and_selected_target_are_observable_in_order (test_observation_v4.PerspectiveTests.test_summon_and_selected_target_are_observable_in_order) ... ok
+test_initial_cards_and_tokens (test_pack_effects.PackCardEffects.test_initial_cards_and_tokens) ... ok
+test_pack_nine_outstanding_cards (test_pack_effects.PackCardEffects.test_pack_nine_outstanding_cards) ... ok
+test_pack_ten_outstanding_cards (test_pack_effects.PackCardEffects.test_pack_ten_outstanding_cards) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.274s
+
+OK

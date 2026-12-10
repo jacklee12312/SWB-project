@@ -1,0 +1,12 @@
+{
+  "question": "Does learning during the first million decisions reproduce from separate random initializations and separate game streams, on the accepted current rules?",
+  "training_seeds": [647,983],
+  "prioritized_order": [647,983],
+  "parent": null,
+  "decisions_per_replication": 1048576,
+  "primary": "224 actual games, both seat assignments per opportunity, trained checkpoint versus its own frozen random initialization, each seed reported separately. Wins plus half draws; opportunity seed 86173011.",
+  "secondary": "On independent local opportunity seed 86173019 compare the initial and trained policies against the same fixed board script; conditions apply within each random initialization. Evaluate on held-out constructed tactical paths where time permits.",
+  "configuration": "Small-256x7 H24 6,204,930 parameters, public remaining deck, no GRU, sparse terminal PPO, fp16 T4, n=512, horizon=16, minibatch=512, AdamW lr 1e-4, 2 epochs, 20% frozen-pool opponents, 128 updates.",
+  "rules": "qualified rules65 with both barrier and three-phase fusion fixes. Earlier 10M series used an earlier frozen rule snapshot; this is independent learning reproduction under current rules, not exact rerun of the historical seed.",
+  "admission": "Only after successful release of leader and archetype studies. One owned T4, billed rate at most 1.32; 24 hours at the ceiling plus 5 CU must fit the remaining absolute budget. Two seeds need 57m30s before 08:22, one needs 34m30s. After building, require time for each entire admitted seed. The account-side meter, independent host watchdog and in-kernel release remain active. Hard billing ceiling 50 CU."
+}

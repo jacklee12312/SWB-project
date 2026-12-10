@@ -1,0 +1,200 @@
+{
+  "binding": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "hand": [
+    90073110,
+    90073110,
+    90073120,
+    90073130,
+    90073120,
+    90072110,
+    90071130
+  ],
+  "initial": {
+    "same_hand": true,
+    "different_full_fields": [],
+    "different_model_bytes": [],
+    "same_mask": true,
+    "v6_sha256": [
+      "f3eab191984ac498c9b7d10ec89bbad7367cbc57ff9d683aba244b041c73fd17",
+      "f3eab191984ac498c9b7d10ec89bbad7367cbc57ff9d683aba244b041c73fd17"
+    ],
+    "different_v7_bytes": []
+  },
+  "immediate": {
+    "same_hand": true,
+    "different_full_fields": [
+      "observed_events",
+      "self"
+    ],
+    "different_model_bytes": [
+      1424,
+      1450,
+      1484,
+      1510,
+      1512
+    ],
+    "same_mask": true,
+    "v6_sha256": [
+      "55005b5fc4ca50e3bf3f9f59879a1bf1c5086d0581f63fc8e8d9fb5d26219c16",
+      "b7115e427fcce72eb5f455f069a7f6030a7bb8fbe0ac1445501693fa031bf8ba"
+    ],
+    "different_v7_bytes": [
+      1424,
+      1450,
+      1484,
+      1510,
+      1512,
+      2994,
+      3002
+    ]
+  },
+  "private_commands": [
+    [
+      79,
+      45,
+      47,
+      82,
+      45,
+      46
+    ],
+    [
+      79,
+      46,
+      47,
+      82,
+      45,
+      46
+    ]
+  ],
+  "common": [
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    88,
+    49,
+    0,
+    0
+  ],
+  "predecision": {
+    "same_hand": true,
+    "different_full_fields": [
+      "observed_events",
+      "self"
+    ],
+    "different_model_bytes": [],
+    "same_mask": true,
+    "v6_sha256": [
+      "b0accd4d79492775941c8d7cf1998920b690115ea2095e27cb7293e6b5b8f01f",
+      "b0accd4d79492775941c8d7cf1998920b690115ea2095e27cb7293e6b5b8f01f"
+    ],
+    "different_v7_bytes": [
+      2994,
+      3002
+    ]
+  },
+  "continuation": [
+    79,
+    45,
+    45
+  ],
+  "actual": [
+    90073110,
+    90074110
+  ],
+  "same_turn_plan_payoffs": [
+    [
+      {
+        "fuser_slot": 0,
+        "result": 90073110,
+        "commands": [
+          79,
+          45,
+          45,
+          0
+        ],
+        "same_turn_win": false
+      },
+      {
+        "fuser_slot": 1,
+        "result": 90074110,
+        "commands": [
+          82,
+          45,
+          45,
+          2,
+          10
+        ],
+        "same_turn_win": true
+      }
+    ],
+    [
+      {
+        "fuser_slot": 0,
+        "result": 90074110,
+        "commands": [
+          79,
+          45,
+          45,
+          1,
+          10
+        ],
+        "same_turn_win": true
+      },
+      {
+        "fuser_slot": 1,
+        "result": 90073110,
+        "commands": [
+          82,
+          45,
+          45,
+          0
+        ],
+        "same_turn_win": false
+      }
+    ]
+  ],
+  "equal_prior_best_of_two_plans": {
+    "v6": 0.5,
+    "complete_history": 1
+  },
+  "equal_two_world_outcome_entropy_bits": {
+    "v6": 1,
+    "complete_history": 0
+  },
+  "scope": "Imported hand with two Alpha of identical printed identity. Each receives exactly one of Beta and Gamma. The two assignments give the same hand, legal moves and old packed actor input after 40 open/cancel commands and two turns. A fresh Beta consumes identically; only one Alpha becomes Omega. Demonstrates insufficiency, not natural frequency."
+}

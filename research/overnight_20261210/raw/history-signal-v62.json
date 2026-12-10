@@ -1,0 +1,686 @@
+{
+  "worlds": {
+    "targeted_left_first": {
+      "spec": {
+        "seed": 642103,
+        "turn": 7,
+        "me": {
+          "class_id": 1,
+          "hp": 10,
+          "turns_started": 4,
+          "max_pp": 6,
+          "pp": 0,
+          "hand": [
+            10511110,
+            10002120
+          ],
+          "deck": [
+            10104120,
+            10104120
+          ]
+        },
+        "opp": {
+          "class_id": 6,
+          "hp": 1,
+          "turns_started": 3,
+          "max_pp": 3,
+          "pp": 3,
+          "hand": [
+            10701310
+          ],
+          "deck": [
+            10104120,
+            10104120,
+            10104120
+          ],
+          "board": [
+            {
+              "card": 10201110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            },
+            {
+              "card": 10501110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            }
+          ]
+        }
+      },
+      "seen_attackers": [
+        10201110,
+        10501110
+      ],
+      "actions": {
+        "0": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 18,
+            "max_depth": 8,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 8,
+            "max_depth": 7,
+            "terminals": 1
+          }
+        },
+        "1": {
+          "perfect_state_upper": {
+            "value": 1,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 49,
+            "max_depth": 6,
+            "terminals": 16
+          },
+          "shared_visible": {
+            "value": 1,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 49,
+            "max_depth": 6,
+            "terminals": 16
+          }
+        },
+        "2": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              1,
+              45,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 18,
+            "max_depth": 11,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              1,
+              45,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 13,
+            "max_depth": 10,
+            "terminals": 2
+          }
+        }
+      }
+    },
+    "targeted_right_first": {
+      "spec": {
+        "seed": 642103,
+        "turn": 7,
+        "me": {
+          "class_id": 1,
+          "hp": 10,
+          "turns_started": 4,
+          "max_pp": 6,
+          "pp": 0,
+          "hand": [
+            10511110,
+            10002120
+          ],
+          "deck": [
+            10104120,
+            10104120
+          ]
+        },
+        "opp": {
+          "class_id": 6,
+          "hp": 1,
+          "turns_started": 3,
+          "max_pp": 3,
+          "pp": 3,
+          "hand": [
+            10701310
+          ],
+          "deck": [
+            10104120,
+            10104120,
+            10104120
+          ],
+          "board": [
+            {
+              "card": 10201110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            },
+            {
+              "card": 10501110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            }
+          ]
+        }
+      },
+      "seen_attackers": [
+        10501110,
+        10201110
+      ],
+      "actions": {
+        "0": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 18,
+            "max_depth": 8,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 8,
+            "max_depth": 7,
+            "terminals": 1
+          }
+        },
+        "1": {
+          "perfect_state_upper": {
+            "value": 1,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 49,
+            "max_depth": 6,
+            "terminals": 16
+          },
+          "shared_visible": {
+            "value": 1,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 49,
+            "max_depth": 6,
+            "terminals": 16
+          }
+        },
+        "2": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              1,
+              45,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 18,
+            "max_depth": 11,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              1,
+              45,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 13,
+            "max_depth": 10,
+            "terminals": 2
+          }
+        }
+      }
+    },
+    "sweep_left_first": {
+      "spec": {
+        "seed": 642103,
+        "turn": 7,
+        "me": {
+          "class_id": 1,
+          "hp": 10,
+          "turns_started": 4,
+          "max_pp": 6,
+          "pp": 0,
+          "hand": [
+            10511110,
+            10002120
+          ],
+          "deck": [
+            10104120,
+            10104120
+          ]
+        },
+        "opp": {
+          "class_id": 6,
+          "hp": 1,
+          "turns_started": 3,
+          "max_pp": 3,
+          "pp": 3,
+          "hand": [
+            10361310
+          ],
+          "deck": [
+            10104120,
+            10104120,
+            10104120
+          ],
+          "board": [
+            {
+              "card": 10201110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            },
+            {
+              "card": 10501110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            }
+          ]
+        }
+      },
+      "seen_attackers": [
+        10201110,
+        10501110
+      ],
+      "actions": {
+        "0": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 18,
+            "max_depth": 8,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 8,
+            "max_depth": 7,
+            "terminals": 1
+          }
+        },
+        "1": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              1,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 17,
+            "max_depth": 10,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              1,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 12,
+            "max_depth": 9,
+            "terminals": 2
+          }
+        },
+        "2": {
+          "perfect_state_upper": {
+            "value": 1,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 604,
+            "max_depth": 7,
+            "terminals": 201
+          },
+          "shared_visible": {
+            "value": 1,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 604,
+            "max_depth": 7,
+            "terminals": 201
+          }
+        }
+      }
+    },
+    "sweep_right_first": {
+      "spec": {
+        "seed": 642103,
+        "turn": 7,
+        "me": {
+          "class_id": 1,
+          "hp": 10,
+          "turns_started": 4,
+          "max_pp": 6,
+          "pp": 0,
+          "hand": [
+            10511110,
+            10002120
+          ],
+          "deck": [
+            10104120,
+            10104120
+          ]
+        },
+        "opp": {
+          "class_id": 6,
+          "hp": 1,
+          "turns_started": 3,
+          "max_pp": 3,
+          "pp": 3,
+          "hand": [
+            10361310
+          ],
+          "deck": [
+            10104120,
+            10104120,
+            10104120
+          ],
+          "board": [
+            {
+              "card": 10201110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            },
+            {
+              "card": 10501110,
+              "atk": 1,
+              "hp": 1,
+              "can_attack": true
+            }
+          ]
+        }
+      },
+      "seen_attackers": [
+        10501110,
+        10201110
+      ],
+      "actions": {
+        "0": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 18,
+            "max_depth": 8,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              0,
+              10,
+              16,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 8,
+            "max_depth": 7,
+            "terminals": 1
+          }
+        },
+        "1": {
+          "perfect_state_upper": {
+            "value": 0,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              1,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 17,
+            "max_depth": 10,
+            "terminals": 3
+          },
+          "shared_visible": {
+            "value": 0,
+            "witness": [
+              1,
+              0,
+              10,
+              16,
+              1,
+              0,
+              0,
+              10,
+              16,
+              0
+            ],
+            "nodes": 12,
+            "max_depth": 9,
+            "terminals": 2
+          }
+        },
+        "2": {
+          "perfect_state_upper": {
+            "value": 1,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 604,
+            "max_depth": 7,
+            "terminals": 201
+          },
+          "shared_visible": {
+            "value": 1,
+            "witness": [
+              2,
+              0,
+              10,
+              16,
+              0,
+              10
+            ],
+            "nodes": 604,
+            "max_depth": 7,
+            "terminals": 201
+          }
+        }
+      }
+    }
+  },
+  "same_view_across_hidden_types_for_each_signal": true,
+  "only_changed_audit_keys": [
+    "observed_events"
+  ],
+  "changed_v6_offsets": [
+    1460,
+    1461,
+    1466,
+    1484,
+    1485,
+    1490
+  ],
+  "same_legal_mask": true,
+  "signal_policies": [
+    {
+      "signal_accuracy": 0.0,
+      "visible_history_win": 1.0,
+      "snapshot_only_win": 0.5,
+      "lost_value": 0.5
+    },
+    {
+      "signal_accuracy": 0.2,
+      "visible_history_win": 0.8,
+      "snapshot_only_win": 0.5,
+      "lost_value": 0.30000000000000004
+    },
+    {
+      "signal_accuracy": 0.5,
+      "visible_history_win": 0.5,
+      "snapshot_only_win": 0.5,
+      "lost_value": 0.0
+    },
+    {
+      "signal_accuracy": 0.8,
+      "visible_history_win": 0.8,
+      "snapshot_only_win": 0.5,
+      "lost_value": 0.30000000000000004
+    },
+    {
+      "signal_accuracy": 1.0,
+      "visible_history_win": 1.0,
+      "snapshot_only_win": 0.5,
+      "lost_value": 0.5
+    }
+  ],
+  "scope": "Two publicly observable attackers have the same printed attack and deal the same total face damage in either order. The prior is one half. Signal accuracy is a hypothetical, known opponent behavior parameter; the following combat and deck-out payoffs are certified by the native engine. Optimal response conditions on the order, which only enters recent history in these observations."
+}

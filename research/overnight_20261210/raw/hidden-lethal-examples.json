@@ -1,0 +1,2361 @@
+{
+  "binding": "632785ebc5d63fd92b0f3dd9aad24543352b99089e39ddc3e6b36b57f1bb292c",
+  "cases": [
+    {
+      "behavior": "board",
+      "kind": "own_draw",
+      "seed": 14411329,
+      "actor": 1,
+      "prefix_length": 106,
+      "worlds": [
+        {
+          "swap": null,
+          "trace": {
+            "steps": [
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10771310,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071140,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "spell_resolved",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 4,
+                "legal": true,
+                "description": {
+                  "card": 10774110,
+                  "hand_slot": 3,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10744110,
+                    "amount": 4,
+                    "target_zone": "board"
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 16,
+                "legal": true,
+                "description": {
+                  "attacker": 10774110,
+                  "attacker_slot": 1,
+                  "target": {
+                    "owner": "opponent",
+                    "zone": "leader"
+                  },
+                  "type": "attack"
+                },
+                "events": [
+                  {
+                    "kind": "attack_declared",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 1,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "game_ended",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  0
+                ]
+              }
+            ],
+            "terminal": true,
+            "winner": 1,
+            "starting_hand": [
+              10573310,
+              10771310,
+              10471130
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10304120": 1,
+                "10471130": 1,
+                "10574120": 1,
+                "10673110": 1,
+                "10674110": 3,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 2,
+                "10872120": 1,
+                "10874110": 3,
+                "10874120": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            16,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10771310,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071140,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "spell_resolved",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 4,
+                "legal": true,
+                "description": {
+                  "card": 10874120,
+                  "hand_slot": 3,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 16,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10573310,
+              10771310,
+              10471130
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10304120": 1,
+                "10471130": 1,
+                "10574120": 1,
+                "10673110": 1,
+                "10674110": 3,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 2,
+                "10872120": 1,
+                "10874110": 3,
+                "10874120": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            30,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10771310,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071140,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "spell_resolved",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 4,
+                "legal": true,
+                "description": {
+                  "card": 10874110,
+                  "hand_slot": 3,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 16,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10573310,
+              10771310,
+              10471130
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10304120": 1,
+                "10471130": 1,
+                "10574120": 1,
+                "10673110": 1,
+                "10674110": 3,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 2,
+                "10872120": 1,
+                "10874110": 3,
+                "10874120": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            22,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10771310,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071140,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "spell_resolved",
+                    "owner": 0,
+                    "card": 10771310,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10773110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "action": 4,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10573310,
+              10771310,
+              10471130
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10304120": 1,
+                "10471130": 1,
+                "10574120": 1,
+                "10673110": 1,
+                "10674110": 3,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 2,
+                "10872120": 1,
+                "10874110": 3,
+                "10874120": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        }
+      ],
+      "cards": {
+        "10744110": {
+          "name": "焦灰的安纳提玛·班德奈特",
+          "cost": 9,
+          "card_type": "随从"
+        },
+        "10771310": {
+          "name": "跑酷",
+          "cost": 1,
+          "card_type": "法术"
+        },
+        "10773110": {
+          "name": "狂野播报员",
+          "cost": 3,
+          "card_type": "随从"
+        },
+        "10774110": {
+          "name": "虚刻的安纳提玛·斯卡雷特",
+          "cost": 8,
+          "card_type": "随从"
+        },
+        "10874110": {
+          "name": "决断的交错·亚修雷&莉缇雅",
+          "cost": 5,
+          "card_type": "随从"
+        },
+        "10874120": {
+          "name": "你的前辈·欧丝",
+          "cost": 2,
+          "card_type": "随从"
+        },
+        "90071130": {
+          "name": "解析的创造物",
+          "cost": 1,
+          "card_type": "随从"
+        },
+        "90071140": {
+          "name": "古老的创造物",
+          "cost": 1,
+          "card_type": "随从"
+        }
+      }
+    },
+    {
+      "behavior": "board",
+      "kind": "own_draw",
+      "seed": 14434152,
+      "actor": 0,
+      "prefix_length": 134,
+      "worlds": [
+        {
+          "swap": null,
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10774110,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10314110,
+                    "amount": 3,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10514120,
+                    "amount": 2,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "follower_destroyed",
+                    "owner": 1,
+                    "card": 10314110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_destroyed",
+                    "owner": 1,
+                    "card": 10514120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "action": 16,
+                "legal": true,
+                "description": {
+                  "attacker": 10774110,
+                  "attacker_slot": 1,
+                  "target": {
+                    "owner": "opponent",
+                    "zone": "leader"
+                  },
+                  "type": "attack"
+                },
+                "events": [
+                  {
+                    "kind": "attack_declared",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 6,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "game_ended",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  0
+                ]
+              }
+            ],
+            "terminal": true,
+            "winner": 0,
+            "starting_hand": [
+              90071130,
+              10774120
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 1,
+                "10471130": 1,
+                "10673110": 1,
+                "10674110": 2,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 1,
+                "10774120": 1,
+                "10872120": 1,
+                "10874110": 1,
+                "10874120": 2
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            11,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10772110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10772110,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10772110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10772110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071140,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "action": 16,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              90071130,
+              10774120
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 1,
+                "10471130": 1,
+                "10673110": 1,
+                "10674110": 2,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 1,
+                "10774120": 1,
+                "10872120": 1,
+                "10874110": 1,
+                "10874120": 2
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            26,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10774120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "action": 2,
+                "legal": true,
+                "description": {
+                  "card": 10774120,
+                  "hand_slot": 1,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10774120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10774120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "action": 16,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              90071130,
+              10774120
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 1,
+                "10471130": 1,
+                "10673110": 1,
+                "10674110": 2,
+                "10772110": 2,
+                "10773110": 2,
+                "10774110": 1,
+                "10774120": 1,
+                "10872120": 1,
+                "10874110": 1,
+                "10874120": 2
+              },
+              "unknown_slots": 0
+            }
+          }
+        }
+      ],
+      "cards": {
+        "10314110": {
+          "name": "不弑的继承者·库露露",
+          "cost": 4,
+          "card_type": "随从"
+        },
+        "10514120": {
+          "name": "虫风花·魅禄",
+          "cost": 3,
+          "card_type": "随从"
+        },
+        "10772110": {
+          "name": "悠然的滑手",
+          "cost": 2,
+          "card_type": "随从"
+        },
+        "10774110": {
+          "name": "虚刻的安纳提玛·斯卡雷特",
+          "cost": 8,
+          "card_type": "随从"
+        },
+        "10774120": {
+          "name": "奋厉追赶·米乌",
+          "cost": 4,
+          "card_type": "随从"
+        },
+        "90071130": {
+          "name": "解析的创造物",
+          "cost": 1,
+          "card_type": "随从"
+        },
+        "90071140": {
+          "name": "古老的创造物",
+          "cost": 1,
+          "card_type": "随从"
+        }
+      }
+    },
+    {
+      "behavior": "board",
+      "kind": "own_draw",
+      "seed": 14456208,
+      "actor": 1,
+      "prefix_length": 113,
+      "worlds": [
+        {
+          "swap": null,
+          "trace": {
+            "steps": [
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "action": 91,
+                "legal": true,
+                "description": {
+                  "card": 10874110,
+                  "hand_slot": 4,
+                  "mode": "enhance_9",
+                  "mode_cost": 9,
+                  "mode_type": "enhance",
+                  "special_index": 0,
+                  "type": "play_special"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "action": 45,
+                "legal": true,
+                "description": {
+                  "choice_kind": "board",
+                  "option": {
+                    "label": "愚劣的兵器",
+                    "option_id": "entity:89",
+                    "target": {
+                      "card": 10673110,
+                      "owner": "opponent",
+                      "slot": 0,
+                      "zone": "board"
+                    }
+                  },
+                  "option_count": 5,
+                  "option_index": 0,
+                  "prompt": "为 决断的交错·亚修雷&莉缇雅 选择目标",
+                  "type": "choose"
+                },
+                "events": [
+                  {
+                    "kind": "follower_evolved",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_destroyed",
+                    "owner": 1,
+                    "card": 10673110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "action": 34,
+                "legal": true,
+                "description": {
+                  "attacker": 10874110,
+                  "attacker_slot": 4,
+                  "target": {
+                    "owner": "opponent",
+                    "zone": "leader"
+                  },
+                  "type": "attack"
+                },
+                "events": [
+                  {
+                    "kind": "attack_declared",
+                    "owner": 0,
+                    "card": 10874110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 7,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "game_ended",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  7,
+                  0
+                ]
+              }
+            ],
+            "terminal": true,
+            "winner": 1,
+            "starting_hand": [
+              10503210,
+              10503210,
+              90071130,
+              90071130,
+              10574120
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10373110": 2,
+                "10374110": 2,
+                "10374120": 2,
+                "10474120": 1,
+                "10503210": 1,
+                "10571120": 1,
+                "10574120": 1,
+                "10771310": 1,
+                "10774110": 1,
+                "10874110": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            28,
+            34
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10374120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "action": 91,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10503210,
+              10503210,
+              90071130,
+              90071130,
+              10574120
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10373110": 2,
+                "10374110": 2,
+                "10374120": 2,
+                "10474120": 1,
+                "10503210": 1,
+                "10571120": 1,
+                "10574120": 1,
+                "10771310": 1,
+                "10774110": 1,
+                "10874110": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            19,
+            34
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 90071130,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10072210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  7,
+                  7
+                ]
+              },
+              {
+                "action": 91,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10503210,
+              10503210,
+              90071130,
+              90071130,
+              10574120
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10373110": 2,
+                "10374110": 2,
+                "10374120": 2,
+                "10474120": 1,
+                "10503210": 1,
+                "10571120": 1,
+                "10574120": 1,
+                "10771310": 1,
+                "10774110": 1,
+                "10874110": 1
+              },
+              "unknown_slots": 0
+            }
+          }
+        }
+      ],
+      "cards": {
+        "10072210": {
+          "name": "人偶剧场",
+          "cost": 2,
+          "card_type": "护符"
+        },
+        "10374120": {
+          "name": "奏绝的显现·莉洁纳",
+          "cost": 4,
+          "card_type": "随从"
+        },
+        "10673110": {
+          "name": "愚劣的兵器",
+          "cost": 8,
+          "card_type": "随从"
+        },
+        "10874110": {
+          "name": "决断的交错·亚修雷&莉缇雅",
+          "cost": 5,
+          "card_type": "随从"
+        },
+        "90071130": {
+          "name": "解析的创造物",
+          "cost": 1,
+          "card_type": "随从"
+        }
+      }
+    },
+    {
+      "behavior": "uniform",
+      "kind": "own_draw",
+      "seed": 14445567,
+      "actor": 1,
+      "prefix_length": 96,
+      "worlds": [
+        {
+          "swap": null,
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 10372210,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 45,
+                "legal": true,
+                "description": {
+                  "choice_kind": "board",
+                  "option": {
+                    "label": "新约·白之章",
+                    "option_id": "entity:105",
+                    "target": {
+                      "card": 90074210,
+                      "owner": "self",
+                      "slot": 0,
+                      "zone": "board"
+                    }
+                  },
+                  "option_count": 3,
+                  "option_index": 0,
+                  "prompt": "为 破坏的荒野 选择目标",
+                  "type": "choose"
+                },
+                "events": [
+                  {
+                    "kind": "amulet_destroyed",
+                    "owner": 0,
+                    "card": 90074210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "leader_healed",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 1,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 90074220,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 10774110,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10722120,
+                    "amount": 2,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10824120,
+                    "amount": 2,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 90021120,
+                    "amount": 2,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10824110,
+                    "amount": 2,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": 10824110,
+                    "amount": 2,
+                    "target_zone": "board"
+                  },
+                  {
+                    "kind": "follower_destroyed",
+                    "owner": 1,
+                    "card": 90021120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 34,
+                "legal": true,
+                "description": {
+                  "attacker": 10774110,
+                  "attacker_slot": 4,
+                  "target": {
+                    "owner": "opponent",
+                    "zone": "leader"
+                  },
+                  "type": "attack"
+                },
+                "events": [
+                  {
+                    "kind": "attack_declared",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "damage_applied",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 3,
+                    "target_zone": "leader"
+                  },
+                  {
+                    "kind": "game_ended",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  0
+                ]
+              }
+            ],
+            "terminal": true,
+            "winner": 1,
+            "starting_hand": [
+              10372210,
+              10373110,
+              10374110
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10372210": 2,
+                "10373110": 2,
+                "10374110": 1,
+                "10374120": 1,
+                "10474120": 1,
+                "10503210": 3,
+                "10574120": 2,
+                "10774110": 1,
+                "10874110": 1,
+                "10874120": 3
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            24,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 10372210,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 45,
+                "legal": true,
+                "description": {
+                  "choice_kind": "board",
+                  "option": {
+                    "label": "新约·白之章",
+                    "option_id": "entity:105",
+                    "target": {
+                      "card": 90074210,
+                      "owner": "self",
+                      "slot": 0,
+                      "zone": "board"
+                    }
+                  },
+                  "option_count": 3,
+                  "option_index": 0,
+                  "prompt": "为 破坏的荒野 选择目标",
+                  "type": "choose"
+                },
+                "events": [
+                  {
+                    "kind": "amulet_destroyed",
+                    "owner": 0,
+                    "card": 90074210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10304120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "leader_healed",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 1,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 90074220,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 10304120,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10304120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10304120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 34,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10372210,
+              10373110,
+              10374110
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10372210": 2,
+                "10373110": 2,
+                "10374110": 1,
+                "10374120": 1,
+                "10474120": 1,
+                "10503210": 3,
+                "10574120": 2,
+                "10774110": 1,
+                "10874110": 1,
+                "10874120": 3
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            12,
+            38
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 10372210,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 45,
+                "legal": true,
+                "description": {
+                  "choice_kind": "board",
+                  "option": {
+                    "label": "新约·白之章",
+                    "option_id": "entity:105",
+                    "target": {
+                      "card": 90074210,
+                      "owner": "self",
+                      "slot": 0,
+                      "zone": "board"
+                    }
+                  },
+                  "option_count": 3,
+                  "option_index": 0,
+                  "prompt": "为 破坏的荒野 选择目标",
+                  "type": "choose"
+                },
+                "events": [
+                  {
+                    "kind": "amulet_destroyed",
+                    "owner": 0,
+                    "card": 90074210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10774110,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "leader_healed",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 1,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 90074220,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 3,
+                "legal": true,
+                "description": {
+                  "card": 10874120,
+                  "hand_slot": 2,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "follower_summoned",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_added_to_hand",
+                    "owner": 0,
+                    "card": 90071130,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 34,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10372210,
+              10373110,
+              10374110
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10372210": 2,
+                "10373110": 2,
+                "10374110": 1,
+                "10374120": 1,
+                "10474120": 1,
+                "10503210": 3,
+                "10574120": 2,
+                "10774110": 1,
+                "10874110": 1,
+                "10874120": 3
+              },
+              "unknown_slots": 0
+            }
+          }
+        },
+        {
+          "swap": [
+            38,
+            39
+          ],
+          "trace": {
+            "steps": [
+              {
+                "action": 1,
+                "legal": true,
+                "description": {
+                  "card": 10372210,
+                  "hand_slot": 0,
+                  "mode": "normal",
+                  "type": "play"
+                },
+                "events": [
+                  {
+                    "kind": "card_played",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 10372210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 45,
+                "legal": true,
+                "description": {
+                  "choice_kind": "board",
+                  "option": {
+                    "label": "新约·白之章",
+                    "option_id": "entity:105",
+                    "target": {
+                      "card": 90074210,
+                      "owner": "self",
+                      "slot": 0,
+                      "zone": "board"
+                    }
+                  },
+                  "option_count": 3,
+                  "option_index": 0,
+                  "prompt": "为 破坏的荒野 选择目标",
+                  "type": "choose"
+                },
+                "events": [
+                  {
+                    "kind": "amulet_destroyed",
+                    "owner": 0,
+                    "card": 90074210,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10474120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "card_drawn",
+                    "owner": 0,
+                    "card": 10874120,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "leader_healed",
+                    "owner": 0,
+                    "card": null,
+                    "target_card": null,
+                    "amount": 1,
+                    "target_zone": null
+                  },
+                  {
+                    "kind": "amulet_entered",
+                    "owner": 0,
+                    "card": 90074220,
+                    "target_card": null,
+                    "amount": null,
+                    "target_zone": null
+                  }
+                ],
+                "hp": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "action": 3,
+                "legal": false
+              }
+            ],
+            "terminal": false,
+            "winner": null,
+            "starting_hand": [
+              10372210,
+              10373110,
+              10374110
+            ],
+            "known_deck": {
+              "exact": true,
+              "lower": {
+                "10072210": 2,
+                "10304120": 2,
+                "10372210": 2,
+                "10373110": 2,
+                "10374110": 1,
+                "10374120": 1,
+                "10474120": 1,
+                "10503210": 3,
+                "10574120": 2,
+                "10774110": 1,
+                "10874110": 1,
+                "10874120": 3
+              },
+              "unknown_slots": 0
+            }
+          }
+        }
+      ],
+      "cards": {
+        "10304120": {
+          "name": "涸绝的显现·吉尔内莉莎",
+          "cost": 3,
+          "card_type": "随从"
+        },
+        "10372210": {
+          "name": "破坏的荒野",
+          "cost": 2,
+          "card_type": "护符"
+        },
+        "10474120": {
+          "name": "唯一王者·别西卜",
+          "cost": 9,
+          "card_type": "随从"
+        },
+        "10722120": {
+          "name": "斩奏医护兵",
+          "cost": 5,
+          "card_type": "随从"
+        },
+        "10774110": {
+          "name": "虚刻的安纳提玛·斯卡雷特",
+          "cost": 8,
+          "card_type": "随从"
+        },
+        "10824110": {
+          "name": "天命的子弹·巴妮&巴隆",
+          "cost": 5,
+          "card_type": "随从"
+        },
+        "10824120": {
+          "name": "焦灼炎将·玛尔斯",
+          "cost": 8,
+          "card_type": "随从"
+        },
+        "10874120": {
+          "name": "你的前辈·欧丝",
+          "cost": 2,
+          "card_type": "随从"
+        },
+        "90021120": {
+          "name": "铁甲骑士",
+          "cost": 1,
+          "card_type": "随从"
+        },
+        "90071130": {
+          "name": "解析的创造物",
+          "cost": 1,
+          "card_type": "随从"
+        },
+        "90074210": {
+          "name": "新约·白之章",
+          "cost": 3,
+          "card_type": "护符"
+        },
+        "90074220": {
+          "name": "新约·黑之章",
+          "cost": 3,
+          "card_type": "护符"
+        }
+      }
+    }
+  ]
+}

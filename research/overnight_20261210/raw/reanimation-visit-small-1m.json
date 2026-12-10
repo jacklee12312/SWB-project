@@ -1,0 +1,1364 @@
+{
+  "policy": "sampled frozen PPO",
+  "checkpoint": "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c",
+  "trials": 4,
+  "games": 196,
+  "stats": {
+    "decisions": 16149,
+    "eligible_decisions": 863,
+    "chose_containing_card": 134,
+    "queries": 863,
+    "last_24_events_mismatches": 491,
+    "typed_32_graveyard_mismatches": 0,
+    "v5_mismatches": 0,
+    "known_v5_omission": 0
+  },
+  "per_game": [
+    {
+      "seed": 183421,
+      "decisions": 64
+    },
+    {
+      "seed": 183422,
+      "decisions": 46
+    },
+    {
+      "seed": 183423,
+      "decisions": 71,
+      "eligible_decisions": 4,
+      "chose_containing_card": 2,
+      "queries": 4,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183424,
+      "decisions": 70
+    },
+    {
+      "seed": 183425,
+      "decisions": 66
+    },
+    {
+      "seed": 183426,
+      "decisions": 59
+    },
+    {
+      "seed": 183427,
+      "decisions": 73
+    },
+    {
+      "seed": 183428,
+      "decisions": 47
+    },
+    {
+      "seed": 183429,
+      "decisions": 68
+    },
+    {
+      "seed": 183430,
+      "decisions": 49,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183431,
+      "decisions": 80
+    },
+    {
+      "seed": 183432,
+      "decisions": 61
+    },
+    {
+      "seed": 183433,
+      "decisions": 56,
+      "eligible_decisions": 9,
+      "chose_containing_card": 1,
+      "queries": 9,
+      "last_24_events_mismatches": 7,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183434,
+      "decisions": 63
+    },
+    {
+      "seed": 183435,
+      "decisions": 55,
+      "eligible_decisions": 7,
+      "chose_containing_card": 0,
+      "queries": 7,
+      "last_24_events_mismatches": 4,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183436,
+      "decisions": 89,
+      "eligible_decisions": 14,
+      "chose_containing_card": 2,
+      "queries": 14,
+      "last_24_events_mismatches": 10,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183437,
+      "decisions": 183,
+      "eligible_decisions": 36,
+      "chose_containing_card": 5,
+      "queries": 36,
+      "last_24_events_mismatches": 29,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183438,
+      "decisions": 125,
+      "eligible_decisions": 14,
+      "chose_containing_card": 2,
+      "queries": 14,
+      "last_24_events_mismatches": 13,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183439,
+      "decisions": 71,
+      "eligible_decisions": 11,
+      "chose_containing_card": 1,
+      "queries": 11,
+      "last_24_events_mismatches": 10,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183440,
+      "decisions": 92,
+      "eligible_decisions": 20,
+      "chose_containing_card": 3,
+      "queries": 20,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183441,
+      "decisions": 217,
+      "eligible_decisions": 38,
+      "chose_containing_card": 4,
+      "queries": 38,
+      "last_24_events_mismatches": 33,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183442,
+      "decisions": 81
+    },
+    {
+      "seed": 183443,
+      "decisions": 62
+    },
+    {
+      "seed": 183444,
+      "decisions": 124,
+      "eligible_decisions": 16,
+      "chose_containing_card": 2,
+      "queries": 16,
+      "last_24_events_mismatches": 14,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183445,
+      "decisions": 128
+    },
+    {
+      "seed": 183446,
+      "decisions": 86
+    },
+    {
+      "seed": 183447,
+      "decisions": 126,
+      "eligible_decisions": 15,
+      "chose_containing_card": 1,
+      "queries": 15,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183448,
+      "decisions": 36
+    },
+    {
+      "seed": 183449,
+      "decisions": 106
+    },
+    {
+      "seed": 183450,
+      "decisions": 79
+    },
+    {
+      "seed": 183451,
+      "decisions": 55,
+      "eligible_decisions": 1,
+      "chose_containing_card": 1,
+      "queries": 1,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183452,
+      "decisions": 114
+    },
+    {
+      "seed": 183453,
+      "decisions": 64
+    },
+    {
+      "seed": 183454,
+      "decisions": 58,
+      "eligible_decisions": 2,
+      "chose_containing_card": 1,
+      "queries": 2,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183455,
+      "decisions": 100
+    },
+    {
+      "seed": 183456,
+      "decisions": 75
+    },
+    {
+      "seed": 183457,
+      "decisions": 69
+    },
+    {
+      "seed": 183458,
+      "decisions": 115,
+      "eligible_decisions": 27,
+      "chose_containing_card": 3,
+      "queries": 27,
+      "last_24_events_mismatches": 27,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183459,
+      "decisions": 85,
+      "eligible_decisions": 5,
+      "chose_containing_card": 0,
+      "queries": 5,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183460,
+      "decisions": 58,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 4,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183461,
+      "decisions": 103,
+      "eligible_decisions": 9,
+      "chose_containing_card": 1,
+      "queries": 9,
+      "last_24_events_mismatches": 2,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183462,
+      "decisions": 59,
+      "eligible_decisions": 5,
+      "chose_containing_card": 1,
+      "queries": 5,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183463,
+      "decisions": 52
+    },
+    {
+      "seed": 183464,
+      "decisions": 37
+    },
+    {
+      "seed": 183465,
+      "decisions": 81,
+      "eligible_decisions": 1,
+      "chose_containing_card": 1,
+      "queries": 1,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183466,
+      "decisions": 77
+    },
+    {
+      "seed": 183467,
+      "decisions": 80
+    },
+    {
+      "seed": 183468,
+      "decisions": 41,
+      "eligible_decisions": 1,
+      "chose_containing_card": 0,
+      "queries": 1,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 183469,
+      "decisions": 96
+    },
+    {
+      "seed": 193428,
+      "decisions": 48
+    },
+    {
+      "seed": 193429,
+      "decisions": 62
+    },
+    {
+      "seed": 193430,
+      "decisions": 63,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193431,
+      "decisions": 83
+    },
+    {
+      "seed": 193432,
+      "decisions": 48
+    },
+    {
+      "seed": 193433,
+      "decisions": 57,
+      "eligible_decisions": 6,
+      "chose_containing_card": 1,
+      "queries": 6,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193434,
+      "decisions": 58
+    },
+    {
+      "seed": 193435,
+      "decisions": 67
+    },
+    {
+      "seed": 193436,
+      "decisions": 75
+    },
+    {
+      "seed": 193437,
+      "decisions": 79,
+      "eligible_decisions": 13,
+      "chose_containing_card": 2,
+      "queries": 13,
+      "last_24_events_mismatches": 7,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193438,
+      "decisions": 110
+    },
+    {
+      "seed": 193439,
+      "decisions": 25
+    },
+    {
+      "seed": 193440,
+      "decisions": 77,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193441,
+      "decisions": 86
+    },
+    {
+      "seed": 193442,
+      "decisions": 65
+    },
+    {
+      "seed": 193443,
+      "decisions": 92,
+      "eligible_decisions": 13,
+      "chose_containing_card": 3,
+      "queries": 13,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193444,
+      "decisions": 146,
+      "eligible_decisions": 41,
+      "chose_containing_card": 8,
+      "queries": 41,
+      "last_24_events_mismatches": 41,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193445,
+      "decisions": 91,
+      "eligible_decisions": 2,
+      "chose_containing_card": 0,
+      "queries": 2,
+      "last_24_events_mismatches": 2,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193446,
+      "decisions": 82,
+      "eligible_decisions": 10,
+      "chose_containing_card": 1,
+      "queries": 10,
+      "last_24_events_mismatches": 10,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193447,
+      "decisions": 93,
+      "eligible_decisions": 25,
+      "chose_containing_card": 3,
+      "queries": 25,
+      "last_24_events_mismatches": 12,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193448,
+      "decisions": 84,
+      "eligible_decisions": 10,
+      "chose_containing_card": 2,
+      "queries": 10,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193449,
+      "decisions": 96
+    },
+    {
+      "seed": 193450,
+      "decisions": 99
+    },
+    {
+      "seed": 193451,
+      "decisions": 93,
+      "eligible_decisions": 16,
+      "chose_containing_card": 2,
+      "queries": 16,
+      "last_24_events_mismatches": 6,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193452,
+      "decisions": 134
+    },
+    {
+      "seed": 193453,
+      "decisions": 60
+    },
+    {
+      "seed": 193454,
+      "decisions": 157,
+      "eligible_decisions": 6,
+      "chose_containing_card": 2,
+      "queries": 6,
+      "last_24_events_mismatches": 3,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193455,
+      "decisions": 96
+    },
+    {
+      "seed": 193456,
+      "decisions": 69
+    },
+    {
+      "seed": 193457,
+      "decisions": 65
+    },
+    {
+      "seed": 193458,
+      "decisions": 103,
+      "eligible_decisions": 23,
+      "chose_containing_card": 3,
+      "queries": 23,
+      "last_24_events_mismatches": 20,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193459,
+      "decisions": 87
+    },
+    {
+      "seed": 193460,
+      "decisions": 108
+    },
+    {
+      "seed": 193461,
+      "decisions": 106,
+      "eligible_decisions": 8,
+      "chose_containing_card": 2,
+      "queries": 8,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193462,
+      "decisions": 84
+    },
+    {
+      "seed": 193463,
+      "decisions": 72,
+      "eligible_decisions": 1,
+      "chose_containing_card": 1,
+      "queries": 1,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193464,
+      "decisions": 64,
+      "eligible_decisions": 5,
+      "chose_containing_card": 1,
+      "queries": 5,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193465,
+      "decisions": 54,
+      "eligible_decisions": 10,
+      "chose_containing_card": 1,
+      "queries": 10,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193466,
+      "decisions": 78,
+      "eligible_decisions": 8,
+      "chose_containing_card": 2,
+      "queries": 8,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193467,
+      "decisions": 85,
+      "eligible_decisions": 12,
+      "chose_containing_card": 1,
+      "queries": 12,
+      "last_24_events_mismatches": 3,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193468,
+      "decisions": 48,
+      "eligible_decisions": 10,
+      "chose_containing_card": 1,
+      "queries": 10,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193469,
+      "decisions": 45
+    },
+    {
+      "seed": 193470,
+      "decisions": 83
+    },
+    {
+      "seed": 193471,
+      "decisions": 98
+    },
+    {
+      "seed": 193472,
+      "decisions": 80,
+      "eligible_decisions": 14,
+      "chose_containing_card": 1,
+      "queries": 14,
+      "last_24_events_mismatches": 11,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 193473,
+      "decisions": 99
+    },
+    {
+      "seed": 193474,
+      "decisions": 94
+    },
+    {
+      "seed": 193475,
+      "decisions": 66
+    },
+    {
+      "seed": 193476,
+      "decisions": 79
+    },
+    {
+      "seed": 203435,
+      "decisions": 78
+    },
+    {
+      "seed": 203436,
+      "decisions": 68
+    },
+    {
+      "seed": 203437,
+      "decisions": 126,
+      "eligible_decisions": 24,
+      "chose_containing_card": 2,
+      "queries": 24,
+      "last_24_events_mismatches": 24,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203438,
+      "decisions": 91
+    },
+    {
+      "seed": 203439,
+      "decisions": 65
+    },
+    {
+      "seed": 203440,
+      "decisions": 62,
+      "eligible_decisions": 3,
+      "chose_containing_card": 0,
+      "queries": 3,
+      "last_24_events_mismatches": 3,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203441,
+      "decisions": 49
+    },
+    {
+      "seed": 203442,
+      "decisions": 71
+    },
+    {
+      "seed": 203443,
+      "decisions": 90
+    },
+    {
+      "seed": 203444,
+      "decisions": 75,
+      "eligible_decisions": 12,
+      "chose_containing_card": 2,
+      "queries": 12,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203445,
+      "decisions": 82
+    },
+    {
+      "seed": 203446,
+      "decisions": 65
+    },
+    {
+      "seed": 203447,
+      "decisions": 72,
+      "eligible_decisions": 2,
+      "chose_containing_card": 0,
+      "queries": 2,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203448,
+      "decisions": 112
+    },
+    {
+      "seed": 203449,
+      "decisions": 77,
+      "eligible_decisions": 11,
+      "chose_containing_card": 1,
+      "queries": 11,
+      "last_24_events_mismatches": 11,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203450,
+      "decisions": 91,
+      "eligible_decisions": 17,
+      "chose_containing_card": 3,
+      "queries": 17,
+      "last_24_events_mismatches": 12,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203451,
+      "decisions": 149,
+      "eligible_decisions": 26,
+      "chose_containing_card": 5,
+      "queries": 26,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203452,
+      "decisions": 157,
+      "eligible_decisions": 18,
+      "chose_containing_card": 4,
+      "queries": 18,
+      "last_24_events_mismatches": 15,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203453,
+      "decisions": 54
+    },
+    {
+      "seed": 203454,
+      "decisions": 69
+    },
+    {
+      "seed": 203455,
+      "decisions": 81,
+      "eligible_decisions": 14,
+      "chose_containing_card": 3,
+      "queries": 14,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203456,
+      "decisions": 93
+    },
+    {
+      "seed": 203457,
+      "decisions": 75
+    },
+    {
+      "seed": 203458,
+      "decisions": 67
+    },
+    {
+      "seed": 203459,
+      "decisions": 110
+    },
+    {
+      "seed": 203460,
+      "decisions": 59
+    },
+    {
+      "seed": 203461,
+      "decisions": 111
+    },
+    {
+      "seed": 203462,
+      "decisions": 74
+    },
+    {
+      "seed": 203463,
+      "decisions": 70
+    },
+    {
+      "seed": 203464,
+      "decisions": 79
+    },
+    {
+      "seed": 203465,
+      "decisions": 53,
+      "eligible_decisions": 6,
+      "chose_containing_card": 0,
+      "queries": 6,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203466,
+      "decisions": 125
+    },
+    {
+      "seed": 203467,
+      "decisions": 80
+    },
+    {
+      "seed": 203468,
+      "decisions": 60,
+      "eligible_decisions": 2,
+      "chose_containing_card": 0,
+      "queries": 2,
+      "last_24_events_mismatches": 2,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203469,
+      "decisions": 92
+    },
+    {
+      "seed": 203470,
+      "decisions": 125,
+      "eligible_decisions": 4,
+      "chose_containing_card": 3,
+      "queries": 4,
+      "last_24_events_mismatches": 4,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203471,
+      "decisions": 75,
+      "eligible_decisions": 3,
+      "chose_containing_card": 1,
+      "queries": 3,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203472,
+      "decisions": 141,
+      "eligible_decisions": 29,
+      "chose_containing_card": 5,
+      "queries": 29,
+      "last_24_events_mismatches": 8,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203473,
+      "decisions": 93,
+      "eligible_decisions": 6,
+      "chose_containing_card": 1,
+      "queries": 6,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203474,
+      "decisions": 63
+    },
+    {
+      "seed": 203475,
+      "decisions": 94,
+      "eligible_decisions": 10,
+      "chose_containing_card": 2,
+      "queries": 10,
+      "last_24_events_mismatches": 6,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203476,
+      "decisions": 63,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 1,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203477,
+      "decisions": 67
+    },
+    {
+      "seed": 203478,
+      "decisions": 126
+    },
+    {
+      "seed": 203479,
+      "decisions": 68,
+      "eligible_decisions": 11,
+      "chose_containing_card": 0,
+      "queries": 11,
+      "last_24_events_mismatches": 7,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203480,
+      "decisions": 88
+    },
+    {
+      "seed": 203481,
+      "decisions": 60
+    },
+    {
+      "seed": 203482,
+      "decisions": 69,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 203483,
+      "decisions": 115
+    },
+    {
+      "seed": 213442,
+      "decisions": 39
+    },
+    {
+      "seed": 213443,
+      "decisions": 54
+    },
+    {
+      "seed": 213444,
+      "decisions": 56,
+      "eligible_decisions": 2,
+      "chose_containing_card": 2,
+      "queries": 2,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213445,
+      "decisions": 77
+    },
+    {
+      "seed": 213446,
+      "decisions": 49
+    },
+    {
+      "seed": 213447,
+      "decisions": 54,
+      "eligible_decisions": 5,
+      "chose_containing_card": 1,
+      "queries": 5,
+      "last_24_events_mismatches": 4,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213448,
+      "decisions": 64
+    },
+    {
+      "seed": 213449,
+      "decisions": 90
+    },
+    {
+      "seed": 213450,
+      "decisions": 63
+    },
+    {
+      "seed": 213451,
+      "decisions": 74
+    },
+    {
+      "seed": 213452,
+      "decisions": 102
+    },
+    {
+      "seed": 213453,
+      "decisions": 77
+    },
+    {
+      "seed": 213454,
+      "decisions": 72
+    },
+    {
+      "seed": 213455,
+      "decisions": 64
+    },
+    {
+      "seed": 213456,
+      "decisions": 57,
+      "eligible_decisions": 9,
+      "chose_containing_card": 2,
+      "queries": 9,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213457,
+      "decisions": 85,
+      "eligible_decisions": 11,
+      "chose_containing_card": 1,
+      "queries": 11,
+      "last_24_events_mismatches": 9,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213458,
+      "decisions": 71,
+      "eligible_decisions": 18,
+      "chose_containing_card": 1,
+      "queries": 18,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213459,
+      "decisions": 126,
+      "eligible_decisions": 12,
+      "chose_containing_card": 3,
+      "queries": 12,
+      "last_24_events_mismatches": 6,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213460,
+      "decisions": 82
+    },
+    {
+      "seed": 213461,
+      "decisions": 63,
+      "eligible_decisions": 20,
+      "chose_containing_card": 3,
+      "queries": 20,
+      "last_24_events_mismatches": 4,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213462,
+      "decisions": 125,
+      "eligible_decisions": 14,
+      "chose_containing_card": 2,
+      "queries": 14,
+      "last_24_events_mismatches": 14,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213463,
+      "decisions": 117
+    },
+    {
+      "seed": 213464,
+      "decisions": 78
+    },
+    {
+      "seed": 213465,
+      "decisions": 91,
+      "eligible_decisions": 3,
+      "chose_containing_card": 1,
+      "queries": 3,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213466,
+      "decisions": 151
+    },
+    {
+      "seed": 213467,
+      "decisions": 90
+    },
+    {
+      "seed": 213468,
+      "decisions": 82
+    },
+    {
+      "seed": 213469,
+      "decisions": 89
+    },
+    {
+      "seed": 213470,
+      "decisions": 90
+    },
+    {
+      "seed": 213471,
+      "decisions": 86
+    },
+    {
+      "seed": 213472,
+      "decisions": 93,
+      "eligible_decisions": 6,
+      "chose_containing_card": 0,
+      "queries": 6,
+      "last_24_events_mismatches": 6,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213473,
+      "decisions": 67
+    },
+    {
+      "seed": 213474,
+      "decisions": 124
+    },
+    {
+      "seed": 213475,
+      "decisions": 71,
+      "eligible_decisions": 7,
+      "chose_containing_card": 0,
+      "queries": 7,
+      "last_24_events_mismatches": 2,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213476,
+      "decisions": 61
+    },
+    {
+      "seed": 213477,
+      "decisions": 73,
+      "eligible_decisions": 2,
+      "chose_containing_card": 1,
+      "queries": 2,
+      "last_24_events_mismatches": 0,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213478,
+      "decisions": 80,
+      "eligible_decisions": 6,
+      "chose_containing_card": 0,
+      "queries": 6,
+      "last_24_events_mismatches": 3,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213479,
+      "decisions": 54,
+      "eligible_decisions": 13,
+      "chose_containing_card": 4,
+      "queries": 13,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213480,
+      "decisions": 133,
+      "eligible_decisions": 14,
+      "chose_containing_card": 2,
+      "queries": 14,
+      "last_24_events_mismatches": 5,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213481,
+      "decisions": 87
+    },
+    {
+      "seed": 213482,
+      "decisions": 93,
+      "eligible_decisions": 11,
+      "chose_containing_card": 3,
+      "queries": 11,
+      "last_24_events_mismatches": 3,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213483,
+      "decisions": 79,
+      "eligible_decisions": 10,
+      "chose_containing_card": 0,
+      "queries": 10,
+      "last_24_events_mismatches": 8,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213484,
+      "decisions": 78
+    },
+    {
+      "seed": 213485,
+      "decisions": 94
+    },
+    {
+      "seed": 213486,
+      "decisions": 89,
+      "eligible_decisions": 6,
+      "chose_containing_card": 1,
+      "queries": 6,
+      "last_24_events_mismatches": 6,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213487,
+      "decisions": 74
+    },
+    {
+      "seed": 213488,
+      "decisions": 69
+    },
+    {
+      "seed": 213489,
+      "decisions": 83,
+      "eligible_decisions": 4,
+      "chose_containing_card": 1,
+      "queries": 4,
+      "last_24_events_mismatches": 4,
+      "typed_32_graveyard_mismatches": 0,
+      "v5_mismatches": 0,
+      "known_v5_omission": 0
+    },
+    {
+      "seed": 213490,
+      "decisions": 105
+    }
+  ],
+  "seed": 183421,
+  "definition": "Both seats use the same specified policy; draws and policy sampling use matched initial chance seeds across policies."
+}

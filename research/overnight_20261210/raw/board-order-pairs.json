@@ -1,0 +1,8659 @@
+{
+  "layout": "v6",
+  "data_sha": "6b548ff3673f677a3335c877d3a05d7ce115801c45ad43a2253ce59339be3020",
+  "trials": 90,
+  "pairs": 180,
+  "task": "Given cast of Black Dimension and end turn, predict whether the Reporter's drawn card takes the final hand slot.",
+  "scope": "Two classes, construction-checked lists, identical imported roots up to the public board order. All labels use resolved rules.",
+  "cards": {
+    "10702110": "神话记者",
+    "10603210": "黑暗次元",
+    "10604110": "恐惧的象征·欧米伽奥提普",
+    "10471130": "报恩工匠·艾萨克",
+    "90072110": "攻击创造物",
+    "10812110": "太古的妖精·露芙蕾",
+    "90011110": "妖精"
+  },
+  "cases": [
+    {
+      "trial": 0,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 0,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 0,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 0,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 1,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 1,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 1,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 1,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 2,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 2,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 2,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 2,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 3,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 3,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 3,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 3,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 4,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 4,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 4,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 4,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 5,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 5,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 5,
+      "owner_class": 1,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 5,
+      "owner_class": 1,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 6,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 6,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 6,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 6,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 7,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 7,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 7,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 7,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 8,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 8,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 8,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 8,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 9,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 9,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 9,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 9,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 10,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 10,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 10,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 10,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 11,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 11,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 11,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 11,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 12,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 12,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 12,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 12,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 13,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 13,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 13,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 13,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 14,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 14,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 14,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 14,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 15,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 15,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 15,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 15,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 16,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 16,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 16,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 16,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 17,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 17,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 17,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 17,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 18,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 18,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 18,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 18,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 19,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 19,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 19,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 19,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 20,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 20,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 20,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 20,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 21,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 21,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 21,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 21,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 22,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 22,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 22,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 22,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 23,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 23,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 23,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 23,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 24,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 24,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 24,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 24,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 25,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 25,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 25,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 25,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 26,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 26,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 26,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 26,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 27,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 27,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 27,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 27,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 28,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 28,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 28,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 28,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 29,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 29,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 29,
+      "owner_class": 1,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 29,
+      "owner_class": 1,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 30,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 30,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 30,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 30,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 31,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 31,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 31,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 31,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 32,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 32,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 32,
+      "owner_class": 1,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 32,
+      "owner_class": 1,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 33,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 33,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 33,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 33,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 34,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 34,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 34,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 34,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 35,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 35,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 35,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 35,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 36,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 36,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 36,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 36,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 37,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 37,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 37,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 37,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 38,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 38,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 38,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 38,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 39,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 39,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 39,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 39,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 40,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 40,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 40,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 40,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 41,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 41,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 41,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 41,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 42,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 42,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 42,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 42,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 43,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 43,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 43,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 43,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 44,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 44,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 44,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 44,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 45,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 45,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 45,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 45,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 46,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 46,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 46,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 46,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 47,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 47,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 47,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 47,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 48,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 48,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 48,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 48,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 49,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 49,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 49,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 49,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 50,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 50,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 50,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 50,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 51,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 51,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 51,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 51,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 52,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 52,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 52,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 52,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 53,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 53,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 53,
+      "owner_class": 1,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 53,
+      "owner_class": 1,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 54,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 54,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 54,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 54,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 55,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 55,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 55,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 55,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 56,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 56,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 56,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 56,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 57,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 57,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 57,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 57,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 58,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 58,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 58,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 58,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 59,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 59,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 59,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 59,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 60,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 60,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 60,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 60,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10904110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 61,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 61,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 61,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 61,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 62,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 62,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 62,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 62,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 63,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 63,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 63,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 63,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 64,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 64,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 64,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 64,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 65,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 65,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10904110,
+        10104120,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 65,
+      "owner_class": 1,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 65,
+      "owner_class": 1,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 66,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 66,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 66,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 66,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 67,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 67,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 67,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 67,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 68,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 68,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 68,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 68,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 69,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 69,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 69,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 69,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 70,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 70,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 70,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 70,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 71,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 71,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 71,
+      "owner_class": 1,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 71,
+      "owner_class": 1,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 72,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 72,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 72,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 72,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 73,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 73,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 73,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 73,
+      "owner_class": 1,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 74,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 74,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 74,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 74,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 75,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 75,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 75,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 75,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 76,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 76,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 76,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 76,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 77,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 77,
+      "owner_class": 7,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 77,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 77,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10904110,
+        10804110,
+        10804110,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 78,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 78,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 78,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 78,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10904110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 79,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 79,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 79,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 79,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 80,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 80,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 80,
+      "owner_class": 1,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 80,
+      "owner_class": 1,
+      "slots": [
+        1,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 81,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 81,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 81,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 81,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 82,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 82,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 82,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 82,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 83,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 83,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 83,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 83,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10904110,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 84,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 84,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 84,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 84,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 85,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 85,
+      "owner_class": 7,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 85,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 85,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10104120,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 86,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 86,
+      "owner_class": 7,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10104120,
+        10904110,
+        10804110,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 86,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 86,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 87,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 87,
+      "owner_class": 7,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10104120,
+        10904110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 87,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 87,
+      "owner_class": 1,
+      "slots": [
+        0,
+        1
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10104120,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 88,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 88,
+      "owner_class": 7,
+      "slots": [
+        1,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10904110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 88,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 88,
+      "owner_class": 1,
+      "slots": [
+        0,
+        2
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10104120,
+        10804110,
+        10804110,
+        10904110,
+        10813310
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 89,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10471130,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        90072110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 89,
+      "owner_class": 7,
+      "slots": [
+        2,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10471130,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10804110,
+        10104120,
+        10904110,
+        10904110,
+        10104120,
+        10804110,
+        10804110,
+        10104120,
+        10374110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 89,
+      "owner_class": 1,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10812110,
+      "right_card": 10702110,
+      "draw_retained": 0,
+      "generated_retained": 1,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        90011110
+      ],
+      "legal": 10
+    },
+    {
+      "trial": 89,
+      "owner_class": 1,
+      "slots": [
+        0,
+        3
+      ],
+      "left_card": 10702110,
+      "right_card": 10812110,
+      "draw_retained": 1,
+      "generated_retained": 0,
+      "true_final_hand": [
+        10904110,
+        10804110,
+        10804110,
+        10104120,
+        10904110,
+        10104120,
+        10804110,
+        10104120,
+        10513110
+      ],
+      "legal": 10
+    }
+  ]
+}

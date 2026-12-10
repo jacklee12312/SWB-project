@@ -1,0 +1,339 @@
+{
+  "own_initial_hand": [
+    90034310,
+    10933110,
+    10634120,
+    10803310
+  ],
+  "enemy_initial_hands": [
+    [
+      10403120,
+      10403120,
+      10644120,
+      10842120
+    ],
+    [
+      10403120,
+      10544110,
+      10544110,
+      10744110
+    ]
+  ],
+  "initial_sums": [
+    19,
+    6,
+    29
+  ],
+  "moves": [
+    40,
+    1,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    79,
+    47,
+    0,
+    1,
+    0,
+    41
+  ],
+  "navigational_commands": 40,
+  "first_equal_after_even_navigation_commands": 32,
+  "checkpoints": {
+    "before": {
+      "identical_packed": true,
+      "identical_mask": true,
+      "identical_full_view": true,
+      "different_audit_fields": [],
+      "differing_bytes": [],
+      "audit_hashes": [
+        "3c6232647ce7d6afb33b59840d39994d2b0bd5a3ca2bb3adfa8a5bcf401ac17e",
+        "3c6232647ce7d6afb33b59840d39994d2b0bd5a3ca2bb3adfa8a5bcf401ac17e"
+      ],
+      "packed_hashes": [
+        "7be861775a461c8590f1373133bb886789e385929133dcb0a8da0a9436ef7e94",
+        "7be861775a461c8590f1373133bb886789e385929133dcb0a8da0a9436ef7e94"
+      ]
+    },
+    "after_first_evolution": {
+      "identical_packed": false,
+      "identical_mask": false,
+      "identical_full_view": false,
+      "different_audit_fields": [
+        "legal",
+        "observed_events",
+        "opponent",
+        "public_deaths"
+      ],
+      "differing_bytes": [
+        18,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        171,
+        172,
+        298,
+        400,
+        401,
+        402,
+        1408,
+        1409,
+        1412,
+        1413,
+        1420,
+        1428,
+        1432,
+        1434,
+        1436,
+        1437,
+        1440,
+        1896,
+        1897,
+        1898,
+        2892,
+        2893,
+        2894
+      ],
+      "audit_hashes": [
+        "4eb9ce2f270ca26d0cb4da06ce919ed4a08f1dab8617874847658c5c5532fd70",
+        "a028ed6ddebd7415f7601b02cd32b508b6ce72a9e172f4375690cb16d10f27b9"
+      ],
+      "packed_hashes": [
+        "8cce212aa3666969724cdb1606b8c9a88b0f3afcc064ab3a078da6aee2049d58",
+        "971f52440317369a3f8613802872323d44cca19214c360a24aa74ddd51eb2d70"
+      ]
+    },
+    "after_common_board_clear": {
+      "identical_packed": false,
+      "identical_mask": true,
+      "identical_full_view": false,
+      "different_audit_fields": [
+        "observed_events"
+      ],
+      "differing_bytes": [
+        1420,
+        1421,
+        1424,
+        1432,
+        1440,
+        1444,
+        1445,
+        1448,
+        1452
+      ],
+      "audit_hashes": [
+        "c41f42b0ca98a2ea40dee1eaffafb1457f80b1e6dcb7122fbc297396850e0a9d",
+        "8a1ea50d883a08727a8f57db372447e53b172b65278d2ad5c3610ab693b24080"
+      ],
+      "packed_hashes": [
+        "dcbc236ec11edd963465f2f61b1794604e7265946ffc12aec048e44f3a5f843f",
+        "c71ade6166b3ddb5cf59ed1e8f16e010de4f2801a8cd920a23561015841f83b5"
+      ]
+    },
+    "after_navigation": {
+      "identical_packed": true,
+      "identical_mask": true,
+      "identical_full_view": false,
+      "different_audit_fields": [
+        "observed_events"
+      ],
+      "differing_bytes": [],
+      "audit_hashes": [
+        "5407a01939c21f94afce65490f201cda829d63e298b5bbc9e60a08eecab8b2fb",
+        "dce90444cfe14fbcf241e7da88f3ad028ffd0c3141a128aa57da5868845b7a22"
+      ],
+      "packed_hashes": [
+        "50b91c9d50caf76c8a10f0e454da18e07f5b730d1a8e71be7ba920c1d02dd585",
+        "50b91c9d50caf76c8a10f0e454da18e07f5b730d1a8e71be7ba920c1d02dd585"
+      ]
+    },
+    "before_second_evolution": {
+      "identical_packed": true,
+      "identical_mask": true,
+      "identical_full_view": false,
+      "different_audit_fields": [
+        "observed_events"
+      ],
+      "differing_bytes": [],
+      "audit_hashes": [
+        "3e0f42c606dd2661201d3639db2ee65a671a3995e51054df7e275934fdd7ee33",
+        "fc6c27da389e7313f076baafb8490dbc1db95a6870a89f2233b419fa39ca354a"
+      ],
+      "packed_hashes": [
+        "1b21fb72a93cefff4081dcbdffa57ee0f15c37ca35cdaddee74f855c4ad5aa01",
+        "1b21fb72a93cefff4081dcbdffa57ee0f15c37ca35cdaddee74f855c4ad5aa01"
+      ]
+    },
+    "after_second_evolution": {
+      "identical_packed": false,
+      "identical_mask": false,
+      "identical_full_view": false,
+      "different_audit_fields": [
+        "legal",
+        "observed_events",
+        "opponent",
+        "public_deaths"
+      ],
+      "differing_bytes": [
+        18,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        171,
+        172,
+        298,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        1408,
+        1409,
+        1412,
+        1420,
+        1428,
+        1432,
+        1436,
+        1437,
+        1440,
+        1444,
+        1448,
+        1456,
+        1457,
+        1458,
+        1468,
+        1472,
+        1473,
+        1480,
+        1492,
+        1496,
+        1497,
+        1504,
+        1516,
+        1517,
+        1518,
+        1528,
+        1548,
+        1557,
+        1560,
+        1569,
+        1572,
+        1581,
+        1584,
+        1593,
+        1596,
+        1605,
+        1608,
+        1617,
+        1620,
+        1629,
+        1632,
+        1641,
+        1644,
+        1653,
+        1656,
+        1665,
+        1668,
+        1677,
+        1680,
+        1689,
+        1692,
+        1701,
+        1704,
+        1713,
+        1716,
+        1725,
+        1728,
+        1737,
+        1740,
+        1749,
+        1752,
+        1761,
+        1764,
+        1773,
+        1776,
+        1785,
+        1788,
+        1896,
+        1897,
+        1898,
+        1944,
+        1945,
+        1946,
+        2892,
+        2893,
+        2896,
+        2897,
+        2898
+      ],
+      "audit_hashes": [
+        "e0b55282463acf277f38546beb0edcc5957d6be67ad9c680780ba69b087f7385",
+        "6c14e3af1caf77a5ce1d3f92bf68343dcf2de34dc2af5ad61e65693bd2d6d9b0"
+      ],
+      "packed_hashes": [
+        "24b71390a033e835e10f86d5ded1e0b58fd7483e53a551aff98424ece11c592d",
+        "858b1e0be3846158311a1aa93cacb9e5b34dd30560424b9d6246bda444342804"
+      ]
+    }
+  },
+  "second_sums": [
+    [
+      17,
+      6
+    ],
+    [
+      17,
+      29
+    ]
+  ],
+  "second_actual_enemy_boards": [
+    [],
+    [
+      10403120
+    ]
+  ],
+  "binding": "c9b45bc06e39a0d16e497e6d60c2fe1a8c57475792a463f17d62bd6b4a73ca66",
+  "scope": "Imported reachable-format test position with two copies of the printed neutral evolution effect, a generated Runecraft board wipe, a Runecraft fuser and a public Fairy. Both worlds execute identical legal commands, with exactly the same visible cards and raw legal mask before each marked evolution. Full histories remember whether the first evolution cleared the Fairy. By the later evolution, the bounded byte inputs coincide; the same action again destroys or spares the common Dragon follower. The supplied two-world model measures proof of insufficiency, not frequency in ordinary play."
+}

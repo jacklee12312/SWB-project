@@ -1,0 +1,633 @@
+{
+  "policies": [
+    {
+      "checkpoint": "raw/swb-research-1209-143502/results/study-remaining/update-0000128.pt",
+      "sha": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+      "update": 128,
+      "tests": {
+        "same_identity": {
+          "0": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 0.0,
+            "conditional": null
+          },
+          "1": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  1.5701106406218356e-23,
+                  1.6017854120144824e-23
+                ],
+                "conditional_factors": [
+                  [
+                    1.0721075385626324e-06,
+                    1.0822938228259514e-08,
+                    1.353152447214225e-09
+                  ],
+                  [
+                    1.0721075385626324e-06,
+                    1.1018376214062506e-08,
+                    1.3559647116224945e-09
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  5.259587135069544e-24,
+                  5.364339025800172e-24
+                ],
+                "conditional_factors": [
+                  [
+                    5.974702561582244e-07,
+                    6.4670195313227404e-09,
+                    1.361228997795625e-09
+                  ],
+                  [
+                    5.974702561582244e-07,
+                    6.580129745769922e-09,
+                    1.3644746474569254e-09
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 2.117144334361645e-23,
+            "conditional": {
+              "prior_banish_given_reach": 0.7490977353683114,
+              "posterior_banish_given_LR": 0.749073802128287,
+              "posterior_banish_given_RL": 0.7491211968208469,
+              "optimal_without_order": 0.7490977353683114,
+              "optimal_with_order": 0.7490977353683114,
+              "gain": 0.0
+            }
+          }
+        },
+        "different_identities": {
+          "0": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 0.0,
+            "conditional": null
+          },
+          "1": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  1.5970286899806915e-22,
+                  7.593749859710588e-23
+                ],
+                "conditional_factors": [
+                  [
+                    1.091070416344342e-06,
+                    1.1406373293314084e-07,
+                    1.2832532040521743e-09
+                  ],
+                  [
+                    5.0574430281074706e-06,
+                    1.1315261691095523e-08,
+                    1.3269687202259662e-09
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  5.520241068252504e-23,
+                  2.6181391636200694e-23
+                ],
+                "conditional_factors": [
+                  [
+                    5.962776302724527e-07,
+                    7.289946869768371e-08,
+                    1.2699457347287518e-09
+                  ],
+                  [
+                    2.9506991882519758e-06,
+                    6.73026252713632e-09,
+                    1.3183653644230364e-09
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 1.585120849569504e-22,
+            "conditional": {
+              "prior_banish_given_reach": 0.7432883355839133,
+              "posterior_banish_given_LR": 0.7431314355581662,
+              "posterior_banish_given_RL": 0.7436185256578366,
+              "optimal_without_order": 0.7432883355839133,
+              "optimal_with_order": 0.7432883355839133,
+              "gain": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "raw/swb-research-1209-151913/results/scale-learn/update-0000512.pt",
+      "sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+      "update": 512,
+      "tests": {
+        "same_identity": {
+          "0": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 0.0,
+            "conditional": null
+          },
+          "1": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  9.675950133799639e-33,
+                  9.41059071232397e-33
+                ],
+                "conditional_factors": [
+                  [
+                    2.1863290099049116e-09,
+                    1.2483654491835019e-10,
+                    3.5451642721523723e-14
+                  ],
+                  [
+                    2.1863290099049116e-09,
+                    1.2609258479471612e-10,
+                    3.413593638555815e-14
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  1.1694954559272256e-32,
+                  1.1490025944775314e-32
+                ],
+                "conditional_factors": [
+                  [
+                    1.749377538279038e-09,
+                    1.5309747865763294e-10,
+                    4.3666356320669583e-14
+                  ],
+                  [
+                    1.749377538279038e-09,
+                    1.5566626401765863e-10,
+                    4.2193248252888135e-14
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 2.1135760675085587e-32,
+            "conditional": {
+              "prior_banish_given_reach": 0.451522449074247,
+              "posterior_banish_given_LR": 0.4527627759687884,
+              "posterior_banish_given_RL": 0.450254213390756,
+              "optimal_without_order": 0.548477550925753,
+              "optimal_with_order": 0.548477550925753,
+              "gain": 0.0
+            }
+          }
+        },
+        "different_identities": {
+          "0": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 0.0,
+            "conditional": null
+          },
+          "1": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  3.140085539034201e-31,
+                  2.6432460116257787e-32
+                ],
+                "conditional_factors": [
+                  [
+                    6.937440599841364e-09,
+                    1.2434188231777954e-09,
+                    3.640195963081837e-14
+                  ],
+                  [
+                    7.865232193135166e-09,
+                    8.648059232247428e-11,
+                    3.886041031754123e-14
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  3.6950576078472357e-31,
+                  1.9050074057028004e-32
+                ],
+                "conditional_factors": [
+                  [
+                    5.519626289122722e-09,
+                    1.4725964933803815e-09,
+                    4.545982684965529e-14
+                  ],
+                  [
+                    4.4630070137263175e-09,
+                    8.839683334961352e-11,
+                    4.8287240973251216e-14
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 3.6449842443071476e-31,
+            "conditional": {
+              "prior_banish_given_reach": 0.4669992943747144,
+              "posterior_banish_given_LR": 0.45940303978372105,
+              "posterior_banish_given_RL": 0.5811562745284082,
+              "optimal_without_order": 0.5330007056252856,
+              "optimal_with_order": 0.5431274792468174,
+              "gain": 0.010126773621531804
+            }
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "raw/swb-research-1209-170728/results/scale-learn/update-0001221.pt",
+      "sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+      "update": 1221,
+      "tests": {
+        "same_identity": {
+          "0": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 0.0,
+            "conditional": null
+          },
+          "1": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  3.982050624146294e-72,
+                  4.670161096920223e-72
+                ],
+                "conditional_factors": [
+                  [
+                    2.3792588946744458e-24,
+                    1.1706593985052477e-25,
+                    1.4296657702971252e-23
+                  ],
+                  [
+                    2.3792588946744458e-24,
+                    1.2066290980099998e-25,
+                    1.6267333340036248e-23
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  4.4076925118413103e-72,
+                  5.349660117735633e-72
+                ],
+                "conditional_factors": [
+                  [
+                    9.225779701753197e-25,
+                    2.142617840985436e-25,
+                    2.229787583937648e-23
+                  ],
+                  [
+                    9.225779701753197e-25,
+                    2.3121819909828243e-25,
+                    2.5078473409622564e-23
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 9.20478217532173e-72,
+            "conditional": {
+              "prior_banish_given_reach": 0.4699845991067192,
+              "posterior_banish_given_LR": 0.4746331990863203,
+              "posterior_banish_given_RL": 0.4660922582220571,
+              "optimal_without_order": 0.5300154008932808,
+              "optimal_with_order": 0.5300154008932808,
+              "gain": 0.0
+            }
+          }
+        },
+        "different_identities": {
+          "0": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  0.0,
+                  0.0
+                ],
+                "conditional_factors": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 0.0,
+            "conditional": null
+          },
+          "1": {
+            "weights": [
+              {
+                "hidden": 10701310,
+                "lr_rl": [
+                  7.2851230586257405e-68,
+                  1.1723640932448602e-68
+                ],
+                "conditional_factors": [
+                  [
+                    7.513769228435202e-22,
+                    5.7762479321492466e-24,
+                    1.6785458697319042e-23
+                  ],
+                  [
+                    1.2097174451413353e-21,
+                    5.185741299830935e-25,
+                    1.868821051318094e-23
+                  ]
+                ],
+                "other": 1.0
+              },
+              {
+                "hidden": 10361310,
+                "lr_rl": [
+                  2.657510504249338e-68,
+                  2.3222762176555704e-69
+                ],
+                "conditional_factors": [
+                  [
+                    1.5259569764459362e-22,
+                    9.510230934458864e-24,
+                    1.8312247009807148e-23
+                  ],
+                  [
+                    2.383061018587826e-22,
+                    5.393567524676304e-25,
+                    1.806768838773401e-23
+                  ]
+                ],
+                "other": 1.0
+              }
+            ],
+            "probability_of_reaching_paired_decision": 5.673612638942748e-68,
+            "conditional": {
+              "prior_banish_given_reach": 0.7453352643269823,
+              "posterior_banish_given_LR": 0.7327156343996978,
+              "posterior_banish_given_RL": 0.8346653911711028,
+              "optimal_without_order": 0.7453352643269823,
+              "optimal_with_order": 0.7453352643269823,
+              "gain": 0.0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "binding": "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36",
+  "scope": "Two exact native hidden worlds and two legal three-command opponent lines, with equal prior before the opponent acts. The opponent policy is evaluated on its own actual view at each point; all other actions keep their original probability. Conditional gain applies only after either specified double-attack and end turn is observed. It uses the independently certified win matrix for the observer's next action. Readout of trained models on this artificial setup is distinct from the frequency of the pattern in normal games."
+}

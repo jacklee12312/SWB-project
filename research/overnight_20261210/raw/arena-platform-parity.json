@@ -1,0 +1,40 @@
+{
+  "arms": [
+    {
+      "label": "remaining-vs-face",
+      "source_gpu": "raw/swb-research-1209-143502/results/remaining-vs-face.json",
+      "source_cpu": "raw/platform-cpu-remaining-vs-face.json",
+      "games": 224,
+      "gpu_torch": "2.14.1+cu130",
+      "cpu_torch": "2.5.1+cu121",
+      "gpu_score": 0.875,
+      "cpu_score": 0.875,
+      "score_delta": 0.0,
+      "games_different_outcome": 0,
+      "games_different_event_count": 0,
+      "games_agree_on_both": 224,
+      "checkpoint_sha": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+      "seed": 9103871,
+      "examples": []
+    },
+    {
+      "label": "remaining-vs-initial-deck",
+      "source_gpu": "raw/swb-research-1209-143502/results/remaining-vs-initial-deck.json",
+      "source_cpu": "raw/platform-cpu-remaining-vs-initial-deck.json",
+      "games": 224,
+      "gpu_torch": "2.14.1+cu130",
+      "cpu_torch": "2.5.1+cu121",
+      "gpu_score": 0.5133928571428571,
+      "cpu_score": 0.5133928571428571,
+      "score_delta": 0.0,
+      "games_different_outcome": 0,
+      "games_different_event_count": 0,
+      "games_agree_on_both": 224,
+      "checkpoint_sha": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+      "seed": 9103871,
+      "examples": []
+    }
+  ],
+  "complete": true,
+  "scope": "Compare terminal score and decision count on each identical chance seed and seat, Windows CPU versus Colab T4 greedy FP32. Matching these two signatures does not prove intermediate action-by-action identity. Device, operating system and PyTorch versions all differ."
+}

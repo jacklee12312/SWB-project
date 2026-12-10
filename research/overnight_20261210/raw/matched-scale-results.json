@@ -1,0 +1,94 @@
+{
+  "native": "683fd255112734783ffbd567e6f126332eb219b0a27c672cbab4037baf8f13ac",
+  "results": {
+    "1M": {
+      "decisions_each": 1048576,
+      "plans": {
+        "greedy": {
+          "file": "matched-scale-1M-greedy.json",
+          "score": 0.5379464285714286,
+          "ci": [
+            0.4955357142857143,
+            0.582645089285714
+          ],
+          "games": 224,
+          "zero_reward": 5,
+          "checkpoint": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+          "opponent": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6"
+        },
+        "sampled": {
+          "file": "matched-scale-1M-sampled.json",
+          "score": 0.5133928571428571,
+          "ci": [
+            0.46875,
+            0.5581473214285708
+          ],
+          "games": 224,
+          "zero_reward": 0,
+          "checkpoint": "4559c10e56caa34867353864a68f412c4b7cd0aefee0c36aa7fdfb75bb3b195c",
+          "opponent": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6"
+        }
+      }
+    },
+    "6M": {
+      "decisions_each": 6029312,
+      "plans": {
+        "greedy": {
+          "file": "matched-scale-6M-greedy.json",
+          "score": 0.5245535714285714,
+          "ci": [
+            0.4888392857142857,
+            0.5625
+          ],
+          "games": 224,
+          "zero_reward": 7,
+          "checkpoint": "f5d598c27b54aa331c13e1cda5955be0f68508e86a72df22f38f97adabd6fe76",
+          "opponent": "2b6afb9e25eabd09cb3cf9f1437a4a6328664c4605778c7b58e8795509f585db"
+        },
+        "sampled": {
+          "file": "matched-scale-6M-sampled.json",
+          "score": 0.5066964285714286,
+          "ci": [
+            0.46205357142857145,
+            0.551395089285714
+          ],
+          "games": 224,
+          "zero_reward": 7,
+          "checkpoint": "f5d598c27b54aa331c13e1cda5955be0f68508e86a72df22f38f97adabd6fe76",
+          "opponent": "2b6afb9e25eabd09cb3cf9f1437a4a6328664c4605778c7b58e8795509f585db"
+        }
+      }
+    },
+    "8M": {
+      "decisions_each": 8126464,
+      "plans": {
+        "greedy": {
+          "file": "matched-scale-8M-greedy.json",
+          "score": 0.5513392857142857,
+          "ci": [
+            0.5044642857142857,
+            0.5959821428571429
+          ],
+          "games": 224,
+          "zero_reward": 9,
+          "checkpoint": "a87c303ceef67158fd184e9b60f44fda504293f401cb8e2e257505e70cc2638f",
+          "opponent": "33b717c725d892d55ff153efc61e5bc9e827543e02e86b2c7eed59ebc9dd021e"
+        },
+        "sampled": {
+          "file": "matched-scale-8M-sampled.json",
+          "score": 0.5647321428571429,
+          "ci": [
+            0.5223214285714286,
+            0.6071428571428571
+          ],
+          "games": 224,
+          "zero_reward": 9,
+          "checkpoint": "a87c303ceef67158fd184e9b60f44fda504293f401cb8e2e257505e70cc2638f",
+          "opponent": "33b717c725d892d55ff153efc61e5bc9e827543e02e86b2c7eed59ebc9dd021e"
+        }
+      }
+    }
+  },
+  "scope": "Each Small vs each contemporaneous Tiny at exactly equal total environment decisions. Four common seeds per unordered deck pairing, both seat assignments on fixed newest native, greedy and categorical(T=1). Caller is always Small. Draw or truncation half. Within-matchup paired chance intervals are conditional on this one trajectory per configuration. Architectures, optimizer batches, earlier engines, history and precision may differ. This tests deployed configurations, not a size-only causal effect.",
+  "design": "matched-scale-design.json"
+}

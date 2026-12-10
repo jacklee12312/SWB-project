@@ -1,0 +1,21 @@
+{
+  "binding": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "seeds": [
+    841,
+    947,
+    1031,
+    1247
+  ],
+  "envs": 64,
+  "horizon": 8,
+  "minibatch": 128,
+  "updates": 8,
+  "warmup": 2,
+  "epochs": 2,
+  "precision": "fp16",
+  "device": "local RTX 3050",
+  "cycle": "base then visible, reverse for the second seed and alternate thereafter",
+  "admission": "Only after Tiny has a terminal run summary and both local discount training arms have their selected checkpoints. Start by 08:08 and stop before 08:20. No paid assignment.",
+  "scope": "Each arm starts the same 10M weights and seed; the visible actor adds a zero-initialized v8 board-clock readout that is optimized normally. Inference, environment, transfer, rollout and real Adam steps are included. The two arms' command trajectories need not remain equal after parameter updates."
+}

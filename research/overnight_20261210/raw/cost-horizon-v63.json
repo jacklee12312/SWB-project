@@ -1,0 +1,194 @@
+{
+  "binding": "ba922bccad3c3cecf5f6680067cfc76cb457d50be979804db61f4eeb0e5cdc36",
+  "rows": [
+    {
+      "imported": {
+        "seed": 946207,
+        "turn": 13,
+        "first": 0,
+        "me": {
+          "class_id": 4,
+          "hp": 14,
+          "pp": 0,
+          "max_pp": 9,
+          "super_evo": 1,
+          "turns_started": 7,
+          "extra_pp_available": false,
+          "hand": [
+            10441120,
+            10002120
+          ],
+          "hand_info": [
+            {
+              "cost": 0
+            },
+            {
+              "cost": 10
+            }
+          ],
+          "board": [
+            {
+              "kind": "unit",
+              "card": 10101120,
+              "atk": 1,
+              "hp": 3
+            }
+          ],
+          "deck": [
+            10002120,
+            10002120,
+            10002120,
+            10002120
+          ]
+        },
+        "opp": {
+          "class_id": 2,
+          "hp": 13,
+          "pp": 0,
+          "max_pp": 8,
+          "turns_started": 6,
+          "extra_pp_available": false,
+          "deck_count": 5
+        }
+      },
+      "super_evolution": 106,
+      "actions_after": [
+        0,
+        0,
+        2
+      ],
+      "initial_cost": 0,
+      "at_match": {
+        "attack": 2,
+        "card": 10441120,
+        "cost": 0,
+        "cost_modifiers": [
+          [
+            "subtract",
+            2,
+            "permanent",
+            null
+          ],
+          [
+            "set",
+            0,
+            "until_end_of_turn",
+            0
+          ]
+        ],
+        "fusion_used_turn": null,
+        "keywords": [],
+        "life": 2,
+        "spellboost": 0,
+        "stats": [],
+        "union_burst": 8
+      },
+      "cost_after_end": 0,
+      "final_pp": 0,
+      "final_legal": [
+        0,
+        1,
+        10
+      ],
+      "packed_projection_sha": "94c541cda381edea4d8a83bea63648f83f25e483d8428fd457d6bf6aa8199363"
+    },
+    {
+      "imported": {
+        "seed": 946207,
+        "turn": 13,
+        "first": 0,
+        "me": {
+          "class_id": 4,
+          "hp": 14,
+          "pp": 0,
+          "max_pp": 9,
+          "super_evo": 1,
+          "turns_started": 7,
+          "extra_pp_available": false,
+          "hand": [
+            10441120,
+            10002120
+          ],
+          "hand_info": [
+            {
+              "cost": 1
+            },
+            {
+              "cost": 10
+            }
+          ],
+          "board": [
+            {
+              "kind": "unit",
+              "card": 10101120,
+              "atk": 1,
+              "hp": 3
+            }
+          ],
+          "deck": [
+            10002120,
+            10002120,
+            10002120,
+            10002120
+          ]
+        },
+        "opp": {
+          "class_id": 2,
+          "hp": 13,
+          "pp": 0,
+          "max_pp": 8,
+          "turns_started": 6,
+          "extra_pp_available": false,
+          "deck_count": 5
+        }
+      },
+      "super_evolution": 106,
+      "actions_after": [
+        0,
+        0,
+        2
+      ],
+      "initial_cost": 1,
+      "at_match": {
+        "attack": 2,
+        "card": 10441120,
+        "cost": 0,
+        "cost_modifiers": [
+          [
+            "subtract",
+            1,
+            "permanent",
+            null
+          ],
+          [
+            "set",
+            0,
+            "until_end_of_turn",
+            0
+          ]
+        ],
+        "fusion_used_turn": null,
+        "keywords": [],
+        "life": 2,
+        "spellboost": 0,
+        "stats": [],
+        "union_burst": 8
+      },
+      "cost_after_end": 1,
+      "final_pp": 0,
+      "final_legal": [
+        0,
+        10
+      ],
+      "packed_projection_sha": "3186d393b6756f7df2c61794ab20c0e6ae9d73c355bc2046c2e819f9209d37af"
+    }
+  ],
+  "only_disclosure_difference": "own hand cost_modifiers",
+  "identical_actor_mask_at_match": true,
+  "identical_opponent_all_views": true,
+  "differing_actor_input_bytes": [
+    1162,
+    1163
+  ],
+  "scope": "Matched imported permanent costs, followed by an actual Dragoncraft super-evolution and the printed 梅格的挚友·玛丽亲 listener setting its cost to zero until end of turn. After the same two passes and ten-PP payment, real legal choices differ. Import establishes the two starting costs; it does not prove those exact openings occurred during normal matchmaking."
+}

@@ -1,0 +1,10 @@
+{
+  "question": "Can knowing the opposing redraw count improve an actual early play against a known count-informative rival?",
+  "behavior": "Seven existing legal decks. The opponent retains every printed follower costing at most two and replaces all other cards. The viewer uses the fixed board mulligan. Both follow the same frozen board policy before the choice and after each counterfactual first move.",
+  "opportunity": "The viewer's first main choice in global turns 1..6 with at least two distinct identities legally playable in ordinary mode. All such card identities are evaluated. When multiple copies are available use the lowest legal hand slot. Per-seat common tie streams. No conditioned draws, oracle decisions, or synthetic setups.",
+  "splits": "32 training repeats, 8 development, 32 final; each repeat contains 49 ordered decks and 2 seat placements. Chance seeds are disjoint across splits. The observer knows own cards and public behavior; post-redraw labels remain offline.",
+  "features": "Frozen 10M action features (64 fixed projected coordinates), the policy logit, public printed/action card identities and current hand stats. Fit action-centered terminal scores with ridge. Expose a five-way reported count to one readout as candidate-feature interactions and leave the other readout blind. Select penalties only on development. The primary endpoint is disclosed minus blind held-out real terminal score for their chosen actions. Unchanged choices contribute zero to paired differences. Also report opportunity coverage and the fitted policies versus original frozen logits.",
+  "uncertainty": "Stratify by observing and rival deck, aggregate swapped seats within chance seed, resample those clusters. Inference conditional on the fixed rival behavior and board-policy continuation.",
+  "resources": "Local CPU; no paid instance. Banks are collected from normal seeded game starts; evidence for policy generalization must be qualified separately.",
+  "window": "Use the empirically informative retain-low-cost policy as a controlled stress test. Do not generalize to normal human opponents or to all early actions."
+}

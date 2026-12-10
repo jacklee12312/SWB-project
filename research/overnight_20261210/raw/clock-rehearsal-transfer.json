@@ -1,0 +1,55 @@
+{
+  "changes": {
+    "masked": {
+      "games": 448,
+      "opportunity_pairs": 224,
+      "score_parent": 0.8225446428571429,
+      "score_later": 0.8169642857142857,
+      "delta": -0.005580357142857206,
+      "paired_95": [
+        -0.024553571428571428,
+        0.012276785714285714
+      ],
+      "improved": 15,
+      "declined": 13
+    },
+    "visible": {
+      "games": 448,
+      "opportunity_pairs": 224,
+      "score_parent": 0.8225446428571429,
+      "score_later": 0.8348214285714286,
+      "delta": 0.012276785714285698,
+      "paired_95": [
+        -0.005580357142857143,
+        0.030133928571428572
+      ],
+      "improved": 18,
+      "declined": 9
+    },
+    "visible_minus_masked": {
+      "games": 448,
+      "opportunity_pairs": 224,
+      "score_parent": 0.8169642857142857,
+      "score_later": 0.8348214285714286,
+      "delta": 0.017857142857142905,
+      "paired_95": [
+        0.0,
+        0.036830357142857144
+      ],
+      "improved": 14,
+      "declined": 7
+    }
+  },
+  "source": {
+    "parent": "clock-rehearsal-arena-parent.json",
+    "masked": "clock-rehearsal-arena-masked.json",
+    "visible": "clock-rehearsal-arena-visible.json"
+  },
+  "frozen_hashes": {
+    "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+    "masked": "97ab926253692b493f8d6d30d9a5a7bfed9669a2ae0ccee4c12cf31f65bc8030",
+    "visible": "56aed5d81dee946bc7f6ce2ddfcc81ede5ed296022b3e25fd7816a888233389b"
+  },
+  "seed": 82531519,
+  "scope": "Common 448 ordinary full games per model versus fixed board. The two reported fit arms and the parent are evaluated under shared seat-swapped opportunities; intervals resample seeds within each deck pair."
+}

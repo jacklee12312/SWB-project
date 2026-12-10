@@ -1,0 +1,391 @@
+{
+  "data": {
+    "uniform": {
+      "games": 980,
+      "decisions": 89250,
+      "samples": 20268,
+      "identities": 98,
+      "file": "residual-hand-uniform.npz",
+      "sha": "c99086858f6718c6b1c869e3eba2bb72a0f6d7d042e904b4794f9ae30fc3b0a0"
+    },
+    "board": {
+      "games": 980,
+      "decisions": 100378,
+      "samples": 19217,
+      "identities": 98,
+      "file": "residual-hand-board.npz",
+      "sha": "0009e4533ad11a113d418ab2d56dc3a92f2df644d4d08d65a1bdff6b90f1f395"
+    },
+    "small4m": {
+      "games": 392,
+      "decisions": 36040,
+      "samples": 6082,
+      "identities": 98,
+      "file": "residual-hand-small4m.npz",
+      "sha": "2b76c48ddf45b0e0b601866cc7f0ba8c83c0010402bfe49b1bb3de16cb1f3f9e"
+    }
+  },
+  "results": {
+    "uniform_to_uniform": {
+      "games": 245,
+      "rows": 5141,
+      "unknown_slots": 27762,
+      "generated_other_slots": 0,
+      "guaranteed": 2517,
+      "examples_with_known_and_unknown_same_identity": 3,
+      "scores": {
+        "class_prior": {
+          "log_loss_per_unknown_slot": 2.8002729286136567,
+          "expected_count_abs_error_per_hand": 7.1767103919443205,
+          "maximum_hand_size_error": 1.7763568394002505e-15
+        },
+        "basic": {
+          "log_loss_per_unknown_slot": 2.7916551390253503,
+          "expected_count_abs_error_per_hand": 7.106114038688111,
+          "maximum_hand_size_error": 1.509297646862251e-06,
+          "delta_vs_class_prior": -0.008617789588306217,
+          "interval_vs_class_prior": [
+            -0.013836725467877295,
+            -0.003239760905573664
+          ]
+        },
+        "current": {
+          "log_loss_per_unknown_slot": 2.7215739656893483,
+          "expected_count_abs_error_per_hand": 6.787097564343975,
+          "maximum_hand_size_error": 1.7012531543514342e-06,
+          "delta_vs_basic": -0.07008117333600172,
+          "interval_vs_basic": [
+            -0.07687664193593682,
+            -0.06339905349215544
+          ]
+        },
+        "recent": {
+          "log_loss_per_unknown_slot": 2.7206576709195756,
+          "expected_count_abs_error_per_hand": 6.779129908402844,
+          "maximum_hand_size_error": 1.665095965108776e-06,
+          "delta_vs_current": -0.0009162947697734153,
+          "interval_vs_current": [
+            -0.0017629753201955673,
+            -2.8038724357686152e-05
+          ]
+        },
+        "history": {
+          "log_loss_per_unknown_slot": 2.719361337777253,
+          "expected_count_abs_error_per_hand": 6.739230446518808,
+          "maximum_hand_size_error": 1.6155426010300289e-06,
+          "delta_vs_recent": -0.0012963331423224696,
+          "interval_vs_recent": [
+            -0.003273767054040673,
+            0.0006858580827909112
+          ],
+          "delta_vs_class_prior": -0.08091159083640381,
+          "interval_vs_class_prior": [
+            -0.08953577279977924,
+            -0.07172259753556408
+          ]
+        }
+      }
+    },
+    "uniform_to_board": {
+      "games": 245,
+      "rows": 4760,
+      "unknown_slots": 19561,
+      "generated_other_slots": 0,
+      "guaranteed": 2832,
+      "examples_with_known_and_unknown_same_identity": 5,
+      "scores": {
+        "class_prior": {
+          "log_loss_per_unknown_slot": 2.898055340005203,
+          "expected_count_abs_error_per_hand": 6.095083198191341,
+          "maximum_hand_size_error": 1.7763568394002505e-15
+        },
+        "basic": {
+          "log_loss_per_unknown_slot": 2.9014309279756745,
+          "expected_count_abs_error_per_hand": 6.075243155513371,
+          "maximum_hand_size_error": 1.6372656830299093e-06,
+          "delta_vs_class_prior": 0.003375587970471573,
+          "interval_vs_class_prior": [
+            -0.0018852981786856566,
+            0.008503842436965323
+          ]
+        },
+        "current": {
+          "log_loss_per_unknown_slot": 2.781537458131214,
+          "expected_count_abs_error_per_hand": 5.787502952267713,
+          "maximum_hand_size_error": 1.1817903668998042e-06,
+          "delta_vs_basic": -0.11989346984446064,
+          "interval_vs_basic": [
+            -0.13036690906108703,
+            -0.10894098674654129
+          ]
+        },
+        "recent": {
+          "log_loss_per_unknown_slot": 2.784057696167741,
+          "expected_count_abs_error_per_hand": 5.7834853637103745,
+          "maximum_hand_size_error": 1.3262209677122883e-06,
+          "delta_vs_current": 0.002520238036526811,
+          "interval_vs_current": [
+            0.0013267698027903388,
+            0.00370863839481276
+          ]
+        },
+        "history": {
+          "log_loss_per_unknown_slot": 2.782259075119638,
+          "expected_count_abs_error_per_hand": 5.754617916401332,
+          "maximum_hand_size_error": 1.2108048395020887e-06,
+          "delta_vs_recent": -0.0017986210481030843,
+          "interval_vs_recent": [
+            -0.004332651660152123,
+            0.0007224722219201221
+          ],
+          "delta_vs_class_prior": -0.11579626488556531,
+          "interval_vs_class_prior": [
+            -0.12880432528499514,
+            -0.10327029449229731
+          ]
+        }
+      }
+    },
+    "uniform_to_small4m": {
+      "games": 392,
+      "rows": 6082,
+      "unknown_slots": 27591,
+      "generated_other_slots": 0,
+      "guaranteed": 2164,
+      "examples_with_known_and_unknown_same_identity": 12,
+      "scores": {
+        "class_prior": {
+          "log_loss_per_unknown_slot": 2.8356685334067127,
+          "expected_count_abs_error_per_hand": 6.58619473897793,
+          "maximum_hand_size_error": 1.7763568394002505e-15
+        },
+        "basic": {
+          "log_loss_per_unknown_slot": 2.8367728645566244,
+          "expected_count_abs_error_per_hand": 6.578254378402994,
+          "maximum_hand_size_error": 1.0018966349889524e-06,
+          "delta_vs_class_prior": 0.0011043311499115737,
+          "interval_vs_class_prior": [
+            -0.002933893317093299,
+            0.005089462758007097
+          ]
+        },
+        "current": {
+          "log_loss_per_unknown_slot": 2.751461889727559,
+          "expected_count_abs_error_per_hand": 6.33080358542005,
+          "maximum_hand_size_error": 1.3657861472893273e-06,
+          "delta_vs_basic": -0.08531097482906516,
+          "interval_vs_basic": [
+            -0.09198138717924123,
+            -0.07871963149513754
+          ]
+        },
+        "recent": {
+          "log_loss_per_unknown_slot": 2.749110764595636,
+          "expected_count_abs_error_per_hand": 6.319489207624522,
+          "maximum_hand_size_error": 1.1809516138328036e-06,
+          "delta_vs_current": -0.0023511251319227717,
+          "interval_vs_current": [
+            -0.0031043129479524974,
+            -0.0015942759427045247
+          ]
+        },
+        "history": {
+          "log_loss_per_unknown_slot": 2.746000867225687,
+          "expected_count_abs_error_per_hand": 6.289305365435199,
+          "maximum_hand_size_error": 1.243623444224795e-06,
+          "delta_vs_recent": -0.003109897369949255,
+          "interval_vs_recent": [
+            -0.004960232599381319,
+            -0.0012698600459020968
+          ],
+          "delta_vs_class_prior": -0.0896676661810256,
+          "interval_vs_class_prior": [
+            -0.09813455796318739,
+            -0.08160741005384174
+          ]
+        }
+      }
+    },
+    "board_to_uniform": {
+      "games": 245,
+      "rows": 5141,
+      "unknown_slots": 27762,
+      "generated_other_slots": 0,
+      "guaranteed": 2517,
+      "examples_with_known_and_unknown_same_identity": 3,
+      "scores": {
+        "class_prior": {
+          "log_loss_per_unknown_slot": 2.9411815299120296,
+          "expected_count_abs_error_per_hand": 7.4612002740581795,
+          "maximum_hand_size_error": 1.7763568394002505e-15
+        },
+        "basic": {
+          "log_loss_per_unknown_slot": 2.9798843343521626,
+          "expected_count_abs_error_per_hand": 7.423541917530382,
+          "maximum_hand_size_error": 1.4305285276350332e-06,
+          "delta_vs_class_prior": 0.03870280444013287,
+          "interval_vs_class_prior": [
+            0.029457662739428292,
+            0.047795904250193026
+          ]
+        },
+        "current": {
+          "log_loss_per_unknown_slot": 2.896070956027454,
+          "expected_count_abs_error_per_hand": 7.039329575496949,
+          "maximum_hand_size_error": 1.6814748278193292e-06,
+          "delta_vs_basic": -0.0838133783247086,
+          "interval_vs_basic": [
+            -0.09658390537725792,
+            -0.07071851962543704
+          ]
+        },
+        "recent": {
+          "log_loss_per_unknown_slot": 2.9026284522302492,
+          "expected_count_abs_error_per_hand": 7.035306729535784,
+          "maximum_hand_size_error": 1.6812830381240929e-06,
+          "delta_vs_current": 0.006557496202795554,
+          "interval_vs_current": [
+            0.004885410930486889,
+            0.008269160350099409
+          ]
+        },
+        "history": {
+          "log_loss_per_unknown_slot": 2.909631334575468,
+          "expected_count_abs_error_per_hand": 7.006246144097844,
+          "maximum_hand_size_error": 1.3698544307771954e-06,
+          "delta_vs_recent": 0.007002882345217907,
+          "interval_vs_recent": [
+            0.003413649394741046,
+            0.010593376974233792
+          ],
+          "delta_vs_class_prior": -0.031550195336562246,
+          "interval_vs_class_prior": [
+            -0.04947851751993041,
+            -0.014233379571814208
+          ]
+        }
+      }
+    },
+    "board_to_board": {
+      "games": 245,
+      "rows": 4760,
+      "unknown_slots": 19561,
+      "generated_other_slots": 0,
+      "guaranteed": 2832,
+      "examples_with_known_and_unknown_same_identity": 5,
+      "scores": {
+        "class_prior": {
+          "log_loss_per_unknown_slot": 2.761604067993498,
+          "expected_count_abs_error_per_hand": 5.764973239736189,
+          "maximum_hand_size_error": 1.7763568394002505e-15
+        },
+        "basic": {
+          "log_loss_per_unknown_slot": 2.737342507848113,
+          "expected_count_abs_error_per_hand": 5.646415785138098,
+          "maximum_hand_size_error": 1.3526628777071892e-06,
+          "delta_vs_class_prior": -0.02426156014538526,
+          "interval_vs_class_prior": [
+            -0.03117907976450226,
+            -0.017044150172048356
+          ]
+        },
+        "current": {
+          "log_loss_per_unknown_slot": 2.6119446558760533,
+          "expected_count_abs_error_per_hand": 5.2618105892894365,
+          "maximum_hand_size_error": 1.237603100889828e-06,
+          "delta_vs_basic": -0.12539785197205977,
+          "interval_vs_basic": [
+            -0.13594879560512174,
+            -0.11498682494958502
+          ]
+        },
+        "recent": {
+          "log_loss_per_unknown_slot": 2.6064882848190742,
+          "expected_count_abs_error_per_hand": 5.241312427421635,
+          "maximum_hand_size_error": 1.5034465832286514e-06,
+          "delta_vs_current": -0.005456371056978685,
+          "interval_vs_current": [
+            -0.006925781604917045,
+            -0.0039934792262576934
+          ]
+        },
+        "history": {
+          "log_loss_per_unknown_slot": 2.605955631975071,
+          "expected_count_abs_error_per_hand": 5.210547441813154,
+          "maximum_hand_size_error": 1.4176029878854024e-06,
+          "delta_vs_recent": -0.0005326528440037006,
+          "interval_vs_recent": [
+            -0.0032595874377456127,
+            0.0020903873868392026
+          ],
+          "delta_vs_class_prior": -0.15564843601842743,
+          "interval_vs_class_prior": [
+            -0.16956689696669533,
+            -0.14140359229212038
+          ]
+        }
+      }
+    },
+    "board_to_small4m": {
+      "games": 392,
+      "rows": 6082,
+      "unknown_slots": 27591,
+      "generated_other_slots": 0,
+      "guaranteed": 2164,
+      "examples_with_known_and_unknown_same_identity": 12,
+      "scores": {
+        "class_prior": {
+          "log_loss_per_unknown_slot": 2.92808933723722,
+          "expected_count_abs_error_per_hand": 6.6931460907566915,
+          "maximum_hand_size_error": 1.7763568394002505e-15
+        },
+        "basic": {
+          "log_loss_per_unknown_slot": 2.9230286326272172,
+          "expected_count_abs_error_per_hand": 6.6440565674416865,
+          "maximum_hand_size_error": 1.3984504789732455e-06,
+          "delta_vs_class_prior": -0.005060704610002558,
+          "interval_vs_class_prior": [
+            -0.009830389288378021,
+            -0.0002609735981879746
+          ]
+        },
+        "current": {
+          "log_loss_per_unknown_slot": 2.8372982349593414,
+          "expected_count_abs_error_per_hand": 6.3546887133294145,
+          "maximum_hand_size_error": 1.1628967229171394e-06,
+          "delta_vs_basic": -0.08573039766787512,
+          "interval_vs_basic": [
+            -0.09447937117289726,
+            -0.07675357097483232
+          ]
+        },
+        "recent": {
+          "log_loss_per_unknown_slot": 2.8410593523640153,
+          "expected_count_abs_error_per_hand": 6.344477630848637,
+          "maximum_hand_size_error": 1.2690038033724704e-06,
+          "delta_vs_current": 0.0037611174046733725,
+          "interval_vs_current": [
+            0.0024085332339538034,
+            0.005123599689723497
+          ]
+        },
+        "history": {
+          "log_loss_per_unknown_slot": 2.8463515118151577,
+          "expected_count_abs_error_per_hand": 6.318303868273864,
+          "maximum_hand_size_error": 1.3917454495526727e-06,
+          "delta_vs_recent": 0.0052921594511422055,
+          "interval_vs_recent": [
+            0.002882384887330795,
+            0.007649778971730893
+          ],
+          "delta_vs_class_prior": -0.08173782542206208,
+          "interval_vs_class_prior": [
+            -0.09284513669658219,
+            -0.07061206656014056
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Per-unknown-slot log loss of the predicted identity, natural logarithms. Zero-residual hands add no slots to log loss; all hands count in the hand-size check. Twenty repeats per ordered pair for artificial behavior, every fourth repeat held out, all seats and turns grouped by game, paired seed bootstrap within 49 deck strata. Class-conditional count prior; basic uses only class, hand size, turns, HP, resources and guaranteed count; current adds public board, graveyard, known identities; recent adds enemy plays among 24 most recent events; history also adds full public play counts. The fixed 98 starting identities plus OTHER cover all hands. Predictions are normalized conditional mean counts and preserve the guaranteed lower bounds. They do not represent a joint distribution over whole hands or enforce unseen construction upper bounds."
+}

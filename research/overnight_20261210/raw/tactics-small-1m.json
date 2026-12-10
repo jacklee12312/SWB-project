@@ -1,0 +1,400 @@
+{
+  "limit": 7,
+  "objective": "Win before ending the current turn within seven own decisions.",
+  "unseen_deck_used_by_policy": false,
+  "checkpoint_totals": [
+    {
+      "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+      "sha256": "2a61343eba4503e70462ca4e5c20cbca135c6c8721b49c9e2936f8ef2e3f0270",
+      "correct_first": 2,
+      "complete_lethal": 1,
+      "puzzles": 12
+    },
+    {
+      "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+      "sha256": "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c",
+      "correct_first": 9,
+      "complete_lethal": 7,
+      "puzzles": 12
+    }
+  ],
+  "puzzles": [
+    {
+      "puzzle": "spell through ward",
+      "legal": [
+        0,
+        1
+      ],
+      "winning_first": [
+        1
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            1,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "separate spell target choice",
+      "legal": [
+        45,
+        46,
+        47
+      ],
+      "winning_first": [
+        47
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            47
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "remove ward before attacking",
+      "legal": [
+        0,
+        1,
+        11
+      ],
+      "winning_first": [
+        1
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": false,
+          "moves": [
+            1,
+            46,
+            11,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "choose the ward among two targets",
+      "legal": [
+        45,
+        46
+      ],
+      "winning_first": [
+        46
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            45,
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            45,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "preserve fragile attacker",
+      "legal": [
+        0,
+        1,
+        2,
+        11
+      ],
+      "winning_first": [
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            2,
+            45,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "two face spells",
+      "legal": [
+        0,
+        1,
+        2
+      ],
+      "winning_first": [
+        1,
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            2,
+            46,
+            1,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "avoid wasting scarce play points",
+      "legal": [
+        0,
+        1,
+        2
+      ],
+      "winning_first": [
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            2,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "evolve the ready follower",
+      "legal": [
+        0,
+        10,
+        40
+      ],
+      "winning_first": [
+        40
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": true,
+          "win": false,
+          "moves": [
+            40,
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            40,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "trade smallest attacker first",
+      "legal": [
+        0,
+        11,
+        17
+      ],
+      "winning_first": [
+        17
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            11,
+            16,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "choose safe damage source",
+      "legal": [
+        0,
+        1,
+        2
+      ],
+      "winning_first": [
+        2
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": true,
+          "moves": [
+            2,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "mass removal preserves tall attacker",
+      "legal": [
+        0,
+        1,
+        2,
+        11,
+        12
+      ],
+      "winning_first": [
+        1
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            2,
+            45,
+            11,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "puzzle": "play or trade with barrier-free ward",
+      "legal": [
+        0,
+        1,
+        11,
+        17
+      ],
+      "winning_first": [
+        1,
+        17
+      ],
+      "agents": [
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-124559\\results\\learn\\update-0000000.pt",
+          "first_ok": false,
+          "win": false,
+          "moves": [
+            0
+          ]
+        },
+        {
+          "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+          "first_ok": true,
+          "win": false,
+          "moves": [
+            1,
+            46,
+            11,
+            16,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

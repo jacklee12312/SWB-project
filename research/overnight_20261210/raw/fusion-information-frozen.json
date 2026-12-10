@@ -1,0 +1,255 @@
+{
+  "tests": {
+    "ordinary_one_prior_reveal": {
+      "frames": [
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10032120
+          ],
+          "known_right": [
+            10032120
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10032120
+          ],
+          "known_right": [
+            10032120
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10032120
+          ],
+          "known_right": [
+            10032120
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [
+            "known_enemy_hand"
+          ],
+          "differing_input_bytes": [
+            1024,
+            1025,
+            1027
+          ],
+          "known_left": [
+            10933110
+          ],
+          "known_right": [
+            10032120,
+            10933110
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [
+            "known_enemy_hand"
+          ],
+          "differing_input_bytes": [
+            1024,
+            1025,
+            1027
+          ],
+          "known_left": [
+            10933110
+          ],
+          "known_right": [
+            10032120,
+            10933110
+          ],
+          "same_events": true
+        }
+      ],
+      "same_observer_legal": true,
+      "owner_hand_different": true,
+      "owner_history_different": true
+    },
+    "ordinary_two_prior_reveals": {
+      "frames": [
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10032120,
+            10032310
+          ],
+          "known_right": [
+            10032120,
+            10032310
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10032120,
+            10032310
+          ],
+          "known_right": [
+            10032120,
+            10032310
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10032120,
+            10032310
+          ],
+          "known_right": [
+            10032120,
+            10032310
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [
+            "known_enemy_hand"
+          ],
+          "differing_input_bytes": [
+            1024
+          ],
+          "known_left": [
+            10032310,
+            10933110
+          ],
+          "known_right": [
+            10032120,
+            10933110
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [
+            "known_enemy_hand"
+          ],
+          "differing_input_bytes": [
+            1024
+          ],
+          "known_left": [
+            10032310,
+            10933110
+          ],
+          "known_right": [
+            10032120,
+            10933110
+          ],
+          "same_events": true
+        }
+      ],
+      "same_observer_legal": true,
+      "owner_hand_different": true,
+      "owner_history_different": true
+    },
+    "ordinary_no_reveal": {
+      "frames": [
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [],
+          "known_right": [],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [],
+          "known_right": [],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [],
+          "known_right": [],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10933110
+          ],
+          "known_right": [
+            10933110
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10933110
+          ],
+          "known_right": [
+            10933110
+          ],
+          "same_events": true
+        }
+      ],
+      "same_observer_legal": true,
+      "owner_hand_different": true,
+      "owner_history_different": true
+    },
+    "duplicate_public_play": {
+      "frames": [
+        {
+          "differing_audit_keys": [],
+          "differing_input_bytes": [],
+          "known_left": [
+            10002120
+          ],
+          "known_right": [
+            10002120
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [
+            "known_enemy_hand"
+          ],
+          "differing_input_bytes": [
+            1024
+          ],
+          "known_left": [],
+          "known_right": [
+            10002120
+          ],
+          "same_events": true
+        },
+        {
+          "differing_audit_keys": [
+            "known_enemy_hand"
+          ],
+          "differing_input_bytes": [
+            1024
+          ],
+          "known_left": [],
+          "known_right": [
+            10002120
+          ],
+          "same_events": true
+        }
+      ],
+      "same_observer_legal": true,
+      "owner_hand_different": false,
+      "owner_history_different": true
+    }
+  },
+  "scope": "Ordinary nontransforming fusion names the fuser and material count under the existing repository contract. Current research observation releases a multiset, not the live-view slots. Client-side visibility of physical slots during fusion or play needs separate confirmation. Two identical public plays are only observation-equivalent under the hidden-slot convention."
+}

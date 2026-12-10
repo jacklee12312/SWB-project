@@ -1,0 +1,216 @@
+{
+  "agent": "raw/swb-research-1209-151913/results/scale-learn/update-0000512.pt",
+  "agent_sha": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981",
+  "games": 392,
+  "counts": {
+    "decisions": 36040,
+    "with_either_known": 10405,
+    "different": 24,
+    "old_only_on_this_decision": 24,
+    "new_only_on_this_decision": 0
+  },
+  "games_with_changed_hand": 2,
+  "old_only_card_frequencies": {
+    "10404110": 24
+  },
+  "new_only_card_frequencies": {},
+  "old_binding": "1f6876d7e40f78adab31116dcc3c9601e12b9dbfcb986dc722226f82a64fb842",
+  "new_binding": "07ded30f2ecd7aaf57d5d3c8fc9e7989549eb23f2ad31f0bc36cd51ec978a58a",
+  "trace": "hand-exposure-small4m.npz",
+  "trace_sha": "d73db5861d2d4f1edf9f022afbf5773706f1d3545b16fcf57a0467dcf2e6955d",
+  "matched_legal_actors_terminals_rewards": "3c4db6fb39c95cf52c243f072e2169aa249766b4964923b7f2220e3437cd04ce",
+  "examples": [
+    {
+      "step": 363,
+      "pair": [
+        3,
+        1
+      ],
+      "episode_seed": 3147194582,
+      "actor": 0,
+      "old": {
+        "10404110": 1
+      },
+      "revised": {}
+    },
+    {
+      "step": 364,
+      "pair": [
+        3,
+        1
+      ],
+      "episode_seed": 3147194582,
+      "actor": 0,
+      "old": {
+        "10404110": 1
+      },
+      "revised": {}
+    },
+    {
+      "step": 365,
+      "pair": [
+        3,
+        1
+      ],
+      "episode_seed": 3147194582,
+      "actor": 0,
+      "old": {
+        "10404110": 1
+      },
+      "revised": {}
+    },
+    {
+      "step": 366,
+      "pair": [
+        3,
+        1
+      ],
+      "episode_seed": 3147194582,
+      "actor": 0,
+      "old": {
+        "10404110": 1
+      },
+      "revised": {}
+    },
+    {
+      "step": 367,
+      "pair": [
+        3,
+        1
+      ],
+      "episode_seed": 3147194582,
+      "actor": 0,
+      "old": {
+        "10404110": 1
+      },
+      "revised": {}
+    },
+    {
+      "step": 597,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 3,
+        "90014110": 1
+      },
+      "revised": {
+        "90011110": 3,
+        "90014110": 1
+      }
+    },
+    {
+      "step": 598,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 3,
+        "90014110": 1
+      },
+      "revised": {
+        "90011110": 3,
+        "90014110": 1
+      }
+    },
+    {
+      "step": 599,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 3,
+        "90014110": 1
+      },
+      "revised": {
+        "90011110": 3,
+        "90014110": 1
+      }
+    },
+    {
+      "step": 600,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 3,
+        "90014110": 1
+      },
+      "revised": {
+        "90011110": 3,
+        "90014110": 1
+      }
+    },
+    {
+      "step": 601,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 3,
+        "90014110": 1
+      },
+      "revised": {
+        "90011110": 3,
+        "90014110": 1
+      }
+    },
+    {
+      "step": 602,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 3,
+        "90014110": 1
+      },
+      "revised": {
+        "90011110": 3,
+        "90014110": 1
+      }
+    },
+    {
+      "step": 614,
+      "pair": [
+        1,
+        1
+      ],
+      "episode_seed": 3147194715,
+      "actor": 0,
+      "old": {
+        "10404110": 1,
+        "90011110": 1,
+        "90014110": 2
+      },
+      "revised": {
+        "90011110": 1,
+        "90014110": 2
+      }
+    }
+  ],
+  "scope": "Seven fixed constructed decks, eight complete episodes per ordered pair by default. Every evaluated action is held fixed. A disagreement measures an input change; its frequency alone does not measure a causal effect on wins or the exact number of private-material disclosures."
+}

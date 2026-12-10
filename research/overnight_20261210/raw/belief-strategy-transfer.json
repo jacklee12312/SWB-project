@@ -1,0 +1,152 @@
+{
+  "direct": {
+    "file": "swb-research-1209-224030/results/belief-learned-vs-control.json",
+    "score": 0.5212053571428571,
+    "ci": [
+      0.4888392857142857,
+      0.5546875
+    ]
+  },
+  "archived_arena_binding": "f5fe4b43856c75d90fbd5238704ef18d9c6935e142c39900b8d0c20d25a32e88",
+  "board": {
+    "games": 224,
+    "opportunity_pairs": 112,
+    "score_parent": 0.7857142857142857,
+    "score_later": 0.7790178571428571,
+    "delta": -0.006696428571428603,
+    "paired_95": [
+      -0.05133928571428571,
+      0.04017857142857143
+    ],
+    "improved": 16,
+    "declined": 18
+  },
+  "tactics": {
+    "puzzles": 240,
+    "gained": 38,
+    "lost": 19,
+    "score_parent": 0.5958333333333333,
+    "score_later": 0.6749999999999999,
+    "families": [
+      {
+        "family": "avoid wasting scarce play points",
+        "cases": 20,
+        "gained": 0,
+        "lost": 11,
+        "net_solved": -11
+      },
+      {
+        "family": "choose safe damage source",
+        "cases": 20,
+        "gained": 2,
+        "lost": 8,
+        "net_solved": -6
+      },
+      {
+        "family": "evolve the ready follower",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "mass removal preserves tall attacker",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "play or trade with barrier-free ward",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "preserve fragile attacker",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "separate spell target choice",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "spell through ward",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "two face spells",
+        "cases": 20,
+        "gained": 0,
+        "lost": 0,
+        "net_solved": 0
+      },
+      {
+        "family": "choose the ward among two targets",
+        "cases": 20,
+        "gained": 8,
+        "lost": 0,
+        "net_solved": 8
+      },
+      {
+        "family": "remove ward before attacking",
+        "cases": 20,
+        "gained": 12,
+        "lost": 0,
+        "net_solved": 12
+      },
+      {
+        "family": "trade smallest attacker first",
+        "cases": 20,
+        "gained": 16,
+        "lost": 0,
+        "net_solved": 16
+      }
+    ]
+  },
+  "mixtures": {
+    "pure": {
+      "games": 112,
+      "control": 0.7991071428571429,
+      "learned": 0.8526785714285714,
+      "delta": 0.05357142857142857,
+      "paired_95": [
+        -0.008928571428571428,
+        0.11607142857142856
+      ],
+      "improved": 12,
+      "declined": 5
+    },
+    "novel": {
+      "games": 224,
+      "control": 0.8683035714285714,
+      "learned": 0.8973214285714286,
+      "delta": 0.029017857142857144,
+      "paired_95": [
+        -0.024553571428571425,
+        0.07589285714285714
+      ],
+      "improved": 17,
+      "declined": 10
+    }
+  },
+  "sources": {
+    "belief-control-vs-board.json": "cac46ed6d9b51f50363abec661553ec4ec7b4e93e055940cd6069054075cb49f",
+    "belief-learned-vs-board.json": "525328e0a08d89327477b307eb2478ed34d374617fbe98a9d88e4c38174d5d81",
+    "stress-belief-control.json": "5c81d3b24a516c0bed58514e90c8e3cfc2101a77ef415dcead98a86d8f76afc6",
+    "stress-belief-learned.json": "9aacf816b8a885b5bbaadd60733e9b6eb30159e51d0ae03b3eeed713177cc312",
+    "mixed-portal-belief-control.json": "761e2b645e2cae25e73df8ffc612b1d649ad6a2f6fbbe5620afabb6c6539f280",
+    "mixed-portal-belief-learned.json": "113ecf19bb227c60e9aa40303b43b77405a6ba2e827ae91f30dd649ba8542422"
+  },
+  "scope": "Paid direct head-to-head uses the shared corrected training rules. Secondary fixtures (aligned with earlier runs) use the frozen v6.2 evaluation environment. Opportunity differences use the same two trained weight files. Tactical family cases fixed, no new seed-level inference from those counts."
+}

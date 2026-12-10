@@ -1,0 +1,181 @@
+{
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "weights": "68d13ecb666a44b2778c63cb38d8794b87b1ed0a05447a9f1e3632f23ebed078",
+  "weights_file": "tactical-residual-10m.weights.pt",
+  "parameters": 256,
+  "parent_trainable": 0,
+  "chosen_epoch": 6,
+  "curve": [
+    {
+      "epoch": 0,
+      "train": 0.2577337622642517,
+      "development": 0.09779693186283112
+    },
+    {
+      "epoch": 1,
+      "train": 0.23070618510246277,
+      "development": 0.09134668856859207
+    },
+    {
+      "epoch": 2,
+      "train": 0.22145268321037292,
+      "development": 0.0866212546825409
+    },
+    {
+      "epoch": 3,
+      "train": 0.21692489087581635,
+      "development": 0.08538402616977692
+    },
+    {
+      "epoch": 4,
+      "train": 0.21416057646274567,
+      "development": 0.08530931174755096
+    },
+    {
+      "epoch": 5,
+      "train": 0.21266795694828033,
+      "development": 0.08491738140583038
+    },
+    {
+      "epoch": 6,
+      "train": 0.21336424350738525,
+      "development": 0.0829399973154068
+    },
+    {
+      "epoch": 7,
+      "train": 0.21178928017616272,
+      "development": 0.0840202197432518
+    },
+    {
+      "epoch": 8,
+      "train": 0.21068504452705383,
+      "development": 0.08463131636381149
+    },
+    {
+      "epoch": 9,
+      "train": 0.2100999653339386,
+      "development": 0.08527704328298569
+    },
+    {
+      "epoch": 10,
+      "train": 0.20896540582180023,
+      "development": 0.08509377390146255
+    },
+    {
+      "epoch": 11,
+      "train": 0.20840206742286682,
+      "development": 0.08494971692562103
+    },
+    {
+      "epoch": 12,
+      "train": 0.20791968703269958,
+      "development": 0.08729761838912964
+    },
+    {
+      "epoch": 13,
+      "train": 0.20725470781326294,
+      "development": 0.08560644090175629
+    },
+    {
+      "epoch": 14,
+      "train": 0.20681887865066528,
+      "development": 0.0855516716837883
+    },
+    {
+      "epoch": 15,
+      "train": 0.2062647044658661,
+      "development": 0.08747756481170654
+    },
+    {
+      "epoch": 16,
+      "train": 0.20589737594127655,
+      "development": 0.08613929897546768
+    },
+    {
+      "epoch": 17,
+      "train": 0.20535987615585327,
+      "development": 0.08658770471811295
+    },
+    {
+      "epoch": 18,
+      "train": 0.2049400359392166,
+      "development": 0.08777866512537003
+    },
+    {
+      "epoch": 19,
+      "train": 0.2045590877532959,
+      "development": 0.0867316722869873
+    },
+    {
+      "epoch": 20,
+      "train": 0.20408016443252563,
+      "development": 0.08698289841413498
+    },
+    {
+      "epoch": 21,
+      "train": 0.20379522442817688,
+      "development": 0.08609646558761597
+    },
+    {
+      "epoch": 22,
+      "train": 0.20341616868972778,
+      "development": 0.08772104978561401
+    },
+    {
+      "epoch": 23,
+      "train": 0.20359289646148682,
+      "development": 0.08887564390897751
+    },
+    {
+      "epoch": 24,
+      "train": 0.20279866456985474,
+      "development": 0.0870068296790123
+    },
+    {
+      "epoch": 25,
+      "train": 0.20223143696784973,
+      "development": 0.0879511684179306
+    },
+    {
+      "epoch": 26,
+      "train": 0.2018532007932663,
+      "development": 0.08896535634994507
+    },
+    {
+      "epoch": 27,
+      "train": 0.20141802728176117,
+      "development": 0.08781152963638306
+    },
+    {
+      "epoch": 28,
+      "train": 0.20117679238319397,
+      "development": 0.08675018697977066
+    },
+    {
+      "epoch": 29,
+      "train": 0.20043796300888062,
+      "development": 0.08868911117315292
+    },
+    {
+      "epoch": 30,
+      "train": 0.20002608001232147,
+      "development": 0.08842218667268753
+    },
+    {
+      "epoch": 31,
+      "train": 0.19958201050758362,
+      "development": 0.0882868692278862
+    },
+    {
+      "epoch": 32,
+      "train": 0.19960041344165802,
+      "development": 0.09051994979381561
+    }
+  ],
+  "train_roots": 1416,
+  "development_roots": 348,
+  "strong_train": 677,
+  "strong_development": 177,
+  "objective": "For at least one stable positive, negative log mass of demonstrated stable winning options among stable positives and proved negatives, plus 0.15*KL(parent||overlay). All other sampled decisions use only KL anchoring on full legal support. No held-out data in selection.",
+  "restored_bit_exact": true
+}

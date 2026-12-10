@@ -1,0 +1,208 @@
+test_portable_package_replays (test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays) ... ERROR
+test_image_lookup_rejects_traversal (test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal) ... skipped 'local simulator checkpoint and card images are required'
+test_checkpoint_and_profiler_artifacts_are_integrity_checked (test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked) ... ERROR
+test_saved_acceptance_report_is_current_and_passed (test_training_speed_stage_2_6.TrainingSpeedStage26AcceptanceTests.test_saved_acceptance_report_is_current_and_passed) ... ERROR
+test_saved_compile_gate_distinguishes_failures (test_training_speed_stage_2_6.TrainingSpeedStage26BCompile001Tests.test_saved_compile_gate_distinguishes_failures) ... ERROR
+test_saved_gate_reclassifies_fast_but_drifting_candidate (test_training_speed_stage_2_7.TrainingSpeedStage27APaddedCompute001Tests.test_saved_gate_reclassifies_fast_but_drifting_candidate) ... FAIL
+test_saved_amp_gate_closes_below_variability_variants (test_training_speed_stage_2_7.TrainingSpeedStage27BLearnerAmp001Tests.test_saved_amp_gate_closes_below_variability_variants) ... FAIL
+test_saved_reports_match_current_deterministic_generation (test_card_bug_audit_baseline.CardBugAuditBaselineTests.test_saved_reports_match_current_deterministic_generation) ... FAIL
+test_report_records_engine_hash_compatibility_caveat (test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat) ... FAIL
+test_saved_reports_match_deterministic_generation (test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_all_nine_checklist_gates_pass (test_full_pool_gate.FullPoolGateTests.test_all_nine_checklist_gates_pass) ... FAIL
+test_saved_reports_match_frozen_generation (test_full_pool_gate.FullPoolGateTests.test_saved_reports_match_frozen_generation) ... FAIL
+test_saved_reports_match_deterministic_generation (test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_saved_reports_match_deterministic_generation (test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_saved_reports_match_deterministic_generation (test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation) ... FAIL
+test_saved_precision_gate_covers_numeric_contract (test_training_speed_stage_2_6.TrainingSpeedStage26BPrecision001Tests.test_saved_precision_gate_covers_numeric_contract) ... FAIL
+test_saved_sources_are_frozen_and_current (test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current) ... FAIL
+test_saved_reports_match_deterministic_generation (test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation) ... FAIL
+
+======================================================================
+ERROR: test_portable_package_replays (test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_card_bug_repro_package.py", line 57, in test_portable_package_replays
+    replay = replay_package(self.package, database=DATABASE_PATH)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\scripts\card_bug_repro_package.py", line 743, in replay_package
+    raise ValueError("rule hash differs from reproduction package")
+ValueError: rule hash differs from reproduction package
+
+======================================================================
+ERROR: test_checkpoint_and_profiler_artifacts_are_integrity_checked (test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_3.py", line 73, in test_checkpoint_and_profiler_artifacts_are_integrity_checked
+    self.assertEqual(self._sha256(path), checkpoint["sha256"])
+                     ^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_3.py", line 31, in _sha256
+    with path.open("rb") as source:
+         ^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\C_Migrated\\Temp\\swb-archived-regression-szlw7oas\\archive\\data\\checkpoints\\training_speed\\frozen_v4_1_seed_20260801_500k.pt'
+
+======================================================================
+ERROR: test_saved_acceptance_report_is_current_and_passed (test_training_speed_stage_2_6.TrainingSpeedStage26AcceptanceTests.test_saved_acceptance_report_is_current_and_passed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_6.py", line 706, in test_saved_acceptance_report_is_current_and_passed
+    self.assertEqual(saved, build_acceptance_report())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\scripts\verify_training_speed_stage_2_6_acceptance.py", line 201, in build_report
+    "sha256": _sha256(CHECKPOINT),
+              ^^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\scripts\verify_training_speed_stage_2_6_acceptance.py", line 65, in _sha256
+    return _sha256_bytes(_path(path).read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\C_Migrated\\Temp\\swb-archived-regression-szlw7oas\\archive\\data\\checkpoints\\training_speed\\frozen_v4_1_seed_20260801_500k.pt'
+
+======================================================================
+ERROR: test_saved_compile_gate_distinguishes_failures (test_training_speed_stage_2_6.TrainingSpeedStage26BCompile001Tests.test_saved_compile_gate_distinguishes_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_6.py", line 626, in test_saved_compile_gate_distinguishes_failures
+    self.assertEqual(self._sha256(path), source["sha256"])
+                     ^^^^^^^^^^^^^^^^^^
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_6.py", line 594, in _sha256
+    with path.open("rb") as source:
+         ^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\C_Migrated\\Temp\\swb-archived-regression-szlw7oas\\archive\\data\\checkpoints\\training_speed\\frozen_v4_1_seed_20260801_500k.pt'
+
+======================================================================
+FAIL: test_saved_gate_reclassifies_fast_but_drifting_candidate (test_training_speed_stage_2_7.TrainingSpeedStage27APaddedCompute001Tests.test_saved_gate_reclassifies_fast_but_drifting_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_7.py", line 134, in test_saved_gate_reclassifies_fast_but_drifting_candidate
+    self.assertEqual(self._sha256(path), source["sha256"])
+AssertionError: '1393409407bd5bbb19f86d2e12fb956aa194b4dbc1baaf1e5d206e5247bc1c1c' != 'bd5fa71444eda555b0b4f2af288548baf5d3fab6b26304eb638cba9be0e7d7c8'
+- 1393409407bd5bbb19f86d2e12fb956aa194b4dbc1baaf1e5d206e5247bc1c1c
++ bd5fa71444eda555b0b4f2af288548baf5d3fab6b26304eb638cba9be0e7d7c8
+
+
+======================================================================
+FAIL: test_saved_amp_gate_closes_below_variability_variants (test_training_speed_stage_2_7.TrainingSpeedStage27BLearnerAmp001Tests.test_saved_amp_gate_closes_below_variability_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_7.py", line 343, in test_saved_amp_gate_closes_below_variability_variants
+    self.assertEqual(digest, source["sha256"])
+AssertionError: '4b37c12b92863ffcaa1d3daf636aee247eaa7b5fa7ecbb65c31e400eb5b1a90a' != '29f0d9352a6ba11f84ca0d8c4479d711829f52163e078058856209bbfae60fa4'
+- 4b37c12b92863ffcaa1d3daf636aee247eaa7b5fa7ecbb65c31e400eb5b1a90a
++ 29f0d9352a6ba11f84ca0d8c4479d711829f52163e078058856209bbfae60fa4
+
+
+======================================================================
+FAIL: test_saved_reports_match_current_deterministic_generation (test_card_bug_audit_baseline.CardBugAuditBaselineTests.test_saved_reports_match_current_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_card_bug_audit_baseline.py", line 251, in test_saved_reports_match_current_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [1373 chars]6": "7e5e2fa47e4bbdc5db53dfc3578c192bede367393[15028 chars]n}\n' != '{\n [1373 chars]6": "3728fbc87b5751b02fe49006e51b50015769c524d[15028 chars]n}\n'
+Diff is 17674 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_report_records_engine_hash_compatibility_caveat (test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_card_bug_checkpoint_impact.py", line 66, in test_report_records_engine_hash_compatibility_caveat
+    self.assertEqual(
+AssertionError: '449230d69db016ff99fa27de963f89adc9ac9ac5b54e913991ffe3314e4f2017' != '2278a2dbe9a829a5699acf50418d036bf56e27a3c62c2e5b83b99095ca8f787f'
+- 449230d69db016ff99fa27de963f89adc9ac9ac5b54e913991ffe3314e4f2017
++ 2278a2dbe9a829a5699acf50418d036bf56e27a3c62c2e5b83b99095ca8f787f
+
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_combat_endgame_random_audit.py", line 269, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [430 chars]6": "737cb2c26f282ae6e67730be44e78a278e5a67683[316012 chars]n}\n' != '{\n [430 chars]6": "a38ae949cee031163bd311e200f192b362c2c6646[316012 chars]n}\n'
+
+======================================================================
+FAIL: test_all_nine_checklist_gates_pass (test_full_pool_gate.FullPoolGateTests.test_all_nine_checklist_gates_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_full_pool_gate.py", line 94, in test_all_nine_checklist_gates_pass
+    self.assertTrue(summary["passed"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_saved_reports_match_frozen_generation (test_full_pool_gate.FullPoolGateTests.test_saved_reports_match_frozen_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_full_pool_gate.py", line 83, in test_saved_reports_match_frozen_generation
+    self.assertEqual(
+AssertionError: {'sch[198 chars]6': 'f489dfcc645e4f3c6c83772fea0f5c8d75452547b[10837 chars].'}]} != {'sch[198 chars]6': '5d27f016c6e6d93a82abab88f89adae4e6fbb3ba8[10875 chars].'}]}
+Diff is 19151 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_play_mode_boundary_audit.py", line 183, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: {'sch[235 chars]6': '449230d69db016ff99fa27de963f89adc9ac9ac5b[815784 chars]ue}]} != {'sch[235 chars]6': '2278a2dbe9a829a5699acf50418d036bf56e27a3c[815784 chars]ue}]}
+Diff is 2400455 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_rl_interface_privacy_audit.py", line 627, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: {'sch[202 chars]y': '641cebaa552bbcbbcad14a6992ec09ba31174143d[18156 chars]: []} != {'sch[202 chars]y': 'b1b0e53976169a7ccd637fde27a5450d6038bbb13[18156 chars]: []}
+Diff is 38115 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_deck_gate.py", line 28, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [303 chars]6": "737cb2c26f282ae6e67730be44e78a278e5a67683[282886 chars]n}\n' != '{\n [303 chars]6": "a38ae949cee031163bd311e200f192b362c2c6646[282886 chars]n}\n'
+
+======================================================================
+FAIL: test_saved_precision_gate_covers_numeric_contract (test_training_speed_stage_2_6.TrainingSpeedStage26BPrecision001Tests.test_saved_precision_gate_covers_numeric_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_6.py", line 686, in test_saved_precision_gate_covers_numeric_contract
+    self.assertEqual(self._sha256(path), source["sha256"])
+AssertionError: '3e8384414fa77179346d16b09dbe15684deb2dbc9f99abe354c906dfe012e46c' != '222f40a0d0ec5e9f0c5b5394dbf8f9ff526cb44467c1058d03d746a373e4242a'
+- 3e8384414fa77179346d16b09dbe15684deb2dbc9f99abe354c906dfe012e46c
++ 222f40a0d0ec5e9f0c5b5394dbf8f9ff526cb44467c1058d03d746a373e4242a
+
+
+======================================================================
+FAIL: test_saved_sources_are_frozen_and_current (test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_training_speed_stage_2_9.py", line 155, in test_saved_sources_are_frozen_and_current
+    self.assertEqual(
+AssertionError: '244d2cd668f433b7d6e65bbbed12baa0e04a0cbe21b6c6e23348407aa38fa7ec' != 'c324af884a5b44976618b90ab00aad706adfe3613a8fdf53d08e1f2f3e779b61'
+- 244d2cd668f433b7d6e65bbbed12baa0e04a0cbe21b6c6e23348407aa38fa7ec
++ c324af884a5b44976618b90ab00aad706adfe3613a8fdf53d08e1f2f3e779b61
+
+
+======================================================================
+FAIL: test_saved_reports_match_deterministic_generation (test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\C_Migrated\Temp\swb-archived-regression-szlw7oas\archive\tests\test_trigger_timing_audit.py", line 259, in test_saved_reports_match_deterministic_generation
+    self.assertEqual(
+AssertionError: '{\n [423 chars]6": "737cb2c26f282ae6e67730be44e78a278e5a67683[496027 chars]n}\n' != '{\n [423 chars]6": "a38ae949cee031163bd311e200f192b362c2c6646[496027 chars]n}\n'
+
+----------------------------------------------------------------------
+Ran 18 tests in 52.221s
+
+FAILED (failures=13, errors=4, skipped=1)

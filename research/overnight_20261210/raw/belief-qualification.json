@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "checks": {
+    "control": {
+      "norm": 0.0,
+      "actual_optimizer_steps": 6,
+      "eligible": 30,
+      "params": 6205187,
+      "parent": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981"
+    },
+    "learned": {
+      "norm": 0.0025864935014396906,
+      "actual_optimizer_steps": 6,
+      "eligible": 30,
+      "params": 6205187,
+      "parent": "6e85046d0d3b62e9c29f68c98f4650ba2122aa21c4611395926bcc42353c2981"
+    }
+  },
+  "identical_initial_parameters": 117,
+  "identical_initial_env": true,
+  "actual_resumed_update": 5,
+  "observation_source": "fbd709fc7037ff1e5faa8b5d2dcf3095c661c192f4ae33f06243a3b16eaf8c55",
+  "native_binding": "f5fe4b43856c75d90fbd5238704ef18d9c6935e142c39900b8d0c20d25a32e88",
+  "forecast_validation": "Negative upper 95% paired bounds on full vs recent deck loss and mixed-hand vs equal-prior loss in both behavioral environments"
+}

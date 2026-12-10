@@ -1,0 +1,50 @@
+{
+  "native": "93d9514d090f54920743b7c6fb8f053a5e5a765592691122dbdb519ff7d032e6",
+  "changes": {
+    "masked": {
+      "games": 448,
+      "opportunity_pairs": 224,
+      "score_parent": 0.7991071428571429,
+      "score_later": 0.28348214285714285,
+      "delta": -0.515625,
+      "paired_95": [
+        -0.5569475446428571,
+        -0.47544642857142855
+      ],
+      "improved": 5,
+      "declined": 237
+    },
+    "visible": {
+      "games": 448,
+      "opportunity_pairs": 224,
+      "score_parent": 0.7991071428571429,
+      "score_later": 0.32589285714285715,
+      "delta": -0.47321428571428575,
+      "paired_95": [
+        -0.515625,
+        -0.43080357142857145
+      ],
+      "improved": 12,
+      "declined": 225
+    },
+    "visible-gated": {
+      "games": 448,
+      "opportunity_pairs": 224,
+      "score_parent": 0.7991071428571429,
+      "score_later": 0.7924107142857143,
+      "delta": -0.006696428571428603,
+      "paired_95": [
+        -0.015625,
+        0.0
+      ],
+      "improved": 0,
+      "declined": 3
+    }
+  },
+  "source": {
+    "parent": "board-clock-arena-parent.json",
+    "masked": "board-clock-arena-masked.json",
+    "visible": "board-clock-arena-visible.json",
+    "visible-gated": "board-clock-arena-visible-gated.json"
+  }
+}

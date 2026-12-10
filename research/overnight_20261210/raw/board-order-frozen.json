@@ -1,0 +1,32 @@
+{
+  "dataset_sha": "6b548ff3673f677a3335c877d3a05d7ce115801c45ad43a2253ce59339be3020",
+  "models": [
+    {
+      "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-1m-local\\update-0000000.pt",
+      "sha": "be090339663cce1aa4caab0ceaae41c2e30882a4cffd65292f24c8cec0725fe8",
+      "update": 0,
+      "pairs": 180,
+      "max_legal_logit_delta": 1.4901161193847656e-07,
+      "max_value_delta": 1.4901161193847656e-07,
+      "avg_legal_logit_delta": 6.963188449541728e-08
+    },
+    {
+      "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\tiny-1m-local\\update-0001024.pt",
+      "sha": "12eefd731b0c668b4468762c3e69a1216b9541d3582f6be0398999c5887837d6",
+      "update": 1024,
+      "pairs": 180,
+      "max_legal_logit_delta": 3.814697265625e-06,
+      "max_value_delta": 2.384185791015625e-07,
+      "avg_legal_logit_delta": 1.402033699883355e-06
+    },
+    {
+      "checkpoint": "D:\\SWB project\\research\\overnight_20261210\\raw\\swb-research-1209-131759\\results\\learn\\update-0000512.pt",
+      "sha": "59c2826962ca0bfed297e24ee31f661a10922f0f5936483ffd11528d14e9036c",
+      "update": 512,
+      "pairs": 180,
+      "max_legal_logit_delta": 4.76837158203125e-06,
+      "max_value_delta": 2.384185791015625e-07,
+      "avg_legal_logit_delta": 1.8113189273410373e-06
+    }
+  ]
+}

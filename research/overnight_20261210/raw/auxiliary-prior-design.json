@@ -1,0 +1,13 @@
+{
+  "question": "Can an explicit prior and the remembered opening logit correct the fitted PPO archetype head in paired, partially observable play?",
+  "frozen": "Use final learned coefficient 0.1 Small PPO checkpoint trained on corrected v6.5 rules; no policy parameter changes.",
+  "data": "Two paired ordinary-play banks uniform and board. Both candidate archetypes have exactly the same observable opening for each group. For each stage include groups if both candidate worlds reach it. 3/4 complete opportunity seed rolls fit calibration, last 1/4 held out. Evaluate in-domain and transfers, priors 0.1,0.5,0.9 as controlled reweightings of the same matched hidden-deck worlds.",
+  "models": [
+    "prior only",
+    "actual fitted raw logit + fixed target log odds",
+    "centered: subtract this player's own opening logit from current before adding target log odds",
+    "calibrated: positive slope and intercept on centered post-opening logits fitted on calibration seeds only; use target prior exactly at opening"
+  ],
+  "primary": "Paired Brier difference centered minus raw at post-opening under balanced prior and both behavior policies. Additionally report held-out NLL after calibration for fixed priors and cross-behavior. All uncertainty clustered on entire matched hidden-world opportunity seeds; intervals are conditional on one PPO trained model.",
+  "limits": "Identities are used only for scoring and calibration; priors assumed known from the experimental design. No ladder-frequency or head-to-head claim."
+}

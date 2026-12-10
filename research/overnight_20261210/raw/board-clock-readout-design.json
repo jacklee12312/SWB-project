@@ -1,0 +1,10 @@
+{
+  "question": "Can a generic player-visible slot clock improve a frozen 10M actor's actual four-command decisions across held-out versions of the City of Babelon endgame?",
+  "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "paired_setups": {"train": 48, "development": 16, "heldout": 48},
+  "distribution": "Three disjoint sets of attacker and decoy card identities, separate setup seeds, both ward orders, randomized legal imported HP and attack stats. Each setup legally reaches the paired old/young Cities and spends nine PP on ordinary spells. The two roots must match in the entire v7 plus mask. All future chance seeds used for held-out policy evaluation are separate.",
+  "policies": "Freeze identical Small 10M weights. Both added heads can learn from static occupied cards and existing card embeddings. The visible arm also consumes public age, per-listener phase and overflow. Same initialization, AdamW 0.025, 64 epochs, choose earliest lowest development cross-entropy. Neither head receives RNG, true deck order or opposing hidden cards.",
+  "teacher": "In a third-stage world finish with END. In a second-stage world play Melodious Monody, select City, attack face after removing the Ward; legitimate opposing immediate finishing attack when the learner cannot win. Teach the common root decisions, plus the observable successful continuation. No future random outcome enters selection of the root action.",
+  "primary": "Frozen unrestricted greedy policy, starting from each held-out root; count native wins by four own commands or first handoff. Report undetermined own turns separately. Eight independent future tapes per held-out paired geometry; cluster uncertainty by geometry and retain both stages and chance tapes.",
+  "secondary": "Compare selecting between the two prespecified legal plans using their root logits; evaluate the chosen complete plan to a real terminal. Separate this from normal-match strength and from overall seven-deck frequency."
+}

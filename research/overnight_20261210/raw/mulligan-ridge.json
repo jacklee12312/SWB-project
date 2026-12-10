@@ -1,0 +1,129 @@
+{
+  "training_openings": 1568,
+  "validation_openings": 392,
+  "independent_openings": 3136,
+  "independent_counterfactual_games": 50176,
+  "seed_clusters": 1568,
+  "weight_file": "mulligan-ridge-weights.npz",
+  "weight_sha": "a6e35dedb635df2ac0784e761fcb25f960a697fb5b4c4be119ad9366d51d0524",
+  "penalty": 0.125,
+  "validation": {
+    "0.0002": 0.4846938775510204,
+    "0.001": 0.5051020408163265,
+    "0.005": 0.5,
+    "0.025": 0.49489795918367346,
+    "0.125": 0.5051020408163265
+  },
+  "parameters": 646,
+  "mask_equivariance_max_error": 0.0,
+  "results": {
+    "counterfactual_ridge": {
+      "terminal_score": 0.5248724489795918,
+      "delta_ridge_minus_policy": 0.0,
+      "delta_paired_95": [
+        0.0,
+        0.0
+      ],
+      "by_own_deck": {
+        "0": 0.5959821428571429,
+        "1": 0.703125,
+        "2": 0.5558035714285714,
+        "3": 0.31026785714285715,
+        "4": 0.5892857142857143,
+        "5": 0.15625,
+        "6": 0.7633928571428571
+      }
+    },
+    "board": {
+      "terminal_score": 0.5044642857142857,
+      "delta_ridge_minus_policy": 0.02040816326530612,
+      "delta_paired_95": [
+        0.00573979591836735,
+        0.0347576530612245
+      ],
+      "by_own_deck": {
+        "0": 0.5691964285714286,
+        "1": 0.6584821428571429,
+        "2": 0.49107142857142855,
+        "3": 0.27901785714285715,
+        "4": 0.625,
+        "5": 0.14285714285714285,
+        "6": 0.765625
+      }
+    },
+    "keep_all": {
+      "terminal_score": 0.5086096938775511,
+      "delta_ridge_minus_policy": 0.016262755102040817,
+      "delta_paired_95": [
+        0.0006377551020408189,
+        0.032206632653061215
+      ],
+      "by_own_deck": {
+        "0": 0.5691964285714286,
+        "1": 0.6897321428571429,
+        "2": 0.5022321428571429,
+        "3": 0.265625,
+        "4": 0.6026785714285714,
+        "5": 0.16071428571428573,
+        "6": 0.7700892857142857
+      }
+    },
+    "small10m_greedy": {
+      "terminal_score": 0.5188137755102041,
+      "delta_ridge_minus_policy": 0.006058673469387755,
+      "delta_paired_95": [
+        -0.00829081632653061,
+        0.020089285714285712
+      ],
+      "by_own_deck": {
+        "0": 0.5491071428571429,
+        "1": 0.6830357142857143,
+        "2": 0.5200892857142857,
+        "3": 0.29464285714285715,
+        "4": 0.6272321428571429,
+        "5": 0.18080357142857142,
+        "6": 0.7767857142857143
+      }
+    },
+    "small10m_sampled": {
+      "terminal_score": 0.5182788135840453,
+      "delta_ridge_minus_policy": 0.006593635395546557,
+      "delta_paired_95": [
+        -0.00541810875096419,
+        0.018079283354053198
+      ],
+      "by_own_deck": {
+        "0": 0.5523461556292703,
+        "1": 0.6782225024766051,
+        "2": 0.5222500523998425,
+        "3": 0.2954087278279945,
+        "4": 0.6237148265579329,
+        "5": 0.18177847349996862,
+        "6": 0.7742309566967032
+      }
+    }
+  },
+  "centered_test_mse": 0.09556349883254148,
+  "centered_zero_mse": 0.09567696707589286,
+  "different_from_board": 2928,
+  "sources": [
+    {
+      "path": "mulligan-intervention-0-8.npz",
+      "sha": "df0b567beb3baf6250391504777da82f659436416d2b5927c26268d3ea309b52"
+    },
+    {
+      "path": "mulligan-intervention-8-16.npz",
+      "sha": "317769562e07f58ba9107b568ebdea1c539586210066b6e8cba573407c384aea"
+    },
+    {
+      "path": "mulligan-heldout-16-32.npz",
+      "sha": "eb5e970cb99222d0981e88fc642da81e9592931cfb78aa576af9f32a9d66b53e"
+    },
+    {
+      "path": "mulligan-heldout-32-48.npz",
+      "sha": "dd265d5e8e94272fd01f4437e0c0e2c2f19b6e7c4e06fa4e4ee828557d8db88c"
+    }
+  ],
+  "checkpoint_sha": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "scope": "Ridge uses the public opening only. Predict each candidate's terminal advantage relative to the average of all sixteen replacement subsets, under board-heuristic continuation. Training penalties compared using 12 training and 4 validation repeats; selected penalty refit on all 16 and frozen before evaluating 32 fresh repeats. Confidence intervals cover independent test games, not repeated fits or other continuation policies."
+}

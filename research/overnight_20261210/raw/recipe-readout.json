@@ -1,0 +1,110 @@
+{
+  "results": {
+    "masked": {
+      "before": {
+        "correct": 256,
+        "positions": 512,
+        "accuracy": 0.5,
+        "paired_both_correct": 0,
+        "mean_cross_entropy": 0.6931473612785339
+      },
+      "after": {
+        "correct": 256,
+        "positions": 512,
+        "accuracy": 0.5,
+        "paired_both_correct": 0,
+        "mean_cross_entropy": 0.6931473612785339
+      },
+      "development": {
+        "correct": 192,
+        "positions": 384,
+        "accuracy": 0.5,
+        "paired_both_correct": 0,
+        "mean_cross_entropy": 0.6931473612785339
+      },
+      "trainable": 693,
+      "source_kind_row": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "visible": {
+      "before": {
+        "correct": 256,
+        "positions": 512,
+        "accuracy": 0.5,
+        "paired_both_correct": 0,
+        "mean_cross_entropy": 0.6931473612785339
+      },
+      "after": {
+        "correct": 512,
+        "positions": 512,
+        "accuracy": 1.0,
+        "paired_both_correct": 256,
+        "mean_cross_entropy": 0.09897837042808533
+      },
+      "development": {
+        "correct": 384,
+        "positions": 384,
+        "accuracy": 1.0,
+        "paired_both_correct": 192,
+        "mean_cross_entropy": 0.09873557835817337
+      },
+      "trainable": 693,
+      "source_kind_row": [
+        -0.2629822790622711,
+        -0.30533167719841003,
+        -0.2629822790622711,
+        0.013043878600001335,
+        -0.013044479303061962,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.132650375366211,
+        -1.132650375366211
+      ]
+    }
+  },
+  "matches": {
+    "development_pairs": 192,
+    "heldout_pairs": 256
+  },
+  "dataset_sha": {
+    "development": "2b2ea209fcc5e6ff14909b8e770b8adf12cf0244630538f66f128965031a7108",
+    "heldout": "fb697bf5a1e02dc34f9b30f29fa1426ee35b53a062ac65caacb01ae07fe73264"
+  },
+  "base": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+  "iterations": 48,
+  "optimizer": "AdamW lr=.03, zero weight decay",
+  "scope": "Frozen 10M Small Transformer plus zero-initialized, parameter-matched 693-parameter candidate/value residual. Training uses outcome labels on the two registered plans. Held-out scores use the full model. This tests identifiability and learnability on constructed puzzles, not overall PPO playing strength or the frequency of this recipe."
+}

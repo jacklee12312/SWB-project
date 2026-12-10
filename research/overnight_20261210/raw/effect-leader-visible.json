@@ -1,0 +1,39 @@
+{
+  "checkpoint_sha": "d9a51d6817007f4968ed7ace5e1b67cc9134db31cdd9fbc2697123cd90d1f51a",
+  "update": 256,
+  "dataset_sha": "55663272ab0980dae8a664c2cdd2130fff83cbc5242ca9e468184c01aec8787e",
+  "model_observation_width": 2988,
+  "rows": [
+    {
+      "effect": "immune",
+      "decisions": 109,
+      "games": 24,
+      "paired_situations_mean_face_probability_delta": -0.003400831293261828,
+      "equal_game_mean_face_probability_delta": -0.0034688230432861713,
+      "equal_game_bootstrap_95": [
+        -0.00427976523032944,
+        -0.0026274833218536834
+      ],
+      "mean_absolute_face_probability_delta": 0.003400832386925035,
+      "mean_absolute_value_delta": 0.14385736275703534,
+      "greedy_actions_changed": 1,
+      "max_absolute_face_probability_delta": 0.010120540857315063
+    },
+    {
+      "effect": "permanent_additive",
+      "decisions": 122,
+      "games": 26,
+      "paired_situations_mean_face_probability_delta": 0.000671171305771876,
+      "equal_game_mean_face_probability_delta": 0.0008639905888404661,
+      "equal_game_bootstrap_95": [
+        0.0004638030632110777,
+        0.001394173765978432
+      ],
+      "mean_absolute_face_probability_delta": 0.000671171305771876,
+      "mean_absolute_value_delta": 0.05495092599484764,
+      "greedy_actions_changed": 0,
+      "max_absolute_face_probability_delta": 0.005571246147155762
+    }
+  ],
+  "scope": "Conditional on controlled uniform-policy visits with a legal face attack and an affected opponent across 24 selected ordered matchups. Model input intervention only; no claim that an attack into immunity is always wrong, or that probability changes equal match regret."
+}

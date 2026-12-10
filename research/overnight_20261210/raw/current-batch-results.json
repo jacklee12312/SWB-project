@@ -1,0 +1,110 @@
+{
+  "plan": {
+    "registered": "2026-12-10T00:07:14.399077+00:00",
+    "parent": "9d163fa1873aa9f8fecb4a7baeba954b64e6a6bf24059a6e399fe2c84d0e8118",
+    "native": "14793ce8d240b6acb30b7957acd653ce495a081c2c8b21dcaed3d0697ff847b5",
+    "hardware": "RTX 3050 4GB Laptop, local",
+    "schedule": [
+      [
+        1531,
+        "none"
+      ],
+      [
+        1531,
+        "visible"
+      ],
+      [
+        2203,
+        "visible"
+      ],
+      [
+        2203,
+        "none"
+      ]
+    ],
+    "envs": 512,
+    "horizon": 16,
+    "minibatch": 512,
+    "epochs": 2,
+    "total_updates": 3,
+    "warmup": 1,
+    "precision": "fp16",
+    "question": "Can the current accepted rules train real PPO from the 10M weights at original 512-environment batch size, using the existing 2816-byte model input or the trainable 3172-byte public clock input? Compare paired complete PPO time at the production batch size, after the first warmup update. Fresh game roots, sparse rewards, new optimizer, own source fingerprint. No claim of strength from three updates."
+  },
+  "details": [
+    {
+      "seed": 1531,
+      "mode": "none",
+      "complete": true,
+      "total_fresh_decisions": 24576,
+      "timed_decisions": 16384,
+      "seconds": 37.97615919999953,
+      "full_rate": 431.42856847935803,
+      "episodes": 25,
+      "optimizer_steps": 64,
+      "peak_bytes": 3138571776,
+      "env_seconds": 0.3569002999938675,
+      "update_seconds": 31.55465169999661,
+      "checkpoint": "raw/current-batch-1531-none/update-0000003.pt",
+      "checkpoint_sha256": "67fe7206b04eaf9bec8d47df34b4d67621ab69411a2b9be25a5474994600bf39",
+      "report": "raw/current-batch-1531-none/summary.json"
+    },
+    {
+      "seed": 1531,
+      "mode": "visible",
+      "complete": true,
+      "total_fresh_decisions": 24576,
+      "timed_decisions": 16384,
+      "seconds": 39.17495600000257,
+      "full_rate": 418.22637911830526,
+      "episodes": 25,
+      "optimizer_steps": 64,
+      "peak_bytes": 3141309952,
+      "env_seconds": 0.35531690001516836,
+      "update_seconds": 32.61366260000068,
+      "checkpoint": "raw/current-batch-1531-visible/update-0000003.pt",
+      "checkpoint_sha256": "a59151e527d767e319dd52d3207709aaa7e3fedaefce065c7f3052c59918fcbd",
+      "report": "raw/current-batch-1531-visible/summary.json"
+    },
+    {
+      "seed": 2203,
+      "mode": "visible",
+      "complete": true,
+      "total_fresh_decisions": 24576,
+      "timed_decisions": 16384,
+      "seconds": 38.708653799993044,
+      "full_rate": 423.2645259289008,
+      "episodes": 24,
+      "optimizer_steps": 64,
+      "peak_bytes": 3141309952,
+      "env_seconds": 0.3396154000001843,
+      "update_seconds": 32.27978949998942,
+      "checkpoint": "raw/current-batch-2203-visible/update-0000003.pt",
+      "checkpoint_sha256": "d52b8c9f58f58bd32d31b3c71e0f09fe7d39629641da2e12f11e025396bb8377",
+      "report": "raw/current-batch-2203-visible/summary.json"
+    },
+    {
+      "seed": 2203,
+      "mode": "none",
+      "complete": true,
+      "total_fresh_decisions": 24576,
+      "timed_decisions": 16384,
+      "seconds": 37.88443140000163,
+      "full_rate": 432.4731662727105,
+      "episodes": 25,
+      "optimizer_steps": 64,
+      "peak_bytes": 3138571776,
+      "env_seconds": 0.3386549999631825,
+      "update_seconds": 31.55757540000195,
+      "checkpoint": "raw/current-batch-2203-none/update-0000003.pt",
+      "checkpoint_sha256": "4c5bcfcff3ff294ef0a51760bfa8dc9c7beeda431a129154aa9032df87209a04",
+      "report": "raw/current-batch-2203-none/summary.json"
+    }
+  ],
+  "paired_time_ratio": [
+    1.031567089070004,
+    1.021756229921703
+  ],
+  "complete": true,
+  "median_time_ratio": 1.0266616594958533
+}
