@@ -1,0 +1,13 @@
+{"utc": "2026-12-10T12:01:38.287812+00:00", "stage": "allocated", "account": {"utc": "2026-12-10T12:01:38.281381+00:00", "balance": 183.71446318551534, "rate": 1.32, "active": 1}}
+{"utc": "2026-12-10T12:01:49.220626+00:00", "stage": "foreground_guard_ready", "account": {"utc": "2026-12-10T12:01:49.216649+00:00", "balance": 183.71446318551534, "rate": 1.32, "active": 1}}
+{"utc": "2026-12-10T12:04:20.797361+00:00", "stage": "compute_started", "source": "cda0b75fe7048b3715d50b232fd4a48fc68b211a50e0a95bf5b869641590d340", "account": {"utc": "2026-12-10T12:01:38.281381+00:00", "balance": 183.71446318551534, "rate": 1.32, "active": 1}}
+{"utc": "2026-12-10T12:08:13.058686+00:00", "stage": "restorable_checkpoint", "path": "s701-turn_clock/weights-0001.pt", "bytes": 25108345, "sha256": "688bcb35d17fb8c205b4a3bbae06620854e8ab3a0c22fe0ddc0dffb04c762455"}
+{"utc": "2026-12-10T12:09:13.712294+00:00", "stage": "restorable_checkpoint", "path": "s701-turn_clock/weights-0004.pt", "bytes": 25108345, "sha256": "4997c9cdeb703c0da4eb8fe87daf58d90988439fa97971bd83ab71a3457c6fe3"}
+{"utc": "2026-12-10T12:11:19.692273+00:00", "stage": "restorable_checkpoint", "path": "s701-turn_clock/weights-0008.pt", "bytes": 25108345, "sha256": "04220fbdc23194b6d5192cf4739f21d5122d4a5ab5617c8962848c4fb420c440"}
+{"utc": "2026-12-10T12:13:51.047270+00:00", "stage": "restorable_checkpoint", "path": "s701-turn_clock/restart-0012.pt", "bytes": 49743854, "sha256": "98b5a0c0ab4258e11d6c9f2ed1d500408abfa02a05d54b7187532ed4eed59745"}
+{"utc": "2026-12-10T12:13:58.267997+00:00", "stage": "restorable_checkpoint", "path": "s701-turn_clock/weights-0012.pt", "bytes": 25108345, "sha256": "621b500bb6bb0725a6ac1a1c56f7b15da24035e254de10e0f6c156098df8cccc"}
+{"utc": "2026-12-10T12:20:48.055355+00:00", "stage": "restorable_checkpoint", "path": "s1301-turn_clock/weights-0001.pt", "bytes": 25108345, "sha256": "3005447fa218a65ed21fc3f580b67a2f684495127a6a80a93e353be8783acea0"}
+{"utc": "2026-12-10T12:21:43.578980+00:00", "stage": "worker_exit", "result": {"code": 1, "time": 1796905301.514548}}
+{"utc": "2026-12-10T12:21:43.597909+00:00", "stage": "failed", "error": "See collected work.log"}
+{"utc": "2026-12-10T12:21:48.863703+00:00", "stage": "stop", "status": 0, "message": "[colab] Stopping session 'swb-research-1210-120122'...\n[colab] Session terminated.\n"}
+{"utc": "2026-12-10T12:21:49.516357+00:00", "stage": "release_check", "account": {"utc": "2026-12-10T12:21:49.512895+00:00", "balance": 183.30804508904046, "rate": 0.0, "active": 0}}

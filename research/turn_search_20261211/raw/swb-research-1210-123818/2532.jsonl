@@ -1,0 +1,23 @@
+{"utc": "2026-12-10T12:38:31.186975+00:00", "stage": "allocated", "account": {"utc": "2026-12-10T12:38:31.179715+00:00", "balance": 183.30804508904046, "rate": 1.32, "active": 1}}
+{"utc": "2026-12-10T12:38:43.522121+00:00", "stage": "foreground_guard_ready", "account": {"utc": "2026-12-10T12:38:43.517958+00:00", "balance": 183.30804508904046, "rate": 1.32, "active": 1}}
+{"utc": "2026-12-10T12:41:41.474788+00:00", "stage": "compute_started", "source": "5caa56dd37651bb1c1010d0a9ece40eecdce8ee5fad2b960eb404f0391be3f73", "account": {"utc": "2026-12-10T12:38:31.179715+00:00", "balance": 183.30804508904046, "rate": 1.32, "active": 1}}
+{"utc": "2026-12-10T12:45:28.875737+00:00", "stage": "restorable_checkpoint", "path": "s1301-turn_clock/weights-0001.pt", "bytes": 25108345, "sha256": "1f08f2eb594e461279ed8cd68810da34d2568ffd1d57ca30eb97f4d04ec965f4"}
+{"utc": "2026-12-10T12:47:52.106836+00:00", "stage": "restorable_checkpoint", "path": "s1301-turn_clock/weights-0004.pt", "bytes": 25108345, "sha256": "d9598bf89c082d29ee26fda5a2acdb6e5b2770894ed3843fc7ee5aa37ed5578a"}
+{"utc": "2026-12-10T12:50:36.800269+00:00", "stage": "restorable_checkpoint", "path": "s1301-turn_clock/weights-0008.pt", "bytes": 25108345, "sha256": "633e5bcc3f27b1cf941067e3612ad57a1ad275554cb592262075ef5b33d46c1e"}
+{"utc": "2026-12-10T12:52:36.548459+00:00", "stage": "export_retry", "error": "ConnectionError"}
+{"utc": "2026-12-10T12:53:12.456657+00:00", "stage": "restorable_checkpoint", "path": "s1301-turn_clock/restart-0012.pt", "bytes": 49743854, "sha256": "67afab1f438290f09d8b69444e6fedbc109e87e439a9bdc13f4021e62164cf2c"}
+{"utc": "2026-12-10T12:53:18.600936+00:00", "stage": "restorable_checkpoint", "path": "s1301-turn_clock/weights-0012.pt", "bytes": 25108345, "sha256": "e06e5dd63ff4030cd32ae336d3b4f7f2dc3f7fad483b7811bbc8665f63b3f578"}
+{"utc": "2026-12-10T12:58:37.447257+00:00", "stage": "restorable_checkpoint", "path": "s1901-turn_clock/weights-0001.pt", "bytes": 25108345, "sha256": "8679d30c47b49715ea924da153bb0b6ddafda5875c73e93c78510c33e2fcae36"}
+{"utc": "2026-12-10T13:00:23.438059+00:00", "stage": "restorable_checkpoint", "path": "s1901-turn_clock/weights-0004.pt", "bytes": 25108345, "sha256": "c9a71dd3b772530fb528a8cada07a75a52eca706e02691ca91114ba79ec528c7"}
+{"utc": "2026-12-10T13:02:28.157248+00:00", "stage": "restorable_checkpoint", "path": "s1901-turn_clock/weights-0008.pt", "bytes": 25108345, "sha256": "49336387d17c398ebe97b9fb1252d7a08440bfda0825e399d54b95ccfbfbb7e8"}
+{"utc": "2026-12-10T13:04:20.737537+00:00", "stage": "restorable_checkpoint", "path": "s1901-turn_clock/restart-0012.pt", "bytes": 49743854, "sha256": "51cc617a9723c057d46e61e53ec4783ea087e34e67f25cd5f8acdb5989450f27"}
+{"utc": "2026-12-10T13:04:26.962278+00:00", "stage": "restorable_checkpoint", "path": "s1901-turn_clock/weights-0012.pt", "bytes": 25108345, "sha256": "61c02d97f1ff82922d536a07eac604938d8bbde284325aa491438270d361d87c"}
+{"utc": "2026-12-10T13:12:23.813285+00:00", "stage": "restorable_checkpoint", "path": "s2501-turn_clock/weights-0001.pt", "bytes": 25108345, "sha256": "dc3260b9ce479c3ec563451d9ef566ad64a148319e2225a6989e8bf1843643ef"}
+{"utc": "2026-12-10T13:13:24.690342+00:00", "stage": "export_retry", "error": "ConnectionError"}
+{"utc": "2026-12-10T13:15:08.901429+00:00", "stage": "restorable_checkpoint", "path": "s2501-turn_clock/weights-0004.pt", "bytes": 25108345, "sha256": "d3a4233850001f696f05f464cffc4b762fad48a8b7672e8f21b8a0e927fc8ef4"}
+{"utc": "2026-12-10T13:15:33.762392+00:00", "stage": "restorable_checkpoint", "path": "s2501-turn_clock/weights-0008.pt", "bytes": 25108345, "sha256": "c7de55fa346e6b3fe59bafaaab842854cd72392d48c5495956f9495d094a262a"}
+{"utc": "2026-12-10T13:18:07.566874+00:00", "stage": "restorable_checkpoint", "path": "s2501-turn_clock/restart-0012.pt", "bytes": 49743854, "sha256": "915d313c73974a7e9f3921cd514fe5640bb670ed391acec94f79dfcfaf81b17c"}
+{"utc": "2026-12-10T13:18:14.273267+00:00", "stage": "restorable_checkpoint", "path": "s2501-turn_clock/weights-0012.pt", "bytes": 25108345, "sha256": "2743c630442f707d40e29cb8191696a9e5069507a32e9e31016bc47c15127df0"}
+{"utc": "2026-12-10T13:23:14.529745+00:00", "stage": "worker_exit", "result": {"code": 0, "time": 1796908976.5966022}}
+{"utc": "2026-12-10T13:23:18.134140+00:00", "stage": "stop", "status": 0, "message": "[colab] Stopping session 'swb-research-1210-123818'...\n[colab] Session terminated.\n"}
+{"utc": "2026-12-10T13:23:19.450966+00:00", "stage": "release_check", "account": {"utc": "2026-12-10T13:23:19.445808+00:00", "balance": 182.39037115178783, "rate": 0.0, "active": 0}}

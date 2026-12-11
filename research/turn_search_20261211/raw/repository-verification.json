@@ -1,0 +1,96 @@
+{
+  "previous_tests": 2901,
+  "current_tests": 2901,
+  "same_failure_names": true,
+  "added": [],
+  "resolved": [],
+  "errors": 9,
+  "failures": 10,
+  "current_sha": "fd7bbb4cfc49ee273bd69fbc2407f132c06624701379c3ec6a5a72c03ca620c4",
+  "baseline_sha": "118d1cb1ede3847d4b4bf15500d44954161811e453b9e4b6fb8af7dfcf0076db",
+  "full_failure_names": [
+    [
+      "ERROR",
+      "test_checkpoint_and_profiler_artifacts_are_integrity_checked (test_training_speed_stage_2_3.TrainingSpeedStage23Tests.test_checkpoint_and_profiler_artifacts_are_integrity_checked)"
+    ],
+    [
+      "ERROR",
+      "test_image_lookup_rejects_traversal (test_match_simulator.MatchSimulatorTests.test_image_lookup_rejects_traversal)"
+    ],
+    [
+      "ERROR",
+      "test_portable_package_replays (test_card_bug_repro_package.CardBugReproPackageTests.test_portable_package_replays)"
+    ],
+    [
+      "ERROR",
+      "test_training_speed_baseline (unittest.loader._FailedTest.test_training_speed_baseline)"
+    ],
+    [
+      "ERROR",
+      "test_training_speed_stage_2_4 (unittest.loader._FailedTest.test_training_speed_stage_2_4)"
+    ],
+    [
+      "ERROR",
+      "test_training_speed_stage_2_4_b (unittest.loader._FailedTest.test_training_speed_stage_2_4_b)"
+    ],
+    [
+      "ERROR",
+      "test_training_speed_stage_2_5 (unittest.loader._FailedTest.test_training_speed_stage_2_5)"
+    ],
+    [
+      "ERROR",
+      "test_training_speed_stage_2_6 (unittest.loader._FailedTest.test_training_speed_stage_2_6)"
+    ],
+    [
+      "ERROR",
+      "test_training_speed_stage_2_7 (unittest.loader._FailedTest.test_training_speed_stage_2_7)"
+    ],
+    [
+      "FAIL",
+      "test_all_nine_checklist_gates_pass (test_full_pool_gate.FullPoolGateTests.test_all_nine_checklist_gates_pass)"
+    ],
+    [
+      "FAIL",
+      "test_report_records_engine_hash_compatibility_caveat (test_card_bug_checkpoint_impact.CardBugCheckpointImpactTests.test_report_records_engine_hash_compatibility_caveat)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_current_deterministic_generation (test_card_bug_audit_baseline.CardBugAuditBaselineTests.test_saved_reports_match_current_deterministic_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_deterministic_generation (test_combat_endgame_random_audit.CombatEndgameRandomAuditTests.test_saved_reports_match_deterministic_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_deterministic_generation (test_play_mode_boundary_audit.PlayModeBoundaryAuditTests.test_saved_reports_match_deterministic_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_deterministic_generation (test_rl_interface_privacy_audit.RLInterfacePrivacyAuditTests.test_saved_reports_match_deterministic_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_deterministic_generation (test_training_deck_gate.TrainingDeckGateTests.test_saved_reports_match_deterministic_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_deterministic_generation (test_trigger_timing_audit.TriggerTimingAuditTests.test_saved_reports_match_deterministic_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_reports_match_frozen_generation (test_full_pool_gate.FullPoolGateTests.test_saved_reports_match_frozen_generation)"
+    ],
+    [
+      "FAIL",
+      "test_saved_sources_are_frozen_and_current (test_training_speed_stage_2_9.TrainingSpeedStage29AcceptanceTests.test_saved_sources_are_frozen_and_current)"
+    ]
+  ],
+  "root_smoke": "games=100 wins=[55, 45] draws=0 truncations=0 mean_turns=23.7 first_players=[52, 48] mulligans=200 replaced=416 extra_pp_uses=192 mask_mismatches=0 acceptance=pass",
+  "final_rerun": {
+    "log": "final-root-tests.log",
+    "sha256": "43211c7c793cbc6d04af27413db9553c6057923b3646a87ae7462b72155737fd",
+    "same_failure_names": true,
+    "tests": 2901
+  }
+}

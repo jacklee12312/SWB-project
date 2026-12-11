@@ -1,0 +1,406 @@
+{
+  "hard_limit_cu": 50,
+  "events": [
+    {
+      "phase": "initial",
+      "account": {
+        "utc": "2026-12-10T09:38:49.882775+00:00",
+        "balance": 186.47786251502149,
+        "rate": 0.0,
+        "active": 0,
+        "local_sessions": 0
+      }
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-094857",
+      "account": {
+        "utc": "2026-12-10T09:49:12.564443+00:00",
+        "balance": 186.47786251502149,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796896152.5644794,
+        "deadline": 1796920581.135908,
+        "owner_pid": 371,
+        "max_rate": 1.4,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 186.47786251502149,
+        "gpu": "T4",
+        "session": "swb-research-1210-094857",
+        "mode": "paired_primary",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-094857",
+      "account": {
+        "utc": "2026-12-10T10:49:01.992354+00:00",
+        "balance": 185.250391200371,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 1.2274713146504723
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-104957",
+      "account": {
+        "utc": "2026-12-10T10:50:09.609368+00:00",
+        "balance": 185.250391200371,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796899809.609416,
+        "deadline": 1796925331.9974756,
+        "owner_pid": 1261,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 185.250391200371,
+        "gpu": "T4",
+        "session": "swb-research-1210-104957",
+        "mode": "continuation_study",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-104957",
+      "account": {
+        "utc": "2026-12-10T11:24:34.287898+00:00",
+        "balance": 184.59687648706753,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 0.6535147133034798
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-112439",
+      "account": {
+        "utc": "2026-12-10T11:24:59.918327+00:00",
+        "balance": 184.59687648706753,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796901899.9183462,
+        "deadline": 1796927422.3064058,
+        "owner_pid": 1672,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 184.59687648706753,
+        "gpu": "T4",
+        "session": "swb-research-1210-112439",
+        "mode": "paired_replica",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-112439",
+      "account": {
+        "utc": "2026-12-10T12:00:50.829755+00:00",
+        "balance": 183.71446318551534,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 0.8824133015521909
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-120122",
+      "account": {
+        "utc": "2026-12-10T12:01:30.198912+00:00",
+        "balance": 183.71446318551534,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796904090.1989398,
+        "deadline": 1796929612.5869994,
+        "owner_pid": 2125,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 183.71446318551534,
+        "gpu": "T4",
+        "session": "swb-research-1210-120122",
+        "mode": "credit_control",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-120122",
+      "account": {
+        "utc": "2026-12-10T12:21:49.512895+00:00",
+        "balance": 183.30804508904046,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 0.40641809647488003
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-123818",
+      "account": {
+        "utc": "2026-12-10T12:38:25.462844+00:00",
+        "balance": 183.30804508904046,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796906305.4628618,
+        "deadline": 1796931827.8509214,
+        "owner_pid": 2532,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 183.30804508904046,
+        "gpu": "T4",
+        "session": "swb-research-1210-123818",
+        "mode": "credit_control",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-123818",
+      "account": {
+        "utc": "2026-12-10T13:23:19.445808+00:00",
+        "balance": 182.39037115178783,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 0.9176739372526299
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-132338",
+      "account": {
+        "utc": "2026-12-10T13:23:46.171174+00:00",
+        "balance": 182.39037115178783,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796909026.1711905,
+        "deadline": 1796934548.55925,
+        "owner_pid": 2776,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 182.39037115178783,
+        "gpu": "T4",
+        "session": "swb-research-1210-132338",
+        "mode": "exact_study",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-132338",
+      "account": {
+        "utc": "2026-12-10T15:18:06.731880+00:00",
+        "balance": 179.94163219891408,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 2.4487389528737538
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-151821",
+      "account": {
+        "utc": "2026-12-10T15:18:29.627696+00:00",
+        "balance": 179.94163219891408,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796915909.6277146,
+        "deadline": 1796941432.0157743,
+        "owner_pid": 3285,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 179.94163219891408,
+        "gpu": "T4",
+        "session": "swb-research-1210-151821",
+        "mode": "guided_study",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-151821",
+      "account": {
+        "utc": "2026-12-10T17:03:31.790863+00:00",
+        "balance": 177.70862031020496,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 2.2330118887091146
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-170340",
+      "account": {
+        "utc": "2026-12-10T17:03:48.477273+00:00",
+        "balance": 177.70862031020496,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796922228.477289,
+        "deadline": 1796947750.8653486,
+        "owner_pid": 3586,
+        "max_rate": 1.34,
+        "job_cu": 9.7,
+        "baseline": 186.47786251502149,
+        "before": 177.70862031020496,
+        "gpu": "T4",
+        "session": "swb-research-1210-170340",
+        "mode": "longitudinal",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-170340",
+      "account": {
+        "utc": "2026-12-10T19:35:06.651732+00:00",
+        "balance": 174.92908588215255,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 2.779534428052415
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-193734",
+      "account": {
+        "utc": "2026-12-10T19:37:43.387499+00:00",
+        "balance": 174.8180287027296,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796931463.3875155,
+        "deadline": 1796938179.805426,
+        "owner_pid": 4272,
+        "max_rate": 1.34,
+        "job_cu": 2.7,
+        "baseline": 186.47786251502149,
+        "before": 174.8180287027296,
+        "gpu": "T4",
+        "session": "swb-research-1210-193734",
+        "mode": "tactical_hybrid",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-193734",
+      "account": {
+        "utc": "2026-12-10T20:16:01.169660+00:00",
+        "balance": 174.00482347967886,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 0.813205223050744
+    },
+    {
+      "phase": "after-paid-training",
+      "account": {
+        "utc": "2026-12-10T20:29:35.942689+00:00",
+        "balance": 174.00482347967886,
+        "rate": 0.0,
+        "active": 0,
+        "local_sessions": 0
+      }
+    },
+    {
+      "phase": "requested",
+      "session": "swb-research-1210-221836",
+      "account": {
+        "utc": "2026-12-10T22:18:45.980993+00:00",
+        "balance": 174.00482347967886,
+        "rate": 0.0,
+        "active": 0
+      },
+      "contract": {
+        "start": 1796941125.9810228,
+        "deadline": 1796947036.4287841,
+        "owner_pid": 4745,
+        "max_rate": 1.34,
+        "job_cu": 2.4,
+        "baseline": 186.47786251502149,
+        "before": 174.00482347967886,
+        "gpu": "T4",
+        "session": "swb-research-1210-221836",
+        "mode": "retry_control",
+        "requested_decisions": 0,
+        "requested_runtime": "pov91-runtime",
+        "actual_runtime": "pov91-runtime"
+      }
+    },
+    {
+      "phase": "released",
+      "session": "swb-research-1210-221836",
+      "account": {
+        "utc": "2026-12-10T22:43:31.945894+00:00",
+        "balance": 173.54653129839417,
+        "rate": 0.0,
+        "active": 0
+      },
+      "delta": 0.4582921812846905
+    },
+    {
+      "phase": "after-retry-control",
+      "account": {
+        "utc": "2026-12-10T22:51:16.628651+00:00",
+        "balance": 173.54653129839417,
+        "rate": 0.0,
+        "active": 0,
+        "local_sessions": 0
+      }
+    },
+    {
+      "phase": "final",
+      "account": {
+        "utc": "2026-12-11T00:27:04.537523+00:00",
+        "balance": 173.54653129839417,
+        "rate": 0.0,
+        "active": 0,
+        "local_sessions": 0
+      }
+    }
+  ],
+  "total_from_baseline": 12.931331216627314
+}

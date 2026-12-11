@@ -1,0 +1,565 @@
+{
+  "cases": [
+    {
+      "seed": 429100001,
+      "turn": 6,
+      "deck_pair": [
+        0,
+        1
+      ],
+      "line": [
+        {
+          "actual": {
+            "card": 10844120,
+            "hand_slot": 3,
+            "mode": "accelerate_3",
+            "mode_cost": 3,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special",
+            "name": "金银绚烂·璐米欧儿&雅尔贞特"
+          },
+          "actor": {
+            "card": 10844120,
+            "hand_slot": 3,
+            "mode": "accelerate_3",
+            "mode_cost": 3,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special",
+            "name": "金银绚烂·璐米欧儿&雅尔贞特"
+          },
+          "pp": 3
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 10644120,
+            "attacker_slot": 0,
+            "target": {
+              "card": 10812110,
+              "owner": "opponent",
+              "slot": 1,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 0
+        }
+      ]
+    },
+    {
+      "seed": 429100004,
+      "turn": 6,
+      "deck_pair": [
+        0,
+        4
+      ],
+      "line": [
+        {
+          "actual": {
+            "card": 10844120,
+            "hand_slot": 0,
+            "mode": "accelerate_3",
+            "mode_cost": 3,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special",
+            "name": "金银绚烂·璐米欧儿&雅尔贞特"
+          },
+          "actor": {
+            "card": 10844120,
+            "hand_slot": 0,
+            "mode": "accelerate_3",
+            "mode_cost": 3,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special",
+            "name": "金银绚烂·璐米欧儿&雅尔贞特"
+          },
+          "pp": 3
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 10403120,
+            "attacker_slot": 0,
+            "target": {
+              "card": 10874120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 0
+        }
+      ]
+    },
+    {
+      "seed": 429100012,
+      "turn": 11,
+      "deck_pair": [
+        1,
+        5
+      ],
+      "line": [
+        {
+          "actual": {
+            "board_slot": 2,
+            "card": 10634110,
+            "type": "evolve",
+            "name": "魔恋的爱慕·希姆"
+          },
+          "actor": {
+            "board_slot": 2,
+            "card": 10634110,
+            "type": "evolve",
+            "name": "魔恋的爱慕·希姆"
+          },
+          "pp": 3
+        },
+        {
+          "actual": {
+            "attacker": 10634110,
+            "attacker_slot": 2,
+            "target": {
+              "card": 10513110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "actor": {
+            "attacker": 10634110,
+            "attacker_slot": 2,
+            "target": {
+              "card": 10513110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 3
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "card": 10631310,
+            "hand_slot": 1,
+            "mode": "normal",
+            "type": "play",
+            "name": "天晶授予"
+          },
+          "pp": 3
+        }
+      ]
+    },
+    {
+      "seed": 429100028,
+      "turn": 7,
+      "deck_pair": [
+        4,
+        0
+      ],
+      "line": [
+        {
+          "actual": {
+            "card": 10673110,
+            "hand_slot": 3,
+            "mode": "accelerate_4",
+            "mode_cost": 4,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special",
+            "name": "愚劣的兵器"
+          },
+          "actor": {
+            "card": 10673110,
+            "hand_slot": 3,
+            "mode": "accelerate_4",
+            "mode_cost": 4,
+            "mode_type": "accelerate",
+            "special_index": 0,
+            "type": "play_special",
+            "name": "愚劣的兵器"
+          },
+          "pp": 4
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 10773110,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 0
+        }
+      ]
+    },
+    {
+      "seed": 429100028,
+      "turn": 12,
+      "deck_pair": [
+        4,
+        0
+      ],
+      "line": [
+        {
+          "actual": {
+            "type": "use_extra_pp",
+            "name": null
+          },
+          "actor": {
+            "type": "use_extra_pp",
+            "name": null
+          },
+          "pp": 8
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "card": 10644110,
+            "hand_slot": 2,
+            "mode": "normal",
+            "type": "play",
+            "name": "断头的斩姬·相枛津"
+          },
+          "pp": 9
+        }
+      ]
+    },
+    {
+      "seed": 429100031,
+      "turn": 11,
+      "deck_pair": [
+        4,
+        3
+      ],
+      "line": [
+        {
+          "actual": {
+            "board_slot": 0,
+            "card": 10373110,
+            "type": "evolve",
+            "name": "破坏的团结者"
+          },
+          "actor": {
+            "board_slot": 0,
+            "card": 10373110,
+            "type": "evolve",
+            "name": "破坏的团结者"
+          },
+          "pp": 0
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 10373110,
+            "attacker_slot": 0,
+            "target": {
+              "card": 10874110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 0
+        }
+      ]
+    },
+    {
+      "seed": 429100034,
+      "turn": 6,
+      "deck_pair": [
+        4,
+        6
+      ],
+      "line": [
+        {
+          "actual": {
+            "card": 10722310,
+            "hand_slot": 4,
+            "mode": "normal",
+            "type": "play",
+            "name": "无音的包围"
+          },
+          "actor": {
+            "card": 10722310,
+            "hand_slot": 4,
+            "mode": "normal",
+            "type": "play",
+            "name": "无音的包围"
+          },
+          "pp": 3
+        },
+        {
+          "actual": {
+            "card": 90021120,
+            "hand_slot": 4,
+            "mode": "normal",
+            "type": "play",
+            "name": "铁甲骑士"
+          },
+          "actor": {
+            "card": 90021120,
+            "hand_slot": 4,
+            "mode": "normal",
+            "type": "play",
+            "name": "铁甲骑士"
+          },
+          "pp": 2
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 90021120,
+            "attacker_slot": 1,
+            "target": {
+              "card": 10872120,
+              "owner": "opponent",
+              "slot": 1,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 1
+        }
+      ]
+    },
+    {
+      "seed": 429100041,
+      "turn": 2,
+      "deck_pair": [
+        5,
+        6
+      ],
+      "line": [
+        {
+          "actual": {
+            "type": "use_extra_pp",
+            "name": null
+          },
+          "actor": {
+            "type": "use_extra_pp",
+            "name": null
+          },
+          "pp": 1
+        },
+        {
+          "actual": {
+            "card": 10503210,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play",
+            "name": "大游戏世界"
+          },
+          "actor": {
+            "card": 10131320,
+            "hand_slot": 1,
+            "mode": "normal",
+            "type": "play",
+            "name": "暴风破"
+          },
+          "pp": 2
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "card": 10131320,
+            "hand_slot": 1,
+            "mode": "normal",
+            "type": "play",
+            "name": "暴风破"
+          },
+          "pp": 1
+        }
+      ]
+    },
+    {
+      "seed": 429100045,
+      "turn": 6,
+      "deck_pair": [
+        6,
+        3
+      ],
+      "line": [
+        {
+          "actual": {
+            "card": 90071110,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play",
+            "name": "悬丝傀儡"
+          },
+          "actor": {
+            "card": 90071110,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play",
+            "name": "悬丝傀儡"
+          },
+          "pp": 1
+        },
+        {
+          "actual": {
+            "card": 10503210,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play",
+            "name": "大游戏世界"
+          },
+          "actor": {
+            "attacker": 90071110,
+            "attacker_slot": 1,
+            "target": {
+              "card": 90021120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 1
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 90071110,
+            "attacker_slot": 1,
+            "target": {
+              "card": 90021120,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 0
+        }
+      ]
+    },
+    {
+      "seed": 429100046,
+      "turn": 12,
+      "deck_pair": [
+        6,
+        4
+      ],
+      "line": [
+        {
+          "actual": {
+            "type": "use_extra_pp",
+            "name": null
+          },
+          "actor": {
+            "type": "use_extra_pp",
+            "name": null
+          },
+          "pp": 6
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "card": 10824110,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play",
+            "name": "天命的子弹·巴妮&巴隆"
+          },
+          "pp": 7
+        }
+      ]
+    },
+    {
+      "seed": 429100048,
+      "turn": 8,
+      "deck_pair": [
+        6,
+        6
+      ],
+      "line": [
+        {
+          "actual": {
+            "board_slot": 2,
+            "card": 10424110,
+            "type": "evolve",
+            "name": "真红与群青·塞达&贝阿朵丽丝"
+          },
+          "actor": {
+            "board_slot": 1,
+            "card": 10424110,
+            "type": "evolve",
+            "name": "真红与群青·塞达&贝阿朵丽丝"
+          },
+          "pp": 0
+        },
+        {
+          "actual": {
+            "type": "end_turn",
+            "name": null
+          },
+          "actor": {
+            "attacker": 10424110,
+            "attacker_slot": 2,
+            "target": {
+              "card": 10724110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack",
+            "name": null
+          },
+          "pp": 0
+        }
+      ]
+    }
+  ]
+}

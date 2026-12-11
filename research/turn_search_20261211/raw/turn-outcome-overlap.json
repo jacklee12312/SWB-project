@@ -1,0 +1,156 @@
+{
+  "results": {
+    "B_actor": {
+      "total": 294,
+      "changed_order": 94,
+      "engine": 8,
+      "povs": 0,
+      "next_observation": 1,
+      "projections": 9,
+      "board_and_resources": 18
+    },
+    "B_search": {
+      "total": 294,
+      "changed_order": 171,
+      "engine": 10,
+      "povs": 0,
+      "next_observation": 7,
+      "projections": 15,
+      "board_and_resources": 26
+    }
+  },
+  "policy_checks": {
+    "B_actor": [
+      {
+        "game": 7,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 1.129229490635887e-20,
+        "changed_greedy": false
+      },
+      {
+        "game": 11,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 8.55733207087739e-21,
+        "changed_greedy": false
+      },
+      {
+        "game": 12,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 2.865624404435607e-10,
+        "changed_greedy": false
+      },
+      {
+        "game": 24,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 4.673847049441929e-20,
+        "changed_greedy": false
+      },
+      {
+        "game": 31,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 6.232673566689055e-19,
+        "changed_greedy": false
+      },
+      {
+        "game": 36,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 7.146551406211898e-11,
+        "changed_greedy": false
+      },
+      {
+        "game": 37,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 5.886607564778893e-20,
+        "changed_greedy": false
+      },
+      {
+        "game": 41,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 2.031227359163175e-17,
+        "changed_greedy": false
+      }
+    ],
+    "B_search": [
+      {
+        "game": 3,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 4.023570823849694e-15,
+        "changed_greedy": false
+      },
+      {
+        "game": 3,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 4.023570823849694e-15,
+        "changed_greedy": false
+      },
+      {
+        "game": 10,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 2.612095950890445e-26,
+        "changed_greedy": false
+      },
+      {
+        "game": 12,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 2.865624404435607e-10,
+        "changed_greedy": false
+      },
+      {
+        "game": 13,
+        "turn": 6,
+        "model_seed": 3101,
+        "max_probability_change": 0.014862746000289917,
+        "changed_greedy": false
+      },
+      {
+        "game": 30,
+        "turn": 6,
+        "model_seed": 3101,
+        "max_probability_change": 6.258487701416016e-06,
+        "changed_greedy": false
+      },
+      {
+        "game": 30,
+        "turn": 6,
+        "model_seed": 3701,
+        "max_probability_change": 6.258487701416016e-06,
+        "changed_greedy": false
+      },
+      {
+        "game": 33,
+        "turn": 11,
+        "model_seed": 3101,
+        "max_probability_change": 0.0,
+        "changed_greedy": false
+      },
+      {
+        "game": 33,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 0.0,
+        "changed_greedy": false
+      },
+      {
+        "game": 37,
+        "turn": 11,
+        "model_seed": 3701,
+        "max_probability_change": 5.886607564778893e-20,
+        "changed_greedy": false
+      }
+    ]
+  },
+  "source": "state-turn-intervention.json",
+  "scope": "Only the different sequences chosen by two models. Board/resource equality is a reporting description, not a transposition-table key."
+}

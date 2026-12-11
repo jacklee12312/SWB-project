@@ -1,0 +1,702 @@
+{
+  "cases": [
+    {
+      "model_seed": 1901,
+      "opponent_seed": 2501,
+      "deal": [
+        3,
+        1,
+        983301022,
+        0
+      ],
+      "verified": [
+        true,
+        true
+      ],
+      "differ_at": 96,
+      "pivot": [
+        {
+          "turn": 20,
+          "seat": 0,
+          "action": 16,
+          "description": {
+            "attacker": 10571120,
+            "attacker_slot": 1,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "own_hp": 8,
+          "rival_hp": 5,
+          "pp": 9,
+          "own_board": [
+            {
+              "kind": "unit",
+              "card": 10373110,
+              "atk": 3,
+              "hp": 3,
+              "max_hp": 3,
+              "can_attack": false,
+              "summoned_this_turn": false,
+              "attacked": true,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            },
+            {
+              "kind": "unit",
+              "card": 10571120,
+              "atk": 3,
+              "hp": 3,
+              "max_hp": 3,
+              "can_attack": true,
+              "summoned_this_turn": false,
+              "attacked": false,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": true,
+              "ambush": false
+            },
+            {
+              "kind": "amulet",
+              "card": 90074220,
+              "countdown": 1,
+              "activated": false
+            },
+            {
+              "kind": "amulet",
+              "card": 90074210,
+              "countdown": 1,
+              "activated": false
+            },
+            {
+              "kind": "amulet",
+              "card": 90074220,
+              "countdown": 1,
+              "activated": false
+            }
+          ],
+          "rival_board": [
+            {
+              "kind": "unit",
+              "card": 10614110,
+              "atk": 7,
+              "hp": 4,
+              "max_hp": 7,
+              "can_attack": false,
+              "summoned_this_turn": true,
+              "attacked": false,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            }
+          ]
+        }
+      ],
+      "plain": [
+        {
+          "action": 16,
+          "description": {
+            "attacker": 10571120,
+            "attacker_slot": 1,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 5,
+          "pp": 9
+        },
+        {
+          "action": 0,
+          "description": {
+            "type": "end_turn"
+          },
+          "rival_hp": 2,
+          "pp": 9
+        }
+      ],
+      "plain_turns": 21,
+      "tactical": [
+        {
+          "action": 17,
+          "description": {
+            "attacker": 10571120,
+            "attacker_slot": 1,
+            "target": {
+              "card": 10614110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 5,
+          "pp": 9
+        },
+        {
+          "action": 79,
+          "description": {
+            "card": 10874110,
+            "hand_slot": 0,
+            "mode": "enhance_9",
+            "mode_cost": 9,
+            "mode_type": "enhance",
+            "special_index": 0,
+            "type": "play_special"
+          },
+          "rival_hp": 5,
+          "pp": 9
+        },
+        {
+          "action": 45,
+          "description": {
+            "choice_kind": "board",
+            "option": {
+              "label": "慈爱的凛华·奥尔提雅",
+              "option_id": "entity:101",
+              "target": {
+                "card": 10614110,
+                "owner": "opponent",
+                "slot": 0,
+                "zone": "board"
+              }
+            },
+            "option_count": 1,
+            "option_index": 0,
+            "prompt": "为 决断的交错·亚修雷&莉缇雅 选择目标",
+            "type": "choose"
+          },
+          "rival_hp": 5,
+          "pp": 0
+        },
+        {
+          "action": 34,
+          "description": {
+            "attacker": 10874110,
+            "attacker_slot": 4,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 5,
+          "pp": 0
+        }
+      ],
+      "tactical_turns": 20
+    },
+    {
+      "model_seed": 1901,
+      "opponent_seed": 2501,
+      "deal": [
+        0,
+        0,
+        983301049,
+        0
+      ],
+      "verified": [
+        true,
+        true
+      ],
+      "differ_at": 52,
+      "pivot": [
+        {
+          "turn": 16,
+          "seat": 0,
+          "action": 4,
+          "description": {
+            "card": 10544110,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play"
+          },
+          "own_hp": 6,
+          "rival_hp": 9,
+          "pp": 10,
+          "own_board": [],
+          "rival_board": []
+        }
+      ],
+      "plain": [
+        {
+          "action": 4,
+          "description": {
+            "card": 10544110,
+            "hand_slot": 3,
+            "mode": "normal",
+            "type": "play"
+          },
+          "rival_hp": 9,
+          "pp": 10
+        },
+        {
+          "action": 0,
+          "description": {
+            "type": "end_turn"
+          },
+          "rival_hp": 9,
+          "pp": 0
+        }
+      ],
+      "plain_turns": 19,
+      "tactical": [
+        {
+          "action": 5,
+          "description": {
+            "card": 10304120,
+            "hand_slot": 4,
+            "mode": "normal",
+            "type": "play"
+          },
+          "rival_hp": 9,
+          "pp": 10
+        },
+        {
+          "action": 6,
+          "description": {
+            "card": 10543310,
+            "hand_slot": 5,
+            "mode": "normal",
+            "type": "play"
+          },
+          "rival_hp": 9,
+          "pp": 7
+        },
+        {
+          "action": 6,
+          "description": {
+            "card": 90004330,
+            "hand_slot": 5,
+            "mode": "normal",
+            "type": "play"
+          },
+          "rival_hp": 7,
+          "pp": 5
+        },
+        {
+          "action": 0,
+          "description": {
+            "type": "end_turn"
+          },
+          "rival_hp": 2,
+          "pp": 0
+        }
+      ],
+      "tactical_turns": 16
+    },
+    {
+      "model_seed": 2501,
+      "opponent_seed": 1901,
+      "deal": [
+        0,
+        0,
+        983901000,
+        1
+      ],
+      "verified": [
+        true,
+        true
+      ],
+      "differ_at": 63,
+      "pivot": [
+        {
+          "turn": 15,
+          "seat": 1,
+          "action": 107,
+          "description": {
+            "board_slot": 1,
+            "card": 10844120,
+            "type": "super_evolve"
+          },
+          "own_hp": 4,
+          "rival_hp": 3,
+          "pp": 2,
+          "own_board": [
+            {
+              "kind": "unit",
+              "card": 10403120,
+              "atk": 1,
+              "hp": 1,
+              "max_hp": 1,
+              "can_attack": true,
+              "summoned_this_turn": false,
+              "attacked": false,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 1,
+              "leader_attack": true,
+              "ambush": false
+            },
+            {
+              "kind": "unit",
+              "card": 10844120,
+              "atk": 6,
+              "hp": 6,
+              "max_hp": 6,
+              "can_attack": false,
+              "summoned_this_turn": true,
+              "attacked": false,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            }
+          ],
+          "rival_board": [
+            {
+              "kind": "unit",
+              "card": 10644110,
+              "atk": 8,
+              "hp": 3,
+              "max_hp": 7,
+              "can_attack": false,
+              "summoned_this_turn": true,
+              "attacked": true,
+              "evolved": true,
+              "super_evolved": true,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            }
+          ]
+        }
+      ],
+      "plain": [
+        {
+          "action": 107,
+          "description": {
+            "board_slot": 1,
+            "card": 10844120,
+            "type": "super_evolve"
+          },
+          "rival_hp": 3,
+          "pp": 2
+        },
+        {
+          "action": 17,
+          "description": {
+            "attacker": 10844120,
+            "attacker_slot": 1,
+            "target": {
+              "card": 10644110,
+              "owner": "opponent",
+              "slot": 0,
+              "zone": "board"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 3,
+          "pp": 2
+        },
+        {
+          "action": 10,
+          "description": {
+            "attacker": 10403120,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 2,
+          "pp": 2
+        },
+        {
+          "action": 3,
+          "description": {
+            "card": 10644120,
+            "hand_slot": 2,
+            "mode": "normal",
+            "type": "play"
+          },
+          "rival_hp": 1,
+          "pp": 2
+        },
+        {
+          "action": 0,
+          "description": {
+            "type": "end_turn"
+          },
+          "rival_hp": 1,
+          "pp": 0
+        }
+      ],
+      "plain_turns": 16,
+      "tactical": [
+        {
+          "action": 106,
+          "description": {
+            "board_slot": 0,
+            "card": 10403120,
+            "type": "super_evolve"
+          },
+          "rival_hp": 3,
+          "pp": 2
+        },
+        {
+          "action": 10,
+          "description": {
+            "attacker": 10403120,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 3,
+          "pp": 2
+        }
+      ],
+      "tactical_turns": 15
+    },
+    {
+      "model_seed": 2501,
+      "opponent_seed": 1901,
+      "deal": [
+        1,
+        4,
+        983901060,
+        0
+      ],
+      "verified": [
+        true,
+        true
+      ],
+      "differ_at": 56,
+      "pivot": [
+        {
+          "turn": 14,
+          "seat": 0,
+          "action": 46,
+          "description": {
+            "choice_kind": "board",
+            "option": {
+              "label": "恶劣的纯心·卡密希拉",
+              "option_id": "entity:43",
+              "target": {
+                "card": 10674110,
+                "owner": "opponent",
+                "slot": 1,
+                "zone": "board"
+              }
+            },
+            "option_count": 4,
+            "option_index": 1,
+            "prompt": "为 离合有终·赛德斯&梅希亚 选择目标",
+            "type": "choose"
+          },
+          "own_hp": 15,
+          "rival_hp": 3,
+          "pp": 0,
+          "own_board": [
+            {
+              "kind": "unit",
+              "card": 10814110,
+              "atk": 4,
+              "hp": 6,
+              "max_hp": 6,
+              "can_attack": true,
+              "summoned_this_turn": true,
+              "attacked": false,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": true,
+              "ambush": false
+            }
+          ],
+          "rival_board": [
+            {
+              "kind": "unit",
+              "card": 10773110,
+              "atk": 1,
+              "hp": 1,
+              "max_hp": 1,
+              "can_attack": false,
+              "summoned_this_turn": false,
+              "attacked": true,
+              "evolved": false,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            },
+            {
+              "kind": "unit",
+              "card": 10674110,
+              "atk": 9,
+              "hp": 9,
+              "max_hp": 9,
+              "can_attack": false,
+              "summoned_this_turn": true,
+              "attacked": true,
+              "evolved": true,
+              "super_evolved": true,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            },
+            {
+              "kind": "unit",
+              "card": 10671110,
+              "atk": 3,
+              "hp": 5,
+              "max_hp": 5,
+              "can_attack": true,
+              "summoned_this_turn": true,
+              "attacked": false,
+              "evolved": true,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            },
+            {
+              "kind": "unit",
+              "card": 10672110,
+              "atk": 4,
+              "hp": 1,
+              "max_hp": 3,
+              "can_attack": false,
+              "summoned_this_turn": true,
+              "attacked": true,
+              "evolved": true,
+              "super_evolved": false,
+              "kw": [],
+              "kw_removed": [],
+              "barrier": 0,
+              "leader_attack": false,
+              "ambush": false
+            }
+          ]
+        }
+      ],
+      "plain": [
+        {
+          "action": 46,
+          "description": {
+            "choice_kind": "board",
+            "option": {
+              "label": "恶劣的纯心·卡密希拉",
+              "option_id": "entity:43",
+              "target": {
+                "card": 10674110,
+                "owner": "opponent",
+                "slot": 1,
+                "zone": "board"
+              }
+            },
+            "option_count": 4,
+            "option_index": 1,
+            "prompt": "为 离合有终·赛德斯&梅希亚 选择目标",
+            "type": "choose"
+          },
+          "rival_hp": 3,
+          "pp": 0
+        },
+        {
+          "action": 106,
+          "description": {
+            "board_slot": 0,
+            "card": 10814110,
+            "type": "super_evolve"
+          },
+          "rival_hp": 3,
+          "pp": 0
+        },
+        {
+          "action": 0,
+          "description": {
+            "type": "end_turn"
+          },
+          "rival_hp": 3,
+          "pp": 0
+        }
+      ],
+      "plain_turns": 17,
+      "tactical": [
+        {
+          "action": 47,
+          "description": {
+            "choice_kind": "board",
+            "option": {
+              "label": "低劣的玩具",
+              "option_id": "entity:44",
+              "target": {
+                "card": 10671110,
+                "owner": "opponent",
+                "slot": 2,
+                "zone": "board"
+              }
+            },
+            "option_count": 4,
+            "option_index": 2,
+            "prompt": "为 离合有终·赛德斯&梅希亚 选择目标",
+            "type": "choose"
+          },
+          "rival_hp": 3,
+          "pp": 0
+        },
+        {
+          "action": 106,
+          "description": {
+            "board_slot": 0,
+            "card": 10814110,
+            "type": "super_evolve"
+          },
+          "rival_hp": 3,
+          "pp": 0
+        },
+        {
+          "action": 10,
+          "description": {
+            "attacker": 10814110,
+            "attacker_slot": 0,
+            "target": {
+              "owner": "opponent",
+              "zone": "leader"
+            },
+            "type": "attack"
+          },
+          "rival_hp": 3,
+          "pp": 0
+        }
+      ],
+      "tactical_turns": 14
+    }
+  ],
+  "verified": 4
+}

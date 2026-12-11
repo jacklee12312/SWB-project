@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\SWB project\scripts\rl_mixed_match.py", line 10, in <module>
+    from swb.rl.catalog import TrainableCardCatalog
+  File "D:\SWB project\swb\rl\__init__.py", line 4, in <module>
+    from swb.rl.aec_env import SWBAECEnv
+  File "D:\SWB project\swb\rl\aec_env.py", line 6, in <module>
+    from gymnasium import spaces
+ModuleNotFoundError: No module named 'gymnasium'

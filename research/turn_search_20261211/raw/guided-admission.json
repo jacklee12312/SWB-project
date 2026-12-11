@@ -1,0 +1,19 @@
+{
+  "admitted": true,
+  "criteria": "49 distinct paired openings; at least .40 score; at least 30 real suffix commands; independent value Brier < .25",
+  "critic": {
+    "games": 285,
+    "turns": 4546,
+    "auc": 0.8323937569746668,
+    "brier": 0.15388338267803192,
+    "constant_brier": 0.25
+  },
+  "development": {
+    "mean": 0.5204081632653061,
+    "lo95": 0.4489795918367347,
+    "hi95": 0.5918367346938775,
+    "pairs": 49
+  },
+  "smoke_updates": 12,
+  "committed": 6563
+}

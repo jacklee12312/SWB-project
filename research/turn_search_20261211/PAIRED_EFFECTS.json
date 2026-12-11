@@ -1,0 +1,1131 @@
+[
+  {
+    "mean": 0.30102040816326525,
+    "lo95": 0.2423469387755102,
+    "hi95": 0.36989795918367346,
+    "seeds": 2,
+    "seed_means": [
+      0.32653061224489793,
+      0.2755102040816326
+    ],
+    "pairs": 196,
+    "name": "冻结父模型，取消截断时的强制结束",
+    "first": "continuation_study/continued-parent",
+    "second": "continuation_study/original-parent",
+    "lower_if_censor_adversarial": 0.2780612244897959,
+    "upper_if_censor_adversarial": 0.3239795918367347,
+    "outcome_transitions": {
+      "loss_to_loss": 181,
+      "loss_to_win": 119,
+      "win_to_win": 77,
+      "win_to_cut": 1,
+      "cut_to_cut": 6,
+      "win_to_loss": 3,
+      "loss_to_cut": 5
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": 0.2767857142857143
+      },
+      "1": {
+        "games": 56,
+        "change": 0.4642857142857143
+      },
+      "2": {
+        "games": 56,
+        "change": 0.26785714285714285
+      },
+      "3": {
+        "games": 56,
+        "change": 0.25
+      },
+      "4": {
+        "games": 56,
+        "change": 0.3125
+      },
+      "5": {
+        "games": 56,
+        "change": 0.07142857142857142
+      },
+      "6": {
+        "games": 56,
+        "change": 0.4642857142857143
+      }
+    }
+  },
+  {
+    "mean": 0.3086734693877551,
+    "lo95": 0.2193877551020408,
+    "hi95": 0.4030612244897959,
+    "seeds": 2,
+    "seed_means": [
+      0.35714285714285715,
+      0.2602040816326531
+    ],
+    "pairs": 196,
+    "name": "固定初版 B 与 A 权重，仅替换 B 的搜索",
+    "first": "continuation_study/old-weights-new-search",
+    "second": "original/deployed",
+    "lower_if_censor_adversarial": 0.28826530612244894,
+    "upper_if_censor_adversarial": 0.32908163265306123,
+    "outcome_transitions": {
+      "loss_to_loss": 175,
+      "loss_to_win": 121,
+      "win_to_win": 81,
+      "cut_to_cut": 4,
+      "loss_to_cut": 7,
+      "win_to_loss": 3,
+      "cut_to_loss": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": 0.3392857142857143
+      },
+      "1": {
+        "games": 56,
+        "change": 0.44642857142857145
+      },
+      "2": {
+        "games": 56,
+        "change": 0.25
+      },
+      "3": {
+        "games": 56,
+        "change": 0.23214285714285715
+      },
+      "4": {
+        "games": 56,
+        "change": 0.35714285714285715
+      },
+      "5": {
+        "games": 56,
+        "change": 0.07142857142857142
+      },
+      "6": {
+        "games": 56,
+        "change": 0.4642857142857143
+      }
+    }
+  },
+  {
+    "mean": 0.01913265306122449,
+    "lo95": -0.04343112244897957,
+    "hi95": 0.07783801020408117,
+    "seeds": 2,
+    "seed_means": [
+      -0.007653061224489796,
+      0.04591836734693878
+    ],
+    "pairs": 196,
+    "name": "固定部署方式，替换成重新训练的 B 权重",
+    "first": "continuation_study/continued-deployed",
+    "second": "continuation_study/old-weights-new-search",
+    "lower_if_censor_adversarial": -0.01020408163265306,
+    "upper_if_censor_adversarial": 0.04846938775510204,
+    "outcome_transitions": {
+      "loss_to_loss": 145,
+      "win_to_win": 175,
+      "win_to_loss": 26,
+      "loss_to_win": 33,
+      "cut_to_cut": 10,
+      "win_to_cut": 1,
+      "cut_to_win": 1,
+      "loss_to_cut": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.008928571428571428
+      },
+      "1": {
+        "games": 56,
+        "change": -0.05357142857142857
+      },
+      "2": {
+        "games": 56,
+        "change": 0.05357142857142857
+      },
+      "3": {
+        "games": 56,
+        "change": 0.08928571428571429
+      },
+      "4": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "5": {
+        "games": 56,
+        "change": 0.05357142857142857
+      },
+      "6": {
+        "games": 56,
+        "change": -0.03571428571428571
+      }
+    }
+  },
+  {
+    "mean": -0.02423469387755102,
+    "lo95": -0.08163265306122448,
+    "hi95": 0.04081632653061224,
+    "seeds": 2,
+    "seed_means": [
+      -0.05102040816326531,
+      0.002551020408163265
+    ],
+    "pairs": 196,
+    "name": "双方逐动作，替换成重新训练的 B 权重",
+    "first": "continuation_study/continued-actors",
+    "second": "original/actors",
+    "lower_if_censor_adversarial": -0.061224489795918366,
+    "upper_if_censor_adversarial": 0.012755102040816325,
+    "outcome_transitions": {
+      "loss_to_loss": 157,
+      "win_to_win": 157,
+      "win_to_loss": 35,
+      "loss_to_win": 26,
+      "cut_to_cut": 12,
+      "win_to_cut": 1,
+      "cut_to_win": 1,
+      "loss_to_cut": 1,
+      "cut_to_loss": 2
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.08928571428571429
+      },
+      "1": {
+        "games": 56,
+        "change": -0.05357142857142857
+      },
+      "2": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "3": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "4": {
+        "games": 56,
+        "change": -0.0625
+      },
+      "5": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "6": {
+        "games": 56,
+        "change": 0.03571428571428571
+      }
+    }
+  },
+  {
+    "mean": 0.30612244897959184,
+    "lo95": 0.24744897959183673,
+    "hi95": 0.3622448979591837,
+    "seeds": 2,
+    "seed_means": [
+      0.29846938775510207,
+      0.3137755102040816
+    ],
+    "pairs": 196,
+    "name": "冻结父模型，策略及价值引导相对初版搜索",
+    "first": "guided_study/guided-parent",
+    "second": "continuation_study/original-parent",
+    "lower_if_censor_adversarial": 0.28316326530612246,
+    "upper_if_censor_adversarial": 0.32908163265306123,
+    "outcome_transitions": {
+      "loss_to_loss": 172,
+      "loss_to_win": 128,
+      "win_to_win": 70,
+      "win_to_cut": 1,
+      "cut_to_cut": 6,
+      "win_to_loss": 10,
+      "loss_to_cut": 5
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": 0.3125
+      },
+      "1": {
+        "games": 56,
+        "change": 0.375
+      },
+      "2": {
+        "games": 56,
+        "change": 0.23214285714285715
+      },
+      "3": {
+        "games": 56,
+        "change": 0.32142857142857145
+      },
+      "4": {
+        "games": 56,
+        "change": 0.3125
+      },
+      "5": {
+        "games": 56,
+        "change": 0.10714285714285714
+      },
+      "6": {
+        "games": 56,
+        "change": 0.48214285714285715
+      }
+    }
+  },
+  {
+    "mean": -0.021683673469387755,
+    "lo95": -0.07397959183673469,
+    "hi95": 0.030612244897959183,
+    "seeds": 2,
+    "seed_means": [
+      -0.015306122448979591,
+      -0.02806122448979592
+    ],
+    "pairs": 196,
+    "name": "冻结父模型，限额穷举相对取消强制结束",
+    "first": "exact_study/enumerated-parent",
+    "second": "continuation_study/continued-parent",
+    "lower_if_censor_adversarial": -0.05102040816326531,
+    "upper_if_censor_adversarial": 0.007653061224489796,
+    "outcome_transitions": {
+      "loss_to_loss": 151,
+      "loss_to_win": 32,
+      "win_to_loss": 39,
+      "win_to_win": 156,
+      "cut_to_cut": 9,
+      "cut_to_loss": 3,
+      "win_to_cut": 1,
+      "loss_to_cut": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.08928571428571429
+      },
+      "1": {
+        "games": 56,
+        "change": -0.10714285714285714
+      },
+      "2": {
+        "games": 56,
+        "change": -0.044642857142857144
+      },
+      "3": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "4": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "5": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "6": {
+        "games": 56,
+        "change": -0.017857142857142856
+      }
+    }
+  },
+  {
+    "mean": -0.020408163265306124,
+    "lo95": -0.07653061224489796,
+    "hi95": 0.030612244897959183,
+    "seeds": 2,
+    "seed_means": [
+      0.00510204081632653,
+      -0.04591836734693878
+    ],
+    "pairs": 196,
+    "name": "固定穷举模型与动作模型，将搜索预算从 192 提到 800 个节点",
+    "first": "exact_study/enumerated-800-deployed",
+    "second": "exact_study/enumerated-deployed",
+    "lower_if_censor_adversarial": -0.04846938775510204,
+    "upper_if_censor_adversarial": 0.007653061224489794,
+    "outcome_transitions": {
+      "loss_to_loss": 181,
+      "loss_to_win": 11,
+      "win_to_win": 170,
+      "win_to_loss": 19,
+      "cut_to_cut": 11
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "1": {
+        "games": 56,
+        "change": 0.0
+      },
+      "2": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "3": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "4": {
+        "games": 56,
+        "change": -0.03571428571428571
+      },
+      "5": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "6": {
+        "games": 56,
+        "change": -0.03571428571428571
+      }
+    }
+  },
+  {
+    "mean": -0.015306122448979591,
+    "lo95": -0.06887755102040816,
+    "hi95": 0.04336734693877551,
+    "seeds": 2,
+    "seed_means": [
+      -0.025510204081632654,
+      -0.00510204081632653
+    ],
+    "pairs": 196,
+    "name": "新种子，双方由第 12 轮续训至第 48 轮，按训练方式部署",
+    "first": "longitudinal/deployed",
+    "second": "longitudinal/at12-deployed",
+    "lower_if_censor_adversarial": -0.05357142857142857,
+    "upper_if_censor_adversarial": 0.022959183673469385,
+    "outcome_transitions": {
+      "loss_to_loss": 155,
+      "win_to_win": 143,
+      "loss_to_win": 33,
+      "win_to_loss": 42,
+      "cut_to_cut": 11,
+      "loss_to_cut": 5,
+      "win_to_cut": 1,
+      "cut_to_win": 2
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.17857142857142858
+      },
+      "1": {
+        "games": 56,
+        "change": 0.017857142857142856
+      },
+      "2": {
+        "games": 56,
+        "change": 0.09821428571428571
+      },
+      "3": {
+        "games": 56,
+        "change": 0.05357142857142857
+      },
+      "4": {
+        "games": 56,
+        "change": -0.03571428571428571
+      },
+      "5": {
+        "games": 56,
+        "change": -0.03571428571428571
+      },
+      "6": {
+        "games": 56,
+        "change": -0.026785714285714284
+      }
+    }
+  },
+  {
+    "mean": -0.006377551020408163,
+    "lo95": -0.07397959183673469,
+    "hi95": 0.058673469387755105,
+    "seeds": 2,
+    "seed_means": [
+      0.015306122448979591,
+      -0.02806122448979592
+    ],
+    "pairs": 196,
+    "name": "新种子，双方由第 12 轮续训至第 48 轮，两边都逐动作",
+    "first": "longitudinal/actors",
+    "second": "longitudinal/at12-actors",
+    "lower_if_censor_adversarial": -0.061224489795918366,
+    "upper_if_censor_adversarial": 0.04846938775510204,
+    "outcome_transitions": {
+      "win_to_loss": 37,
+      "win_to_win": 147,
+      "loss_to_loss": 145,
+      "loss_to_win": 35,
+      "loss_to_cut": 4,
+      "win_to_cut": 3,
+      "cut_to_loss": 4,
+      "cut_to_cut": 15,
+      "cut_to_win": 2
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.026785714285714284
+      },
+      "1": {
+        "games": 56,
+        "change": 0.008928571428571428
+      },
+      "2": {
+        "games": 56,
+        "change": -0.13392857142857142
+      },
+      "3": {
+        "games": 56,
+        "change": 0.0
+      },
+      "4": {
+        "games": 56,
+        "change": 0.026785714285714284
+      },
+      "5": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "6": {
+        "games": 56,
+        "change": 0.09821428571428571
+      }
+    }
+  },
+  {
+    "mean": -0.0012755102040816323,
+    "lo95": -0.07653061224489796,
+    "hi95": 0.0663265306122449,
+    "seeds": 2,
+    "seed_means": [
+      0.025510204081632654,
+      -0.02806122448979592
+    ],
+    "pairs": 196,
+    "name": "第 48 轮，双方改为按各自策略分布采样",
+    "first": "longitudinal/sampled-deployed",
+    "second": "longitudinal/deployed",
+    "lower_if_censor_adversarial": -0.030612244897959183,
+    "upper_if_censor_adversarial": 0.02806122448979592,
+    "outcome_transitions": {
+      "loss_to_loss": 150,
+      "win_to_win": 134,
+      "loss_to_win": 47,
+      "win_to_loss": 43,
+      "cut_to_loss": 10,
+      "cut_to_cut": 5,
+      "cut_to_win": 2,
+      "win_to_cut": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": 0.08928571428571429
+      },
+      "1": {
+        "games": 56,
+        "change": -0.044642857142857144
+      },
+      "2": {
+        "games": 56,
+        "change": -0.13392857142857142
+      },
+      "3": {
+        "games": 56,
+        "change": -0.05357142857142857
+      },
+      "4": {
+        "games": 56,
+        "change": 0.026785714285714284
+      },
+      "5": {
+        "games": 56,
+        "change": 0.017857142857142856
+      },
+      "6": {
+        "games": 56,
+        "change": 0.08928571428571429
+      }
+    }
+  },
+  {
+    "mean": 0.03188775510204082,
+    "lo95": -0.02040816326530612,
+    "hi95": 0.08418367346938775,
+    "seeds": 2,
+    "seed_means": [
+      0.02040816326530612,
+      0.04336734693877551
+    ],
+    "pairs": 196,
+    "name": "同种子与开局，双方都使用最终胜负时整回合信用分配的相对变化",
+    "first": "longitudinal/mc-credit-v-action",
+    "second": "credit_control/credit-v-action",
+    "lower_if_censor_adversarial": -0.007653061224489796,
+    "upper_if_censor_adversarial": 0.07142857142857142,
+    "outcome_transitions": {
+      "loss_to_loss": 155,
+      "win_to_win": 153,
+      "win_to_loss": 26,
+      "loss_to_win": 39,
+      "win_to_cut": 4,
+      "cut_to_cut": 12,
+      "loss_to_cut": 2,
+      "cut_to_win": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": 0.017857142857142856
+      },
+      "1": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "2": {
+        "games": 56,
+        "change": 0.0625
+      },
+      "3": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "4": {
+        "games": 56,
+        "change": 0.03571428571428571
+      },
+      "5": {
+        "games": 56,
+        "change": 0.0625
+      },
+      "6": {
+        "games": 56,
+        "change": 0.026785714285714284
+      }
+    }
+  },
+  {
+    "mean": -0.030612244897959183,
+    "lo95": -0.08418367346938775,
+    "hi95": 0.02423469387755102,
+    "seeds": 2,
+    "seed_means": [
+      -0.02295918367346939,
+      -0.03826530612244898
+    ],
+    "pairs": 196,
+    "name": "同种子与开局，双方都使用最终胜负时继续规划版的相对变化",
+    "first": "longitudinal/mc-deployed",
+    "second": "continuation_study/continued-deployed",
+    "lower_if_censor_adversarial": -0.061224489795918366,
+    "upper_if_censor_adversarial": 0.0,
+    "outcome_transitions": {
+      "loss_to_loss": 141,
+      "win_to_loss": 41,
+      "loss_to_win": 29,
+      "win_to_win": 166,
+      "cut_to_cut": 9,
+      "cut_to_loss": 1,
+      "win_to_cut": 2,
+      "cut_to_win": 2,
+      "loss_to_cut": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.125
+      },
+      "1": {
+        "games": 56,
+        "change": 0.017857142857142856
+      },
+      "2": {
+        "games": 56,
+        "change": -0.017857142857142856
+      },
+      "3": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "4": {
+        "games": 56,
+        "change": -0.008928571428571428
+      },
+      "5": {
+        "games": 56,
+        "change": -0.008928571428571428
+      },
+      "6": {
+        "games": 56,
+        "change": 0.0
+      }
+    }
+  },
+  {
+    "mean": 0.0063775510204081625,
+    "lo95": -0.02423469387755102,
+    "hi95": 0.042091836734693876,
+    "seeds": 2,
+    "seed_means": [
+      -0.007653061224489796,
+      0.02040816326530612
+    ],
+    "pairs": 392,
+    "name": "相同战术搜索与对手，改用带战术搜索训练的权重",
+    "first": "tactical_hybrid/selective-deployed",
+    "second": "tactical_hybrid/fixed-A-gate",
+    "lower_if_censor_adversarial": -0.042091836734693876,
+    "upper_if_censor_adversarial": 0.054846938775510196,
+    "outcome_transitions": {
+      "loss_to_loss": 312,
+      "win_to_win": 321,
+      "win_to_loss": 50,
+      "loss_to_win": 56,
+      "cut_to_cut": 31,
+      "loss_to_cut": 3,
+      "win_to_cut": 5,
+      "cut_to_loss": 3,
+      "cut_to_win": 3
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 112,
+        "change": 0.022321428571428572
+      },
+      "1": {
+        "games": 112,
+        "change": 0.0
+      },
+      "2": {
+        "games": 112,
+        "change": 0.022321428571428572
+      },
+      "3": {
+        "games": 112,
+        "change": -0.013392857142857142
+      },
+      "4": {
+        "games": 112,
+        "change": 0.05803571428571429
+      },
+      "5": {
+        "games": 112,
+        "change": 0.013392857142857142
+      },
+      "6": {
+        "games": 112,
+        "change": -0.05803571428571429
+      }
+    }
+  },
+  {
+    "mean": -0.0012755102040816326,
+    "lo95": -0.015306122448979591,
+    "hi95": 0.007653061224489796,
+    "seeds": 2,
+    "seed_means": [
+      0.002551020408163265,
+      -0.00510204081632653
+    ],
+    "pairs": 196,
+    "name": "相同权重，双方启用防止反复取消融合的决策约束",
+    "first": "retry_control/retry-old-weights",
+    "second": "continuation_study/continued-deployed",
+    "lower_if_censor_adversarial": -0.022959183673469385,
+    "upper_if_censor_adversarial": 0.020408163265306124,
+    "outcome_transitions": {
+      "loss_to_loss": 171,
+      "win_to_win": 209,
+      "cut_to_cut": 5,
+      "cut_to_win": 3,
+      "cut_to_loss": 4
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.008928571428571428
+      },
+      "1": {
+        "games": 56,
+        "change": 0.008928571428571428
+      },
+      "2": {
+        "games": 56,
+        "change": 0.0
+      },
+      "3": {
+        "games": 56,
+        "change": 0.0
+      },
+      "4": {
+        "games": 56,
+        "change": 0.0
+      },
+      "5": {
+        "games": 56,
+        "change": 0.008928571428571428
+      },
+      "6": {
+        "games": 56,
+        "change": -0.017857142857142856
+      }
+    }
+  },
+  {
+    "mean": -0.0663265306122449,
+    "lo95": -0.125,
+    "hi95": -0.012755102040816327,
+    "seeds": 2,
+    "seed_means": [
+      -0.05612244897959184,
+      -0.07653061224489796
+    ],
+    "pairs": 196,
+    "name": "双方保持相同防重复部署条件，改用对称重训的权重",
+    "first": "retry_control/retry-deployed",
+    "second": "retry_control/retry-old-weights",
+    "lower_if_censor_adversarial": -0.07908163265306123,
+    "upper_if_censor_adversarial": -0.053571428571428575,
+    "outcome_transitions": {
+      "loss_to_loss": 153,
+      "win_to_win": 164,
+      "loss_to_win": 22,
+      "win_to_loss": 47,
+      "cut_to_cut": 4,
+      "cut_to_loss": 1,
+      "win_to_cut": 1
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "1": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "2": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "3": {
+        "games": 56,
+        "change": -0.10714285714285714
+      },
+      "4": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "5": {
+        "games": 56,
+        "change": -0.07142857142857142
+      },
+      "6": {
+        "games": 56,
+        "change": 0.0
+      }
+    }
+  },
+  {
+    "mean": -0.004464285714285714,
+    "lo95": -0.04081632653061224,
+    "hi95": 0.029336734693877552,
+    "seeds": 2,
+    "seed_means": [
+      -0.017857142857142856,
+      0.008928571428571428
+    ],
+    "pairs": 392,
+    "name": "独立开局和对手，按回合分配回报相对同种子动作策略",
+    "first": "guided_study/reserved-turn-credit",
+    "second": "guided_study/reserved-action",
+    "lower_if_censor_adversarial": -0.04591836734693877,
+    "upper_if_censor_adversarial": 0.036989795918367346,
+    "outcome_transitions": {
+      "win_to_loss": 45,
+      "loss_to_loss": 320,
+      "win_to_win": 333,
+      "loss_to_cut": 3,
+      "cut_to_cut": 23,
+      "loss_to_win": 44,
+      "cut_to_loss": 3,
+      "win_to_cut": 9,
+      "cut_to_win": 4
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 112,
+        "change": -0.022321428571428572
+      },
+      "1": {
+        "games": 112,
+        "change": -0.022321428571428572
+      },
+      "2": {
+        "games": 112,
+        "change": 0.026785714285714284
+      },
+      "3": {
+        "games": 112,
+        "change": -0.004464285714285714
+      },
+      "4": {
+        "games": 112,
+        "change": 0.017857142857142856
+      },
+      "5": {
+        "games": 112,
+        "change": -0.017857142857142856
+      },
+      "6": {
+        "games": 112,
+        "change": -0.008928571428571428
+      }
+    },
+    "nonzero_boards": 86,
+    "paired_sign_flip_p": 0.7564060288760652,
+    "holm_five_reserved_p": 1.0
+  },
+  {
+    "mean": 0.01403061224489796,
+    "lo95": 0.00510204081632653,
+    "hi95": 0.025510204081632654,
+    "seeds": 2,
+    "seed_means": [
+      0.012755102040816327,
+      0.015306122448979591
+    ],
+    "pairs": 392,
+    "name": "独立开局和对手，仅斩杀时采用搜索相对同种子动作策略",
+    "first": "guided_study/reserved-tactical-only",
+    "second": "guided_study/reserved-action",
+    "lower_if_censor_adversarial": -0.02423469387755102,
+    "upper_if_censor_adversarial": 0.05229591836734694,
+    "outcome_transitions": {
+      "win_to_win": 387,
+      "loss_to_loss": 356,
+      "cut_to_cut": 30,
+      "loss_to_win": 11
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 112,
+        "change": 0.017857142857142856
+      },
+      "1": {
+        "games": 112,
+        "change": 0.017857142857142856
+      },
+      "2": {
+        "games": 112,
+        "change": 0.0
+      },
+      "3": {
+        "games": 112,
+        "change": 0.017857142857142856
+      },
+      "4": {
+        "games": 112,
+        "change": 0.008928571428571428
+      },
+      "5": {
+        "games": 112,
+        "change": 0.017857142857142856
+      },
+      "6": {
+        "games": 112,
+        "change": 0.017857142857142856
+      }
+    },
+    "nonzero_boards": 10,
+    "paired_sign_flip_p": 0.001953125,
+    "holm_five_reserved_p": 0.009765625
+  },
+  {
+    "mean": -0.013392857142857144,
+    "lo95": -0.0548469387755102,
+    "hi95": 0.026785714285714284,
+    "seeds": 2,
+    "seed_means": [
+      -0.02295918367346939,
+      -0.003826530612244898
+    ],
+    "pairs": 392,
+    "name": "独立开局和对手，截断后继续规划相对同种子动作策略",
+    "first": "guided_study/reserved-continue",
+    "second": "guided_study/reserved-action",
+    "lower_if_censor_adversarial": -0.04336734693877551,
+    "upper_if_censor_adversarial": 0.016581632653061226,
+    "outcome_transitions": {
+      "win_to_loss": 77,
+      "loss_to_loss": 293,
+      "win_to_win": 305,
+      "loss_to_win": 70,
+      "loss_to_cut": 4,
+      "cut_to_win": 8,
+      "win_to_cut": 5,
+      "cut_to_cut": 8,
+      "cut_to_loss": 14
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 112,
+        "change": -0.049107142857142856
+      },
+      "1": {
+        "games": 112,
+        "change": -0.017857142857142856
+      },
+      "2": {
+        "games": 112,
+        "change": 0.004464285714285714
+      },
+      "3": {
+        "games": 112,
+        "change": -0.07142857142857142
+      },
+      "4": {
+        "games": 112,
+        "change": 0.026785714285714284
+      },
+      "5": {
+        "games": 112,
+        "change": 0.004464285714285714
+      },
+      "6": {
+        "games": 112,
+        "change": 0.008928571428571428
+      }
+    },
+    "nonzero_boards": 128,
+    "paired_sign_flip_p": 0.4140349059721163,
+    "holm_five_reserved_p": 1.0
+  },
+  {
+    "mean": -0.03571428571428571,
+    "lo95": -0.07525510204081633,
+    "hi95": 0.00510204081632653,
+    "seeds": 2,
+    "seed_means": [
+      -0.03571428571428571,
+      -0.03571428571428571
+    ],
+    "pairs": 392,
+    "name": "独立开局和对手，限额穷举相对同种子动作策略",
+    "first": "guided_study/reserved-exact",
+    "second": "guided_study/reserved-action",
+    "lower_if_censor_adversarial": -0.0663265306122449,
+    "upper_if_censor_adversarial": -0.00510204081632653,
+    "outcome_transitions": {
+      "win_to_win": 285,
+      "loss_to_loss": 293,
+      "cut_to_win": 9,
+      "win_to_loss": 98,
+      "loss_to_win": 71,
+      "cut_to_cut": 11,
+      "cut_to_loss": 10,
+      "win_to_cut": 4,
+      "loss_to_cut": 3
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 112,
+        "change": -0.049107142857142856
+      },
+      "1": {
+        "games": 112,
+        "change": -0.05803571428571429
+      },
+      "2": {
+        "games": 112,
+        "change": -0.049107142857142856
+      },
+      "3": {
+        "games": 112,
+        "change": -0.049107142857142856
+      },
+      "4": {
+        "games": 112,
+        "change": 0.022321428571428572
+      },
+      "5": {
+        "games": 112,
+        "change": 0.0
+      },
+      "6": {
+        "games": 112,
+        "change": -0.06696428571428571
+      }
+    },
+    "nonzero_boards": 134,
+    "paired_sign_flip_p": 0.03171228803757789,
+    "holm_five_reserved_p": 0.12684915215031156
+  },
+  {
+    "mean": -0.0012755102040816323,
+    "lo95": -0.03826530612244898,
+    "hi95": 0.036989795918367346,
+    "seeds": 2,
+    "seed_means": [
+      -0.008928571428571428,
+      0.006377551020408163
+    ],
+    "pairs": 392,
+    "name": "独立开局和对手，策略及价值引导相对同种子动作策略",
+    "first": "guided_study/reserved-guided",
+    "second": "guided_study/reserved-action",
+    "lower_if_censor_adversarial": -0.03571428571428571,
+    "upper_if_censor_adversarial": 0.03316326530612245,
+    "outcome_transitions": {
+      "win_to_win": 325,
+      "loss_to_win": 58,
+      "loss_to_loss": 305,
+      "cut_to_win": 6,
+      "win_to_loss": 59,
+      "win_to_cut": 3,
+      "cut_to_cut": 17,
+      "cut_to_loss": 7,
+      "loss_to_cut": 4
+    },
+    "by_agent_deck": {
+      "0": {
+        "games": 112,
+        "change": 0.026785714285714284
+      },
+      "1": {
+        "games": 112,
+        "change": -0.022321428571428572
+      },
+      "2": {
+        "games": 112,
+        "change": 0.0
+      },
+      "3": {
+        "games": 112,
+        "change": -0.017857142857142856
+      },
+      "4": {
+        "games": 112,
+        "change": 0.026785714285714284
+      },
+      "5": {
+        "games": 112,
+        "change": -0.017857142857142856
+      },
+      "6": {
+        "games": 112,
+        "change": -0.004464285714285714
+      }
+    },
+    "nonzero_boards": 104,
+    "paired_sign_flip_p": 0.9638686468312769,
+    "holm_five_reserved_p": 1.0
+  }
+]

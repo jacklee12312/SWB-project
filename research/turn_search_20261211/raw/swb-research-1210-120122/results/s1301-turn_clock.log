@@ -1,0 +1,33 @@
+[W1210 12:20:26.876665130 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 998244352 bytes (free: 559742976, total: 15637086208).
+{"update": 1, "commands": 9788, "turns": 844, "games": 49, "mulligan_external": 98, "optimizer_steps": 36, "skips": 0, "attempts": 36, "loss": 0.036119410250749856, "clipped": 0.13031914504244924, "kl": 0.02732163385447311, "groups": 844, "rows": 9788, "rollout_seconds": 28.590836468000134, "optimizer_seconds": 7.3397506900000735, "changed_actor": 0.0003715008497238159, "plan_weights": [6.0, 1.2000000476837158, 1.600000023841858, 0.800000011920929, 0.3499999940395355, 0.3499999940395355, 0.15000000596046448], "truncations": 3}
+[W1210 12:21:07.816627363 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1002438656 bytes (free: 456982528, total: 15637086208).
+{"update": 2, "commands": 7743, "turns": 823, "games": 49, "mulligan_external": 98, "optimizer_steps": 36, "skips": 0, "attempts": 36, "loss": 0.038897972683318786, "clipped": 0.09318303994627462, "kl": 0.014290435643541008, "groups": 823, "rows": 7743, "rollout_seconds": 29.65289630799998, "optimizer_seconds": 5.776784620999933, "changed_actor": 0.0006036609411239624, "plan_weights": [6.0, 1.2000000476837158, 1.600000023841858, 0.800000011920929, 0.3499999940395355, 0.3499999940395355, 0.15000000596046448], "truncations": 2}
+[W1210 12:21:36.810811506 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 253755392 bytes (free: 89980928, total: 15637086208).
+[W1210 12:21:36.071940702 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 507510784 bytes (free: 308084736, total: 15637086208).
+[W1210 12:21:36.114417900 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1012924416 bytes (free: 50135040, total: 15637086208).
+[W1210 12:21:39.736286297 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1010827264 bytes (free: 735903744, total: 15637086208).
+[W1210 12:21:39.736525178 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1010827264 bytes (free: 735903744, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/swb-overnight/suite/experiment.py", line 421, in <module>
+    run(parser().parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/swb-overnight/suite/experiment.py", line 382, in run
+    m = optimize(main,groups,opt,scaler,rng,args.minibatches,args.epochs)
+  File "/content/swb-overnight/suite/experiment.py", line 274, in optimize
+    dist,vs = player.distributions(rows)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/content/swb-overnight/suite/experiment.py", line 42, in distributions
+    logits, values = self.net(obs)
+                     ~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/swb-overnight/suite/policy_input.py", line 10, in forward
+    return super().forward(projected)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/content/swb-overnight/suite/model.py", line 171, in forward
+    logits=self.score(torch.cat([glob,source,target,meta],-1)).squeeze(-1)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 964.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 701.81 MiB is free. Process 1470 has 150.00 MiB memory in use. Including non-PyTorch memory, this process has 13.73 GiB memory in use. Of the allocated memory 10.37 GiB is allocated by PyTorch, and 3.22 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "mode": "turn",
+  "device": "cpu",
+  "cases": 2,
+  "opening_offset": 4,
+  "compared": [
+    "all neural tensors",
+    "plan weights",
+    "optimizer slots",
+    "numpy minibatch RNG",
+    "torch RNG",
+    "sampled action digests",
+    "opening digests",
+    "outcomes"
+  ]
+}

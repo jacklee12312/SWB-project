@@ -1,0 +1,66 @@
+{
+  "same-weight": {
+    "mean": 0.5098852040816326,
+    "lo95": 0.5025510204081632,
+    "hi95": 0.5204081632653061,
+    "seeds": 2,
+    "seed_means": [
+      0.5146683673469388,
+      0.5051020408163265
+    ],
+    "pairs": 784,
+    "tactical_turns": 758,
+    "realized_wins": 740,
+    "censored": 65,
+    "games": 1568
+  },
+  "cross-plain": {
+    "mean": 0.49936224489795916,
+    "lo95": 0.47066326530612246,
+    "hi95": 0.5255102040816326,
+    "seeds": 2,
+    "seed_means": [
+      0.5051020408163265,
+      0.49362244897959184
+    ],
+    "pairs": 392,
+    "tactical_turns": 0,
+    "realized_wins": 0,
+    "censored": 25,
+    "games": 784
+  },
+  "cross-tactical": {
+    "mean": 0.5044642857142857,
+    "lo95": 0.4770408163265306,
+    "hi95": 0.5318877551020408,
+    "seeds": 2,
+    "seed_means": [
+      0.5102040816326531,
+      0.4987244897959184
+    ],
+    "pairs": 392,
+    "tactical_turns": 378,
+    "realized_wins": 368,
+    "censored": 25,
+    "games": 784
+  },
+  "cross-paired-change": {
+    "mean": 0.00510204081632653,
+    "lo95": 0.0,
+    "hi95": 0.012755102040816327,
+    "seeds": 2,
+    "seed_means": [
+      0.00510204081632653,
+      0.00510204081632653
+    ],
+    "pairs": 392,
+    "outcome_transitions": {
+      "loss_to_loss": 376,
+      "win_to_win": 379,
+      "loss_to_win": 4,
+      "cut_to_cut": 25
+    },
+    "score_changes_without_gate": 0,
+    "trace_changes_without_gate": 0
+  }
+}
